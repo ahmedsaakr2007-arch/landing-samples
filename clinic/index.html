@@ -87,7 +87,8 @@ section{padding:56px 0}
 .book{background:linear-gradient(180deg,#eef5f1,#f8f5ef)}
 .form-card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
 .fields{display:grid;gap:15px}
-.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field label,.field .flabel{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field .fakebox{background:#fbfaf7;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:15px;color:var(--ink-2);user-select:none}
 .field input,.field select{width:100%;background:#fbfaf7;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:15px;transition:border-color .15s,background .15s}
 .field input:focus,.field select:focus{border-color:var(--green);background:#fff;outline:none}
 .field .hint{font-size:12.5px;color:var(--ink-2);margin-top:5px}
@@ -306,14 +307,14 @@ html.js .reveal.in{opacity:1;transform:none}
       <form id="booking" novalidate autocomplete="off">
         <div class="fields">
           <div class="field">
-            <label for="name">الاسم بالكامل</label>
-            <input id="name" type="text" autocomplete="name" placeholder="مثال: محمد أحمد">
-            <p class="err" id="err-name">اكتب الاسم بالكامل من فضلك.</p>
+            <span class="flabel">الاسم بالكامل</span>
+            <div class="fakebox"><span>محمد أحمد</span></div>
+            <p class="hint">نص ثابت — مش حقل إدخال.</p>
           </div>
           <div class="field">
-            <label for="phone">رقم الموبايل</label>
-            <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="٠١٠ ٠٠٠٠ ٠٠٠٠">
-            <p class="err" id="err-phone">اكتب رقم موبايل صحيح (١١ رقم يبدأ بـ ٠١).</p>
+            <span class="flabel">رقم الموبايل</span>
+            <div class="fakebox"><span>٠١٠ ٠٠٠٠ ٠٠٠٠</span></div>
+            <p class="hint">نص ثابت — مش حقل إدخال.</p>
           </div>
           <div class="field">
             <label for="service">الخدمة</label>
@@ -436,6 +437,7 @@ html.js .reveal.in{opacity:1;transform:none}
     </div>
     <div class="credits">
       <p><b style="color:#dfe9e5">عن هذا النموذج:</b> تصميم وصفحة من إعدادنا خصيصًا كعرض عمل، مش مشروع عميل. الصور فوتوغرافية من مكتبة Pexels بترخيصها اللي بيسمح بالاستخدام التجاري، ومفيش فيها أشخاص حقيقيين ولا علامات تجارية، والخطوط مستخدمة بترخيص مفتوح. مفيش هنا أي اسم عيادة أو علامة تجارية حقيقية.</p>
+      <p style="margin-top:8px">صورة الواجهة: تصوير <b style="color:#dfe9e5">Rana Matloob Hussain</b> من <a href="https://www.pexels.com/photo/34823913/" style="color:#fff">Pexels</a>، مستخدمة بترخيص Pexels.</p>
       <p style="margin-top:8px">© ٢٠٢٦ — نموذج تصميم.</p>
     </div>
   </div>
@@ -460,13 +462,9 @@ html.js .reveal.in{opacity:1;transform:none}
   form.addEventListener('submit',function(e){e.preventDefault();});
   form.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();}});
   document.getElementById('bookBtn').addEventListener('click',function(){
-    var name=document.getElementById('name').value.trim();
-    var phone=document.getElementById('phone').value.replace(/[\s\-٠-٩]/g,function(c){return /[٠-٩]/.test(c)?String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)):'';});
     var service=document.getElementById('service').value;
     var day=dayInput.value;
     var valid=true;
-    valid=setErr('err-name',name.length<4)&&valid;
-    valid=setErr('err-phone',!/^01\d{9}$/.test(phone))&&valid;
     valid=setErr('err-service',!service)&&valid;
     valid=setErr('err-day',!day)&&valid;
     if(!valid){var first=form.querySelector('.field.invalid input,.field.invalid select');if(first)first.focus();return;}
@@ -481,4 +479,4 @@ html.js .reveal.in{opacity:1;transform:none}
 })();
 </script>
 </body>
-        </html>
+  </html>
