@@ -438,14 +438,14 @@ select{width:100%;padding:13px 14px;border:1px solid #d9cfba;background:#fffdf8;
                 <option value="2026-12-15">الثلاثاء، ١٥ ديسمبر</option>
                 <option value="2026-12-16">الأربعاء، ١٦ ديسمبر</option>
                 <option value="2026-12-17">الخميس، ١٧ ديسمبر</option>
-                <option value="2026-12-18">الجمعة، ١٨ ديسمبر</option>
                 <option value="2026-12-19">السبت، ١٩ ديسمبر</option>
                 <option value="2026-12-20">الأحد، ٢٠ ديسمبر</option>
                 <option value="2026-12-21">الاثنين، ٢١ ديسمبر</option>
                 <option value="2026-12-22">الثلاثاء، ٢٢ ديسمبر</option>
                 <option value="2026-12-23">الأربعاء، ٢٣ ديسمبر</option>
                 <option value="2026-12-24">الخميس، ٢٤ ديسمبر</option>
-                <option value="2026-12-25">الجمعة، ٢٥ ديسمبر</option>
+                <option value="2026-12-26">السبت، ٢٦ ديسمبر</option>
+                <option value="2026-12-27">الأحد، ٢٧ ديسمبر</option>
               </select>
               <p class="err" id="err-day">اختار يوم من الأيام الجاية.</p>
             </div>
@@ -571,12 +571,15 @@ select{width:100%;padding:13px 14px;border:1px solid #d9cfba;background:#fffdf8;
     var fmt=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'});
     var frag=document.createDocumentFragment();
     var ph=document.createElement('option');ph.value='';ph.textContent='اختار اليوم';frag.appendChild(ph);
-    for(var i=1;i<=14;i++){
+    var added=0;
+    for(var i=1;added<14;i++){
       var d=new Date();d.setDate(d.getDate()+i);
+      if(d.getDay()===5){continue;} // الجمعة مقفول
       var o=document.createElement('option');
       o.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
       o.textContent=fmt.format(d);
       frag.appendChild(o);
+      added++;
     }
     while(dayInput.options.length){dayInput.remove(0);}
     dayInput.appendChild(frag);
