@@ -566,6 +566,21 @@ select{width:100%;padding:13px 14px;border:1px solid #d9cfba;background:#fffdf8;
   document.documentElement.classList.add('js');
   var form=document.getElementById('booking'),ok=document.getElementById('success');
   var dayInput=document.getElementById('day');
+  // Rolling fortnight: replaces the static options in place, keeping the same select.
+  (function(){
+    var fmt=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+    var frag=document.createDocumentFragment();
+    var ph=document.createElement('option');ph.value='';ph.textContent='اختار اليوم';frag.appendChild(ph);
+    for(var i=1;i<=14;i++){
+      var d=new Date();d.setDate(d.getDate()+i);
+      var o=document.createElement('option');
+      o.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+      o.textContent=fmt.format(d);
+      frag.appendChild(o);
+    }
+    while(dayInput.options.length){dayInput.remove(0);}
+    dayInput.appendChild(frag);
+  })();
   function setErr(id,bad){document.getElementById(id).closest('.field').classList.toggle('invalid',bad);return !bad;}
   form.addEventListener('submit',function(e){e.preventDefault();});
   form.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();}});
@@ -586,4 +601,4 @@ select{width:100%;padding:13px 14px;border:1px solid #d9cfba;background:#fffdf8;
 })();
 </script>
 </body>
-  </html>
+          </html>
