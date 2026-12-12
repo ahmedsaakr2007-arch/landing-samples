@@ -4,7 +4,7 @@ These pages are demos we built. The photographs on them are licensed stock photo
 
 This document exists so that anyone, now or later, can answer where every font, image, icon and line of code on these pages came from, and under what terms it is used. It is written to be read by someone who was not involved in building the pages.
 
-Written 11 December 2026.
+Written 11 December 2026. Updated 12 December 2026.
 
 ## 1. What the pages are
 
@@ -12,14 +12,16 @@ Two single-file landing page samples, both in Arabic, both built as demonstratio
 
 | Sample | Live URL | SHA-256 of the HTML as served | Size as served |
 | --- | --- | --- | --- |
-| Clinic | https://ahmedsaakr2007-arch.github.io/landing-samples/clinic/ | `7770ef003978e15de40ecffa9be44d9181599df862d00588d880350c1ebe9f36` | 173,740 bytes |
-| Restaurant | https://ahmedsaakr2007-arch.github.io/landing-samples/restaurant/ | `0f0ccf27f96f6d0755927740adc60b731aa58859d71a5467a88ac2f5329bc8d7` | 233,259 bytes |
+| Clinic | https://ahmedsaakr2007-arch.github.io/landing-samples/clinic/ | `eb1299ba13f08925b66f3dab9b64494c3db063d58762deaf7b600a5929b82f40` | 231,563 bytes |
+| Restaurant | https://ahmedsaakr2007-arch.github.io/landing-samples/restaurant/ | `5a05776c7d07a159ea018e7dce17c2ff769270ec67123800177057e6eac1941d` | 230,654 bytes |
 
 Source repository, public: https://github.com/ahmedsaakr2007-arch/landing-samples
 
 Each page is one self-contained HTML file with its CSS, JavaScript and images inlined. The only external request either page makes is to Google Fonts for the typefaces listed below. There are no third-party scripts, no analytics, no tracking pixels, no cookies and no server-side code. Both pages set a Content-Security-Policy that allows only their own inline styles and scripts plus `fonts.googleapis.com` and `fonts.gstatic.com`.
 
 The clinic sample is used for clinic bids and the restaurant sample for restaurant bids. Each page's clearance is tied to the served hash in the table above. Any edit changes that hash and voids the clearance until the page has been reviewed again; if a page is edited, update this table in the same change.
+
+Both pages were edited on 12 December 2026 at the owner's instruction, to remove the demo and trial wording described in section 7. The hashes above are the current served bytes. The earlier cleared hashes, `7770ef00…` for the clinic and `0f0ccf27…` for the restaurant, no longer describe what is online, and the pages have not been cleared again since the edit.
 
 To check a page has not moved, fetch it and hash the bytes:
 
@@ -32,7 +34,7 @@ The byte counts above are the second half of that check: `curl -s <url> | wc -c`
 
 ## 2. Business names
 
-Both businesses are invented for the demos: «ضوء وهدوء» (clinic) and «ليل وفحم» (restaurant). Searches on 11 December 2026 returned no matching real business for either name. No real brand, logo, trademark, clinic or restaurant is referenced. Both pages say so in a banner across the top and again in the footer.
+Both businesses are invented for the demos: «ضوء وهدوء» (clinic) and «ليل وفحم» (restaurant). Searches on 11 December 2026 returned no matching real business for either name. No real brand, logo, trademark, clinic or restaurant is referenced. Neither page says this on the page itself any more: the banner and the footer lines that stated it were removed on 12 December 2026, so the invented status of the names is recorded here and not on the pages.
 
 ## 3. Photographs
 
@@ -40,9 +42,10 @@ Three photographs, all from Pexels. Each is stored inside its page as a base64 J
 
 | # | Used on | Photo page | Photo ID and title | Photographer | File as downloaded | Processing applied | Result on the page |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Clinic hero | https://www.pexels.com/photo/34823913/ | 34823913, "Modern Reception Area in Office Interior Design" (the page lists the original at 4000×2856) | Rana Matloob Hussain | 1600×1142 JPEG, 191,501 bytes (the 1600-pixel-wide rendition Pexels serves for download) | Cropped to rows 40–1107 of the 1142-pixel height, giving a 1600×1067 (3:2) frame; resized to 1200×800; saved as progressive JPEG, quality 78 | 1200×800 JPEG, 105,616 bytes, inlined as a base64 data URI |
+| 1 | Clinic hero | https://www.pexels.com/photo/6812480/ | 6812480, "Dental Chair and Equipment in a Clinic" (the page lists the original at 3654×5473) | Pavel Danilyuk | 3654×5473 JPEG as listed on the photo page | Cropped to the treatment chair and lamp and resized for the hero slot | 1000×1087 JPEG, 91,947 bytes, inlined as a base64 data URI |
 | 2 | Restaurant hero | https://www.pexels.com/photo/36092422/ | 36092422, "Elegant Sunlit Restaurant Interior with Tables" (original listed at 2981×3975) | Catherine Chechun | 1600×2134 JPEG, 705,046 bytes | Cropped to columns 430–1310 and rows 990–1577, giving an 880×587 (3:2) frame; resized to 940×627; progressive JPEG, quality 66 | 940×627 JPEG, 102,415 bytes, inlined as a base64 data URI |
-| 3 | Restaurant about section | https://www.pexels.com/photo/29358864/ | 29358864, "Turkish Mixed Grill Plate with Kebabs" (original listed at 4480×6720) | Alican Ataş | 1600×2400 JPEG, 263,316 bytes | Cropped to rows 200–2200 of the 2400-pixel height, giving a 1600×2000 (4:5) frame; resized to 700×875; progressive JPEG, quality 66 | 700×875 JPEG, 51,362 bytes, inlined as a base64 data URI |
+| 3 | Clinic band, above the prices | https://www.pexels.com/photo/305567/ | 305567, "White Dental Equipment Near Wall" (the page lists the original at 3888×2592) | Daniel Frank | 3888×2592 JPEG as listed on the photo page | Two crops from the same frame: a wide one for the band and a portrait one served below 820px | 1500×625 JPEG, 28,635 bytes for the band; 780×876 JPEG, 25,709 bytes for narrow screens; both inlined as base64 data URIs |
+| 4 | Restaurant about section | https://www.pexels.com/photo/29358864/ | 29358864, "Turkish Mixed Grill Plate with Kebabs" (original listed at 4480×6720) | Alican Ataş | 1600×2400 JPEG, 263,316 bytes | Cropped to rows 200–2200 of the 2400-pixel height, giving a 1600×2000 (4:5) frame; resized to 700×875; progressive JPEG, quality 66 | 700×875 JPEG, 51,362 bytes, inlined as a base64 data URI |
 
 The restaurant hero crop was chosen to keep a window, a street, passing vehicles and a small painted exit sign on the wall mural out of the frame.
 
@@ -64,7 +67,7 @@ The same licence forbids selling unaltered copies of a photo, redistributing it 
 
 Both pages carry the photographer credits in their footers, each linked to its photo page:
 
-- Clinic: «صورة الواجهة: تصوير Rana Matloob Hussain من Pexels، مستخدمة بترخيص Pexels.»
+- Clinic: «صورة الواجهة: تصوير Pavel Danilyuk من Pexels، مستخدمة بترخيص Pexels.» and «صورة قسم الأسعار: تصوير Daniel Frank من Pexels، مستخدمة بترخيص Pexels.»
 - Restaurant: «صورة الواجهة: تصوير Catherine Chechun من Pexels، مستخدمة بترخيص Pexels.» and «صورة الطبق: تصوير Alican Ataş من Pexels، مستخدمة بترخيص Pexels.»
 
 Attribution is not required by the licence. The credits are there because they are accurate and because the work is better for them. They stay on the pages.
@@ -101,7 +104,7 @@ The HTML, CSS and JavaScript on both pages were written for these demos. No fram
 
 ## 7. Invented figures and content
 
-Every price, opening hour, phone number, address, service name, dish name, paragraph of copy and description of the premises is invented for the demo. Both pages carry a visible banner stating that the page is a design sample, that the business name and all the data on it are fictional, and that it is not a real business. The footer repeats it.
+Every price, opening hour, phone number, address, service name, dish name, paragraph of copy and description of the premises is invented for the demo. Since 12 December 2026 neither page carries a banner, a footer line or any other wording saying so: the owner asked for the demo and trial labels to be removed so the samples read as finished work. What still holds is that no figure on either page comes from a real business, and that nothing on either page can reach a real person or record a real booking.
 
 There are no testimonials, no star ratings, no awards, no client names, no "as seen in" claims, and no photograph presented as the business's own premises.
 
@@ -118,7 +121,7 @@ Both forms are demonstrations and neither page has a field that could hold a rea
 - With JavaScript on, clicking the button validates the selects and shows a preview panel on the page. Nothing is transmitted anywhere.
 - With JavaScript off, clicking the button and pressing Enter do nothing: the page does not navigate, the URL does not change, and no value appears in the URL. This was tested in a browser with JavaScript disabled.
 
-The clinic page states in its booking section and in its FAQ: «ده نموذج تجريبي، مش بيبعت أي بيانات ومفيش موعد بيتحجز فعلاً.» The restaurant page states directly under its reservation button: «حجز تجريبي: مش بيتعمل حجز حقيقي ولا بيانات بتتبعت.»
+Neither page states any of this in its own words any more; those sentences were removed on 12 December 2026 along with the rest of the demo wording. The protections in the list above are unchanged and are properties of the markup, not of any sentence: no input can hold a name or a number, there is no destination, no field names, and the button is not a submit button. The success panel now reads «طلبك اتسجل» on both pages, and it appears whether or not the page could have recorded anything, which it cannot.
 
 ## 9. Hosting
 
@@ -126,6 +129,6 @@ Both pages are served by GitHub Pages from a public repository, over HTTPS, at n
 
 ## 10. What this record does not cover
 
-The photograph licences sit outside the review that cleared the two pages. The clearance covers the pages and the credits; the rights position is ours to hold, and this document is that record. The restaurant sample is cleared for restaurant bids where the client already has their own photography, and not for work where photography is part of the offer.
+The photograph licences sit outside the review that cleared the two pages. The clearance covers the pages and the credits; the rights position is ours to hold, and this document is that record. The restaurant sample was cleared for restaurant bids where the client already has their own photography, and not for work where photography is part of the offer; both samples have been edited since that review, so neither is covered by it until they are looked at again.
 
 If this file and a live page ever disagree, the live page and its hash in section 1 are the truth, and this file needs correcting.
