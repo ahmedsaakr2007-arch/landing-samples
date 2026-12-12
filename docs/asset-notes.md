@@ -12,8 +12,8 @@ Two single-file landing page samples, both in Arabic, both built as demonstratio
 
 | Sample | Live URL | SHA-256 of the HTML as served | Size as served |
 | --- | --- | --- | --- |
-| Clinic | https://ahmedsaakr2007-arch.github.io/landing-samples/clinic/ | `52d97a50c0613ba5a65ac61c243f11fac9873d48756dedd7ab512928ae2c2378` | 231,380 bytes |
-| Restaurant | https://ahmedsaakr2007-arch.github.io/landing-samples/restaurant/ | `84506f7dbf6e154f4c23eb7211101e3b3f1348ef493af2da68bb4c06bca1a778` | 230,687 bytes |
+| Clinic | https://ahmedsaakr2007-arch.github.io/landing-samples/clinic/ | `abecef7cfef9ccc55939c6d21429e9dc2a2bf6f140c2b28cb2f083c1db6b9ac7` | 231,043 bytes |
+| Restaurant | https://ahmedsaakr2007-arch.github.io/landing-samples/restaurant/ | `269fbc3e62b98999868a7f9000dd9d57f12234cd36ae334a3df4cd5bbc407906` | 230,052 bytes |
 
 Source repository, public: https://github.com/ahmedsaakr2007-arch/landing-samples
 
@@ -104,7 +104,7 @@ The HTML, CSS and JavaScript on both pages were written for these demos. No fram
 
 ## 7. Invented figures and content
 
-Every price, opening hour, phone number, address, service name, dish name, paragraph of copy and description of the premises is invented for the demo. Since 12 December 2026 neither page carries a banner, a footer line or any other wording saying so: the owner asked for the demo and trial labels to be removed so the samples read as finished work. What still holds is that no figure on either page comes from a real business, and that nothing on either page can reach a real person or record a real booking. Neither page carries an address of any kind: no street, no district, no map, no directions, and no placeholder standing in for one. The visit sections show opening hours only, with a link to the booking section. The clinic page no longer names a city, no longer says where payment is taken, and its FAQ answers describe what the page does rather than what a clinic would do: that no request is sent, nothing is stored, and confirmation and changes happen in a real booking system.
+Every price, opening hour, phone number, address, service name, dish name, paragraph of copy and description of the premises is invented for the demo. Since 12 December 2026 neither page carries a banner, a footer line or any other wording saying so: the owner asked for the demo and trial labels to be removed so the samples read as finished work. What still holds is that no figure on either page comes from a real business, and that nothing on either page can reach a real person or record a real booking. Neither page carries an address of any kind: no street, no district, no map, no directions, and no placeholder standing in for one. The visit sections show opening hours only, with a link to the booking section. The clinic page no longer names a city, no longer says where payment is taken, and its FAQ answers describe what the page does rather than what a clinic would do: that no request is sent, nothing is stored, and there is no booking system behind the page. Neither page shows a phone number anywhere, in the footer or among the form examples; the footer contact column is gone from both.
 
 There are no testimonials, no star ratings, no awards, no client names, no "as seen in" claims, and no photograph presented as the business's own premises.
 
