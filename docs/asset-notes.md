@@ -12,8 +12,8 @@ Two single-file landing page samples, both in Arabic, both built as demonstratio
 
 | Sample | Live URL | SHA-256 of the HTML as served | Size as served |
 | --- | --- | --- | --- |
-| Clinic | https://ahmedsaakr2007-arch.github.io/landing-samples/clinic/ | `abecef7cfef9ccc55939c6d21429e9dc2a2bf6f140c2b28cb2f083c1db6b9ac7` | 231,043 bytes |
-| Restaurant | https://ahmedsaakr2007-arch.github.io/landing-samples/restaurant/ | `269fbc3e62b98999868a7f9000dd9d57f12234cd36ae334a3df4cd5bbc407906` | 230,052 bytes |
+| Clinic | https://ahmedsaakr2007-arch.github.io/landing-samples/clinic/ | `6dc05ab993ca577c101a35264443aa95fe95cdff1efdb582ff677591a64220b4` | 231,068 bytes |
+| Restaurant | https://ahmedsaakr2007-arch.github.io/landing-samples/restaurant/ | `c4f621df22a7da7de81e29dc4cfd84c59642a076fbb7e964d1202688139c6c35` | 230,076 bytes |
 
 Source repository, public: https://github.com/ahmedsaakr2007-arch/landing-samples
 
