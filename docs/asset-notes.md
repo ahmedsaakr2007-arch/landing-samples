@@ -12,8 +12,8 @@ Two single-file landing page samples, both in Arabic, both built as demonstratio
 
 | Sample | Live URL | SHA-256 of the HTML as served | Size as served |
 | --- | --- | --- | --- |
-| Clinic | https://ahmedsaakr2007-arch.github.io/landing-samples/clinic/ | `eb1299ba13f08925b66f3dab9b64494c3db063d58762deaf7b600a5929b82f40` | 231,563 bytes |
-| Restaurant | https://ahmedsaakr2007-arch.github.io/landing-samples/restaurant/ | `5a05776c7d07a159ea018e7dce17c2ff769270ec67123800177057e6eac1941d` | 230,654 bytes |
+| Clinic | https://ahmedsaakr2007-arch.github.io/landing-samples/clinic/ | `9d91c032c0bd05c3f2c0228d48f1bb82df69ff066782c0250213b375e1348fb7` | 231,488 bytes |
+| Restaurant | https://ahmedsaakr2007-arch.github.io/landing-samples/restaurant/ | `84506f7dbf6e154f4c23eb7211101e3b3f1348ef493af2da68bb4c06bca1a778` | 230,687 bytes |
 
 Source repository, public: https://github.com/ahmedsaakr2007-arch/landing-samples
 
@@ -104,7 +104,7 @@ The HTML, CSS and JavaScript on both pages were written for these demos. No fram
 
 ## 7. Invented figures and content
 
-Every price, opening hour, phone number, address, service name, dish name, paragraph of copy and description of the premises is invented for the demo. Since 12 December 2026 neither page carries a banner, a footer line or any other wording saying so: the owner asked for the demo and trial labels to be removed so the samples read as finished work. What still holds is that no figure on either page comes from a real business, and that nothing on either page can reach a real person or record a real booking.
+Every price, opening hour, phone number, address, service name, dish name, paragraph of copy and description of the premises is invented for the demo. Since 12 December 2026 neither page carries a banner, a footer line or any other wording saying so: the owner asked for the demo and trial labels to be removed so the samples read as finished work. What still holds is that no figure on either page comes from a real business, and that nothing on either page can reach a real person or record a real booking. Neither page carries an address of any kind: no street, no district, no map, no directions, and no placeholder standing in for one. The visit sections show opening hours only, with a link to the booking section.
 
 There are no testimonials, no star ratings, no awards, no client names, no "as seen in" claims, and no photograph presented as the business's own premises.
 
@@ -121,7 +121,7 @@ Both forms are demonstrations and neither page has a field that could hold a rea
 - With JavaScript on, clicking the button validates the selects and shows a preview panel on the page. Nothing is transmitted anywhere.
 - With JavaScript off, clicking the button and pressing Enter do nothing: the page does not navigate, the URL does not change, and no value appears in the URL. This was tested in a browser with JavaScript disabled.
 
-Neither page states any of this in its own words any more; those sentences were removed on 12 December 2026 along with the rest of the demo wording. The protections in the list above are unchanged and are properties of the markup, not of any sentence: no input can hold a name or a number, there is no destination, no field names, and the button is not a submit button. The success panel now reads «طلبك اتسجل» on both pages, and it appears whether or not the page could have recorded anything, which it cannot.
+Neither page states any of this in its own words any more; those sentences were removed on 12 December 2026 along with the rest of the demo wording. The protections in the list above are unchanged and are properties of the markup, not of any sentence: no input can hold a name or a number, there is no destination, no field names, and the button is not a submit button. The booking button on both pages reads «شوف خطوات الحجز», the line under it reads «تقدر تشوف خطوات الحجز هنا، من غير ما تبعت طلب», and the panel that appears after the selects are filled reads «دي شاشة تأكيد الحجز. ما اتبعتش أي طلب.» Nothing on either page says a request was received, and nothing is stored.
 
 ## 9. Hosting
 
