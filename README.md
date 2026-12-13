@@ -15,6 +15,6 @@ Open `index.html` in a browser, or serve the folder:
 
     python3 -m http.server
 
-## Licence
+## Assets
 
-MIT, in [LICENSE](LICENSE), for the design, the layout, the code and the copy. The photographs are licensed stock photography belonging to their owners, as `docs/asset-notes.md` records.
+The photographs on the two pages are licensed stock photography belonging to their owners, as `docs/asset-notes.md` records.
