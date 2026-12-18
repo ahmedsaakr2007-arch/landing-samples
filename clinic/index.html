@@ -233,6 +233,13 @@ select{width:100%;padding:13px 14px;border:1px solid #d9cfba;background:#ffffff;
   .head-in .brand small{font-size:14px}
   .site-head .btn{font-size:14px;padding-inline:10px}
 }
+.gal{padding-block:64px}
+.gal-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:22px}
+@media(min-width:760px){.gal-grid{grid-template-columns:1fr 1fr}}
+.gal figure{margin:0}
+.gal .fr{overflow:hidden;border-radius:6px;background:#f2f0eb}
+.gal img{width:100%;height:clamp(220px,34vw,400px);object-fit:cover;display:block}
+.gal figcaption{margin-top:10px;font-size:14px;opacity:.72}
 </style>
 <style>
 /* =========================================================================
@@ -545,6 +552,7 @@ header.bar .logo .mark{transition:font-size 240ms var(--ease-out)}
   </div>
 </section>
 
+<section class="gal" aria-labelledby="gal-h"><div class="wrap"><p class="kicker">من الداخل</p><h2 id="gal-h">العيادة كما ستراها</h2><div class="gal-grid"><figure><div class="fr"><img src="img/clinic-room.jpg" alt="غرفة كشف بكرسي أسنان وأجهزة" width="1200" height="900" loading="lazy" decoding="async"></div><figcaption>غرفة الكشف</figcaption></figure><figure><div class="fr"><img src="img/clinic-practitioner.jpg" alt="طبيب أسنان أثناء الكشف" width="1200" height="900" loading="lazy" decoding="async"></div><figcaption>الكشف والعلاج</figcaption></figure></div></div></section>
 <section class="prices" id="prices">
   <div class="wrap">
     <div class="ptable reveal">

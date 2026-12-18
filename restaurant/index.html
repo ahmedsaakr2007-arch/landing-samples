@@ -136,6 +136,13 @@ html.js .reveal.in{opacity:1;transform:none}
   section{padding:72px 0}
   .sec-head h2{font-size:34px}
 }
+.gal{padding-block:64px}
+.gal-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:22px}
+@media(min-width:760px){.gal-grid{grid-template-columns:1fr 1fr}}
+.gal figure{margin:0}
+.gal .fr{overflow:hidden;border-radius:6px;background:#f2f0eb}
+.gal img{width:100%;height:clamp(220px,34vw,400px);object-fit:cover;display:block}
+.gal figcaption{margin-top:10px;font-size:14px;opacity:.72}
 </style>
 <style>
 /* =========================================================================
@@ -479,6 +486,7 @@ header.bar .logo .mark{transition:font-size 240ms var(--ease-out)}
     
   </div>
 </section>
+<section class="gal" aria-labelledby="gal-h"><div class="wrap"><p class="kicker">من المطبخ</p><h2 id="gal-h">على الفحم، كما يجب</h2><div class="gal-grid"><figure><div class="fr"><img src="img/grill-skewers.jpg" alt="أسياخ لحم على الفحم" width="1200" height="900" loading="lazy" decoding="async"></div><figcaption>على الفحم</figcaption></figure><figure><div class="fr"><img src="img/grill-fire.jpg" alt="طاهٍ يعمل على الفحم" width="1200" height="900" loading="lazy" decoding="async"></div><figcaption>المشواة</figcaption></figure></div></div></section>
 <section id="reserve" class="reserve">
   <div class="wrap">
     <div class="sec-head reveal">
