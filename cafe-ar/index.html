@@ -549,7 +549,7 @@ html.strong .reveal,html.strong [data-reveal],html.strong [data-aos]{
 
 /* --- reveal on scroll ------------------------------------------------- */
 .js-motion .rv{transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
-.js-motion [data-rise]{opacity:0;transform:translate3d(0,var(--rise),0);
+html.motion-armed [data-rise]:not(.in){opacity:0;transform:translate3d(0,var(--rise),0);
   transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out);
   transition-delay:calc(var(--i,0) * var(--stagger))}
 .js-motion [data-rise].in{opacity:1;transform:none}
@@ -613,23 +613,23 @@ body.dark .book form,body.dark #book form{background:#1B1815}
 }
 
 /* 2. masked line reveal */
-.js-motion .mline{display:block;overflow:hidden;padding-bottom:.08em}
-.js-motion .mline>.mline-in{display:block;transform:translate3d(0,115%,0);
+html.motion-armed .mline{display:block;overflow:hidden;padding-bottom:.08em}
+html.motion-armed .mline>.mline-in{display:block;transform:translate3d(0,115%,0);
   transition:transform var(--dur-mask) var(--ease-mask)}
-.js-motion .mline.in>.mline-in{transform:none}
+html.motion-armed .mline.in>.mline-in{transform:none}
 
 /* 3. image curtain */
-.js-motion .curtain img{clip-path:inset(0 0 0 100%);
+html.motion-armed .curtain img{clip-path:inset(0 0 0 100%);
   transition:clip-path var(--dur-curtain) var(--ease-mask)}
-.js-motion .curtain.in img{clip-path:inset(0)}
+html.motion-armed .curtain.in img{clip-path:inset(0)}
 
 /* 4. bigger staggered entrances */
-.js-motion [data-rise-strong]{opacity:0;
+html.motion-armed [data-rise-strong]:not(.in){opacity:0;
   transform:translate3d(0,var(--rise-strong),0) scale(.965);
   transition:opacity var(--dur-reveal-strong) var(--ease-out),
              transform var(--dur-reveal-strong) var(--ease-out);
   transition-delay:calc(var(--i,0) * var(--stagger-strong))}
-.js-motion [data-rise-strong].in{opacity:1;transform:none}
+html.motion-armed [data-rise-strong].in{opacity:1;transform:none}
 
 /* hero: parallax replaces the base settle animation */
 .js-motion .hero-media img{animation:none}
@@ -876,6 +876,9 @@ header.bar .logo .mark{transition:font-size 240ms var(--ease-out)}
     stagger(); curtains();
   }
   build();
+  /* only now is anything allowed to be hidden: a failure above leaves a complete page */
+  root.classList.add('motion-armed');
+  window.addEventListener('error', function () { root.classList.remove('motion-armed'); });
   var grid = d.getElementById('menuGrid');
   if (grid && window.MutationObserver) {
     new MutationObserver(function () { stagger(); curtains(); }).observe(grid, { childList: true });
