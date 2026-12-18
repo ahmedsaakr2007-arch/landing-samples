@@ -66,11 +66,11 @@ page describes, and no photographer, model or Pexels endorses this sample. Addre
 
 | File | Source | Used for |
 |---|---|---|
-| pour-over.jpg | https://www.pexels.com/photo/10720384/ | Pour Over |
+| pour-over.jpg | https://www.pexels.com/photo/8987828/ | Pour Over (a filter dripper, replaced 2026-12-19) |
 | pistachio-croissant.jpg | https://www.pexels.com/photo/5848187/ | Pistachio Croissant |
 | seeded-loaf.jpg | https://www.pexels.com/photo/8633662/ | Seeded Loaf |
-| shakshuka.jpg | https://www.pexels.com/photo/722223/ | Shakshuka |
-| turkey-melt.jpg | https://www.pexels.com/photo/5639682/ | Turkey Melt |
+| shakshuka.jpg | https://unsplash.com/photos/1582492710145-d723e0a219f8 (Unsplash License) | Shakshuka (replaced 2026-12-19) |
+| turkey-club.jpg | https://www.pexels.com/photo/11256670/ | Turkey Club (item renamed 2026-12-19) |
 | soup-of-the-day.jpg | https://www.pexels.com/photo/17302314/ | Soup of the Day |
 
 Same licence as above (Pexels, free for commercial use, attribution not required but given here).
