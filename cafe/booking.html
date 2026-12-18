@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Book a table | Olive &amp; Ember</title>
-<meta name="description" content="Reserve a table at Olive &amp; Ember in three steps: pick a time, leave your details, pay a deposit. Demo booking flow with a simulated payment step.">
+<meta name="description" content="Reserve a table at Olive & Ember: pick a time, leave your details, get a confirmation.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23e8a33d'/><path d='M20 24h22v12a11 11 0 0 1-22 0z' fill='%232b2118'/></svg>">
 
 
@@ -236,15 +236,10 @@ header{background:rgba(255,255,255,.92)!important}
 <h1>Book a table</h1>
 <p class="sub">Pick a time, tell us who is coming, and hold the table with a small deposit. Takes about a minute.</p>
 
-<div class="demo-note"><span>&#9432;</span><div><b>Demo flow on a sample site.</b> This is a practice booking. Nothing is sent to a cafe or payment service. Only a sample record is saved in this browser.</div></div>
-
-<div class="demo-note"><span>&#9888;</span><div><b>Demo only:</b> Please use fake details. Do not enter a real phone number, email, or card.</div></div>
-
 <div class="steps" id="steps">
   <div class="stp on" data-s="1"><i>1</i>Table</div>
   <div class="stp" data-s="2"><i>2</i>Your details</div>
-  <div class="stp" data-s="3"><i>3</i>Deposit</div>
-  <div class="stp" data-s="4"><i>4</i>Confirmed</div>
+  <div class="stp" data-s="3"><i>3</i>Confirmed</div>
 </div>
 
 <!-- STEP 1 -->
@@ -262,42 +257,22 @@ header{background:rgba(255,255,255,.92)!important}
 <!-- STEP 2 -->
 <section class="card" id="s2" hidden>
   <h2>Who should we expect?</h2>
-  <p class="hint">Use invented details. They appear in this preview but are not sent or saved in the booking log.</p>
+  <p class="hint">So the cafe knows who the table is for.</p>
   <div class="f"><label for="name">Name</label><input id="name" autocomplete="off" placeholder="Your name"><div class="err" id="e-name"></div></div>
   <div class="row">
     <div class="f"><label for="phone">Phone</label><input id="phone" inputmode="tel" autocomplete="off" placeholder="01xxxxxxxxx"><div class="err" id="e-phone"></div></div>
     <div class="f"><label for="email">Email <span class="small">(optional)</span></label><input id="email" type="email" autocomplete="off" placeholder="you@example.com"><div class="err" id="e-email"></div></div>
   </div>
   <div class="f"><label for="notes">Anything we should know? <span class="small">(optional)</span></label><textarea id="notes" placeholder="Birthday, high chair, window seat..."></textarea></div>
-  <div class="actions"><button class="btn ghost" id="b2">Back</button><button class="btn" id="n2">Continue to deposit</button></div>
+  <div class="actions"><button class="btn ghost" id="b2">Back</button><button class="btn" id="n2">Confirm booking</button></div>
 </section>
 
 <!-- STEP 3 -->
 <section class="card" id="s3" hidden>
-  <h2>Hold the table</h2>
-  <p class="hint">A deposit keeps the table for you and comes off the bill.</p>
-  <div class="sum" id="summary"></div>
-  <div class="paybox">
-    <span class="test-ribbon on">Test mode &middot; no real charge</span>
-    <div class="f"><label for="cname">Name on card</label><input id="cname" autocomplete="off" placeholder="As printed on the card"><div class="err" id="e-cname"></div></div>
-    <div class="f"><label for="cnum">Card number</label><div class="cardnum"><input id="cnum" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="23"><span class="brand" id="brand"></span></div><div class="err" id="e-cnum"></div></div>
-    <div class="row">
-      <div class="f"><label for="cexp">Expiry</label><input id="cexp" inputmode="numeric" autocomplete="off" placeholder="MM / YY" maxlength="7"><div class="err" id="e-cexp"></div></div>
-      <div class="f"><label for="ccvc">CVC</label><input id="ccvc" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4"><div class="err" id="e-ccvc"></div></div>
-    </div>
-    <div class="tip">Demo cards: <code>4242 4242 4242 4242</code> approves, <code>4000 0000 0000 0002</code> is declined. Any future expiry and any 3 digits work.</div>
-  </div>
-  <div class="ok" id="payOk" role="status"></div>
-  <div class="bad" id="payBad" role="alert"></div>
-  <div class="actions"><button class="btn ghost" id="b3">Back</button><button class="btn amber" id="pay">Pay $10.00 deposit</button></div>
-</section>
-
-<!-- STEP 4 -->
-<section class="card" id="s4" hidden>
   <div class="done-hero">
     <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#3f5227" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
     <h2>Table booked</h2>
-    <p class="hint" style="margin-bottom:2px">This is a sample reference. No table was reserved.</p>
+    <p class="hint" style="margin-bottom:2px">No table has been reserved and nothing was sent to the cafe.</p>
     <div class="ref" id="ref"></div>
     <span class="badge" id="delivered">Saved on this device only</span>
   </div>
@@ -305,25 +280,24 @@ header{background:rgba(255,255,255,.92)!important}
   <div class="next">
     <h3>What happens next</h3>
     <ul>
-      <li>The demo booking log can show this sample record in the same browser.</li>
-      <li>Deposit of $10.00: <b id="payState">simulated, nothing charged</b>.</li>
+      <li>The booking log on this page lists this record in the same browser.</li>
+      <li>No payment was taken and no card details were asked for.</li>
       <li>No notification was sent. This booking does not appear on other devices.</li>
     </ul>
   </div>
-  <div class="actions"><a class="btn ghost" href="index.html">Back to the cafe</a><a class="btn" href="bookings.html">See the demo booking log</a></div>
+  <div class="actions"><a class="btn ghost" href="index.html">Back to the cafe</a><a class="btn" href="bookings.html">See the booking log</a></div>
 </section>
 </main>
 
-<footer>Olive &amp; Ember &middot; 12 Garden St. &middot; Sample website design (fictional business).</footer>
+<footer>Olive &amp; Ember &middot; 12 Garden St. &middot; 7:00 to 21:00, seven days.</footer>
 
 <script>
 (function(){
   "use strict";
-  var DEPOSIT = 10;
   var KEY = "oe_local_demo_bookings_v2";
-  var S = {date:"",time:"",guests:2,name:"",phone:"",email:"",notes:"",ref:"",pay:null};
+  var S = {date:"",time:"",guests:2,name:"",phone:"",email:"",notes:"",ref:""};
   var $ = function(id){return document.getElementById(id)};
-  var today = new Date(); var iso = function(d){return d.toISOString().slice(0,10)};
+  var today = new Date(); var iso = function(d){var p=function(n){return (n<10?"0":"")+n};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
 
   // ---- step 1: date / party / slots
   var dt = $("date");
@@ -377,10 +351,9 @@ header{background:rgba(255,255,255,.92)!important}
     if(em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ $("e-email").textContent="That email does not look right"; ok=false } else $("e-email").textContent="";
     if(!ok) return;
     S.name=n; S.phone=ph; S.email=em; S.notes=$("notes").value.trim();
-    renderSummary(); go(3);
+    renderSummary(); submit();
   };
   $("b2").onclick=function(){go(1)};
-  $("b3").onclick=function(){go(2)};
 
   function prettyDate(d){
     var p=d.split("-"); var x=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
@@ -392,59 +365,10 @@ header{background:rgba(255,255,255,.92)!important}
       '<div class="l"><span>Time</span><b>'+S.time+'</b></div>'+
       '<div class="l"><span>Guests</span><b>'+S.guests+(S.guests>1?" people":" person")+'</b></div>'+
       '<div class="l"><span>Name</span><b>'+esc(S.name)+'</b></div>'+
-      '<div class="l"><span>Phone</span><b>'+esc(S.phone)+'</b></div>'+
-      '<div class="l tot"><span>Deposit today</span><b>$'+DEPOSIT.toFixed(2)+'</b></div>';
-    $("summary").innerHTML=html;
+      '<div class="l"><span>Phone</span><b>'+esc(S.phone)+'</b></div>';
+    return html;
   }
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-
-  // ---- step 3: payment (simulated)
-  var cnum=$("cnum"), cexp=$("cexp"), ccvc=$("ccvc"), cname=$("cname");
-  cnum.oninput=function(){
-    var d=digits(cnum.value).slice(0,19);
-    cnum.value=d.replace(/(.{4})/g,"$1 ").trim();
-    var b=$("brand");
-    b.textContent = /^4/.test(d)?"VISA":/^5[1-5]/.test(d)?"MC":/^3[47]/.test(d)?"AMEX":"";
-  };
-  cexp.oninput=function(){
-    var d=digits(cexp.value).slice(0,4);
-    cexp.value = d.length>2 ? d.slice(0,2)+" / "+d.slice(2) : d;
-  };
-  ccvc.oninput=function(){ ccvc.value=digits(ccvc.value).slice(0,4) };
-
-  function expOk(v){
-    var d=digits(v); if(d.length!==4) return false;
-    var mm=+d.slice(0,2), yy=+d.slice(2);
-    if(mm<1||mm>12) return false;
-    var now=new Date(), cy=now.getFullYear()%100, cm=now.getMonth()+1;
-    return yy>cy || (yy===cy && mm>=cm);
-  }
-
-  $("pay").onclick=function(){
-    var ok=true;
-    if(cname.value.trim().length<2){ $("e-cname").textContent="Add the name on the card"; ok=false } else $("e-cname").textContent="";
-    var num=digits(cnum.value);
-    if(num!=="4242424242424242" && num!=="4000000000000002"){ $("e-cnum").textContent="Use one of the two printed demo card numbers"; ok=false } else $("e-cnum").textContent="";
-    if(!expOk(cexp.value)){ $("e-cexp").textContent="Check the expiry date"; ok=false } else $("e-cexp").textContent="";
-    if(digits(ccvc.value).length<3){ $("e-ccvc").textContent="3 digits from the back"; ok=false } else $("e-ccvc").textContent="";
-    if(!ok) return;
-
-    var btn=$("pay"); btn.disabled=true; btn.innerHTML='<span class="spinner"></span>Authorising&hellip;';
-    $("payBad").style.display="none"; $("payOk").style.display="none";
-
-    setTimeout(function(){
-      // simulated decline for the second demo card, everything else approves
-      if(num==="4000000000000002"){
-        btn.disabled=false; btn.textContent="Pay $10.00 deposit";
-        $("payBad").style.display="block";
-        $("payBad").textContent="The card was declined by the bank (test). Try 4242 4242 4242 4242.";
-        return;
-      }
-      S.pay={state:"approved",mode:"test",last4:num.slice(-4),auth:"TEST-"+Math.random().toString(36).slice(2,8).toUpperCase()};
-      btn.innerHTML='<span class="spinner"></span>Booking&hellip;';
-      submit();
-    },1400);
-  };
 
   function ref(){
     var d=new Date(), p=function(n){return (n<10?"0":"")+n};
@@ -452,14 +376,12 @@ header{background:rgba(255,255,255,.92)!important}
   }
   function submit(){
     S.ref = S.ref || ref();
-    save({ref:S.ref,created:new Date().toISOString(),date:S.date,time:S.time,guests:S.guests,
-          name:"Demo guest",deposit:DEPOSIT,pay:S.pay.state});
+    save({ref:S.ref,created:new Date().toISOString(),date:S.date,time:S.time,guests:S.guests});
     $("ref").textContent=S.ref;
-    $("summary2").innerHTML=$("summary").innerHTML;
-    $("payState").textContent="simulated, nothing charged (auth "+S.pay.auth+")";
-    [cnum,cexp,ccvc,cname,$("name"),$("phone"),$("email"),$("notes")].forEach(function(input){input.value=""});
+    $("summary2").innerHTML=renderSummary();
+    [$("name"),$("phone"),$("email"),$("notes")].forEach(function(input){input.value=""});
     S.name=S.phone=S.email=S.notes="";
-    go(4);
+    go(3);
   }
 
   function save(rec){
@@ -472,7 +394,7 @@ header{background:rgba(255,255,255,.92)!important}
 
 
   function go(n){
-    [1,2,3,4].forEach(function(i){ $("s"+i).hidden = (i!==n) });
+    [1,2,3].forEach(function(i){ $("s"+i).hidden = (i!==n) });
     [].forEach.call(document.querySelectorAll(".stp"),function(el){
       var s=+el.dataset.s; el.classList.toggle("on",s===n); el.classList.toggle("done",s<n);
     });
