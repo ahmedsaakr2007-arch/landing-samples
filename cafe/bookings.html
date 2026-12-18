@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bookings | Olive &amp; Ember Cafe</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23e8a33d'/><path d='M20 24h22v12a11 11 0 0 1-22 0z' fill='%232b2118'/></svg>">
+
+
+<style>
+:root{--ink:#2b2118;--cream:#faf5ec;--sand:#f0e6d3;--amber:#e8a33d;--brown:#7a4e2d;--olive:#5d6b3a;--line:#2b211826}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+h1,h2{font-family:Fraunces,Georgia,serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:#faf5ecee;position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Fraunces;font-weight:700;font-size:19px;display:flex;gap:8px;align-items:center}
+.back{font-size:14px;font-weight:500;color:var(--brown)}
+h1{font-size:clamp(26px,4vw,36px);margin:26px 0 4px}
+.sub{color:#6b5d50;font-size:14px;margin-bottom:18px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.pill{background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 14px;font-size:13px}
+.pill b{font-weight:600}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:30px;padding:10px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.state{font-size:12.5px;color:#6b5d50}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px #2b21180d;font-size:14px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #2b211814;vertical-align:top}
+th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8a7c6d;background:#fbf7ef;font-weight:600}
+tr:last-child td{border-bottom:0}
+.ref{font-family:Fraunces,serif;font-weight:700}
+.tag{display:inline-block;font-size:11px;border-radius:20px;padding:2px 9px;background:#f4f8ec;color:#3f5227;border:1px solid #cdddb4;font-weight:600}
+.tag.grey{background:#f6f1e7;color:#6a5c4c;border-color:#e3d8c6}
+.empty{padding:34px;text-align:center;color:#8a7c6d;background:#fff;border-radius:18px}
+.note{background:#fff6e3;border:1px solid #e8a33d66;border-radius:14px;padding:12px 14px;font-size:13px;color:#6a4a12;margin:18px 0 26px}
+.note b{color:#8a5a12}
+footer{padding:26px 0 46px;font-size:12.5px;color:#8a7c6d;text-align:center}
+@media(max-width:720px){th:nth-child(5),td:nth-child(5){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8a33d"/><path d="M20 24h22v12a11 11 0 0 1-22 0z" fill="#2b2118"/></svg>Olive &amp; Ember</a>
+<a class="back" href="booking.html">Book a table &rarr;</a>
+</nav></div></header>
+
+<main class="wrap">
+<h1>Bookings</h1>
+<p class="sub">Sample bookings from this browser, newest first.</p>
+
+<div class="note"><b>Demo view.</b> Records are stored in this browser only. They do not appear on other devices, and no email or notification is sent.</div>
+
+<div class="bar">
+  <button class="btn" id="reload">Refresh</button>
+  <span class="pill">Bookings today <b id="cToday">0</b></span>
+  <span class="pill">Guests today <b id="cGuests">0</b></span>
+  <span class="pill">Deposits collected (test) <b id="cDep">$0</b></span>
+  <span class="state" id="state">Loading&hellip;</span>
+</div>
+
+<div id="list"></div>
+</main>
+<footer>Olive &amp; Ember &middot; booking log &middot; sample site (fictional business).</footer>
+
+<script>
+(function(){
+  "use strict";
+  var KEY="oe_local_demo_bookings_v2";
+  var $=function(id){return document.getElementById(id)};
+  function fmtDate(d){
+    if(!d) return "-";
+    var p=String(d).split("-"); if(p.length!==3) return d;
+    var x=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+    return x.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+  }
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function local(){
+    try{ return JSON.parse(localStorage.getItem(KEY)||"[]") }catch(e){ return [] }
+  }
+  function render(rows){
+    var today=new Date().toISOString().slice(0,10);
+    var t=rows.filter(function(r){return r.date===today});
+    $("cToday").textContent=t.length;
+    $("cGuests").textContent=t.reduce(function(s,r){return s+(+r.guests||0)},0);
+    $("cDep").textContent="$"+(t.reduce(function(s,r){var a=(r.deposit&&typeof r.deposit==="object")?r.deposit.amount:r.deposit;return s+(+a||0)},0)).toFixed(2);
+    if(!rows.length){
+      $("list").innerHTML='<div class="empty">No bookings yet. Make one from the <a href="booking.html" style="text-decoration:underline">booking page</a> and it lands here.</div>';
+      return;
+    }
+    var h='<table><thead><tr><th>Reference</th><th>Table</th><th>Guest</th><th>Deposit</th><th>Booked</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      var amt = (r.deposit && typeof r.deposit==="object") ? r.deposit.amount : r.deposit;
+      var pstate = (r.deposit && typeof r.deposit==="object") ? r.deposit.state : r.pay;
+      var dep = amt ? "$"+(+amt).toFixed(2) : "-";
+      var depTag = pstate==="approved" ? '<span class="tag">test &middot; ok</span>' : '<span class="tag grey">'+esc(pstate||"-")+'</span>';
+      var when = r.created ? new Date(r.created).toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}) : "-";
+      h+='<tr><td class="ref">'+esc(r.ref)+'</td>'+
+         '<td>'+esc(fmtDate(r.date))+' &middot; '+esc(r.time)+'<br><span class="state">'+esc(r.guests)+' guests</span></td>'+
+         '<td>'+esc(r.name)+'</td>'+
+         '<td>'+dep+'<br>'+depTag+'</td>'+
+         '<td>'+esc(when)+'<br><span class="state">'+"this browser"+'</span></td></tr>';
+    });
+    h+='</tbody></table>';
+    $("list").innerHTML=h;
+  }
+  function load(){
+    render(local());
+    $("state").textContent="Showing sample records stored in this browser";
+  }
+  $("reload").onclick=load;
+  load();
+})();
+</script>
+</body></html>
