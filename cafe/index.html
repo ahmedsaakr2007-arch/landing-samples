@@ -218,6 +218,15 @@ header.bar .logo .mark{transition:font-size 240ms var(--ease-out)}
 :root{--cream:#FFFFFF;--sand:#F7F6F3}
 header{background:rgba(255,255,255,.92)!important}
 .links{background:#fff}
+
+/* ---- photography: the bar, the room, the food ---- */
+.hero-media{border-radius:26px;overflow:hidden;aspect-ratio:4/5;max-height:520px;background:#0002}
+.hero-media img{width:100%;height:100%;object-fit:cover;display:block}
+.art{overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.item .ic.has-ph{width:100%;height:172px;border-radius:14px;overflow:hidden;background:var(--sand);margin-bottom:16px}
+.item .ic.has-ph img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){.hero-media{max-height:380px;aspect-ratio:4/3}}
 </style>
 </head>
 <body>
@@ -233,8 +242,7 @@ header{background:rgba(255,255,255,.92)!important}
 <h1>Slow coffee.<br>Fresh bread.<br>Good company.</h1>
 <p>Small-batch roasted every morning, sourdough out of the oven by 7. Come in, sit down, stay a while.</p>
 <div class="cta"><a class="btn" href="#menu">Order for pickup</a><a class="btn ghost" href="#book">Book a table</a></div></div>
-<svg class="cup" viewBox="0 0 300 300" aria-hidden="true"><g class="steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M110 90c-14-20 14-30 0-52"/><path d="M150 90c-14-20 14-30 0-52" style="animation-delay:.8s"/><path d="M190 90c-14-20 14-30 0-52" style="animation-delay:1.6s"/></g>
-<ellipse cx="150" cy="268" rx="110" ry="14" fill="#0004"/><path d="M60 110h180v70a90 90 0 0 1-180 0z" fill="#fff"/><path d="M240 130h22a26 26 0 0 1 0 52h-30" fill="none" stroke="#fff" stroke-width="16"/><ellipse cx="150" cy="110" rx="90" ry="14" fill="#8a5a33"/><path d="M120 110c10-8 20-8 30 0s20 8 30 0" stroke="#f5dfc0" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+<div class="hero-media"><img src="img/hero-pour.jpg" alt="A barista pouring milk into a cup at the bar" width="1200" height="1500" fetchpriority="high"></div>
 </div></section>
 
 <div class="info"><div class="wrap">
@@ -250,7 +258,7 @@ header{background:rgba(255,255,255,.92)!important}
 <div><p class="eyebrow">Our story</p><h2>Started with one oven and a rented roaster</h2>
 <p class="lead">We opened in 2019 with a simple idea: coffee should taste like the place it came from, and bread should still be warm when you get it. We work directly with three farms and bake in tiny batches so nothing sits around.</p>
 <div class="stats"><div><b data-n="7">0</b><span>years on Garden St.</span></div><div><b data-n="3">0</b><span>partner farms</span></div><div><b data-n="400">0</b><span>loaves a week</span></div></div></div>
-<div class="art"><svg width="70%" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="#fff2"/><path d="M60 80h80v40a40 40 0 0 1-80 0z" fill="#fff"/><circle cx="100" cy="80" r="40" fill="none" stroke="#fff6" stroke-width="3"/></svg></div></div></section>
+<div class="art"><img src="img/story-interior.jpg" alt="The cafe room, wooden tables and the bar" width="1000" height="1000" loading="lazy" decoding="async"></div></div></section>
 
 <section class="book" id="book"><div class="wrap">
 <div class="rv"><p class="eyebrow" style="color:var(--amber)">Reserve</p><h2>Save your corner table</h2><p>Parties up to 8. For bigger groups, send us a note and we will set up the long table.</p>
@@ -268,19 +276,20 @@ header{background:rgba(255,255,255,.92)!important}
 </div></div></section>
 </main>
 
-<footer><div class="wrap"><div><h4>Olive &amp; Ember</h4>Slow coffee. Fresh bread. Good company.<br>Sample website design (fictional business).<br><br>Garden St. Mon-Fri 7:00-21:00, Sat 8:00-22:00, Sun 8:00-20:00<br>Mill Lane Mon-Sat 7:30-18:00, closed Sunday</div>
-<div><h4>Explore</h4><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#book">Reservations</a></div><div><h4>Say hi</h4><a href="mailto:hello@oliveember.example">hello@oliveember.example</a><a href="#">Instagram</a></div></div><div class="copy">&copy; 2026 Olive &amp; Ember. Design sample.</div></footer>
+<footer><div class="wrap"><div><h4>Olive &amp; Ember</h4>Slow coffee. Fresh bread. Good company.<br><br>Garden St. Mon-Fri 7:00-21:00, Sat 8:00-22:00, Sun 8:00-20:00<br>Mill Lane Mon-Sat 7:30-18:00, closed Sunday</div>
+<div><h4>Explore</h4><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#book">Reservations</a></div><div><h4>Say hi</h4><a href="mailto:hello@oliveember.example">hello@oliveember.example</a><a href="#">Instagram</a></div></div><div class="copy">&copy; 2026 Olive &amp; Ember &middot; 12 Garden St.</div></footer>
 
 <aside class="drawer" id="drawer" aria-label="Your order"><button class="x" id="cl" type="button" aria-label="Close order">&#10005;</button><h3>Your order</h3><div id="ocart"></div><div class="tot"><span>Total</span><span id="ototal">$0.00</span></div><label for="oname">Name</label><input id="oname" placeholder="Your name"><button class="btn" id="oprev" type="button">Preview order message</button></aside>
 
-<div class="modal" id="msg" role="dialog" aria-modal="true" aria-labelledby="msgt"><div class="box"><h3 id="msgt">Preview your order message</h3><pre id="msgbody"></pre><p class="note">Demo: this opens WhatsApp with your message ready to send. No number is set because Olive &amp; Ember is a fictional business.</p><button class="btn" type="button" id="msgwa">Open in WhatsApp</button><button class="btn" type="button" id="msgclose">Close</button></div></div>
+<div class="modal" id="msg" role="dialog" aria-modal="true" aria-labelledby="msgt"><div class="box"><h3 id="msgt">Preview your order message</h3><pre id="msgbody"></pre><p class="note">This opens WhatsApp with your message ready to send. No number is set on this page.</p><button class="btn" type="button" id="msgwa">Open in WhatsApp</button><button class="btn" type="button" id="msgclose">Close</button></div></div>
 
 <script>
+const PH={"Ember Latte":"ember-latte.jpg","Flat White":"flat-white.jpg","Cold Brew":"cold-brew.jpg","Cardamom Mocha":"cardamom-mocha.jpg","Oat Cortado":"oat-cortado.jpg","Olive Sourdough Toast":"olive-sourdough-toast.jpg","Cinnamon Knot":"cinnamon-knot.jpg","Almond Financier":"almond-financier.jpg","Date &amp; Walnut Cake":"date-walnut-cake.jpg","Avocado Smash":"avocado-smash.jpg","Halloumi Wrap":"halloumi-wrap.jpg","Granola Bowl":"granola-bowl.jpg","Pour Over":"pour-over.jpg","Pistachio Croissant":"pistachio-croissant.jpg","Seeded Loaf":"seeded-loaf.jpg","Shakshuka":"shakshuka.jpg","Turkey Melt":"turkey-melt.jpg","Soup of the Day":"soup-of-the-day.jpg"};
 const M={Coffee:[["Ember Latte","Double shot, caramelized milk, sea salt.","$4.50","&#9749;","Bestseller"],["Flat White","Silky microfoam over a ristretto double.","$4.20","&#9749;","Bestseller"],["Cold Brew","Steeped 18 hours, served over big ice.","$4.80","&#129482;","Bestseller"],["Cardamom Mocha","Dark chocolate, espresso, a pinch of cardamom.","$5.20","&#9749;"],["Pour Over","Rotating single origin, ask us what's on.","$5.00","&#9749;"],["Oat Cortado","Equal parts espresso and steamed oat milk.","$4.00","&#9749;"]],
 Bakery:[["Pistachio Croissant","Baked every morning, gone by noon.","$4.00","&#129360;","Popular"],["Olive Sourdough Toast","Whipped feta, olive oil, thyme.","$7.00","&#127838;"],["Cinnamon Knot","Cardamom sugar, brown butter glaze.","$3.80","&#127846;"],["Almond Financier","Brown butter, toasted almond.","$3.20","&#127856;"],["Seeded Loaf","Whole loaf, sliced on request.","$8.50","&#127838;"],["Date &amp; Walnut Cake","Warm toffee sauce on the side.","$5.50","&#127856;"]],
 Brunch:[["Shakshuka","Baked eggs, spiced tomato, sourdough.","$11.50","&#127859;","Vegetarian"],["Avocado Smash","Lime, chili flakes, poached egg.","$10.50","&#129361;"],["Halloumi Wrap","Grilled halloumi, roasted pepper, mint.","$9.50","&#127790;"],["Granola Bowl","Greek yogurt, honey, seasonal fruit.","$8.00","&#129379;"],["Turkey Melt","Aged cheddar, pickles, rye.","$10.00","&#129386;"],["Soup of the Day","With a thick slice of sourdough.","$7.50","&#129379;"]]};
 const tabs=document.getElementById('tabs'),grid=document.getElementById('menuGrid');
-function show(c){[...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent===c));grid.innerHTML=M[c].map(i=>`<div class="item">${i[4]?`<span class="tag">${i[4]}</span>`:''}<div class="ic">${i[0][0]}</div><h3>${i[0]}</h3><p>${i[1]}</p><span class="price">${i[2]}</span><button class="add" data-add="${i[0]}">Add to order</button></div>`).join('')}
+function show(c){[...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent===c));grid.innerHTML=M[c].map(i=>`<div class="item">${i[4]?`<span class="tag">${i[4]}</span>`:''}<div class="ic${PH[i[0]]?' has-ph':''}">${PH[i[0]]?`<img src="img/${PH[i[0]]}" alt="${i[0]}" width="560" height="560" loading="lazy" decoding="async">`:i[0][0]}</div><h3>${i[0]}</h3><p>${i[1]}</p><span class="price">${i[2]}</span><button class="add" data-add="${i[0]}">Add to order</button></div>`).join('')}
 Object.keys(M).forEach(c=>{const b=document.createElement('button');b.className='tab';b.textContent=c;b.setAttribute('role','tab');b.onclick=()=>show(c);tabs.appendChild(b)});show('Coffee');
 document.getElementById('burger').onclick=()=>document.getElementById('links').classList.toggle('open');
 document.querySelectorAll('#links a').forEach(a=>a.onclick=()=>document.getElementById('links').classList.remove('open'));
@@ -288,7 +297,7 @@ const tm=document.getElementById('tm');for(let h=7;h<21;h++)for(const m of['00',
 const gs=document.getElementById('gs');for(let i=1;i<=8;i++)gs.add(new Option(i+(i>1?' guests':' guest')));
 const dt=document.getElementById('dt');dt.min=new Date().toISOString().slice(0,10);
 document.getElementById('bf').onsubmit=e=>{e.preventDefault();let ok=true;const n=nm.value.trim();e1.textContent=n?'':'Please enter your name';e2.textContent=dt.value?'':'Pick a date';if(!n||!dt.value)ok=false;
-if(ok){const o=document.getElementById('ok');o.style.display='block';o.textContent=`Thanks ${n}. This is a demo: nothing was booked and nothing was sent. Table for ${gs.value} on ${dt.value} at ${tm.value}.`}};
+if(ok){const o=document.getElementById('ok');o.style.display='block';o.textContent=`Thanks ${n}. Nothing was booked and nothing was sent. Table for ${gs.value} on ${dt.value} at ${tm.value}.`}};
 const h=new Date().getHours();document.getElementById('openNow').textContent=(h>=7&&h<21)?'Open now':'Opens at 7am';
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');x.target.querySelectorAll('[data-n]').forEach(c=>{const t=+c.dataset.n;let v=0;const s=setInterval(()=>{v+=Math.ceil(t/40);if(v>=t){v=t;clearInterval(s)}c.textContent=v},30)});io.unobserve(x.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
