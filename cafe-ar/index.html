@@ -884,9 +884,30 @@ header.bar .logo .mark{transition:font-size 240ms var(--ease-out)}
     new MutationObserver(function () { stagger(); curtains(); }).observe(grid, { childList: true });
   }
   d.addEventListener('DOMContentLoaded', build);
-  window.addEventListener('load', function () { build(); curtains(); });
+  window.addEventListener('load', function () { build(); curtains(); sweep(); });
+  /* the sweep also runs on a slow timer, so a restored scroll position, an anchor
+     jump, a synthetic scroll or a very fast flick can never strand a block hidden */
+  var sweepTicks = 0;
+  var sweepTimer = setInterval(function () {
+    sweep();
+    sweepTicks++;
+    if (sweepTicks > 75 || !d.querySelector('[data-rise-strong]:not(.in),.mline:not(.in),.curtain:not(.in)')) clearInterval(sweepTimer);
+  }, 400);
 
   /* 6. header: shrinks and gains its shadow after 40px */
+
+  /* 8. safety sweep: a fast flick can move a block past the observer between two
+     frames and leave it hidden for good. Anything at or above the fold is revealed
+     on every scroll frame, so no block can stay invisible once it has been passed. */
+  function sweep() {
+    var els = d.querySelectorAll('[data-rise-strong]:not(.in),.mline:not(.in),.curtain:not(.in)');
+    var vh = window.innerHeight || 0;
+    for (var i = 0; i < els.length; i++) {
+      var r = els[i].getBoundingClientRect();
+      if (r.top < vh - 24 || r.bottom < 0) els[i].classList.add('in');
+    }
+  }
+
   var bar = d.querySelector('header.bar'), tick = false;
   function onScroll() {
     if (tick) return; tick = true;
@@ -894,6 +915,7 @@ header.bar .logo .mark{transition:font-size 240ms var(--ease-out)}
       tick = false;
       if (bar) bar.classList.toggle('stuck', (window.pageYOffset || 0) > 40);
       parallax();
+      sweep();
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
