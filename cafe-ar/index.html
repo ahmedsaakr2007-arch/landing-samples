@@ -543,6 +543,10 @@ body.dark .baddr{color:#B3ACA3}
 /* --- no JS, no motion: never leave content hidden ---------------------- */
 html:not(.js-motion) .rv{opacity:1;transform:none}
 
+/* --- one reveal system per page: the house layer stands the site's own down --- */
+html.strong .reveal,html.strong [data-reveal],html.strong [data-aos]{
+  opacity:1!important;transform:none!important;transition:none!important}
+
 /* --- reveal on scroll ------------------------------------------------- */
 .js-motion .rv{transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
 .js-motion [data-rise]{opacity:0;transform:translate3d(0,var(--rise),0);
@@ -768,7 +772,7 @@ header.bar .logo .mark{transition:font-size 240ms var(--ease-out)}
       if (t.hasAttribute('data-to')) countUp(t);
       io.unobserve(t);
     }
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }) : null;
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0 }) : null; /* threshold 0: a section taller than the viewport must still fire */
 
   /* 1. hero parallax: the photograph lags the content */
   var heroImg = d.querySelector('.hero-media img'), heroBox = d.querySelector('.hero-media');
@@ -819,27 +823,50 @@ header.bar .logo .mark{transition:font-size 240ms var(--ease-out)}
     if (io) io.observe(counters[ci]);
   }
 
-  /* 3 + 4. curtains and staggered entrances */
-  var groups = ['.item', '.branch', '#faq details', '.info .cell', '.stats > div',
-                '.hours li', '#bf > div', 'footer .cols'];
-  function stagger() {
-    for (var g = 0; g < groups.length; g++) {
-      var list = d.querySelectorAll(groups[g]);
-      for (var i = 0; i < list.length; i++) {
-        var el = list[i];
-        if (el.hasAttribute('data-rise-strong')) continue;
-        el.setAttribute('data-rise-strong', '');
-        el.style.setProperty('--i', Math.min(i, 6));
-        if (io) { io.observe(el); } else { el.classList.add('in'); }
+  /* 3 + 4. curtains and staggered entrances.
+     Auto mode: no per-site selectors. Every section's blocks enter on their own, and any
+     grid or flex row of cards staggers. A site may override with window.HOUSE_MOTION.groups. */
+  var cfg = window.HOUSE_MOTION || {};
+  var groups = cfg.groups || null;
+  function rise(el, i) {
+    if (!el || el.hasAttribute('data-rise-strong')) return;
+    el.setAttribute('data-rise-strong', '');
+    el.style.setProperty('--i', Math.min(i, 6));
+    if (io) { io.observe(el); } else { el.classList.add('in'); }
+  }
+  function visible(el) { return el.offsetHeight > 24 && el.offsetWidth > 40; }
+  function autoGroups() {
+    var secs = d.querySelectorAll('section, main, footer');
+    for (var s = 0; s < secs.length; s++) {
+      var kids = secs[s].children, n = 0;
+      for (var k = 0; k < kids.length; k++) {
+        var el = kids[k];
+        if (!visible(el) || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+        var disp = getComputedStyle(el).display, inner = [];
+        if ((disp === 'grid' || disp === 'flex') && el.children.length > 1) {
+          for (var c = 0; c < el.children.length; c++) if (visible(el.children[c])) inner.push(el.children[c]);
+        }
+        if (inner.length > 1) { for (var j = 0; j < inner.length; j++) rise(inner[j], j); }
+        else { rise(el, n++); }
       }
     }
   }
+  function stagger() {
+    if (!groups) { autoGroups(); return; }
+    for (var g = 0; g < groups.length; g++) {
+      var list = d.querySelectorAll(groups[g]);
+      for (var i = 0; i < list.length; i++) rise(list[i], i);
+    }
+  }
   function curtains() {
-    var list = d.querySelectorAll('.pic, .story-media, .hero-media');
+    var list = cfg.curtains ? d.querySelectorAll(cfg.curtains) : d.querySelectorAll('img');
     for (var i = 0; i < list.length; i++) {
-      if (list[i].classList.contains('curtain')) continue;
-      list[i].classList.add('curtain');
-      if (io) { io.observe(list[i]); } else { list[i].classList.add('in'); }
+      var img = list[i], frame = img.parentElement;
+      if (cfg.curtains && img.tagName !== 'IMG') { frame = img; img = img.querySelector('img'); }
+      if (!img || !frame || frame.classList.contains('curtain')) continue;
+      if (!cfg.curtains && (img.clientWidth < 220 || img.clientHeight < 120)) continue;
+      frame.classList.add('curtain');
+      if (io) { io.observe(frame); } else { frame.classList.add('in'); }
     }
   }
   function build() {
