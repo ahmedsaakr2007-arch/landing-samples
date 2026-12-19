@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Iron Line</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --amber:#e8a33d; --ink:#0d0f12; --hud:#f2ede2; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:#0b0d10; overflow:hidden;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color:var(--hud);
+    -webkit-user-select:none; user-select:none; touch-action:none; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; }
+
+  .hud { position:fixed; inset:0; pointer-events:none; }
+  .row { position:absolute; display:flex; gap:10px; align-items:center; }
+  .tl { top:14px; right:14px; }
+  .tr { top:14px; left:14px; }
+  .bl { bottom:14px; right:14px; }
+  .br { bottom:14px; left:14px; }
+
+  .chip { background:rgba(10,12,15,.62); border:1px solid rgba(232,163,61,.35);
+    padding:6px 10px; border-radius:3px; font-size:12px; letter-spacing:.06em; }
+  .chip b { color:var(--amber); font-weight:600; }
+  .big { font-size:20px; }
+
+  #crosshair { position:fixed; left:50%; top:50%; width:74px; height:74px; margin:-37px 0 0 -37px;
+    pointer-events:none; opacity:.9; }
+  #crosshair .h, #crosshair .v { position:absolute; background:var(--amber); opacity:.85; }
+  #crosshair .h { left:0; right:0; top:36px; height:1px; }
+  #crosshair .v { top:0; bottom:0; left:36px; width:1px; }
+  #crosshair .ring { position:absolute; inset:18px; border:1px solid rgba(232,163,61,.75); border-radius:50%; }
+  #crosshair .arrow { position:absolute; left:50%; top:50%; width:0; height:0; opacity:0;
+    border-left:9px solid transparent; border-right:9px solid transparent; border-bottom:16px solid var(--amber);
+    transform-origin: 50% 50%; margin:-8px 0 0 -9px; }
+  #crosshair.edge .h, #crosshair.edge .v { opacity:.25; }
+
+  #reload { position:fixed; left:50%; bottom:64px; width:180px; height:4px; margin-left:-90px;
+    background:rgba(255,255,255,.12); border-radius:2px; overflow:hidden; }
+  #reloadFill { height:100%; width:0%; background:var(--amber); }
+
+  #toast { position:fixed; left:50%; top:58%; transform:translateX(-50%);
+    font-size:13px; letter-spacing:.14em; color:var(--amber); opacity:0; transition:opacity .25s; }
+
+  #help { position:fixed; left:50%; bottom:14px; transform:translateX(-50%);
+    font-size:11px; color:#9aa0a8; text-align:center; line-height:1.7; direction:ltr; }
+
+  .touch { display:none; }
+  body.touchmode .touch { display:block; }
+  #stick { position:fixed; left:22px; bottom:26px; width:130px; height:130px; border-radius:50%;
+    border:1px solid rgba(232,163,61,.35); background:rgba(10,12,15,.35); }
+  #stickKnob { position:absolute; left:50%; top:50%; width:54px; height:54px; margin:-27px 0 0 -27px;
+    border-radius:50%; background:rgba(232,163,61,.35); border:1px solid rgba(232,163,61,.7); }
+  #fire { position:fixed; right:24px; bottom:34px; width:96px; height:96px; border-radius:50%;
+    border:1px solid rgba(232,163,61,.6); background:rgba(232,163,61,.16); color:var(--amber);
+    font-size:13px; letter-spacing:.12em; display:flex; align-items:center; justify-content:center; }
+  #aimpad { position:fixed; right:140px; bottom:26px; width:150px; height:150px; }
+</style>
+  <script type="module" crossorigin src="/assets/index-Cp9E4Q7_.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="hud">
+  <div class="row tl">
+    <div class="chip"><b id="speed">0</b> km/h</div>
+    <div class="chip">GEAR <b id="gear">N</b></div>
+    <div class="chip">HULL <b id="hull">100%</b></div>
+  </div>
+  <div class="row tr">
+    <div class="chip">AP <b id="ammo">18</b></div>
+    <div class="chip" id="rangeChip">RNG <b id="range">---</b></div>
+  </div>
+  <div class="row bl">
+    <div class="chip">TURRET <b id="az">000</b>°</div>
+  </div>
+  <div id="crosshair"><div class="h"></div><div class="v"></div><div class="ring"></div><div class="arrow"></div></div>
+  <div id="reload"><div id="reloadFill"></div></div>
+  <div id="toast"></div>
+  <div id="help">W/S throttle · A/D steer · mouse aim · click / space fire · Shift brake</div>
+</div>
+
+<div class="touch">
+  <div id="stick"><div id="stickKnob"></div></div>
+  <div id="aimpad"></div>
+  <div id="fire">FIRE</div>
+</div>
+
+</body>
+</html>
