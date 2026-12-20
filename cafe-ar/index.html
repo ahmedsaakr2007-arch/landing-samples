@@ -236,7 +236,7 @@ h3{font-size:19px}
 .eyebrow:before{content:"";width:22px;height:1.5px;background:var(--accent)}
 .eyebrow i{font-style:normal;font-size:10.5px;letter-spacing:.1em;opacity:.7}
 .lead{color:var(--muted);font-size:15px;line-height:1.85;max-width:56ch}
-section{padding:72px 0;scroll-margin-top:calc(var(--hdr) + 56px)}
+section{padding:72px 0;scroll-margin-top:calc(var(--hdr) + 56px);overflow-x:clip}
 .sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
 
 /* header */
@@ -439,15 +439,16 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
   transition:opacity .35s;z-index:70}
 .backdrop.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;bottom:0;left:0;right:auto;width:min(430px,100%);max-width:100%;box-sizing:border-box;background:#fff;z-index:80;
-  transform:translateX(-100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;
+  transform:translateX(-100%);visibility:hidden;display:flex;flex-direction:column;
+  transition:transform .45s var(--ease),visibility 0s linear .45s;
   box-shadow:0 0 60px rgba(0,0,0,.25)}
-.drawer.open{transform:none}
+.drawer.open{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
 .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
 .dh h3{font-size:18px}
 .dh button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;
   font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .dh button:hover{background:var(--surface)}
-.dbody{flex:1;overflow-y:auto;overflow-x:clip;padding:8px 20px;min-width:0}
+.dbody{flex:1;overflow-y:auto;overflow-x:clip;padding:8px 20px 28px;min-width:0;scroll-padding-bottom:28px}
 .ci{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-areas:"thumb info" "thumb acts";
   gap:8px 12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line);min-width:0}
 .ci img{grid-area:thumb;width:56px;height:56px;border-radius:10px;object-fit:cover}
@@ -463,8 +464,11 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
 .ci .rm{border:0;background:none;font-size:11.5px;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0;white-space:nowrap}
 .ci .rm:hover{color:#B3261E}
 .dfoot{border-top:1px solid var(--line);padding:16px 20px 20px;background:#fff;min-width:0}
-.dtot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-width:0;font-size:15px;font-weight:700;margin-bottom:12px}
-.dtot span:last-child{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dtot{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;margin-bottom:14px}
+.dtot .lab{font-size:13px;font-weight:600;color:var(--muted)}
+.dtot .val{display:inline-flex;align-items:baseline;gap:7px;font-size:25px;font-weight:700;
+  font-variant-numeric:tabular-nums;letter-spacing:.06em;white-space:nowrap;line-height:1.1}
+.dtot .val small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
 .dfoot .btn{width:100%}
 .dfoot .note{margin-top:10px}
 .dpick{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);margin-bottom:10px}
@@ -534,7 +538,7 @@ body.has-bar{padding-bottom:0}
   .cartbtn{height:40px;padding:0 12px;font-size:12.5px;gap:6px}
   .burger{width:38px}
   .wrap{padding:0 16px}
-  .dbody{padding:6px 16px}
+  .dbody{padding:6px 16px 28px}
   .dfoot{padding:14px 16px 16px}
   .dh{padding:14px 16px}
   .book form{padding:18px}
@@ -751,7 +755,7 @@ body.has-bar{padding-bottom:0}
   <div class="dbody" id="cart"></div>
   <div class="dfoot">
     <div class="dpick"><span class="dot"></span><span id="obranch">الاستلام من: شارع الحديقة</span></div>
-    <div class="dtot"><span>الإجمالي</span><span id="total">٠ ج.م</span></div>
+    <div class="dtot"><span class="lab">الإجمالي</span><span class="val"><b id="total">٠</b><small>ج.م</small></span></div>
     <button class="btn p" type="button" id="co">معاينة رسالة الطلب</button>
     <button class="btn s continue" type="button" data-close-cart>متابعة التصفح</button>
     <div class="note">رسالة جاهزة بس. مفيش دفع ولا معالجة للطلب من الصفحة دي.</div>
@@ -939,7 +943,7 @@ body.has-bar{padding-bottom:0}
       }).join("");
     }
     lastTotal = total; lastCount = count;
-    $("total").textContent = AR(total) + " " + CUR;
+    $("total").textContent = AR(total);
     $("cn").textContent = AR(count);
     $("dcount").textContent = AR(count);
     $("co").disabled = !keys.length;
