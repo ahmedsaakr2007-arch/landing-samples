@@ -676,6 +676,12 @@ nav a, .nav a, .navlink, footer a, .foot a { min-height: 44px; display: inline-f
 .built li, .need b, .hero-tags span, .credits p a, .foot-links a, footer .copy,
 nav a.logo small, .brand small { font-size: 14px !important; }
 </style>
+<style id="touch-floor-4">
+/* Fourth pass: fixed-height rows were clamping the buttons; set the height itself. */
+.tab, .chip, .btn, .add, .sw, .cartbtn, .search, .map, .wl, .dm, .bclose { height: 44px !important; min-height: 44px !important; }
+.foot-links a, .credits p a, .bh a { min-height: 44px !important; display: inline-flex !important; align-items: center !important; }
+.dm, .cell b, .chip span, .tab, .cartbtn i, .tl .chip b, .hud div, .touch div, .trust span, .t, .wl, .form-note, .foot-grid p, .credits p { font-size: 14px !important; }
+</style>
 </head>
 
 <a class="skip" href="#menu">انتقل إلى القائمة</a>
