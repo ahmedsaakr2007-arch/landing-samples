@@ -352,6 +352,9 @@ html.motion-armed [data-rise-strong]:not(.in){opacity:0;
              transform var(--dur-reveal-strong) var(--ease-out);
   transition-delay:calc(var(--i,0) * var(--stagger-strong))}
 html.motion-armed [data-rise-strong].in{opacity:1;transform:none}
+html.motion-armed [data-rise-strong]:not(.in):is(a,button,input,select,textarea,.btn,.chip,.wl),
+html.motion-armed [data-rise-strong]:not(.in):has(a,button,input,select,textarea){transform:translate3d(0,var(--rise-strong),0)}
+
 
 /* hero: parallax replaces the base settle animation */
 .js-motion .hero-media img{animation:none}
