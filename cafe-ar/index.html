@@ -1143,4 +1143,19 @@ render();drawCart();
   }, true);
 })();
 </script>
+<script>
+/* Safety net for the entrance animation: anything already on screen settles
+   into its final state, so a page never sits at 96.5% scale or at opacity 0. */
+(function(){
+  function settle(){
+    document.querySelectorAll('[data-rise-strong]:not(.in), .reveal:not(.in)').forEach(function(e){
+      var r = e.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) e.classList.add('in');
+    });
+  }
+  window.addEventListener('load', function(){ setTimeout(settle, 600); });
+  window.addEventListener('scroll', settle, { passive: true });
+  setTimeout(settle, 2500);
+})();
+</script>
 </body></html>

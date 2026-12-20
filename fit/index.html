@@ -185,4 +185,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')bm.classList.remove(
 document.getElementById('bsend').onclick=()=>{const n=document.getElementById('bn').value.trim(),ph=document.getElementById('bp').value.trim();
 if(!n||!ph){bok.style.display='block';bok.textContent='Name and phone, please.';return}
 bok.style.display='block';bok.textContent='Thanks '+n+'. Your spot in '+document.getElementById('bmsub').textContent+' is requested. (Demo form, nothing is sent.)'};
-</script></body></html>
+</script><script>
+/* Safety net for the entrance animation: anything already on screen settles
+   into its final state, so a page never sits at 96.5% scale or at opacity 0. */
+(function(){
+  function settle(){
+    document.querySelectorAll('[data-rise-strong]:not(.in), .reveal:not(.in)').forEach(function(e){
+      var r = e.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) e.classList.add('in');
+    });
+  }
+  window.addEventListener('load', function(){ setTimeout(settle, 600); });
+  window.addEventListener('scroll', settle, { passive: true });
+  setTimeout(settle, 2500);
+})();
+</script>
+</body></html>
