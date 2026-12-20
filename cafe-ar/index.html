@@ -724,9 +724,11 @@ input,select,
 .baddr, .bl a.btn.p, .bl a.map, .in h4, .in p, .cols h4, .cols a { font-size: 14px !important; }
 </style>
 <style id="burger-fix">
-/* Three equal bars: two of different widths read as a stray mark. */
-.burger i, .burger i:nth-child(1), .burger i:nth-child(2) { width: 22px !important; }
-.burger::after { content: ""; display: block; width: 22px; height: 1.5px; background: var(--ink); border-radius: 2px; }
+/* One clean three-bar hamburger, drawn rather than assembled from uneven bars. */
+.burger { display: grid !important; place-items: center !important; width: 44px; height: 44px; padding: 0; }
+.burger i { display: none !important; }
+.burger::before { content: ""; display: block; width: 22px; height: 1.5px; border-radius: 2px;
+  background: var(--ink); box-shadow: 0 7px 0 var(--ink), 0 -7px 0 var(--ink); }
 </style>
 </head>
 
