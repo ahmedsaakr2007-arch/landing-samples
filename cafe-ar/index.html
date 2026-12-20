@@ -5,9 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Olive &amp; Ember | كافيه ومخبز</title>
-<meta name="description" content="كافيه ومخبز في حي هادي: قهوة محمّصة على دفعات صغيرة وخبز طازج كل صباح. شوف القائمة والمواعيد واحجز طاولة.">
-<meta property="og:title" content="Olive &amp; Ember | كافيه ومخبز">
+<title>قعدة QA'DA | كافيه ومخبز</title>
+<meta name="description" content="قعدة QA'DA — كافيه ومخبز: قهوة بنحمّصها على دفعات صغيرة وخبز عجين مخمّر كل صبح. شوف القائمة والمواعيد واحجز طاولة.">
+<meta property="og:title" content="قعدة QA'DA | كافيه ومخبز">
 <meta property="og:description" content="قهوة هادئة. خبز طازج. وصحبة طيبة.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23c0562a'/><path d='M20 24h22v12a11 11 0 0 1-22 0z' fill='%2314100c'/></svg>">
 <script>document.documentElement.classList.add("js");</script>
@@ -246,11 +246,14 @@ section{padding:72px 0;scroll-margin-top:calc(var(--hdr) + 56px);overflow-x:clip
 .bar.stuck{border-bottom-color:var(--line);box-shadow:0 10px 30px -22px rgba(20,16,12,.5)}
 .bar nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;height:var(--hdr)}
 .logo{display:flex;align-items:center;gap:10px}
-.logo .mark{display:block;font-family:Georgia,'Times New Roman',serif;font-size:14px;letter-spacing:.22em;
-  text-transform:uppercase;line-height:1.15;white-space:nowrap}
+.logo .mark{display:block;font-family:'Noto Naskh Arabic',Georgia,serif;font-size:30px;font-weight:700;
+  letter-spacing:0;line-height:1.1;white-space:nowrap;padding-block:1px}
 .logo small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.06em;line-height:1.5}
-.logo .badge{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;
-  place-items:center;font-size:13px;flex:0 0 36px}
+.logo .badge{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;
+  place-items:center;font-size:17px;flex:0 0 38px;font-family:'Noto Naskh Arabic',Georgia,serif;font-weight:700;
+  padding-bottom:2px}
+.logo .mark-lat{display:block;font-family:Georgia,'Times New Roman',serif;font-size:9.5px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--muted);margin-top:3px}
 .links{display:none}
 .links a{font-size:14.5px;color:var(--ink-2);padding:6px 0;position:relative}
 .links a:after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:1.5px;width:0;
@@ -532,7 +535,7 @@ body.has-bar{padding-bottom:0}
   .bar nav{gap:10px}
   .logo{gap:8px;min-width:0}
   .logo .badge{display:none}
-  .logo .mark{font-size:12px;letter-spacing:.14em}
+  .logo .mark{font-size:28px;line-height:1.1}
   .logo small{font-size:9.5px}
   .nav-actions{gap:8px}
   .cartbtn{height:40px;padding:0 12px;font-size:12.5px;gap:6px}
@@ -551,7 +554,7 @@ body.has-bar{padding-bottom:0}
 }
 @media (max-width:340px){
   .logo small{display:none}
-  .logo .mark{font-size:11px;letter-spacing:.1em}
+  .logo .mark{font-size:25px}
   .cartbtn{padding:0 10px}
   .drow{gap:6px}
   input,select{padding:0 8px;font-size:13px}
@@ -697,9 +700,9 @@ footer .cols a{display:block;padding:6px 0;font-size:13.5px;color:rgba(255,255,2
 <a class="skip" href="#menu">انتقل إلى القائمة</a>
 
 <header class="bar" id="bar"><div class="wrap"><nav>
-<a class="logo" href="#top" aria-label="Olive &amp; Ember">
-  <span class="badge" aria-hidden="true">O&amp;E</span>
-  <span><span class="mark" dir="ltr">Olive &amp; Ember</span><small>كافيه ومخبز &middot; منذ ٢٠١٩</small></span>
+<a class="logo" href="#top" aria-label="قعدة">
+  <span class="badge" aria-hidden="true">ق</span>
+  <span><span class="mark">قعدة</span><small>كافيه ومخبز &middot; منذ ٢٠١٩</small></span>
 </a>
 <div class="links" id="links">
   <a href="#menu">القائمة</a><a href="#story">قصتنا</a><a href="#book">الحجز</a><a href="#branches">الفروع</a><a href="#faq">أسئلة شائعة</a>
@@ -763,10 +766,10 @@ footer .cols a{display:block;padding:6px 0;font-size:13.5px;color:rgba(255,255,2
     <button class="chip" type="button" data-f="spicy">حار</button>
     <button class="chip" type="button" data-f="nuts">يحتوي مكسرات</button>
       </div>
-  <div class="cats" id="menuGrid"><div class="cat on" data-cat="القهوة"><h3 class="cath">القهوة</h3><div class="grid"><article class="item" data-name="Ember Latte" data-tags="">
-  <div class="pic"><img src="img/ember-latte.jpg" alt="Ember Latte" width="560" height="560" loading="lazy" decoding="async"><span class="tag">الأكثر طلبًا</span></div>
-  <div class="body"><h3><bdi>Ember Latte</bdi></h3><p>شوتين إسبريسو مع حليب مكرمل وشوية ملح بحري.</p>
-  <div class="buy"><span class="price">٨٥ <small>ج.م</small></span><button class="add" type="button" data-add="Ember Latte">أضف</button></div></div>
+  <div class="cats" id="menuGrid"><div class="cat on" data-cat="القهوة"><h3 class="cath">القهوة</h3><div class="grid"><article class="item" data-name="Caramel Latte" data-tags="">
+  <div class="pic"><img src="img/ember-latte.jpg" alt="Caramel Latte" width="560" height="560" loading="lazy" decoding="async"><span class="tag">الأكثر طلبًا</span></div>
+  <div class="body"><h3><bdi>Caramel Latte</bdi></h3><p>شوتين إسبريسو مع حليب مكرمل وشوية ملح بحري.</p>
+  <div class="buy"><span class="price">٨٥ <small>ج.م</small></span><button class="add" type="button" data-add="Caramel Latte">أضف</button></div></div>
 </article><article class="item" data-name="Flat White" data-tags="">
   <div class="pic"><img src="img/flat-white.jpg" alt="Flat White" width="560" height="560" loading="lazy" decoding="async"></div>
   <div class="body"><h3><bdi>Flat White</bdi></h3><p>رغوة ناعمة فوق ريستريتو مزدوج.</p>
@@ -791,10 +794,10 @@ footer .cols a{display:block;padding:6px 0;font-size:13.5px;color:rgba(255,255,2
   <div class="pic"><img src="img/pistachio-croissant.jpg" alt="Pistachio Croissant" width="560" height="560" loading="lazy" decoding="async"><span class="tag">مميز</span></div>
   <div class="body"><h3><bdi>Pistachio Croissant</bdi></h3><p>بيتخبز كل صباح وبيخلص قبل الظهر.</p><div class="dts"><em>مكسرات</em></div>
   <div class="buy"><span class="price">٧٥ <small>ج.م</small></span><button class="add" type="button" disabled>نفدت</button></div></div>
-</article><article class="item" data-name="Olive Sourdough Toast" data-tags="veg">
-  <div class="pic"><img src="img/olive-sourdough-toast.jpg" alt="Olive Sourdough Toast" width="560" height="560" loading="lazy" decoding="async"></div>
-  <div class="body"><h3><bdi>Olive Sourdough Toast</bdi></h3><p>طماطم وريحان وزيت زيتون على عجين مخمّر.</p><div class="dts"><em>نباتي</em></div>
-  <div class="buy"><span class="price">١٣٠ <small>ج.م</small></span><button class="add" type="button" data-add="Olive Sourdough Toast">أضف</button></div></div>
+</article><article class="item" data-name="Sourdough Toast" data-tags="veg">
+  <div class="pic"><img src="img/olive-sourdough-toast.jpg" alt="Sourdough Toast" width="560" height="560" loading="lazy" decoding="async"></div>
+  <div class="body"><h3><bdi>Sourdough Toast</bdi></h3><p>طماطم وريحان وزيت زيتون على عجين مخمّر.</p><div class="dts"><em>نباتي</em></div>
+  <div class="buy"><span class="price">١٣٠ <small>ج.م</small></span><button class="add" type="button" data-add="Sourdough Toast">أضف</button></div></div>
 </article><article class="item" data-name="Cinnamon Knot" data-tags="veg">
   <div class="pic"><img src="img/cinnamon-knot.jpg" alt="Cinnamon Knot" width="560" height="560" loading="lazy" decoding="async"></div>
   <div class="body"><h3><bdi>Cinnamon Knot</bdi></h3><p>سكر وهيل وزبدة بنية.</p><div class="dts"><em>نباتي</em></div>
@@ -954,24 +957,24 @@ footer .cols a{display:block;padding:6px 0;font-size:13.5px;color:rgba(255,255,2
 
 <footer><div class="wrap">
   <div class="fbrand">
-    <span class="logo"><span class="badge" aria-hidden="true">O&amp;E</span><span><span class="mark" dir="ltr">Olive &amp; Ember</span><small>كافيه ومخبز &middot; منذ ٢٠١٩</small></span></span>
+    <span class="logo"><span class="badge" aria-hidden="true">ق</span><span><span class="mark">قعدة</span><small>كافيه ومخبز &middot; منذ ٢٠١٩</small></span></span>
     <p>قهوة بنحمّصها بنفسنا، وخبز عجين مخمّر بنخبزه كل صبح، ومكان تقعد فيه على راحتك.</p>
     <div class="fsoc">
-      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="إنستغرام"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
-      <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 9h2.5V6H14c-2.2 0-3.6 1.5-3.6 3.7V11H8v3h2.4v7h3v-7h2.4l.4-3h-2.8V9.9c0-.6.3-.9 1-.9z" fill="currentColor"/></svg></a>
-      <a href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm0 1.8a7.2 7.2 0 1 1-3.7 13.4l-.4-.2-2.6.7.7-2.5-.2-.4A7.2 7.2 0 0 1 12 4.8zm-2.6 3c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2s.8 2.3 1 2.5c.1.2 1.6 2.6 4 3.5 2 .8 2.4.6 2.8.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3 0-.4l-.6-1.5c-.2-.4-.3-.4-.5-.4z" fill="currentColor"/></svg></a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="قعدة على إنستغرام"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
+      <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="قعدة على فيسبوك"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 9h2.5V6H14c-2.2 0-3.6 1.5-3.6 3.7V11H8v3h2.4v7h3v-7h2.4l.4-3h-2.8V9.9c0-.6.3-.9 1-.9z" fill="currentColor"/></svg></a>
+      <a href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="قعدة على واتساب"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3zm0 1.8a7.2 7.2 0 1 1-3.7 13.4l-.4-.2-2.6.7.7-2.5-.2-.4A7.2 7.2 0 0 1 12 4.8zm-2.6 3c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2s.8 2.3 1 2.5c.1.2 1.6 2.6 4 3.5 2 .8 2.4.6 2.8.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3l-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.3-.5 0-.2 0-.3 0-.4l-.6-1.5c-.2-.4-.3-.4-.5-.4z" fill="currentColor"/></svg></a>
     </div>
   </div>
   <div class="cols"><h4>الموقع</h4><a href="#menu">القائمة</a><a href="#story">قصتنا</a><a href="#book">حجز طاولة</a><a href="#branches">الفروع</a><a href="#faq">أسئلة شائعة</a></div>
   <div class="cols"><h4>الفروع</h4><p class="ftxt">شارع الحديقة<br>١٢ شارع الحديقة، جنب المكتبة القديمة<br><a href="tel:+201000000000" dir="ltr">+20 100 000 0000</a></p><p class="ftxt">شارع الطاحونة<br>٤ شارع الطاحونة، عند درج النهر<br>الجمعة مقفول</p></div>
   <div class="cols"><h4>مواعيد النهاردة</h4><p class="ftxt" id="fhours">الأحد إلى الخميس ٧:٠٠ - ٢١:٠٠<br>الجمعة ١٤:٠٠ - ٢٣:٠٠<br>السبت ٨:٠٠ - ٢٢:٠٠</p><a href="#contact">الخريطة والتواصل</a></div>
 </div>
-<div class="copy"><span>&copy; ٢٠٢٦ <bdi dir="ltr">Olive &amp; Ember</bdi> — كل الحقوق محفوظة.</span><span class="legal"><a href="#contact">سياسة الخصوصية</a><a href="#contact">الشروط</a><a href="CREDITS.md">مصادر الصور</a><span class="demo">صفحة عرض تجريبية: مفيش طلبات حقيقية ولا حجوزات بتتسجل، وبيانات التواصل تجريبية.</span></span></div></footer>
+<div class="copy"><span>&copy; ٢٠٢٦ <bdi>قعدة</bdi> <bdi dir="ltr">QA'DA</bdi> — كل الحقوق محفوظة.</span><span class="legal"><a href="#contact">سياسة الخصوصية</a><a href="#contact">الشروط</a><a href="CREDITS.md">مصادر الصور</a><span class="demo">صفحة عرض تجريبية: مفيش طلبات حقيقية ولا حجوزات بتتسجل، وبيانات التواصل تجريبية.</span></span></div></footer>
 
 <div class="mnav" id="mnav" aria-hidden="true">
   <div class="mnav-in" role="dialog" aria-modal="true" aria-label="قائمة الموقع">
     <div class="mnav-top">
-      <span class="logo"><span class="badge" aria-hidden="true">O&amp;E</span><span><span class="mark" dir="ltr">Olive &amp; Ember</span><small>كافيه ومخبز &middot; منذ ٢٠١٩</small></span></span>
+      <span class="logo"><span class="badge" aria-hidden="true">ق</span><span><span class="mark">قعدة</span><small>كافيه ومخبز &middot; منذ ٢٠١٩</small></span></span>
       <button class="mclose" id="mclose" type="button" aria-label="إغلاق القائمة">&times;</button>
     </div>
     <nav class="mlinks" id="mlinks">
@@ -989,8 +992,8 @@ footer .cols a{display:block;padding:6px 0;font-size:13.5px;color:rgba(255,255,2
         <a class="btn s" href="https://wa.me/201000000000" target="_blank" rel="noopener">واتساب</a>
       </div>
       <div class="msoc">
-        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="إنستغرام"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>إنستغرام</a>
-        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 9h2.5V6H14c-2.2 0-3.6 1.5-3.6 3.7V11H8v3h2.4v7h3v-7h2.4l.4-3h-2.8V9.9c0-.6.3-.9 1-.9z" fill="currentColor"/></svg>فيسبوك</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="قعدة على إنستغرام"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>إنستغرام</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="قعدة على فيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14 9h2.5V6H14c-2.2 0-3.6 1.5-3.6 3.7V11H8v3h2.4v7h3v-7h2.4l.4-3h-2.8V9.9c0-.6.3-.9 1-.9z" fill="currentColor"/></svg>فيسبوك</a>
       </div>
       <button class="btn s mcartbtn" id="mcart" type="button">السلة <span class="dcount" id="mcount">٠</span></button>
     </div>
@@ -1027,10 +1030,10 @@ footer .cols a{display:block;padding:6px 0;font-size:13.5px;color:rgba(255,255,2
 <script>
 (function(){
   "use strict";
-  var SETTINGS = { name: "Olive & Ember", currency: "ج.م" };
+  var SETTINGS = { name: "قعدة", currency: "ج.م" };
   var M = {
     "القهوة": [
-      ["Ember Latte", "شوت مزدوج مع حليب مكرمل ولمسة ملح بحري.", 85, "الأكثر طلبًا", [], false],
+      ["Caramel Latte", "شوت مزدوج مع حليب مكرمل ولمسة ملح بحري.", 85, "الأكثر طلبًا", [], false],
       ["Flat White", "رغوة ناعمة فوق ريستريتو مزدوج.", 80, "", [], false],
       ["Cold Brew", "منقوع ١٨ ساعة ويقدّم على ثلج كبير.", 90, "", [], false],
       ["Cardamom Mocha", "شوكولاتة داكنة وإسبريسو ورشة هيل.", 95, "", [], false],
@@ -1039,7 +1042,7 @@ footer .cols a{display:block;padding:6px 0;font-size:13.5px;color:rgba(255,255,2
     ],
     "المخبوزات": [
       ["Pistachio Croissant", "يُخبز كل صباح وينفد قبل الظهر.", 75, "مميز", ["nuts"], true],
-      ["Olive Sourdough Toast", "طماطم وريحان وزيت زيتون.", 130, "", ["veg"], false],
+      ["Sourdough Toast", "زيتون وطماطم وريحان على عجين مخمّر.", 130, "", ["veg"], false],
       ["Cinnamon Knot", "سكر الهيل وزبدة بنية.", 70, "", ["veg"], false],
       ["Almond Financier", "زبدة بنية ولوز محمص.", 60, "", ["nuts"], false],
       ["Seeded Loaf", "رغيف كامل ويُقطّع عند الطلب.", 160, "", [], false],
@@ -1061,9 +1064,9 @@ footer .cols a{display:block;padding:6px 0;font-size:13.5px;color:rgba(255,255,2
     ]
   };
   var PH = {
-    "Ember Latte": "ember-latte.jpg", "Flat White": "flat-white.jpg", "Cold Brew": "cold-brew.jpg",
+    "Caramel Latte": "ember-latte.jpg", "Flat White": "flat-white.jpg", "Cold Brew": "cold-brew.jpg",
     "Cardamom Mocha": "cardamom-mocha.jpg", "Pour Over": "pour-over.jpg", "Oat Cortado": "oat-cortado.jpg",
-    "Pistachio Croissant": "pistachio-croissant.jpg", "Olive Sourdough Toast": "olive-sourdough-toast.jpg",
+    "Pistachio Croissant": "pistachio-croissant.jpg", "Sourdough Toast": "olive-sourdough-toast.jpg",
     "Cinnamon Knot": "cinnamon-knot.jpg", "Almond Financier": "almond-financier.jpg",
     "Seeded Loaf": "seeded-loaf.jpg", "Date & Walnut Cake": "date-walnut-cake.jpg",
     "Shakshuka": "shakshuka.jpg", "Avocado Smash": "avocado-smash.jpg", "Halloumi Wrap": "halloumi-wrap.jpg",
