@@ -242,6 +242,15 @@ nav a, .nav a, .navlink, footer a, .foot a { min-height: 44px; display: inline-f
 .tab, .chip, .btn, .add, .sw, .cartbtn, .map, .wl, .dm, .cls button { display: inline-flex; align-items: center; justify-content: center; }
 .tag, .ob, .lvl, .spots, .save, .tagp, .tg, .pill, .mark, .addr, .hrow span, label, small { font-size: 14px; }
 </style>
+<style id="touch-floor-3">
+/* Third pass: specificity-proof, using the exact classes the pages use. */
+.tab, .chip, .btn, .add, .sw, .cartbtn, .search, .map, .wl, .dm, .cls button, .bclose { min-height: 44px !important; }
+.tab, .chip, .btn, .add, .sw, .cartbtn, .map, .wl, .dm { display: inline-flex !important; align-items: center !important; justify-content: center !important; }
+.ob, .stats span, .tag, .lvl, .spots, .save, .tagp, .tg, .pill, .mark, .addr, .hrow span,
+.bh a, .cell b span, .cell span, .calc p, p.fine, p.note, p.hint, p.err, p.sub, .dish .d,
+.built li, .need b, .hero-tags span, .credits p a, .foot-links a, footer .copy,
+nav a.logo small, .brand small { font-size: 14px !important; }
+</style>
 </head>
 <body>
 <a class="skip" href="#menu">Skip to menu</a>
