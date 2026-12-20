@@ -723,6 +723,11 @@ input,select,
 /* cafe-ar: the last few labels the earlier passes missed. */
 .baddr, .bl a.btn.p, .bl a.map, .in h4, .in p, .cols h4, .cols a { font-size: 14px !important; }
 </style>
+<style id="burger-fix">
+/* Three equal bars: two of different widths read as a stray mark. */
+.burger i, .burger i:nth-child(1), .burger i:nth-child(2) { width: 22px !important; }
+.burger::after { content: ""; display: block; width: 22px; height: 1.5px; background: var(--ink); border-radius: 2px; }
+</style>
 </head>
 
 <a class="skip" href="#menu">انتقل إلى القائمة</a>
