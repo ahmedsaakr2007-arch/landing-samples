@@ -79,7 +79,15 @@ footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-siz
 .modal .bclose{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:500 13px Inter;margin-top:10px;padding:0}
 @media(max-width:860px){.first{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head>
+</style><style id="touch-floor">
+/* Touch targets at 44px and a 14px text floor. */
+.burger, button.burger { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.chip, .tab, .tabs button, .filters button, .day, .daychip { min-height: 44px; }
+.logo, .brand { min-height: 44px; display: inline-flex; align-items: center; }
+nav a, .nav a, .navlink, footer a, .foot a { min-height: 44px; display: inline-flex; align-items: center; }
+.eyebrow, .badge, .bestseller, .kicker, .stat b, .stat-label, figcaption, small { font-size: 14px; }
+</style>
+</head>
 <body>
 <header><div class="wrap"><nav><a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 64 64"><path d="M6 34h12l6-18 10 32 8-22 4 8h12" fill="none" stroke="#c6ff3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>PULSEFIT</a>
 <div class="links" id="links"><a href="#classes">Classes</a><a href="#coaches">Coaches</a><a href="#pricing">Pricing</a><a href="#tools">BMI</a><a href="#faq">FAQ</a><a class="btn sm" href="#join">Free week</a></div><button class="burger" id="bg" aria-label="Menu">&#9776;</button></nav></div></header>

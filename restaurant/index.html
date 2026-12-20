@@ -376,6 +376,14 @@ header.bar .logo .mark{transition:font-size 240ms var(--ease-out)}
   src: url(fonts/c4b7a0b228.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }</style>
+<style id="touch-floor">
+/* Touch targets at 44px and a 14px text floor. */
+.burger, button.burger { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+.chip, .tab, .tabs button, .filters button, .day, .daychip { min-height: 44px; }
+.logo, .brand { min-height: 44px; display: inline-flex; align-items: center; }
+nav a, .nav a, .navlink, footer a, .foot a { min-height: 44px; display: inline-flex; align-items: center; }
+.eyebrow, .badge, .bestseller, .kicker, .stat b, .stat-label, figcaption, small { font-size: 14px; }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
