@@ -215,12 +215,12 @@
 :root{
   --white:#fff; --surface:#F7F5F1; --ink:#14100C; --ink-2:#2B241C; --muted:#6E665C;
   --line:#E7E2DA; --accent:#C0562A; --accent-soft:#FAEEE7; --r:16px;
-  --ease:cubic-bezier(.16,1,.3,1);
+  --ease:cubic-bezier(.16,1,.3,1); --hdr:74px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
 body{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
-  background:var(--white);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  background:var(--white);line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:clip;max-width:100%}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
@@ -234,8 +234,9 @@ h3{font-size:19px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;
   letter-spacing:.16em;color:var(--accent);margin-bottom:10px}
 .eyebrow:before{content:"";width:22px;height:1.5px;background:var(--accent)}
+.eyebrow i{font-style:normal;font-size:10.5px;letter-spacing:.1em;opacity:.7}
 .lead{color:var(--muted);font-size:15px;line-height:1.85;max-width:56ch}
-section{padding:72px 0;scroll-margin-top:84px}
+section{padding:72px 0;scroll-margin-top:calc(var(--hdr) + 56px)}
 .sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
 
 /* header */
@@ -243,7 +244,7 @@ section{padding:72px 0;scroll-margin-top:84px}
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;
   transition:border-color .3s,box-shadow .3s}
 .bar.stuck{border-bottom-color:var(--line);box-shadow:0 10px 30px -22px rgba(20,16,12,.5)}
-.bar nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;height:74px}
+.bar nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;height:var(--hdr)}
 .logo{display:flex;align-items:center;gap:10px}
 .logo .mark{display:block;font-family:Georgia,'Times New Roman',serif;font-size:14px;letter-spacing:.22em;
   text-transform:uppercase;line-height:1.15;white-space:nowrap}
@@ -277,21 +278,36 @@ section{padding:72px 0;scroll-margin-top:84px}
 .btn.s:hover{border-color:var(--ink)}
 .btn.a{background:var(--accent);color:#fff}
 .btn.a:hover{background:#a8471f}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}
+.btn.light:hover{background:#F1ECE4}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.ghost:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.8)}
 
 /* hero */
-.hero{padding:34px 0 64px}
-.hero .wrap{display:grid;grid-template-columns:1fr;gap:26px}
-.hero-media{position:relative;border-radius:22px;overflow:hidden;background:var(--surface);
-  aspect-ratio:4/3.4;order:-1}
-.hero-media .pwrap,.story-media .pwrap{height:100%;will-change:transform}
-.hero-media img{width:100%;height:100%;object-fit:cover;will-change:transform}
-.hero-media .stamp{position:absolute;inset-inline-start:16px;bottom:16px;background:rgba(255,255,255,.94);
-  border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:700;display:flex;gap:8px;align-items:center}
-.hero-media .stamp b{color:var(--accent)}
-.hero-copy{display:flex;flex-direction:column;justify-content:center;gap:16px}
-.hero h1{line-height:1.32}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;overflow:hidden;
+  min-height:clamp(500px,82svh,760px);background:#151110;color:#fff;padding:0}
+.hero .pwrap{position:absolute;inset:-8% 0;z-index:-2;will-change:transform}
+.hero .pwrap img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(10,8,6,.58),rgba(10,8,6,.1) 30%,rgba(10,8,6,.55) 60%,rgba(10,8,6,.9))}
+.hero-inner{position:relative;padding-top:112px;padding-bottom:clamp(38px,6vw,76px)}
+.hero-title{font-size:clamp(33px,7vw,70px);line-height:1.26;color:#fff;margin-top:12px}
+.hero-title em{font-style:normal;color:#E8A87C}
+.hero-sub{color:rgba(255,255,255,.85);max-width:44ch;margin-top:16px;font-size:clamp(13.5px,1.5vw,16.5px);line-height:1.95}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-size:12.5px;color:rgba(255,255,255,.78)}
+.hero-meta b{color:#fff;font-weight:700}
+.hero .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8CC46A;margin-inline-end:7px;vertical-align:1px;transition:background .3s}
+.hero .dot.off{background:#B3A69A}
+.eyebrow.light{color:rgba(255,255,255,.82)}
+.eyebrow.light:before{background:rgba(255,255,255,.5)}
+
+/* ticker */
+.ticker{background:var(--ink);color:#EDE7DF;overflow:hidden;padding:11px 0;border-block:1px solid rgba(255,255,255,.08)}
+.ticker .track{display:flex;width:max-content;animation:tick 34s linear infinite;will-change:transform}
+.ticker span{display:inline-flex;align-items:center;gap:16px;padding:0 18px;font-size:12px;letter-spacing:.03em;white-space:nowrap}
+.ticker span:after{content:"";width:4px;height:4px;border-radius:50%;background:var(--accent)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
 .hours-card{margin-top:8px;border:1px solid var(--line);border-radius:16px;padding:14px 18px;background:var(--surface)}
 .hours-card .hc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .hours-card .hc-top b{font-size:14px}
@@ -310,7 +326,11 @@ section{padding:72px 0;scroll-margin-top:84px}
 .info .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7DB05A;margin-inline-end:6px;vertical-align:1px}
 
 /* menu */
+.tabsbar{position:sticky;top:var(--hdr);z-index:45;background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
+  border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 16px}
 .menu-top{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.menu-count{font-size:12px;color:var(--muted);white-space:nowrap;letter-spacing:.02em}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;flex:0 1 auto}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;height:42px;padding:0 18px;border-radius:999px;border:1.4px solid var(--line);
@@ -372,21 +392,22 @@ details{border-bottom:1px solid var(--line);padding:4px 0}
 summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:16px;display:flex;
   align-items:center;justify-content:space-between;gap:14px}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font-size:22px;font-weight:400;color:var(--accent);transition:transform .25s}
-details[open] summary:after{transform:rotate(45deg)}
+summary:after{content:"+";font-size:22px;font-weight:400;color:var(--accent);transition:color .2s}
+details[open] summary:after{content:"\2212"}
+summary:hover:after,details[open] summary:after{color:var(--ink)}
 details p{padding:0 0 20px;color:var(--muted);font-size:14.5px;line-height:1.85;max-width:65ch}
 
 /* booking */
 .book{background:var(--surface)}
-.book .wrap{display:grid;grid-template-columns:1fr;gap:28px}
+.book .wrap{display:grid;grid-template-columns:1fr;gap:28px;min-width:0}
 .book form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;
-  flex-direction:column;gap:14px;box-shadow:0 30px 60px -50px rgba(20,16,12,.6)}
+  flex-direction:column;gap:14px;box-shadow:0 30px 60px -50px rgba(20,16,12,.6);min-width:0}
 label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink-2)}
-input,select{width:100%;height:48px;border-radius:12px;border:1.4px solid var(--line);background:#fff;
-  padding:0 14px;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+input,select{width:100%;min-width:0;max-width:100%;height:48px;border-radius:12px;border:1.4px solid var(--line);
+  background:#fff;padding:0 12px;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
 input:focus,select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,16,12,.07)}
-.drow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .err{font-size:12px;color:#B3261E;min-height:16px;line-height:1.4}
 .ok{font-size:13px;color:#2E6B33;display:none}
 .note{font-size:11.5px;color:var(--muted);line-height:1.6}
@@ -417,7 +438,7 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
 .backdrop{position:fixed;inset:0;background:rgba(20,16,12,.5);opacity:0;pointer-events:none;
   transition:opacity .35s;z-index:70}
 .backdrop.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;left:0;width:min(430px,100%);background:#fff;z-index:80;
+.drawer{position:fixed;top:0;bottom:0;left:0;right:auto;width:min(430px,100%);max-width:100%;box-sizing:border-box;background:#fff;z-index:80;
   transform:translateX(-100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;
   box-shadow:0 0 60px rgba(0,0,0,.25)}
 .drawer.open{transform:none}
@@ -426,25 +447,48 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
 .dh button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;
   font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .dh button:hover{background:var(--surface)}
-.dbody{flex:1;overflow-y:auto;padding:8px 20px}
-.ci{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.ci img{width:64px;height:64px;border-radius:10px;object-fit:cover}
-.ci .nm{font-size:14px;font-weight:700;line-height:1.4}
+.dbody{flex:1;overflow-y:auto;overflow-x:clip;padding:8px 20px;min-width:0}
+.ci{display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-areas:"thumb info" "thumb acts";
+  gap:8px 12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line);min-width:0}
+.ci img{grid-area:thumb;width:56px;height:56px;border-radius:10px;object-fit:cover}
+.ci .meta{grid-area:info;min-width:0}
+.ci .nm{font-size:14px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
 .ci .up{font-size:12px;color:var(--muted)}
+.ci .acts{grid-area:acts;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-width:0}
 .ci .qty{height:34px;border-width:1.3px}
 .ci .qty button{width:28px;height:28px;font-size:16px}
 .ci .qty b{min-width:20px;font-size:13px}
-.ci .rt{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ci .rt{display:flex;align-items:center;gap:10px;margin-inline-start:auto;min-width:0}
 .ci .ln{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ci .rm{border:0;background:none;font-size:11.5px;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0}
+.ci .rm{border:0;background:none;font-size:11.5px;color:var(--muted);cursor:pointer;text-decoration:underline;padding:0;white-space:nowrap}
 .ci .rm:hover{color:#B3261E}
-.dfoot{border-top:1px solid var(--line);padding:16px 20px 20px;background:#fff}
-.dtot{display:flex;align-items:baseline;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:12px}
-.dtot span:last-child{font-size:19px;font-variant-numeric:tabular-nums}
+.dfoot{border-top:1px solid var(--line);padding:16px 20px 20px;background:#fff;min-width:0}
+.dtot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-width:0;font-size:15px;font-weight:700;margin-bottom:12px}
+.dtot span:last-child{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dfoot .btn{width:100%}
 .dfoot .note{margin-top:10px}
+.dpick{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);margin-bottom:10px}
+.dpick .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.dfoot .continue{width:100%;margin-top:8px;min-height:42px;font-size:13.5px}
+.dcount{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;
+  border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:700;
+  font-family:Cairo,sans-serif;vertical-align:2px}
 .empty-cart{text-align:center;padding:44px 10px;color:var(--muted)}
 .empty-cart b{display:block;font-size:15px;color:var(--ink);margin-bottom:6px}
+.mbar{position:fixed;inset-inline:0;bottom:0;z-index:66;display:flex;align-items:center;gap:12px;
+  justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(20,16,12,.97);color:#fff;transform:translateY(120%);
+  transition:transform .4s var(--ease);will-change:transform}
+.mbar.on{transform:none}
+.mbar .sum{line-height:1.35;min-width:0}
+.mbar .sum b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.mbar .sum span{font-size:11.5px;color:rgba(255,255,255,.7)}
+.mbar button{flex:0 0 auto;height:44px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:var(--ink);
+  font-size:13.5px;font-weight:700;cursor:pointer}
+.mbar button:active{transform:scale(.98)}
+@media (min-width:1024px){.mbar{display:none}}
+body.has-bar{padding-bottom:0}
+@media (max-width:1023px){body.has-bar{padding-bottom:84px}}
 
 /* modal */
 .modal{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:18px;
@@ -478,9 +522,39 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
   .js .pic-reveal img{transform:none!important}
 }
 
+
+@media (max-width:430px){
+  :root{--hdr:64px}
+  .bar nav{gap:10px}
+  .logo{gap:8px;min-width:0}
+  .logo .badge{display:none}
+  .logo .mark{font-size:12px;letter-spacing:.14em}
+  .logo small{font-size:9.5px}
+  .nav-actions{gap:8px}
+  .cartbtn{height:40px;padding:0 12px;font-size:12.5px;gap:6px}
+  .burger{width:38px}
+  .wrap{padding:0 16px}
+  .dbody{padding:6px 16px}
+  .dfoot{padding:14px 16px 16px}
+  .dh{padding:14px 16px}
+  .book form{padding:18px}
+  .stats{gap:8px}
+  .stats div{padding:12px 8px}
+  .stats span{font-size:10.5px}
+  .chip{height:32px;padding:0 12px;font-size:12px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .tabsbar{margin-inline:0}
+}
+@media (max-width:340px){
+  .logo small{display:none}
+  .logo .mark{font-size:11px;letter-spacing:.1em}
+  .cartbtn{padding:0 10px}
+  .drow{gap:6px}
+  input,select{padding:0 8px;font-size:13px}
+}
+
 @media (min-width:720px){
-  .hero .wrap{grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
-  .hero-media{order:0;aspect-ratio:4/4.6}
+
   .info .wrap{grid-template-columns:repeat(3,1fr);gap:0}
   .info .cell{padding:24px 22px;border-bottom:0;border-inline-end:1px solid rgba(255,255,255,.12)}
   .info .cell:last-child{border-inline-end:0}
@@ -497,7 +571,7 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
   .links{display:flex;align-items:center;gap:28px}
   .burger{display:none}
   section{padding:96px 0}
-  .hero{padding:44px 0 88px}
+  .hero{min-height:min(88svh,820px)}
   .grid{grid-template-columns:repeat(3,1fr)}
 }
 
@@ -511,7 +585,6 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
 }
 @media (max-width:719px){
   .nav-actions .btn.p{display:none}
-  .hero-media{aspect-ratio:4/3.6}
   .drow{grid-template-columns:1fr 1fr 1fr}
 }
 </style>
@@ -536,65 +609,63 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
 
 <main>
 <section class="hero">
-<div class="wrap">
-  <div class="hero-copy">
-    <p class="eyebrow anim">كافيه ومخبز &middot; منذ ٢٠١٩</p>
-    <h1>
+  <div class="pwrap"><img src="img/hero-pour.jpg" alt="بارستا يصبّ الحليب في فنجان قهوة" width="1200" height="1500" fetchpriority="high" decoding="async"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow light anim">كافيه ومخبز &middot; منذ ٢٠١٩</p>
+    <h1 class="hero-title">
       <span class="line"><span>قهوة هادئة.</span></span>
       <span class="line"><span>خبز طازج.</span></span>
       <span class="line"><span>وصحبة <em>طيبة</em>.</span></span>
     </h1>
-    <p class="lead anim" style="--d:220">نحمّص القهوة كل صباح ونخبز العجين المخمّر قبل السابعة. تفضل بالجلوس وخذ وقتك.</p>
-    <div class="cta anim" style="--d:300">
-      <a class="btn p" href="#book">احجز طاولة</a>
-      <a class="btn s" href="#menu">شوف القائمة</a>
+    <p class="hero-sub anim" style="--d:260">نحمّص القهوة كل صباح ونخبز العجين المخمّر قبل السابعة. تفضل بالجلوس وخذ وقتك.</p>
+    <div class="cta anim" style="--d:340">
+      <a class="btn light" href="#book">احجز طاولة</a>
+      <a class="btn ghost" href="#menu">شوف القائمة</a>
     </div>
-    <div class="hours-card anim" style="--d:380">
-      <div class="hc-top"><b>فرع شارع الحديقة</b><a href="https://www.google.com/maps/search/?api=1&amp;query=12+Garden+St." target="_blank" rel="noopener">الخريطة</a></div>
-      <div class="hrow"><span>الأحد إلى الخميس</span><span>٧:٠٠ - ٢١:٠٠</span></div>
-      <div class="hrow"><span>الجمعة</span><span>١٤:٠٠ - ٢٣:٠٠</span></div>
-      <div class="hrow"><span>السبت</span><span>٨:٠٠ - ٢٢:٠٠</span></div>
+    <div class="hero-meta anim" style="--d:420">
+      <span><span class="dot"></span><b id="openNow">مفتوح اليوم</b></span>
+      <span>الأحد إلى الخميس ٧:٠٠ - ٢١:٠٠</span>
+      <span>١٢ شارع الحديقة، بجوار المكتبة القديمة</span>
     </div>
   </div>
-  <div class="hero-media from-r anim pic-reveal">
-    <div class="pwrap"><img src="img/hero-pour.jpg" alt="بارستا يصبّ الحليب في فنجان قهوة" width="1200" height="1500" fetchpriority="high"></div>
-    <span class="stamp"><b id="openNow">مفتوح اليوم</b> &middot; حتى ٩ م</span>
-  </div>
-</div>
 </section>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="tickerTrack"></div></div>
 
 <div class="info"><div class="wrap">
   <div class="cell"><b>اليوم</b><span><span class="dot"></span><span id="openLine">نفتح الساعة ٧ صباحًا</span></span></div>
   <div class="cell"><b>موقعنا</b><span>١٢ شارع الحديقة، بجوار المكتبة القديمة</span></div>
-  <div class="cell"><b>الطلب</b><span>أضف أصنافك إلى السلة وجهّز طلبك للاستلام من المحل</span></div>
+  <div class="cell"><b>السلة</b><span>أضف أصنافك وشوف الإجمالي قبل ما تكلّم المحل</span></div>
 </div></div>
 
 <section id="menu"><div class="wrap">
   <div class="sec-head">
-    <p class="eyebrow anim">القائمة</p>
+    <p class="eyebrow anim"><i>٠١</i> القائمة</p>
     <h2 class="anim" style="--d:60">طازج كل صباح</h2>
     <p class="lead anim" style="--d:120">اختر القسم أو ابحث بالاسم، وحدّد الكمية من نفس البطاقة. حليب الشوفان واللوز والصويا بدون رسوم إضافية.</p>
   </div>
-  <div class="menu-top">
+  <div class="tabsbar">
     <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+  <div class="menu-top">
     <div class="menu-tools">
       <input class="search" id="q" type="search" placeholder="ابحث في القائمة..." aria-label="بحث في القائمة">
     </div>
+    <span class="menu-count" id="menuCount"></span>
   </div>
   <div class="chips" id="chips" style="margin-bottom:22px">
     <span>تصفية:</span>
     <button class="chip" type="button" data-f="veg">نباتي</button>
     <button class="chip" type="button" data-f="spicy">حار</button>
     <button class="chip" type="button" data-f="nuts">يحتوي مكسرات</button>
-    <span id="obranch" style="margin-inline-start:auto">الطلب من: شارع الحديقة</span>
-  </div>
+      </div>
   <div class="grid" id="menuGrid"></div>
   <p class="empty" id="none" style="display:none">لا توجد نتائج مطابقة.</p>
 </div></section>
 
 <section class="story" id="story"><div class="wrap">
   <div>
-    <p class="eyebrow anim">قصتنا</p>
+    <p class="eyebrow anim"><i>٠٢</i> قصتنا</p>
     <h2 class="anim" style="--d:60">بدأنا بفرن واحد ومحمصة مستأجرة</h2>
     <p class="lead anim" style="--d:120">افتتحنا عام ٢٠١٩ بفكرة بسيطة: القهوة يجب أن تحمل طعم مكانها، والخبز يجب أن يصلك دافئًا. نتعامل مباشرة مع ثلاث مزارع ونخبز بكميات صغيرة حتى لا يبقى شيء بلا طازجية.</p>
     <div class="stats">
@@ -607,7 +678,7 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <p class="eyebrow anim">أسئلة شائعة</p>
+  <p class="eyebrow anim"><i>٠٣</i> أسئلة شائعة</p>
   <h2 class="anim" style="--d:60">قبل أن تزورنا</h2>
   <div style="margin-top:18px">
     <details class="anim" style="--d:120"><summary>هل يوجد توصيل؟</summary><p>الطلب يُجهَّز في السلة كرسالة جاهزة والاستلام من المحل.</p></details>
@@ -618,7 +689,7 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
 
 <section class="book" id="book"><div class="wrap">
   <div>
-    <p class="eyebrow anim">الحجز</p>
+    <p class="eyebrow anim"><i>٠٤</i> الحجز</p>
     <h2 class="anim" style="--d:60">احجز طاولتك المفضلة</h2>
     <p class="lead anim" style="--d:120">حتى ٨ أشخاص. للمجموعات الأكبر تواصل معنا لنجهّز الطاولة الطويلة.</p>
     <ul class="hours-list anim" style="--d:180">
@@ -639,7 +710,7 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
 </div></section>
 
 <section id="branches"><div class="wrap">
-  <p class="eyebrow anim">فروعنا</p>
+  <p class="eyebrow anim"><i>٠٥</i> فروعنا</p>
   <h2 class="anim" style="--d:60">بابان وفرن واحد</h2>
   <p class="lead anim" style="--d:120">الفرعان يخبزان نفس الخبز. اختر الأقرب لك، والمواعيد تختلف قليلًا.</p>
   <div class="branches" style="margin-top:26px">
@@ -649,14 +720,14 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
       <div class="hrow"><span>الجمعة</span><span>١٤:٠٠ - ٢٣:٠٠</span></div>
       <div class="hrow"><span>السبت</span><span>٨:٠٠ - ٢٢:٠٠</span></div>
       <p class="baddr">١٢ شارع الحديقة، بجوار المكتبة القديمة</p>
-      <div class="bl"><a class="btn p" href="#menu" data-branch="شارع الحديقة">اطلب من الفرع</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=12+Garden+St." target="_blank" rel="noopener">الخريطة</a></div>
+      <div class="bl"><a class="btn p" href="#menu" data-branch="شارع الحديقة">اختر الفرع</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=12+Garden+St." target="_blank" rel="noopener">الخريطة</a></div>
     </div>
     <div class="branch anim" style="--d:220">
       <h3>شارع الطاحونة</h3>
       <div class="hrow"><span>السبت إلى الخميس</span><span>٧:٣٠ - ١٨:٠٠</span></div>
       <div class="hrow"><span>الجمعة</span><span>مغلق</span></div>
       <p class="baddr">٤ شارع الطاحونة، عند درج النهر</p>
-      <div class="bl"><a class="btn p" href="#menu" data-branch="شارع الطاحونة">اطلب من الفرع</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=4+Mill+Lane" target="_blank" rel="noopener">الخريطة</a></div>
+      <div class="bl"><a class="btn p" href="#menu" data-branch="شارع الطاحونة">اختر الفرع</a><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=4+Mill+Lane" target="_blank" rel="noopener">الخريطة</a></div>
     </div>
   </div>
 </div></section>
@@ -672,13 +743,17 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
   <div class="cols"><h4>تواصل</h4><a href="mailto:hello@oliveandember.example">hello@oliveandember.example</a><a href="CREDITS.md">مصادر الصور والتراخيص</a></div>
 </div><div class="copy">&copy; ٢٠٢٦ <bdi dir="ltr">Olive &amp; Ember</bdi>. الصور من Pexels بموجب ترخيص Pexels، والتفاصيل في CREDITS.md</div></footer>
 
+<div class="mbar" id="mbar"><div class="sum"><b id="mbarTotal">٠ ج.م</b><span id="mbarCount">٠ أصناف</span></div><button type="button" id="mbarBtn">اعرض السلة</button></div>
+
 <div class="backdrop" id="backdrop"></div>
 <aside class="drawer" id="drawer" aria-label="سلة الطلبات" aria-hidden="true">
-  <div class="dh"><h3>سلة الطلبات</h3><button id="cl" type="button" aria-label="إغلاق السلة">&times;</button></div>
+  <div class="dh"><h3>سلة الطلبات <span class="dcount" id="dcount">٠</span></h3><button id="cl" type="button" aria-label="إغلاق السلة">&times;</button></div>
   <div class="dbody" id="cart"></div>
   <div class="dfoot">
+    <div class="dpick"><span class="dot"></span><span id="obranch">الاستلام من: شارع الحديقة</span></div>
     <div class="dtot"><span>الإجمالي</span><span id="total">٠ ج.م</span></div>
     <button class="btn p" type="button" id="co">معاينة رسالة الطلب</button>
+    <button class="btn s continue" type="button" data-close-cart>متابعة التصفح</button>
     <div class="note">رسالة جاهزة بس. مفيش دفع ولا معالجة للطلب من الصفحة دي.</div>
   </div>
 </aside>
@@ -817,6 +892,7 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
       c.classList.toggle("on", filters.has(c.dataset.f));
     });
     $("none").style.display = list.length ? "none" : "block";
+    $("menuCount").textContent = list.length ? AR(list.length) + " صنفًا" : "";
     $("menuGrid").innerHTML = list.map(cardHTML).join("");
     revealGrid();
   }
@@ -832,27 +908,43 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
     buy.innerHTML = '<span class="price">' + AR(item[2]) + ' <small>' + CUR + '</small></span>' + ctrl;
   }
 
+  var lastTotal = 0, lastCount = 0;
+
+  function syncBar() {
+    var on = lastCount > 0 && !$("drawer").classList.contains("open");
+    $("mbar").classList.toggle("on", on);
+    document.body.classList.toggle("has-bar", on);
+    $("mbarTotal").textContent = AR(lastTotal) + " " + CUR;
+    $("mbarCount").textContent = AR(lastCount) + (lastCount === 1 ? " صنف" : " أصناف");
+  }
+
   function drawCart() {
     var keys = Object.keys(cart);
     var total = 0, count = 0;
     if (!keys.length) {
-      $("cart").innerHTML = '<div class="empty-cart"><b>السلة فاضية</b>اختار من القائمة وحدّد الكمية، وهتلاقي طلبك هنا.</div>';
+      $("cart").innerHTML = '<div class="empty-cart"><b>السلة فاضية</b>' +
+        '<p>اختار من القائمة وحدّد الكمية، وهتلاقي طلبك هنا.</p>' +
+        '<button class="btn s" type="button" data-close-cart data-goto="menu">شوف القائمة</button></div>';
     } else {
       $("cart").innerHTML = keys.map(function (k) {
         var q = cart[k], line = PRICE[k] * q;
         total += line; count += q;
         return '<div class="ci" data-k="' + k + '">' +
-          '<img src="img/' + PH[k] + '" alt="' + k + '" width="128" height="128" loading="lazy">' +
-          '<div><div class="nm"><bdi>' + k + '</bdi></div><div class="up">' + AR(PRICE[k]) + ' ' + CUR + ' للواحد</div>' +
-          stepper(k, q, true) + '</div>' +
+          '<img src="img/' + PH[k] + '" alt="' + k + '" width="112" height="112" loading="lazy">' +
+          '<div class="meta"><div class="nm"><bdi>' + k + '</bdi></div>' +
+          '<div class="up">' + AR(PRICE[k]) + ' ' + CUR + ' للواحد</div></div>' +
+          '<div class="acts">' + stepper(k, q, true) +
           '<div class="rt"><span class="ln">' + AR(line) + ' ' + CUR + '</span>' +
-          '<button class="rm" type="button" data-rm="' + k + '">إزالة</button></div></div>';
+          '<button class="rm" type="button" data-rm="' + k + '">إزالة</button></div></div></div>';
       }).join("");
     }
+    lastTotal = total; lastCount = count;
     $("total").textContent = AR(total) + " " + CUR;
     $("cn").textContent = AR(count);
+    $("dcount").textContent = AR(count);
     $("co").disabled = !keys.length;
     $("co").style.opacity = keys.length ? "1" : ".5";
+    syncBar();
   }
 
   function bump() {
@@ -872,6 +964,7 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
     $("drawer").setAttribute("aria-hidden", "false");
     $("backdrop").classList.add("on");
     document.body.style.overflow = "hidden";
+    syncBar();
     $("cl").focus({ preventScroll: true });
   }
   function closeCart() {
@@ -879,6 +972,7 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
     $("drawer").setAttribute("aria-hidden", "true");
     $("backdrop").classList.remove("on");
     document.body.style.overflow = "";
+    syncBar();
   }
 
   var lastMsg = "";
@@ -890,21 +984,36 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
   function closeMsg() { $("msg").classList.remove("open"); }
 
   document.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-add],[data-inc],[data-dec],[data-rm],[data-branch],.chip") : null;
+    var t = e.target.closest ? e.target.closest("[data-add],[data-inc],[data-dec],[data-rm],[data-branch],[data-close-cart],.chip") : null;
     if (!t) return;
+    if (t.hasAttribute("data-close-cart")) {
+      closeCart();
+      if (t.dataset.goto) {
+        var el = document.getElementById(t.dataset.goto);
+        if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
+      }
+      return;
+    }
     if (t.dataset.add) { add(t.dataset.add, 1); return; }
     if (t.dataset.inc) { add(t.dataset.inc, 1); return; }
     if (t.dataset.dec) { add(t.dataset.dec, -1); return; }
     if (t.dataset.rm) { var k = t.dataset.rm; delete cart[k]; save(); drawCart(); updateCard(k); return; }
-    if (t.dataset.branch) { branch = t.dataset.branch; $("obranch").textContent = "الطلب من: " + branch; return; }
+    if (t.dataset.branch) { branch = t.dataset.branch; $("obranch").textContent = "الاستلام من: " + branch; return; }
     if (t.dataset.f) {
       if (filters.has(t.dataset.f)) filters.delete(t.dataset.f); else filters.add(t.dataset.f);
       render(); return;
     }
   });
 
+  (function ticker() {
+    var words = ["تحميص أسبوعي في المحمصة", "خبز العجين المخمّر من ٧ صباحًا", "فطور حتى ١١:٣٠", "قهوة مختصة من إثيوبيا والبرازيل", "جلسة هادئة ومقابس للشغل", "توصيل داخل المدينة"];
+    var row = words.map(function (w) { return "<span>" + w + "</span>"; }).join("");
+    $("tickerTrack").innerHTML = row + row;
+  })();
+
   $("q").addEventListener("input", render);
   $("cb").addEventListener("click", openCart);
+  $("mbarBtn").addEventListener("click", openCart);
   $("cl").addEventListener("click", closeCart);
   $("backdrop").addEventListener("click", closeCart);
   $("burger").addEventListener("click", function () {
@@ -995,6 +1104,8 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
   var hh = new Date().getHours();
   var isOpen = hh >= 7 && hh < 21;
   $("openNow").textContent = isOpen ? "مفتوح الآن" : "نفتح السابعة صباحًا";
+  var heroDot = document.querySelector(".hero .dot");
+  if (heroDot && !isOpen) heroDot.classList.add("off");
   $("openLine").textContent = isOpen ? "مفتوح الآن حتى ٩ مساءً" : "نفتح السابعة صباحًا";
 
   render(); drawCart();
@@ -1051,7 +1162,7 @@ footer .cols{display:flex;flex-direction:column;gap:2px}
     if (io) io.observe(s); else countUp(s);
   });
 
-  var heroImg = document.querySelector(".hero-media .pwrap");
+  var heroImg = document.querySelector(".hero .pwrap");
   var storyImg = document.querySelector(".story-media .pwrap");
   var bar = $("bar"), ticking = false;
   function onScroll() {
