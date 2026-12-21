@@ -120,7 +120,7 @@ function renderCart(){
     }).join('');
   }
   cartTotal.textContent=fmt(total())+' ر.س';
-  var link='#';
+  var link='https://wa.me/966500000000';
   if(cart.length){
     var lines=cart.map(function(i){var p=byId[i.id],s=p.sizes[i.size];return '• '+p.name+' — '+s.l+' × '+i.qty+' = '+s.p*i.qty+' ر.س';});
     var msg='السلام عليكم، أبغى أطلب من حلوايا:\n'+lines.join('\n')+'\nالمجموع: '+total()+' ر.س\nالمدينة: \nالعنوان: ';
