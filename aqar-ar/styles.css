@@ -252,6 +252,23 @@ body.menu-open .burger span:last-child{position:absolute;top:50%;left:50%;margin
 .contact-block p{color:var(--muted);font-size:.95rem}
 .contact-block a:hover{color:var(--brand)}
 
+
+/* ---------- demo labels ---------- */
+.demo-tag{
+  display:inline-block;font-size:.76rem;font-weight:500;letter-spacing:.04em;
+  color:var(--gold);border:1px solid rgba(195,154,75,.5);border-radius:100px;
+  padding:5px 14px;margin:0;
+}
+.hero .demo-tag{margin-top:52px}
+.demo-tag + .hero-facts{margin-top:14px}
+.strip .demo-tag{margin-bottom:22px}
+.demo-tag-dark{color:var(--gold);border-color:rgba(195,154,75,.55)}
+.demo-line{font-size:.78rem;color:var(--muted);margin:-8px 0 14px}
+.demo-chip{
+  display:inline-block;font-size:.72rem;color:var(--muted);
+  border:1px solid var(--line);border-radius:100px;padding:4px 12px;margin-bottom:14px;
+}
+
 /* ---------- footer ---------- */
 .site-foot{background:var(--ink);color:#fff;padding:56px 0 26px}
 .foot-inner{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.14)}
