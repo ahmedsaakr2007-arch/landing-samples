@@ -265,7 +265,7 @@ body.menu-open .burger span:last-child{position:absolute;top:50%;left:50%;margin
 .demo-tag-dark{color:var(--gold);border-color:rgba(195,154,75,.55)}
 .demo-line{font-size:.78rem;color:var(--muted);margin:-8px 0 14px}
 .demo-chip{
-  display:inline-block;font-size:.72rem;color:var(--muted);
+  display:inline-block;align-self:flex-start;font-size:.72rem;color:var(--muted);
   border:1px solid var(--line);border-radius:100px;padding:4px 12px;margin-bottom:14px;
 }
 
