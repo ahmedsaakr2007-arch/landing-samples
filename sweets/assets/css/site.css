@@ -374,3 +374,16 @@ h2.sec{font-size:clamp(26px,3.6vw,44px);margin-top:10px}
 .hero__trust{gap:10px 16px}
 .hero__trust div{font-size:12px}
 }
+
+/* 320-380px phones: the header row (logo + search + city + phone + cart + menu) needed 350px and
+   pushed the whole page 16px wider than the screen. Everything stays, the row just gets tighter. */
+@media (max-width:380px){
+  .hdr .wrap{gap:6px;padding-inline:10px}
+  .hdr__tools{gap:4px}
+  .hdr__act{gap:4px}
+  .logo b{font-size:26px}
+  .logo small{letter-spacing:.24em}
+  .toolbtn,.hdr__phone,.icobtn,.burger{width:40px;height:40px;padding:0}
+  .hdr__phone{padding:0;justify-content:center}
+  .hdr__phone svg{width:17px;height:17px}
+}
