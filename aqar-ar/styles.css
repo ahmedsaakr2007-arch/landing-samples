@@ -90,6 +90,7 @@ dl,dd{margin:0}
 .burger{
   display:none;width:48px;height:48px;border:1px solid rgba(255,255,255,.5);
   background:transparent;border-radius:12px;padding:0;place-items:center;cursor:pointer;
+  position:relative;z-index:95;
 }
 .burger span{display:block;width:20px;height:1.5px;background:#fff;margin:3px auto;transition:transform .35s var(--ease),opacity .3s}
 .site-head.scrolled .burger{border-color:var(--line)}
@@ -307,6 +308,10 @@ body.menu-open .burger span:last-child{transform:translateY(-4.5px) rotate(-45de
   }
   body.menu-open .nav{opacity:1;pointer-events:auto;z-index:90}
   body.menu-open{overflow:hidden}
+  body.menu-open .site-head .burger{border-color:rgba(255,255,255,.6)}
+  body.menu-open .site-head .burger span{background:#fff}
+  body.menu-open .site-head .brand{color:#fff}
+  body.menu-open .site-head{background:transparent;box-shadow:none}
   .strip-inner{grid-template-columns:repeat(2,1fr);gap:26px 12px}
   .strip-item:nth-child(3){border:0}
   .hero{padding-top:120px;min-height:88vh}
