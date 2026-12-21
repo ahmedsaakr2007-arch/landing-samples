@@ -95,8 +95,8 @@ dl,dd{margin:0}
 .burger span{display:block;width:20px;height:1.5px;background:#fff;margin:3px auto;transition:transform .35s var(--ease),opacity .3s}
 .site-head.scrolled .burger{border-color:var(--line)}
 .site-head.scrolled .burger span{background:var(--ink)}
-body.menu-open .burger span:first-child{transform:translateY(3.75px) rotate(45deg)}
-body.menu-open .burger span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+body.menu-open .burger span:first-child{position:absolute;top:50%;left:50%;margin:0;transform:translate(-50%,-50%) rotate(45deg)}
+body.menu-open .burger span:last-child{position:absolute;top:50%;left:50%;margin:0;transform:translate(-50%,-50%) rotate(-45deg)}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:min(94vh,860px);display:flex;align-items:flex-end;padding:140px 0 72px;overflow:hidden}
