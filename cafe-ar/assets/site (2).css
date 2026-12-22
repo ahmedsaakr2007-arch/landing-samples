@@ -81,7 +81,7 @@ ul{margin:0;padding:0;list-style:none}
 .brand-name{font-family:var(--display);font-size:1.4rem;font-weight:700}
 .brand-tag{font-size:.875rem;color:var(--muted)}
 .nav{display:flex;align-items:center;gap:4px;margin-inline-start:auto}
-.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;font-size:1rem;color:var(--ink-soft);transition:background .2s,color .2s}
+.nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 15px;border-radius:999px;font-size:1rem;color:var(--ink-soft);transition:background .2s,color .2s}
 .nav a:hover{background:var(--surface);color:var(--ink)}
 .nav a[aria-current="page"]{color:var(--ink);font-weight:600;background:var(--surface)}
 .header-actions{display:flex;align-items:center;gap:10px;margin-inline-start:8px}
