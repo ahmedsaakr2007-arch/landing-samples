@@ -1,8 +1,14 @@
-# Photo and font credits: Olive & Ember
+# Photo and font credits: قعدة (Qa'da)
 
-All photographs used by `cafe-ar/index.html` are listed here with their source and licence.
-Every file is bundled in `img/` inside this repo. The page makes no external image requests and
-hotlinks nothing.
+All photographs used by the cafe pages are listed here with their source and licence.
+Every file is bundled in `img/` inside this repo. The pages make no external image requests and
+hotlink nothing.
+
+Pages that use them: `index.html`, `menu.html`, `menu/coffee.html`, `menu/bakery.html`,
+`menu/breakfast.html`, `menu/cold.html`, `book.html`, `contact.html`.
+
+Fonts are self-hosted in `fonts/`: Cairo (weights 400-700) and Noto Naskh Arabic (600, 700),
+both under the SIL Open Font License 1.1 (https://openfontlicense.org/).
 
 ## Photo licence
 
@@ -61,3 +67,9 @@ Both families are self-hosted in `fonts/` as woff2 and loaded from the page's ow
 The photographs on the page are licensed stock from Pexels, not photographs of the cafe’s own food or premises. They are
 images chosen to illustrate the menu and the room; they are not photographs of the venue the
 page describes, and no photographer, model or Pexels endorses this sample. Addresses, prices, numbers and hours on the page are illustrative.
+
+## Rebuild note (22 Dec 2026)
+
+The cafe sample was rebuilt as a multi-page site with a working cart. Photo assignments were
+kept, with one change: `img/halloumi-wrap.jpg` is now the "حلومي مشوي" (grilled halloumi)
+sandwich, matching what the photo shows.
