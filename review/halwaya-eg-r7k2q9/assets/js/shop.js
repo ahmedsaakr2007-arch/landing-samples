@@ -208,7 +208,21 @@
         apply();
       });
     }
-    apply();
+    var q = (new URLSearchParams(location.search).get("q") || "").trim();
+    if (q) {
+      cards.forEach(function (c) {
+        c.hidden = c.dataset.name.indexOf(q) === -1;
+      });
+      var shown = cards.filter(function (c) { return !c.hidden; }).length;
+      if (empty) {
+        empty.hidden = shown > 0;
+        empty.textContent = shown ? "" : "لا نتائج لـ «" + q + "». جرّب كلمة أقصر أو افتح الفئات.";
+      }
+      var head = $(".cathead h1");
+      if (head) head.textContent = "نتائج البحث: " + q;
+    } else {
+      apply();
+    }
   }
 
   /* ---------- cart page ---------- */
