@@ -220,6 +220,8 @@
       }
       var head = $(".cathead h1");
       if (head) head.textContent = "نتائج البحث: " + q;
+      var cnt = $(".cathead__count");
+      if (cnt) cnt.textContent = nf(shown) + " نتيجة";
     } else {
       apply();
     }
