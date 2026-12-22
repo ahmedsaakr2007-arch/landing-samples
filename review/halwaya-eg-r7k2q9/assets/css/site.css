@@ -176,7 +176,7 @@ body{padding-block-end:64px}
 .qty output{min-width:38px;text-align:center;font-weight:600}
 .pdp__row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:16px}
 .pdp__buy{display:flex;gap:10px;align-items:center;margin-block-start:14px;flex-wrap:wrap}
-@media(max-width:899px){.pdp__buy{display:none}}
+@media(max-width:899px){.pdp__buy .btn{display:none}.pdp__buy{margin-block-start:10px}}
 .pdp__buy .btn{flex:1 1 200px}
 .pdp__fav{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
 .pdp__fav svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.7}
