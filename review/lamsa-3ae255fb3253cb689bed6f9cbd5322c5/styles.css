@@ -277,11 +277,114 @@ button{font:inherit; cursor:pointer}
 .card-brand{display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.5}
 .card-name{block-size:3em; min-block-size:3em; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2}
 .card-shades{min-block-size:19px}
-.card-actions{margin-block-start:auto; display:grid; gap:7px; min-width:0}
-.card-actions .card-price{margin:0; line-height:22px; min-height:22px; gap:6px; overflow:visible}
-.card-buy{min-height:44px; min-width:0; border-radius:8px; padding:6px 7px; background:#fff; color:var(--ink); border:1px solid var(--line); font-size:12.5px; font-weight:700; white-space:nowrap; cursor:pointer}
-.card-buy:hover,.card-buy:focus-visible{color:var(--accent);border-color:var(--accent)}
-.card-buy:disabled{opacity:.46;cursor:default}
-@media(min-width:1160px){.card-actions{display:flex;justify-content:space-between;align-items:center}.card-buy{flex:none}}
-@media(max-width:360px){.card-actions .card-price{gap:4px;font-size:13px}.card-actions .card-price .was{font-size:11px}}
 
+
+/* ============================================================
+   Design pass, 23 Dec: follow what the four references do.
+   No card border, no in-card button, photo on a soft tile,
+   dark badge chips, one accent, price is the loudest line,
+   filter pills in one row with the count beside them,
+   four-tab bottom bar on the phone.
+   ============================================================ */
+:root{--tile:#f4f2ef}
+
+/* the promo strip is one line on a phone, like Sephora's */
+@media (max-width:760px){
+  .ticker{padding:8px 12px}
+  .ticker-track span:nth-child(n+2){display:none}
+  .ticker-track{font-size:12px; line-height:1.4}
+}
+
+/* one line above the grid */
+.hero{padding:18px 0 10px; gap:0; animation:none}
+.hero h1{font-size:clamp(19px,3.2vw,30px); line-height:1.3; letter-spacing:-.3px; margin:0; font-weight:800}
+.hero p{display:none}
+
+/* grid: photographs on tiles, no card edge */
+.grid{gap:26px 20px}
+.card{border:0; border-radius:0; background:transparent; overflow:visible}
+.card-media{border-radius:12px; overflow:hidden; background:var(--tile)}
+.card-media img{transition:transform .4s var(--ease)}
+.card:hover .card-media img{transform:scale(1.02)}
+.card-tag{inset-block-start:8px; inset-inline-end:8px; inset-inline-start:auto; background:var(--ink); color:#fff; border:0; border-radius:4px; font-size:11px; font-weight:600; padding:3px 7px; letter-spacing:.01em}
+.card-tag:empty{display:none}
+.card-body{padding:10px 2px 0; gap:3px}
+.card-brand{font-size:12px; font-weight:700; color:var(--ink); letter-spacing:0}
+.card-name{font-size:13.5px; font-weight:400; color:#4c4c54; line-height:1.55}
+.card-name a:hover{color:var(--ink)}
+.card-shades{margin-top:4px}
+.swatch{width:13px; height:13px}
+.card-price{margin-top:8px; font-size:15.5px; font-weight:800; color:var(--ink); gap:7px}
+.card-price .now{font-weight:800}
+.card-price .was{font-size:12.5px; font-weight:400; color:#8a8a92}
+.card-price .off{display:none}
+.card-text-only .card-media{height:0;aspect-ratio:auto;background:transparent}
+
+/* filter pills in one row, count beside them */
+.toolbar{display:flex; align-items:center; gap:8px; margin:2px 0 16px; flex-wrap:nowrap}
+.toolbar select,.filter-open{border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); font-size:13px; padding:9px 14px; min-height:38px}
+.toolbar select{appearance:none; -webkit-appearance:none; padding-inline-end:30px; background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%); background-position:calc(0% + 14px) 17px,calc(0% + 19px) 17px; background-size:5px 5px,5px 5px; background-repeat:no-repeat}
+.toolbar .count{margin-inline-start:auto; font-size:12.5px; color:var(--muted); white-space:nowrap}
+.filter-open{display:none}
+@media (max-width:760px){.filter-open{display:inline-flex; align-items:center}}
+
+/* phone tab bar */
+.tabbar{display:none}
+@media (max-width:760px){
+  .tabbar{display:grid; grid-template-columns:repeat(4,1fr); position:fixed; inset-block-end:0; inset-inline:0; background:#fff; border-top:1px solid var(--line); z-index:43; padding:5px 0 calc(5px + env(safe-area-inset-bottom))}
+  .tabbar a{display:grid; justify-items:center; gap:1px; padding:3px 0; font-size:11px; color:var(--muted); text-decoration:none}
+  .tabbar a[aria-current="page"]{color:var(--ink); font-weight:700}
+  .tabbar svg{width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+  body{padding-bottom:66px}
+  body[data-route="p"]{padding-bottom:78px}
+  body[data-route="p"] .tabbar{display:none}
+}
+
+/* product page: full-width primary add, heart beside it, like Ounass */
+.sticky-buy{grid-template-columns:1fr; padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom))}
+.sticky-buy .p{display:none}
+.sticky-buy .btn{width:100%; min-height:48px; border-radius:8px}
+.btn{border-radius:8px}
+.buy .btn{min-height:50px}
+.pdp-media{border:0; border-radius:12px; background:var(--tile)}
+
+/* bag + checkout: black primary, one accent */
+.btn-accent{background:var(--ink); color:#fff}
+.btn-accent:hover{background:#000}
+.progress i{background:var(--ink)}
+.badge{background:var(--ink)}
+.site-foot{padding-bottom:28px}
+
+/* wide screens: three larger cards beside the rail, the way Sephora sets it */
+@media (min-width:1100px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 24px}
+}
+
+/* motion pass: only what the references actually do */
+.card-media img{will-change:transform}
+@media (hover:hover) and (pointer:fine){
+  .card:hover .card-media img{transform:scale(1.03)}
+  .card:hover .card-name a{color:var(--ink)}
+}
+.btn{transition:background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease), transform .12s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn.is-added{background:#0a7a3d}
+.badge.pulse{animation:badgePulse .45s var(--ease)}
+@keyframes badgePulse{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+/* the filter sheet rises from the bottom edge, the way a phone sheet does */
+.sheet{animation:sheetUp .28s var(--ease) both}
+@keyframes sheetUp{from{transform:translateY(6%); opacity:.6}to{transform:none; opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .card-media img,.btn,.sheet,.badge{animation:none !important; transition:none !important; transform:none !important}
+}
+
+/* quick add on the photograph, pointer devices only: the affordance the references use */
+.card-shot{position:relative}
+.card-media{display:block}
+.card-quick{position:absolute; inset-block-end:8px; inset-inline-start:8px; border:0; border-radius:7px; background:rgba(11,11,12,.92); color:#fff; font-size:12.5px; font-weight:700; padding:9px 12px; opacity:0; transform:translateY(6px); transition:opacity .18s var(--ease), transform .18s var(--ease), background .18s var(--ease); z-index:2}
+.card-quick:hover,.card-quick:focus-visible{background:var(--ink)}
+.card-quick:disabled{opacity:.45; cursor:default}
+@media (hover:hover) and (pointer:fine){
+  .card:hover .card-quick,.card:focus-within .card-quick{opacity:1; transform:none}
+}
+@media (hover:none){.card-quick{display:none}}

@@ -27,22 +27,33 @@ function priceBlock(price, compare) {
   return `<div class="card-price"><span class="now">${money(price)}</span>${compare && compare > price ? `<span class="was">${num(compare)}</span>` : ''}</div>`;
 }
 
+function flashAdded(btn){
+  if(!btn) return;
+  const label = btn.dataset.label || btn.textContent;
+  btn.dataset.label = label;
+  btn.textContent = 'تمت الإضافة ✓';
+  btn.classList.add('is-added');
+  const badge = $('#bag-count');
+  if(badge){ badge.classList.remove('pulse'); void badge.offsetWidth; badge.classList.add('pulse'); }
+  setTimeout(() => { btn.textContent = label; btn.classList.remove('is-added'); }, 1400);
+}
+
 function cardHTML(p) {
   const shades = (p.shades || []).slice(0, 5).map(s => `<span class="swatch" style="background:${esc(s.hex || '#eee')}" title="${esc(s.label)}"></span>`).join('');
   const more = (p.shades || []).length > 5 ? `<span class="note">+${p.shades.length - 5}</span>` : '';
   return `<article class="card${p.image ? '' : ' card-text-only'}">
+    <div class="card-shot">
     <a class="card-media" href="#/p/${encodeURIComponent(p.slug)}" aria-label="${esc(p.name)}">
       ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
       ${!p.in_stock ? '<span class="card-tag">نفدت الكمية</span>' : (p.compare_at_cents ? '<span class="card-tag">خصم</span>' : '')}
     </a>
+    <button class="card-quick" type="button" data-quick-add="${esc(p.slug)}" aria-label="أضيفي ${esc(p.name)} إلى السلة" ${p.in_stock ? '' : 'disabled'}>أضيفي إلى السلة</button>
+    </div>
     <div class="card-body">
       <span class="card-brand">${esc(p.brand)}</span>
       <h3 class="card-name"><a href="#/p/${encodeURIComponent(p.slug)}">${esc(p.name)}</a></h3>
       <div class="card-shades">${shades}${more}</div>
-      <div class="card-actions">
-        ${priceBlock(p.price_cents, p.compare_at_cents)}
-        <button type="button" class="card-buy" data-quick-add="${esc(p.slug)}" aria-label="أضيفي ${esc(p.name)} إلى السلة" ${p.in_stock ? '' : 'disabled'}>أضيفي إلى السلة</button>
-      </div>
+      ${priceBlock(p.price_cents, p.compare_at_cents)}
     </div>
   </article>`;
 }
@@ -82,8 +93,7 @@ async function renderShop(params) {
 
   main.innerHTML = `
   <section class="hero">
-    <h1>${cat ? esc(catName) : 'مكياج وعناية بالبشرة، بألوان صريحة'}</h1>
-    <p>${cat ? esc(CAT_LINE[cat] || 'اختاري ما يناسبك من القسم، والأسعار واضحة على كل بطاقة.') : 'كل ما تحتاجينه للوجه والعين والشفاه والبشرة، بأسعار واضحة على كل بطاقة.'}</p>
+    <h1>${cat ? esc(catName) : 'مكياج وعناية بالبشرة'}</h1>
   </section>
   <div class="shop">
     <aside class="rail" aria-label="الفلاتر">
@@ -100,14 +110,14 @@ async function renderShop(params) {
     </aside>
     <section>
       <div class="toolbar">
-        <button class="filter-open" id="open-filters">الفلاتر</button>
-        <span class="count">${data.count} منتج</span>
+        <button class="filter-open" id="open-filters" type="button">تصفية</button>
         <select id="sort" aria-label="الترتيب">
           <option value="featured" ${sort === 'featured' ? 'selected' : ''}>مختارات لمسة</option>
           <option value="new" ${sort === 'new' ? 'selected' : ''}>الأحدث</option>
           <option value="price_asc" ${sort === 'price_asc' ? 'selected' : ''}>السعر: من الأقل للأعلى</option>
           <option value="price_desc" ${sort === 'price_desc' ? 'selected' : ''}>السعر: من الأعلى للأقل</option>
         </select>
+        <span class="count">${data.count} منتج</span>
       </div>
       ${chips ? `<div class="chips">${chips}</div>` : ''}
       ${data.items.length ? `<div class="grid">${data.items.map(cardHTML).join('')}</div>` : `<div class="empty"><h2>لا يوجد منتج بهذه الفلاتر</h2><p class="note">جرّبي إزالة فلتر واحد.</p></div>`}
@@ -194,7 +204,8 @@ async function renderProduct(slug) {
     if (found) found.qty = Math.min(v.stock, found.qty + 1); else state.bag.push({ variant_id: v.id, qty: 1 });
     saveBag(); toast('أُضيف إلى السلة');
   };
-  $('#add-to-bag').onclick = add; $('#add-to-bag-2').onclick = add;
+  $('#add-to-bag').onclick = () => { add(); flashAdded($('#add-to-bag')); };
+  $('#add-to-bag-2').onclick = () => { add(); flashAdded($('#add-to-bag-2')); };
 }
 
 /* ---------- bag ---------- */
@@ -355,6 +366,7 @@ function go(params) {
 }
 async function renderRoute() {
   const { seg, params } = parseHash();
+  document.body.dataset.route = seg[0] || 'home';
   try {
     if (seg[0] === 'p' && seg[1]) await renderProduct(decodeURIComponent(seg[1]));
     else if (seg[0] === 'bag') await renderBag();
