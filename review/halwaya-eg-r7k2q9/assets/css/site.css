@@ -122,7 +122,7 @@ body{padding-block-end:64px}
 .cat__b b{display:block;font-size:15px}
 .cat__b small{display:block;color:var(--ink2);font-size:12.5px;margin-block-start:3px;line-height:1.45}
 /* product cards */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:stretch}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
 @media(min-width:1040px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
@@ -133,13 +133,14 @@ body{padding-block-end:64px}
 .card__fav svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.7}
 .card__fav.is-on svg{fill:var(--accent);stroke:var(--accent)}
 .card__b{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-start:auto;padding-block-start:4px}
 .card__name{font-size:14.5px;font-weight:600;line-height:1.4;min-height:2.8em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card__meta{font-size:12.5px;color:var(--ink2);min-height:1.5em}
-.card__price{font-weight:600;font-size:15px;margin-block-start:8px}
+.card__price{font-weight:600;font-size:15px;margin:0}
 .card__price s{color:var(--ink3);font-weight:400;margin-inline-start:6px;font-size:13px}
 .card__stock{font-size:12px;color:var(--ink2)}
 .card__stock.is-out{color:#a11}
-.card__add{margin-block-start:6px;min-height:42px;border-radius:999px;border:1px solid var(--ink);font-size:13.5px;font-weight:600;background:#fff;width:100%}
+.card__add{min-height:40px;border-radius:999px;border:1px solid var(--ink);font-size:13.5px;font-weight:600;background:#fff;width:auto;padding:0 14px;flex:0 0 auto}
 .card__add:hover{background:var(--ink);color:#fff}
 .card__add[disabled]{opacity:.4}
 /* breadcrumb */
@@ -285,3 +286,10 @@ body{padding-block-end:64px}
 .socials .soc{display:inline-flex;align-items:center;gap:8px;color:var(--ink2);text-decoration:none;font-size:14px;min-height:36px}
 .socials .soc:hover{color:var(--accent)}
 .socials svg{fill:currentColor}
+
+/* odd leftover in the last row sits centred, cards in a row stay equal */
+.grid>.card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
+@media(min-width:700px){.grid>.card:last-child:nth-child(odd){width:auto}
+.grid>.card:last-child:nth-child(3n+1){grid-column:1/-1;justify-self:center;width:calc(33.333% - 12px)}}
+@media(min-width:1040px){.grid>.card:last-child:nth-child(3n+1){width:auto}
+.grid>.card:last-child:nth-child(4n+1){grid-column:1/-1;justify-self:center;width:calc(25% - 14px)}}
