@@ -34,13 +34,15 @@ function cardHTML(p) {
     <a class="card-media" href="#/p/${encodeURIComponent(p.slug)}" aria-label="${esc(p.name)}">
       ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
       ${!p.in_stock ? '<span class="card-tag">نفدت الكمية</span>' : (p.compare_at_cents ? '<span class="card-tag">خصم</span>' : '')}
-      <button class="card-add" data-quick-add="${p.id}" aria-label="أضيفي ${esc(p.name)} إلى السلة">+</button>
     </a>
     <div class="card-body">
       <span class="card-brand">${esc(p.brand)}</span>
       <h3 class="card-name"><a href="#/p/${encodeURIComponent(p.slug)}">${esc(p.name)}</a></h3>
       <div class="card-shades">${shades}${more}</div>
-      ${priceBlock(p.price_cents, p.compare_at_cents)}
+      <div class="card-actions">
+        ${priceBlock(p.price_cents, p.compare_at_cents)}
+        <button type="button" class="card-buy" data-quick-add="${esc(p.slug)}" aria-label="أضيفي ${esc(p.name)} إلى السلة" ${p.in_stock ? '' : 'disabled'}>أضيفي إلى السلة</button>
+      </div>
     </div>
   </article>`;
 }
@@ -101,6 +103,7 @@ async function renderShop(params) {
         <button class="filter-open" id="open-filters">الفلاتر</button>
         <span class="count">${data.count} منتج</span>
         <select id="sort" aria-label="الترتيب">
+          <option value="featured" ${sort === 'featured' ? 'selected' : ''}>مختارات لمسة</option>
           <option value="new" ${sort === 'new' ? 'selected' : ''}>الأحدث</option>
           <option value="price_asc" ${sort === 'price_asc' ? 'selected' : ''}>السعر: من الأقل للأعلى</option>
           <option value="price_desc" ${sort === 'price_desc' ? 'selected' : ''}>السعر: من الأعلى للأقل</option>
@@ -371,15 +374,18 @@ async function renderRoute() {
 
 document.addEventListener('click', async e => {
   const qa = e.target.closest('[data-quick-add]');
-  if (qa) {
-    const p = await api('/api/products/' + (await (async () => {
-      const all = await api('/api/products'); return all.items.find(x => x.id === +qa.dataset.quickAdd).slug;
-    })()));
-    const v = p.variants.find(x => x.stock > 0);
-    if (!v) return toast('نفدت الكمية');
-    const found = state.bag.find(i => i.variant_id === v.id);
-    if (found) found.qty += 1; else state.bag.push({ variant_id: v.id, qty: 1 });
-    saveBag(); toast('أُضيف إلى السلة');
+  if (qa && !qa.disabled) {
+    qa.disabled = true;
+    try {
+      const p = await api('/api/products/' + encodeURIComponent(qa.dataset.quickAdd));
+      const v = p.variants.find(x => x.stock > 0);
+      if (!v) return toast('نفدت الكمية');
+      const found = state.bag.find(i => i.variant_id === v.id);
+      if (found && found.qty >= Math.min(20, v.stock)) return toast('الكمية المطلوبة غير متوفرة');
+      if (found) found.qty += 1; else state.bag.push({ variant_id: v.id, qty: 1 });
+      saveBag(); toast('أُضيف إلى السلة');
+    } catch (err) { toast(err.message); }
+    finally { qa.disabled = false; }
   }
 });
 $('#search-form').onsubmit = e => { e.preventDefault(); const q = $('#search-input').value.trim(); location.hash = q ? '#/?q=' + encodeURIComponent(q) : '#/'; renderRoute(); };
