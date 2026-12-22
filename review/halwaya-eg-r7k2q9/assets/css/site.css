@@ -12,6 +12,7 @@
 @font-face{font-family:"IBM Plex Sans Arabic";src:url("../fonts/sub-plex-500-latin.woff2") format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF}
 @font-face{font-family:"IBM Plex Sans Arabic";src:url("../fonts/sub-plex-600-latin.woff2") format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF}
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.6}
 img{max-width:100%;display:block}
@@ -144,11 +145,14 @@ body{padding-block-end:64px}
 .select{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2)}
 .select select{font:inherit;font-size:13.5px;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:42px;background:#fff}
 .more{display:flex;justify-content:center;padding-block:26px}
+@media(max-width:700px){.toolbar{flex-direction:column;align-items:stretch;gap:8px}.select{justify-content:space-between}.select select{flex:1;min-width:0}}
 /* product page */
 .pdp{display:grid;grid-template-columns:1fr;gap:24px;padding-block:10px 40px}
 @media(min-width:860px){.pdp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}}
 .pdp__media{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--wash)}
-.pdp__media img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.pdp__media img{width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(min-width:860px){.pdp__media img{aspect-ratio:1/1}}
+@media(max-width:899px){.pdp{padding-block-end:120px}}
 .pdp h1{font-size:28px;margin-block-end:10px}
 .pdp__desc{color:var(--ink2);font-size:15px;margin:0 0 18px;max-width:52ch}
 .pdp__price{font-size:24px;font-weight:600;display:flex;align-items:baseline;gap:10px}
