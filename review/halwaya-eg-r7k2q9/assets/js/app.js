@@ -469,3 +469,17 @@
     });
   }, { passive: true });
 })();
+
+/* ---------- category menu panel ---------- */
+(function () {
+  var m = document.getElementById('catModal'); if (!m) return;
+  function open() { m.hidden = false; document.body.style.overflow = 'hidden'; var b = m.querySelector('[data-close-cats]'); if (b) b.focus(); }
+  function close() { m.hidden = true; document.body.style.overflow = ''; }
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest ? e.target.closest('[data-open-cats]') : null;
+    if (o) { e.preventDefault(); open(); return; }
+    if (e.target.closest && e.target.closest('[data-close-cats]')) { e.preventDefault(); close(); return; }
+    if (!m.hidden && e.target === m) close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
+})();
