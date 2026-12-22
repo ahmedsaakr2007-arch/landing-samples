@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a table | Olive &amp; Ember</title>
+<meta name="description" content="Reserve a table at Olive & Ember: pick a time, leave your details, get a confirmation.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%23e8a33d'/><path d='M20 24h22v12a11 11 0 0 1-22 0z' fill='%232b2118'/></svg>">
+
+
+<style>
+:root{--ink:#2b2118;--cream:#faf5ec;--sand:#f0e6d3;--amber:#e8a33d;--brown:#7a4e2d;--olive:#5d6b3a;--line:#2b211826;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:820px;margin:auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:#faf5ecee;backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:Fraunces;font-weight:700;font-size:19px;display:flex;gap:8px;align-items:center}
+.back{font-size:14px;font-weight:500;color:var(--brown)}
+h1{font-size:clamp(28px,4.6vw,40px);margin:26px 0 6px}
+.sub{color:#6b5d50;max-width:560px;margin-bottom:22px}
+.demo-note{display:flex;gap:10px;align-items:flex-start;background:#fff6e3;border:1px solid #e8a33d66;border-radius:14px;padding:12px 14px;font-size:13px;color:#6a4a12;margin-bottom:22px}
+.demo-note b{color:#8a5a12}
+.steps{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+.stp{display:flex;align-items:center;gap:8px;font-size:13px;color:#8a7c6d;background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 14px}
+.stp i{width:20px;height:20px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:var(--brown)}
+.stp.on{color:var(--ink);border-color:var(--ink)}
+.stp.on i{background:var(--ink);color:#fff}
+.stp.done i{background:var(--olive);color:#fff}
+.card{background:#fff;border-radius:24px;padding:26px;box-shadow:0 6px 26px #2b21180f;margin-bottom:22px}
+.card h2{font-size:22px;margin-bottom:4px}
+.card .hint{font-size:13px;color:#6b5d50;margin-bottom:18px}
+label{font-size:13px;font-weight:600;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brown);border-color:transparent}
+textarea{min-height:78px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{margin-bottom:14px}
+.err{color:#b3261e;font-size:12px;min-height:15px;margin-top:3px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.slot{padding:10px 4px;border:1.5px solid var(--line);background:#fff;border-radius:11px;font:inherit;font-size:14px;cursor:pointer}
+.slot:hover{border-color:var(--brown)}
+.slot.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slot:disabled{color:#b7ab9c;background:#f6f1e7;cursor:not-allowed;text-decoration:line-through}
+.parties{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:6px}
+.pty{width:100%;height:42px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:600;cursor:pointer}
+.pty.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:13px 26px;border-radius:40px;font-weight:600;border:0;cursor:pointer;font-size:15px;font-family:inherit}
+.btn.amber{background:var(--amber);color:var(--ink)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px #2b211822}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.sum{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px;font-size:14px}
+.sum .l{display:flex;justify-content:space-between;padding:5px 0}
+.sum .l b{font-weight:600}
+.sum .tot{border-top:1px dashed #2b211833;margin-top:8px;padding-top:10px;font-weight:600}
+.test-ribbon{display:inline-block;background:#2b2118;color:#fff;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:14px}
+.test-ribbon.on{background:#8a5a12}
+.paybox{border:1px solid var(--line);border-radius:16px;padding:16px}
+.cardnum{position:relative}
+.cardnum input{padding-right:86px;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.brand{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--brown)}
+.small{font-size:12px;color:#6b5d50}
+.tip{background:#f4f8ec;border:1px solid #cdddb4;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#3f5227;margin-top:14px}
+.tip code{background:#e6efd7;padding:1px 5px;border-radius:5px;font-size:12px}
+.ok{display:none;background:#e7f4d9;color:#33501b;padding:14px;border-radius:12px;font-weight:500;margin-top:14px}
+.bad{display:none;background:#fdecea;color:#8c1d18;padding:14px;border-radius:12px;margin-top:14px}
+.ref{font-family:Fraunces,serif;font-size:26px;letter-spacing:.04em;margin:6px 0 2px}
+.done-hero{text-align:center;padding:8px 0 4px}
+.tick{width:64px;height:64px;border-radius:50%;background:#e7f4d9;display:grid;place-items:center;margin:0 auto 14px}
+.tick svg{width:32px;height:32px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#f4f8ec;color:#3f5227;border:1px solid #cdddb4;border-radius:30px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.badge.grey{background:#f6f1e7;color:#6a5c4c;border-color:#e3d8c6}
+.next{text-align:left;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:18px;font-size:14px}
+.next h3{font-size:15px;margin-bottom:8px}
+.next li{margin-left:18px;margin-bottom:4px}
+.spinner{width:16px;height:16px;border:2px solid #ffffff66;border-top-color:#fff;border-radius:50%;display:inline-block;vertical-align:-3px;margin-right:8px;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{padding:30px 0 50px;font-size:12.5px;color:#8a7c6d;text-align:center}
+@media(max-width:620px){.row{grid-template-columns:1fr}.slots{grid-template-columns:repeat(3,1fr)}.card{padding:20px}}
+</style>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/fraunces-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* =========================================================================
+   HOUSE STANDARD v1 - ground, surface, motion
+   One decision for every site: a white page ground, one warm-neutral
+   surface for alternation, near-black ink, dark sections as the accent.
+   Evidence and the full spec: STYLE.md next to this file.
+   A site sets four knobs and nothing else:
+     --accent      one brand colour (CTAs, small marks)
+     --accent-ink  text colour on the accent
+     --r           corner radius
+     --dark        dark-section ground
+   ========================================================================= */
+:root{
+  --paper-0:#FFFFFF; --paper-1:#F7F6F3; --paper-2:#FFFFFF;
+  --ink-0:#14120F; --ink-1:#6B6660; --line-0:#E6E4DF;
+  --dark-0:#12100E; --on-dark-0:#F4F2EE;
+  --dur-press:120ms; --dur-hover:200ms; --dur-media:420ms; --dur-reveal:620ms;
+  --ease-out:cubic-bezier(.22,.61,.36,1); --ease-inout:cubic-bezier(.65,0,.35,1);
+  --rise:18px; --stagger:70ms; --zoom:1.03; --lift:-1px;
+}
+
+/* --- no JS, no motion: never leave content hidden ---------------------- */
+html:not(.js-motion) .rv{opacity:1;transform:none}
+
+/* --- one reveal system per page: the house layer stands the site's own down --- */
+html.strong .reveal,html.strong [data-reveal],html.strong [data-aos]{
+  opacity:1!important;transform:none!important;transition:none!important}
+
+/* --- reveal on scroll ------------------------------------------------- */
+.js-motion .rv{transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
+html.motion-armed [data-rise]:not(.in){opacity:0;transform:translate3d(0,var(--rise),0);
+  transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out);
+  transition-delay:calc(var(--i,0) * var(--stagger))}
+.js-motion [data-rise].in{opacity:1;transform:none}
+
+/* --- media: a slow scale inside its frame, pointer devices only -------- */
+@media (hover:hover) and (pointer:fine){
+  .js-motion .zoom img{transition:transform var(--dur-media) var(--ease-out)}
+  .js-motion .zoom:hover img,
+  .js-motion .item:hover .zoom img,
+  .js-motion .card:hover .zoom img{transform:scale(var(--zoom))}
+}
+
+/* --- controls: colour in, press out ----------------------------------- */
+.btn,.add,.chip,.tab,.dm,.cartbtn,.close{
+  transition:background-color var(--dur-hover) var(--ease-out),
+             color var(--dur-hover) var(--ease-out),
+             border-color var(--dur-hover) var(--ease-out),
+             box-shadow var(--dur-hover) var(--ease-out),
+             transform var(--dur-press) var(--ease-out)}
+.btn:active,.add:active,.chip:active,.tab:active,.cartbtn:active{transform:translateY(1px) scale(.99)}
+@media (hover:hover){.btn:hover,.add:hover{transform:translateY(var(--lift))}}
+
+/* --- sticky header state ---------------------------------------------- */
+header.bar{transition:background-color var(--dur-hover) var(--ease-out),box-shadow var(--dur-hover) var(--ease-out)}
+header.bar.stuck{box-shadow:0 1px 0 var(--line-0),0 8px 28px rgba(20,18,15,.07)}
+
+/* --- elevated surfaces stay white above a white ground ---------------- */
+.modal .box,#drawer{background:var(--paper-2)}
+body.dark .modal .box,body.dark #drawer{background:#1B1815}
+
+/* --- elevated form on a dark section ---------------------------------- */
+.book form,#book form{background:var(--paper-2)}
+body.dark .book form,body.dark #book form{background:#1B1815}
+
+/* --- hero photograph settles once on load ----------------------------- */
+@keyframes house-settle{from{transform:scale(1.06)}to{transform:none}}
+.js-motion .hero-media img{animation:house-settle 1200ms var(--ease-out) both}
+
+/* --- nav links -------------------------------------------------------- */
+.links a{transition:color var(--dur-hover) var(--ease-out),opacity var(--dur-hover) var(--ease-out)}
+
+/* --- reduced motion: everything lands instantly, nothing travels ------ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv,.js-motion [data-rise]{opacity:1!important;transform:none!important;transition:none!important}
+  .js-motion .zoom:hover img{transform:none!important}
+  .js-motion .hero-media img{animation:none!important}
+  .btn,.add,.chip,.tab,.cartbtn{transition:none!important}
+  .btn:hover,.btn:active,.add:hover,.add:active,.chip:active,.tab:active{transform:none!important}
+  header.bar.stuck{box-shadow:none}
+}
+
+/* =========================================================================
+   HOUSE STANDARD v1 - strong motion tier
+   Loaded on top of house.css. Same tokens, bigger movement.
+   Nothing here invents an effect outside the agreed list.
+   ========================================================================= */
+:root{
+  --rise-strong:34px; --stagger-strong:90ms; --dur-reveal-strong:900ms;
+  --ease-mask:cubic-bezier(.77,0,.18,1); --dur-mask:900ms; --dur-curtain:1000ms;
+}
+
+/* 2. masked line reveal */
+html.motion-armed .mline{display:block;overflow:hidden;padding-bottom:.08em}
+html.motion-armed .mline>.mline-in{display:block;transform:translate3d(0,115%,0);
+  transition:transform var(--dur-mask) var(--ease-mask)}
+html.motion-armed .mline.in>.mline-in{transform:none}
+
+/* 3. image curtain */
+html.motion-armed .curtain img{clip-path:inset(0 0 0 100%);
+  transition:clip-path var(--dur-curtain) var(--ease-mask)}
+html.motion-armed .curtain.in img{clip-path:inset(0)}
+
+/* 4. bigger staggered entrances */
+html.motion-armed [data-rise-strong]:not(.in){opacity:0;
+  transform:translate3d(0,var(--rise-strong),0) scale(.965);
+  transition:opacity var(--dur-reveal-strong) var(--ease-out),
+             transform var(--dur-reveal-strong) var(--ease-out);
+  transition-delay:calc(var(--i,0) * var(--stagger-strong))}
+html.motion-armed [data-rise-strong].in{opacity:1;transform:none}
+html.motion-armed [data-rise-strong]:not(.in):is(a,button,input,select,textarea,.btn,.chip,.wl),
+html.motion-armed [data-rise-strong]:not(.in):has(a,button,input,select,textarea){transform:translate3d(0,var(--rise-strong),0)}
+
+
+/* hero: parallax replaces the base settle animation */
+.js-motion .hero-media img{animation:none}
+
+/* 6. header shrinks and gains its shadow on scroll */
+header.bar nav{transition:height 240ms var(--ease-out)}
+header.bar.stuck nav{height:52px}
+header.bar.stuck .logo .mark{font-size:12px}
+header.bar .logo .mark{transition:font-size 240ms var(--ease-out)}
+
+/* 7. page transition */
+#pagefade{position:fixed;inset:0;z-index:200;background:var(--cream);
+  opacity:0;pointer-events:none;transition:opacity 280ms var(--ease-inout)}
+#pagefade.on{opacity:1;pointer-events:auto}
+
+@media (prefers-reduced-motion:reduce){
+  .js-motion .mline>.mline-in{transform:none!important;transition:none!important}
+  .js-motion .curtain img{clip-path:none!important;transition:none!important}
+  .js-motion [data-rise-strong]{opacity:1!important;transform:none!important;transition:none!important}
+  header.bar nav,header.bar .logo .mark{transition:none!important}
+  #pagefade{display:none}
+}
+
+/* ---- house bridge: the two knobs this page sets ---- */
+:root{--cream:#FFFFFF;--sand:#F7F6F3}
+header{background:rgba(255,255,255,.92)!important}
+.links{background:#fff}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#e8a33d"/><path d="M20 24h22v12a11 11 0 0 1-22 0z" fill="#2b2118"/></svg>Olive &amp; Ember</a>
+<a class="back" href="index.html">&larr; Back to the cafe</a>
+</nav></div></header>
+
+<main class="wrap">
+<h1>Book a table</h1>
+<p class="sub">Pick a time, tell us who is coming, and hold the table with a small deposit. Takes about a minute.</p>
+
+<div class="steps" id="steps">
+  <div class="stp on" data-s="1"><i>1</i>Table</div>
+  <div class="stp" data-s="2"><i>2</i>Your details</div>
+  <div class="stp" data-s="3"><i>3</i>Confirmed</div>
+</div>
+
+<!-- STEP 1 -->
+<section class="card" id="s1">
+  <h2>When are you coming?</h2>
+  <p class="hint">Tables are held for 15 minutes after the booking time.</p>
+  <div class="row">
+    <div class="f"><label for="date">Date</label><input id="date" type="date"><div class="err" id="e-date"></div></div>
+    <div class="f"><label>Party size</label><div class="parties" id="parties"></div><div class="err" id="e-guests"></div></div>
+  </div>
+  <div class="f"><label>Time</label><div class="slots" id="slots"></div><div class="err" id="e-time"></div></div>
+  <div class="actions"><span class="small">Open 7:00 to 21:00, seven days.</span><button class="btn" id="n1">Continue</button></div>
+</section>
+
+<!-- STEP 2 -->
+<section class="card" id="s2" hidden>
+  <h2>Who should we expect?</h2>
+  <p class="hint">So the cafe knows who the table is for.</p>
+  <div class="f"><label for="name">Name</label><input id="name" autocomplete="off" placeholder="Your name"><div class="err" id="e-name"></div></div>
+  <div class="row">
+    <div class="f"><label for="phone">Phone</label><input id="phone" inputmode="tel" autocomplete="off" placeholder="01xxxxxxxxx"><div class="err" id="e-phone"></div></div>
+    <div class="f"><label for="email">Email <span class="small">(optional)</span></label><input id="email" type="email" autocomplete="off" placeholder="you@example.com"><div class="err" id="e-email"></div></div>
+  </div>
+  <div class="f"><label for="notes">Anything we should know? <span class="small">(optional)</span></label><textarea id="notes" placeholder="Birthday, high chair, window seat..."></textarea></div>
+  <div class="actions"><button class="btn ghost" id="b2">Back</button><button class="btn" id="n2">Confirm booking</button></div>
+</section>
+
+<!-- STEP 3 -->
+<section class="card" id="s3" hidden>
+  <div class="done-hero">
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#3f5227" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+    <h2>Table booked</h2>
+    <p class="hint" style="margin-bottom:2px">No table has been reserved and nothing was sent to the cafe.</p>
+    <div class="ref" id="ref"></div>
+    <span class="badge" id="delivered">Saved on this device only</span>
+  </div>
+  <div class="sum" id="summary2" style="margin-top:18px"></div>
+  <div class="next">
+    <h3>What happens next</h3>
+    <ul>
+      <li>The booking log on this page lists this record in the same browser.</li>
+      <li>No payment was taken and no card details were asked for.</li>
+      <li>No notification was sent. This booking does not appear on other devices.</li>
+    </ul>
+  </div>
+  <div class="actions"><a class="btn ghost" href="index.html">Back to the cafe</a><a class="btn" href="bookings.html">See the booking log</a></div>
+</section>
+</main>
+
+<footer>Olive &amp; Ember &middot; 12 Garden St. &middot; 7:00 to 21:00, seven days.</footer>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "oe_local_demo_bookings_v2";
+  var S = {date:"",time:"",guests:2,name:"",phone:"",email:"",notes:"",ref:""};
+  var $ = function(id){return document.getElementById(id)};
+  var today = new Date(); var iso = function(d){var p=function(n){return (n<10?"0":"")+n};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())};
+
+  // ---- step 1: date / party / slots
+  var dt = $("date");
+  dt.min = iso(today);
+  var max = new Date(today.getTime()+60*864e5); dt.max = iso(max);
+  dt.value = iso(today);
+  dt.onchange = function(){ buildSlots(); };
+
+  var parties = $("parties");
+  for (var g=1; g<=8; g++){
+    (function(n){
+      var b=document.createElement("button"); b.type="button"; b.className="pty"+(n===2?" sel":""); b.textContent=n; b.setAttribute("aria-label",n+" guests");
+      b.onclick=function(){ S.guests=n; [].forEach.call(parties.children,function(x){x.classList.remove("sel")}); b.classList.add("sel"); };
+      parties.appendChild(b);
+    })(g);
+  }
+
+  function hash(s){ var h=0; for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0} return Math.abs(h); }
+  function buildSlots(){
+    var box=$("slots"); box.innerHTML=""; S.time="";
+    var seed = hash(dt.value||"");
+    var slots=[];
+    for (var h=7; h<21; h++) for (var m=0; m<60; m+=30) slots.push((h<10?"0":"")+h+":"+(m?"30":"00"));
+    slots.forEach(function(t,i){
+      var b=document.createElement("button"); b.type="button"; b.className="slot"; b.textContent=t;
+      // a couple of tables already gone, fixed per date so the demo is repeatable
+      if ((seed+i*7)%11===0 || ((seed+i*13)%17===0)) { b.disabled=true; b.title="Fully booked"; }
+      b.onclick=function(){ S.time=t; [].forEach.call(box.children,function(x){x.classList.remove("sel")}); b.classList.add("sel"); $("e-time").textContent=""; };
+      box.appendChild(b);
+    });
+  }
+  buildSlots();
+
+  $("n1").onclick=function(){
+    var ok=true;
+    if(!dt.value){ $("e-date").textContent="Pick a date"; ok=false } else if(dt.value < iso(today)){ $("e-date").textContent="That date has passed"; ok=false } else $("e-date").textContent="";
+    if(!S.time){ $("e-time").textContent="Pick a time"; ok=false } else $("e-time").textContent="";
+    if(!ok) return;
+    S.date=dt.value; go(2);
+  };
+
+  // ---- step 2: details
+  function digits(v){return (v||"").replace(/\D/g,"")}
+  $("n2").onclick=function(){
+    var ok=true;
+    var n=$("name").value.trim();
+    if(n.length<2){ $("e-name").textContent="Please enter your name"; ok=false } else $("e-name").textContent="";
+    var ph=digits($("phone").value);
+    if(ph.length<8){ $("e-phone").textContent="Enter a sample phone number (at least 8 digits)"; ok=false } else $("e-phone").textContent="";
+    var em=$("email").value.trim();
+    if(em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ $("e-email").textContent="That email does not look right"; ok=false } else $("e-email").textContent="";
+    if(!ok) return;
+    S.name=n; S.phone=ph; S.email=em; S.notes=$("notes").value.trim();
+    renderSummary(); submit();
+  };
+  $("b2").onclick=function(){go(1)};
+
+  function prettyDate(d){
+    var p=d.split("-"); var x=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+    return x.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"});
+  }
+  function renderSummary(){
+    var html =
+      '<div class="l"><span>Date</span><b>'+prettyDate(S.date)+'</b></div>'+
+      '<div class="l"><span>Time</span><b>'+S.time+'</b></div>'+
+      '<div class="l"><span>Guests</span><b>'+S.guests+(S.guests>1?" people":" person")+'</b></div>'+
+      '<div class="l"><span>Name</span><b>'+esc(S.name)+'</b></div>'+
+      '<div class="l"><span>Phone</span><b>'+esc(S.phone)+'</b></div>';
+    return html;
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  function ref(){
+    var d=new Date(), p=function(n){return (n<10?"0":"")+n};
+    return "OE-"+p(d.getDate())+p(d.getMonth()+1)+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  }
+  function submit(){
+    S.ref = S.ref || ref();
+    save({ref:S.ref,created:new Date().toISOString(),date:S.date,time:S.time,guests:S.guests});
+    $("ref").textContent=S.ref;
+    $("summary2").innerHTML=renderSummary();
+    [$("name"),$("phone"),$("email"),$("notes")].forEach(function(input){input.value=""});
+    S.name=S.phone=S.email=S.notes="";
+    go(3);
+  }
+
+  function save(rec){
+    try{
+      var all=JSON.parse(localStorage.getItem(KEY)||"[]");
+      all.unshift(rec);
+      localStorage.setItem(KEY, JSON.stringify(all.slice(0,200)));
+    }catch(e){}
+  }
+
+
+  function go(n){
+    [1,2,3].forEach(function(i){ $("s"+i).hidden = (i!==n) });
+    [].forEach.call(document.querySelectorAll(".stp"),function(el){
+      var s=+el.dataset.s; el.classList.toggle("on",s===n); el.classList.toggle("done",s<n);
+    });
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  // ---- prefill from the cafe page quick form
+  var q=new URLSearchParams(location.search);
+  if(q.get("date")){ dt.value=q.get("date") }
+  if(q.get("guests")){ var gv=Math.max(1,Math.min(8,+q.get("guests")||2)); S.guests=gv;
+    [].forEach.call(parties.children,function(x){ x.classList.toggle("sel", +x.textContent===gv) }); }
+  buildSlots();
+  if(q.get("time")){ S.time=q.get("time");
+    [].forEach.call($("slots").children,function(x){ if(x.textContent===S.time && !x.disabled){ x.classList.add("sel") } }); }
+})();
+</script>
+
+<style id="st-model-badge-css">
+.st-model-badge{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:7px;
+background:#0a0b0d;color:#faf8f3;border:1px solid rgba(255,196,0,.55);border-radius:999px;padding:9px 15px;
+font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:.02em;
+box-shadow:0 10px 24px -12px rgba(0,0,0,.6);text-decoration:none}
+.st-model-badge span{color:#ffc400;font-size:13px;line-height:1}
+@media (max-width:520px){.st-model-badge{left:10px;bottom:10px;font-size:11px;padding:8px 12px}}
+</style>
+<div class="st-model-badge" role="note"><span aria-hidden="true">⚡</span>Design model by Sakr Tech</div>
+<script>
+/* HOUSE STANDARD v1 - strong motion tier. Runs before house.js; house.js stands down. */
+(function () {
+  var d = document, root = d.documentElement;
+  root.classList.add('strong');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (mq && mq.matches) { root.classList.add('no-motion'); return; }
+  root.classList.add('js-motion');
+
+  var AR = (root.lang || '').slice(0, 2) === 'ar';
+  var NUM = AR ? '٠١٢٣٤٥٦٧٨٩' : '0123456789';
+  var fmt = function (n) { return String(Math.round(n)).replace(/\d/g, function (x) { return NUM[+x]; }); };
+
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    for (var i = 0; i < es.length; i++) {
+      var t = es[i].target;
+      if (!es[i].isIntersecting) continue;
+      t.classList.add('in');
+      if (t.hasAttribute('data-to')) countUp(t);
+      io.unobserve(t);
+    }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0 }) : null; /* threshold 0: a section taller than the viewport must still fire */
+
+  /* 1. hero parallax: the photograph lags the content */
+  var heroImg = d.querySelector('.hero-media img'), heroBox = d.querySelector('.hero-media');
+  var lastY = -1;
+  function parallax() {
+    if (!heroImg || !heroBox) return;
+    var r = heroBox.getBoundingClientRect();
+    if (r.bottom < -120 || r.top > (window.innerHeight || 0) + 120) return;
+    var h = heroBox.getBoundingClientRect().height;
+    var maxShift = Math.max(12, h * 0.12 - 4);
+    var y = Math.min(maxShift, Math.max(0, (window.pageYOffset || 0) * 0.18));
+    if (Math.abs(y - lastY) < 0.4) return;
+    lastY = y;
+    heroImg.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0) scale(1.24)';
+  }
+
+  /* 2. masked line reveal on headlines */
+  function mask(el, base) {
+    if (!el || el.hasAttribute('data-masked')) return;
+    el.setAttribute('data-masked', '');
+    var parts = el.innerHTML.split(/<br\s*\/?>/i);
+    var html = '';
+    for (var i = 0; i < parts.length; i++) {
+      html += '<span class="mline"><span class="mline-in" style="transition-delay:' + (base + i * 110) + 'ms">' + parts[i] + '</span></span>';
+    }
+    el.innerHTML = html;
+    var lines = el.querySelectorAll('.mline');
+    for (var j = 0; j < lines.length; j++) { if (io) io.observe(lines[j]); else lines[j].classList.add('in'); }
+  }
+
+  /* 5. count-up, taken over from the page's own counter */
+  function countUp(el) {
+    var to = +el.getAttribute('data-to'), t0 = null, dur = 1400;
+    if (!isFinite(to)) return;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(to * e);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = d.querySelectorAll('[data-count]');
+  for (var ci = 0; ci < counters.length; ci++) {
+    counters[ci].setAttribute('data-to', counters[ci].getAttribute('data-count'));
+    counters[ci].removeAttribute('data-count');
+    counters[ci].textContent = fmt(0);
+    if (io) io.observe(counters[ci]);
+  }
+
+  /* 3 + 4. curtains and staggered entrances.
+     Auto mode: no per-site selectors. Every section's blocks enter on their own, and any
+     grid or flex row of cards staggers. A site may override with window.HOUSE_MOTION.groups. */
+  var cfg = window.HOUSE_MOTION || {};
+  var groups = cfg.groups || null;
+  function rise(el, i) {
+    if (!el || el.hasAttribute('data-rise-strong')) return;
+    el.setAttribute('data-rise-strong', '');
+    el.style.setProperty('--i', Math.min(i, 6));
+    if (io) { io.observe(el); } else { el.classList.add('in'); }
+  }
+  function visible(el) { return el.offsetHeight > 24 && el.offsetWidth > 40; }
+  function autoGroups() {
+    var secs = d.querySelectorAll('section, main, footer');
+    for (var s = 0; s < secs.length; s++) {
+      var kids = secs[s].children, n = 0;
+      for (var k = 0; k < kids.length; k++) {
+        var el = kids[k];
+        if (!visible(el) || el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+        var disp = getComputedStyle(el).display, inner = [];
+        if ((disp === 'grid' || disp === 'flex') && el.children.length > 1) {
+          for (var c = 0; c < el.children.length; c++) if (visible(el.children[c])) inner.push(el.children[c]);
+        }
+        if (inner.length > 1) { for (var j = 0; j < inner.length; j++) rise(inner[j], j); }
+        else { rise(el, n++); }
+      }
+    }
+  }
+  function stagger() {
+    if (!groups) { autoGroups(); return; }
+    for (var g = 0; g < groups.length; g++) {
+      var list = d.querySelectorAll(groups[g]);
+      for (var i = 0; i < list.length; i++) rise(list[i], i);
+    }
+  }
+  function curtains() {
+    var list = cfg.curtains ? d.querySelectorAll(cfg.curtains) : d.querySelectorAll('img');
+    for (var i = 0; i < list.length; i++) {
+      var img = list[i], frame = img.parentElement;
+      if (cfg.curtains && img.tagName !== 'IMG') { frame = img; img = img.querySelector('img'); }
+      if (!img || !frame || frame.classList.contains('curtain')) continue;
+      if (!cfg.curtains && (img.clientWidth < 220 || img.clientHeight < 120)) continue;
+      frame.classList.add('curtain');
+      if (io) { io.observe(frame); } else { frame.classList.add('in'); }
+    }
+  }
+  function build() {
+    var h1 = d.querySelector('.hero h1'); if (h1) mask(h1, 260);
+    var h2s = d.querySelectorAll('h2');
+    for (var i = 0; i < h2s.length; i++) mask(h2s[i], 0);
+    stagger(); curtains();
+  }
+  build();
+  /* only now is anything allowed to be hidden: a failure above leaves a complete page */
+  root.classList.add('motion-armed');
+  window.addEventListener('error', function () { root.classList.remove('motion-armed'); });
+  var grid = d.getElementById('menuGrid');
+  if (grid && window.MutationObserver) {
+    new MutationObserver(function () { stagger(); curtains(); }).observe(grid, { childList: true });
+  }
+  d.addEventListener('DOMContentLoaded', build);
+  window.addEventListener('load', function () { build(); curtains(); sweep(); });
+  /* the sweep also runs on a slow timer, so a restored scroll position, an anchor
+     jump, a synthetic scroll or a very fast flick can never strand a block hidden */
+  var sweepTicks = 0;
+  var sweepTimer = setInterval(function () {
+    sweep();
+    sweepTicks++;
+    if (sweepTicks > 75 || !d.querySelector('[data-rise-strong]:not(.in),.mline:not(.in),.curtain:not(.in)')) clearInterval(sweepTimer);
+  }, 400);
+
+  /* 6. header: shrinks and gains its shadow after 40px */
+
+  /* 8. safety sweep: a fast flick can move a block past the observer between two
+     frames and leave it hidden for good. Anything at or above the fold is revealed
+     on every scroll frame, so no block can stay invisible once it has been passed. */
+  function sweep() {
+    var els = d.querySelectorAll('[data-rise-strong]:not(.in),.mline:not(.in),.curtain:not(.in)');
+    var vh = window.innerHeight || 0;
+    for (var i = 0; i < els.length; i++) {
+      var r = els[i].getBoundingClientRect();
+      if (r.top < vh - 24 || r.bottom < 0) els[i].classList.add('in');
+    }
+  }
+
+  var bar = d.querySelector('header.bar'), tick = false;
+  function onScroll() {
+    if (tick) return; tick = true;
+    requestAnimationFrame(function () {
+      tick = false;
+      if (bar) bar.classList.toggle('stuck', (window.pageYOffset || 0) > 40);
+      parallax();
+      sweep();
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 7. page fade in, and fade out when leaving for another page */
+  var fade = d.createElement('div');
+  fade.id = 'pagefade';
+  fade.style.opacity = '1';
+  d.body.appendChild(fade);
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () { fade.style.opacity = '0'; });
+  });
+  d.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (!/\.(html|md)(\?|#|$)/i.test(href)) return;
+    if (a.target === '_blank' || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    fade.classList.add('on');
+    setTimeout(function () { window.location.href = href; }, 280);
+  });
+})();
+
+</script>
+</body></html>
