@@ -432,3 +432,40 @@
     dash.hidden = false;
   });
 })();
+
+/* ---------- header: slim bar, hides on scroll down, returns on scroll up ---------- */
+(function () {
+  var hdr = document.getElementById('hdr') || document.querySelector('.hdr');
+  var space = document.querySelector('[data-hdr-space]');
+  if (!hdr || !space) return;
+  var last = window.scrollY, tall = 0;
+
+  function measure() {
+    hdr.classList.remove('is-compact', 'is-hidden');
+    tall = hdr.getBoundingClientRect().height;
+    space.style.height = tall + 'px';
+  }
+  measure();
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      var down = y > last;
+      var delta = Math.abs(y - last);
+      if (y <= 8) {
+        hdr.classList.remove('is-hidden', 'is-compact');
+      } else {
+        hdr.classList.add('is-compact');
+        if (down && delta > 4 && y > 120) hdr.classList.add('is-hidden');
+        else if (!down && delta > 4) hdr.classList.remove('is-hidden');
+      }
+      last = y;
+      ticking = false;
+    });
+  }, { passive: true });
+})();
