@@ -423,3 +423,9 @@ ul{margin:0;padding:0;list-style:none}
   .btn{padding:0 18px}
   .cart-btn{padding:0 12px}
 }
+
+
+/* live pass: every control at least 44px */
+.footer-col a{min-width:44px}
+.line-actions .qty{height:46px}
+.line-actions .qty button{width:44px;height:44px}
