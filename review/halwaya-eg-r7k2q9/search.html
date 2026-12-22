@@ -2,270 +2,116 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>البحث — حلوايا | HALWAYA</title>
-<meta name="description" content="ابحث في كل أصناف حلوايا">
-<meta property="og:title" content="البحث — حلوايا | HALWAYA">
-<meta property="og:description" content="ابحث في كل أصناف حلوايا">
+<title>ابحث — حلوايا</title>
+<meta name="description" content="ابحث">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="ابحث — حلوايا">
+<meta property="og:description" content="ابحث">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/hero-1.webp">
 <meta name="theme-color" content="#ffffff">
-<link rel="preload" href="fonts/sub-amiri-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sub-plex-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sub-plex-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main">تجاوز إلى المحتوى</a>
-<header class="hdr" id="hdr">
-  <div class="bar">
-    <div class="wrap bar__in">
-      <p class="bar__note">توصيل نفس اليوم للطلبات قبل ٢ ظهراً</p>
-      <div class="bar__links">
-        <span>الطلبات أونلاين · استلام من الفرع</span>
-        <span>القاهرة · الجيزة · الإسكندرية</span>
-      </div>
-    </div>
-  </div>
-  <div class="hdr__main">
-    <div class="wrap hdr__in">
-      <a class="logo" href="index.html" aria-label="حلوايا — الصفحة الرئيسية">
-        <b>حلوايا</b><small>HALWAYA</small>
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="logo" href="index.html" aria-label="حلوايا">
+      <b>حلوايا</b><small>HALWAYA</small>
+    </a>
+    <button class="locbtn" id="locTrigger" data-open-loc aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span><span>التوصيل إلى</span><b data-area-label>اختار منطقة التوصيل</b></span>
+    </button>
+    <form class="search" role="search" action="search.html" method="get">
+      <label class="sr" for="q">ابحث</label>
+      <input id="q" name="q" type="search" placeholder="ابحث عن صينية أو صنف" autocomplete="off">
+      <button type="submit" aria-label="ابحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+    </form>
+    <div class="tools">
+      <a class="tool" href="en/search.html" hreflang="en" lang="en">
+        <span class="lbl">English</span>
       </a>
-      <form class="search" role="search" action="search.html" method="get">
-        <label class="sr" for="q">ابحث عن صنف</label>
-        <input id="q" name="q" type="search" placeholder="ابحث عن صينية أو صنف" autocomplete="off">
-        <button type="submit" aria-label="ابحث">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-        </button>
-      </form>
-      <nav class="nav" aria-label="التنقل الرئيسي">
-        <a class="nav__link" href="index.html">الرئيسية</a>
-<a class="nav__link" href="#" data-mega-open aria-expanded="false" aria-controls="mega">الفئات</a>
-<a class="nav__link" href="index.html#branches">الفروع</a>
-<a class="nav__link" href="index.html#contact">تواصل</a>
-      </nav>
-      <div class="hdr__tools">
-        <a class="tool" href="cart.html" aria-label="اطلب الآن">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.2l1.6 4-2 1.3a12 12 0 0 0 6.8 6.8l1.3-2 4 1.6v2.2a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>
-          <span>اطلب</span>
-        </a>
-        <a class="tool tool--cart" href="cart.html" aria-label="سلة الطلب">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.3 12.2a2 2 0 0 1-2 1.8H7.3a2 2 0 0 1-2-1.8z"/><path d="M8.6 7V5.6a3.4 3.4 0 0 1 6.8 0V7"/></svg>
-          <span>السلة</span>
-          <b class="cart-count" data-cart-count hidden>٠</b>
-        </a>
-        <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="القائمة">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+      <a class="tool" href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M5.5 20c1.3-3.6 3.8-5.4 6.5-5.4s5.2 1.8 6.5 5.4"/></svg><span class="lbl">دخول</span></a>
+      <a class="tool" href="wishlist.html" aria-label="المفضلة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7 3c0 5-7 9.4-7 9.4z"/></svg><span class="lbl">المفضلة</span>
+        <b class="count" data-fav-count hidden>0</b>
+      </a>
+      <a class="tool" href="cart.html" aria-label="السلة">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14l-1.2 12a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/></svg><span class="lbl">السلة</span>
+        <b class="count" data-cart-count hidden>0</b>
+      </a>
     </div>
   </div>
-  <div class="mega" id="mega" hidden>
-    <div class="wrap mega__in">
-      <div class="mega__head">
-        <p class="eyebrow">الفئات</p>
-        <button class="mega__close" id="megaClose" aria-label="أغلق الفئات">×</button>
-      </div>
-      <div class="mega__grid">
-        <a class="mega__item" href="c/trays.html">
-          <img src="img/tile-trays.webp" alt="" width="160" height="200" loading="lazy" decoding="async">
-          <span><b>صواني الضيافة</b><small>صواني مشكّلة تكفي من ٨ إلى ٢٤ شخصاً</small></span>
-        </a>
-<a class="mega__item" href="c/baklava.html">
-          <img src="img/tile-baklava.webp" alt="" width="160" height="200" loading="lazy" decoding="async">
-          <span><b>بقلاوة وكنافة</b><small>بقلاوة بالفستق وكنافة بالقشطة</small></span>
-        </a>
-<a class="mega__item" href="c/maamoul.html">
-          <img src="img/tile-maamoul.webp" alt="" width="160" height="200" loading="lazy" decoding="async">
-          <span><b>معمول وتمر</b><small>معمول بالتمر الخلاص وتمر بالشوكولاتة</small></span>
-        </a>
-<a class="mega__item" href="c/cake.html">
-          <img src="img/tile-kunafa.webp" alt="" width="160" height="200" loading="lazy" decoding="async">
-          <span><b>كيك وحلويات غربية</b><small>كيك الفستق والبسبوسة بالقشطة</small></span>
-        </a>
-<a class="mega__item" href="c/gifts.html">
-          <img src="img/tile-gifts.webp" alt="" width="160" height="200" loading="lazy" decoding="async">
-          <span><b>صناديق الهدايا</b><small>صناديق مغلقة ببطاقة إهداء</small></span>
-        </a>
-      </div>
-      <div class="mega__foot">
-        <a class="link" href="c/trays.html">كل الفئات</a>
-        <a class="link" href="index.html#branches">الفروع والمواعيد</a>
-        <a class="link" href="index.html#contact">اتصل بالفرع</a>
-      </div>
+  <div class="catbar">
+    <div class="wrap catbar__in">
+      <a class="" href="categories.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>كل الأقسام</a>
+      <a class="" href="category/trays.html">صواني الضيافة</a><a class="" href="category/baklava.html">بقلاوة</a><a class="" href="category/kunafa.html">كنافة</a><a class="" href="category/basbousa.html">بسبوسة</a><a class="" href="category/maamoul.html">معمول وكحك</a><a class="" href="category/mixed.html">حلويات مشكّلة</a><a class="" href="category/packs.html">عبوات التوفير</a><a class="" href="category/gifts.html">صناديق الهدايا</a><a class="" href="category/dates.html">تمر وشوكولاتة</a><a class="" href="category/cake.html">كيك وتورت</a>
     </div>
-  </div>
-  <div class="mnav" id="mnav" hidden>
-    <nav class="mnav__in" aria-label="قائمة الموبايل">
-      <a href="index.html">الرئيسية</a>
-      <a href="c/trays.html">صواني الضيافة</a><a href="c/baklava.html">بقلاوة وكنافة</a><a href="c/maamoul.html">معمول وتمر</a><a href="c/cake.html">كيك وحلويات غربية</a><a href="c/gifts.html">صناديق الهدايا</a>
-      <a href="index.html#branches">الفروع</a>
-      <a href="index.html#contact">تواصل</a>
-      <a href="cart.html">السلة</a>
-    </nav>
   </div>
 </header>
-<main id="main">
-<nav class="crumbs" aria-label="مسار التنقل"><div class="wrap"><ol><li><a href="index.html">الرئيسية</a></li><li aria-current="page">البحث</li></ol></div></nav>
-<section class="cathead">
-  <div class="wrap cathead__in">
-    <div><h1>البحث</h1><p>كل الأصناف في صفحة واحدة. اكتب اسم الصنف في خانة البحث أعلى الصفحة.</p></div>
-    <p class="cathead__count">٩ أصناف</p>
-  </div>
-</section>
-<section class="sec sec--shop">
+<main id="main"><div class="wrap">
+    <nav class="crumb" aria-label="breadcrumb"><a href="index.html">الرئيسية</a><span>/</span><span aria-current="page">ابحث</span></nav>
+    <div class="phead"><h1>نتايج البحث عن «<span data-q></span>»</h1></div>
+    <div data-results style="padding-block:8px 40px">
+      <div class="grid" data-grid></div>
+      <div class="empty" data-empty hidden><h2>مفيش نتايج للبحث ده</h2><p>جرّب كلمة أقصر، أو ابدأ من الأقسام.</p><a class="btn" href="categories.html">الأقسام</a></div>
+    </div>
+  </div><template id="cardTpl"><article class="card">
+  <div class="card__media"><a data-link href="#"><img alt="" loading="lazy" width="400" height="400"></a>
+  <button class="card__fav" data-fav="" aria-pressed="false" aria-label="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7 3c0 5-7 9.4-7 9.4z"/></svg></button></div>
+  <div class="card__b"><a class="card__name" data-title data-link href="#"></a>
+  <p class="card__meta" data-meta></p><p class="card__price" data-price></p>
+  <p class="card__stock" data-stock></p>
+  <button class="card__add" data-add>أضف للسلة</button></div>
+</article></template></main><footer class="ftr">
   <div class="wrap">
-    <div class="shopbar">
-      <label class="sort">ترتيب
-        <select id="sort">
-          <option value="default">الافتراضي</option>
-          <option value="price-asc">الأقل سعراً</option>
-          <option value="price-desc">الأعلى سعراً</option>
-          <option value="name">الاسم</option>
-        </select>
-      </label>
+    <div class="ftr__grid">
+      <div>
+        <h3>الأقسام</h3>
+        <ul><li><a href="category/trays.html">صواني الضيافة</a></li><li><a href="category/baklava.html">بقلاوة</a></li><li><a href="category/kunafa.html">كنافة</a></li><li><a href="category/basbousa.html">بسبوسة</a></li><li><a href="category/maamoul.html">معمول وكحك</a></li><li><a href="category/mixed.html">حلويات مشكّلة</a></li></ul>
+      </div>
+      <div>
+        <h3>من نحن</h3>
+        <ul>
+          <li><a href="our-branches.html">الفروع</a></li>
+          <li><a href="about-us.html">من نحن</a></li>
+          <li><a href="terms-conditions.html">الشروط والأحكام</a></li>
+          <li><a href="payment-methods.html">طرق الدفع</a></li>
+          <li><a href="help-center.html">مركز المساعدة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>تواصل</h3>
+        <ul>
+          <li>المعادي · شارع ٩، المعادي — القاهرة</li>
+          <li>المهندسين · شارع جامعة الدول، المهندسين — الجيزة</li>
+          <li>سموحة · شارع فوزي معاذ، سموحة — الإسكندرية</li>
+        </ul>
+      </div>
     </div>
-    <div class="grid grid--4" id="shopGrid"><article class="card" data-rv data-cat="trays" data-sub="صينية ٢٤ قطعة" data-price="1450" data-name="صينية الضيافة">
-  <a class="card__media" href="p/tray.html" aria-label="صينية الضيافة">
-    <img src="img/prod-tray.webp" alt="صينية الضيافة — ٢٤ قطعة مشكّلة · تكفي ٨ أشخاص" width="1100" height="825" loading="lazy" decoding="async">
-    <span class="badge">خصم ٢٥٪</span>
-  </a>
-  <div class="card__body">
-    <h3 class="card__title"><a href="p/tray.html">صينية الضيافة</a></h3>
-    <p class="card__meta">٢٤ قطعة مشكّلة · تكفي ٨ أشخاص</p>
-    <p class="card__price"><b>١٬٤٥٠ ج.م</b><s>١٬٩٥٠ ج.م</s></p>
-    <button class="btn btn--card" data-add="tray" data-size="0">أضف إلى السلة</button>
-  </div>
-</article><article class="card" data-rv data-cat="baklava" data-sub="بقلاوة" data-price="950" data-name="بقلاوة بالفستق الحلبي">
-  <a class="card__media" href="p/baklava.html" aria-label="بقلاوة بالفستق الحلبي">
-    <img src="img/prod-baklava.webp" alt="بقلاوة بالفستق الحلبي — ٥٠٠ جم · ١٨ قطعة" width="1100" height="825" loading="lazy" decoding="async">
-    <span class="badge">الأكثر طلباً</span>
-  </a>
-  <div class="card__body">
-    <h3 class="card__title"><a href="p/baklava.html">بقلاوة بالفستق الحلبي</a></h3>
-    <p class="card__meta">٥٠٠ جم · ١٨ قطعة</p>
-    <p class="card__price"><b>٩٥٠ ج.م</b><s>١٬٢٠٠ ج.م</s></p>
-    <button class="btn btn--card" data-add="baklava" data-size="0">أضف إلى السلة</button>
-  </div>
-</article><article class="card" data-rv data-cat="baklava" data-sub="كنافة" data-price="850" data-name="كنافة بالقشطة">
-  <a class="card__media" href="p/kunafa-cream.html" aria-label="كنافة بالقشطة">
-    <img src="img/prod-kunafa-cream.webp" alt="كنافة بالقشطة — صينية ٩ قطع · تُسخَّن قبل التقديم" width="1100" height="825" loading="lazy" decoding="async">
-    
-  </a>
-  <div class="card__body">
-    <h3 class="card__title"><a href="p/kunafa-cream.html">كنافة بالقشطة</a></h3>
-    <p class="card__meta">صينية ٩ قطع · تُسخَّن قبل التقديم</p>
-    <p class="card__price"><b>٨٥٠ ج.م</b><s>١٬١٠٠ ج.م</s></p>
-    <button class="btn btn--card" data-add="kunafa-cream" data-size="0">أضف إلى السلة</button>
-  </div>
-</article><article class="card" data-rv data-cat="baklava" data-sub="كنافة" data-price="1300" data-name="كنافة بالفستق">
-  <a class="card__media" href="p/kunafa-round.html" aria-label="كنافة بالفستق">
-    <img src="img/prod-kunafa-round.webp" alt="كنافة بالفستق — ١ كجم · صينية دائرية" width="1100" height="825" loading="lazy" decoding="async">
-    
-  </a>
-  <div class="card__body">
-    <h3 class="card__title"><a href="p/kunafa-round.html">كنافة بالفستق</a></h3>
-    <p class="card__meta">١ كجم · صينية دائرية</p>
-    <p class="card__price"><b>١٬٣٠٠ ج.م</b></p>
-    <button class="btn btn--card" data-add="kunafa-round" data-size="0">أضف إلى السلة</button>
-  </div>
-</article><article class="card" data-rv data-cat="maamoul" data-sub="معمول" data-price="750" data-name="معمول بالتمر">
-  <a class="card__media" href="p/maamoul.html" aria-label="معمول بالتمر">
-    <img src="img/prod-maamoul.webp" alt="معمول بالتمر — ٢٤ حبة · معجون بالتمر الخلاص" width="1100" height="825" loading="lazy" decoding="async">
-    <span class="badge">خصم ٢٠٪</span>
-  </a>
-  <div class="card__body">
-    <h3 class="card__title"><a href="p/maamoul.html">معمول بالتمر</a></h3>
-    <p class="card__meta">٢٤ حبة · معجون بالتمر الخلاص</p>
-    <p class="card__price"><b>٧٥٠ ج.م</b><s>٩٥٠ ج.م</s></p>
-    <button class="btn btn--card" data-add="maamoul" data-size="0">أضف إلى السلة</button>
-  </div>
-</article><article class="card" data-rv data-cat="maamoul" data-sub="تمر" data-price="1100" data-name="تمر بالشوكولاتة">
-  <a class="card__media" href="p/dates-choc.html" aria-label="تمر بالشوكولاتة">
-    <img src="img/prod-dates-choc.webp" alt="تمر بالشوكولاتة — ٢٠ حبة · شوكولاتة حليب ومكسّرات" width="1100" height="825" loading="lazy" decoding="async">
-    
-  </a>
-  <div class="card__body">
-    <h3 class="card__title"><a href="p/dates-choc.html">تمر بالشوكولاتة</a></h3>
-    <p class="card__meta">٢٠ حبة · شوكولاتة حليب ومكسّرات</p>
-    <p class="card__price"><b>١٬١٠٠ ج.م</b></p>
-    <button class="btn btn--card" data-add="dates-choc" data-size="0">أضف إلى السلة</button>
-  </div>
-</article><article class="card" data-rv data-cat="cake" data-sub="كيك" data-price="1600" data-name="كيك الفستق">
-  <a class="card__media" href="p/cake-pistachio.html" aria-label="كيك الفستق">
-    <img src="img/prod-cake-pistachio.webp" alt="كيك الفستق — ٨ أشخاص · طبقات كريمة وفستق" width="1100" height="825" loading="lazy" decoding="async">
-    
-  </a>
-  <div class="card__body">
-    <h3 class="card__title"><a href="p/cake-pistachio.html">كيك الفستق</a></h3>
-    <p class="card__meta">٨ أشخاص · طبقات كريمة وفستق</p>
-    <p class="card__price"><b>١٬٦٠٠ ج.م</b></p>
-    <button class="btn btn--card" data-add="cake-pistachio" data-size="0">أضف إلى السلة</button>
-  </div>
-</article><article class="card" data-rv data-cat="cake" data-sub="بسبوسة" data-price="650" data-name="بسبوسة بالقشطة">
-  <a class="card__media" href="p/basbousa.html" aria-label="بسبوسة بالقشطة">
-    <img src="img/prod-basbousa.webp" alt="بسبوسة بالقشطة — ١٢ قطعة · تُقدَّم دافئة" width="1100" height="825" loading="lazy" decoding="async">
-    
-  </a>
-  <div class="card__body">
-    <h3 class="card__title"><a href="p/basbousa.html">بسبوسة بالقشطة</a></h3>
-    <p class="card__meta">١٢ قطعة · تُقدَّم دافئة</p>
-    <p class="card__price"><b>٦٥٠ ج.م</b></p>
-    <button class="btn btn--card" data-add="basbousa" data-size="0">أضف إلى السلة</button>
-  </div>
-</article><article class="card" data-rv data-cat="gifts" data-sub="شوكولاتة" data-price="1400" data-name="صندوق شوكولاتة">
-  <a class="card__media" href="p/truffles.html" aria-label="صندوق شوكولاتة">
-    <img src="img/prod-truffles.webp" alt="صندوق شوكولاتة — ١٦ حبة · مغلَّف هدية وبطاقة" width="1100" height="825" loading="lazy" decoding="async">
-    <span class="badge badge--out">غير متوفر حالياً</span>
-  </a>
-  <div class="card__body">
-    <h3 class="card__title"><a href="p/truffles.html">صندوق شوكولاتة</a></h3>
-    <p class="card__meta">١٦ حبة · مغلَّف هدية وبطاقة</p>
-    <p class="card__price"><b>١٬٤٠٠ ج.م</b></p>
-    <span class="card__soon">يتوفر قريباً</span>
-  </div>
-</article></div>
-    <p class="shop__empty" id="shopEmpty" hidden>لا يوجد صنف بهذا الاسم. جرّب كلمة أقصر.</p>
-  </div>
-</section>
-</main><footer class="ft" id="contact">
-  <div class="wrap ft__in">
-    <div class="ft__col ft__col--brand">
-      <a class="logo logo--ft" href="index.html"><b>حلوايا</b><small>HALWAYA</small></a>
-      <p>بيت حلويات يعمل على دفعات صغيرة: صواني ضيافة، بقلاوة بالفستق، كنافة بالقشطة، معمول وتمر، وصناديق هدايا.</p>
-      <p class="ft__note">الطلبات من الموقع فقط في هذا النموذج — لا يوجد رقم هاتف حقيقي، والأرقام والعناوين تجريبية.</p>
-      <p class="ft__pay"><span>الدفع عند الاستلام</span><span>مدى</span><span>Visa</span><span>محفظة إلكترونية</span></p>
+    <div class="ftr__bottom">
+      <span>حلوايا — حلويات شرقية، تُخبز كل صباح</span>
+      <span>نموذج تصميم: الأسماء والأسعار والعناوين والطلبات تجريبية، ولا تُنفَّذ طلبات حقيقية.</span>
     </div>
-    <div class="ft__col">
-      <h4>الفئات</h4>
-      <ul><li><a href="c/trays.html">صواني الضيافة</a></li>
-<li><a href="c/baklava.html">بقلاوة وكنافة</a></li>
-<li><a href="c/maamoul.html">معمول وتمر</a></li>
-<li><a href="c/cake.html">كيك وحلويات غربية</a></li>
-<li><a href="c/gifts.html">صناديق الهدايا</a></li></ul>
-    </div>
-    <div class="ft__col">
-      <h4>الفروع</h4>
-      <ul class="ft__branches"><li><b>المعادي</b><span>شارع ٩، المعادي — القاهرة</span><small>يومياً ٩ ص — ١٢ م</small></li>
-<li><b>المهندسين</b><span>شارع جامعة الدول، المهندسين — الجيزة</span><small>يومياً ٩ ص — ١ م</small></li>
-<li><b>سموحة</b><span>شارع فوزي معاذ، سموحة — الإسكندرية</span><small>يومياً ١٠ ص — ١٢ م</small></li></ul>
-    </div>
-    <div class="ft__col">
-      <h4>الطلبات</h4>
-      <ul>
-        <li><a href="cart.html">سلة الطلب</a></li>
-        <li><a href="checkout.html">إتمام الطلب</a></li>
-        <li><a href="index.html#delivery">التوصيل والاستلام</a></li>
-        <li><a href="index.html#story">عن حلوايا</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="wrap ft__bottom">
-    <p>نموذج تصميم: الأسماء والأرقام والعناوين والأسعار والطلبات تجريبية، ولا تُنفَّذ طلبات حقيقية.</p>
-    <p>© ٢٠٢٦ حلوايا — <span>HALWAYA</span></p>
   </div>
 </footer>
-<script src="assets/js/shop.js" defer></script>
+<nav class="tabbar" aria-label="القائمة"><a class="" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg><span>الرئيسية</span></a><a class="" href="categories.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></svg><span>الأقسام</span></a><a class="" href="cart.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14l-1.2 12a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5"/></svg><span>السلة</span></a><a class="" href="account.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>المزيد</span></a></nav><div class="modal" id="locModal" hidden role="dialog" aria-modal="true" aria-labelledby="locTitle">
+  <div class="modal__box">
+    <div class="modal__head">
+      <div><h2 id="locTitle">مكان التوصيل</h2><p class="muted">اختار منطقتك عشان نعرف رسوم التوصيل والوقت المتوقع.</p></div>
+      <button class="modal__x" data-close-loc aria-label="إغلاق">×</button>
+    </div>
+    <label class="sr" for="areaSearch">ابحث باسم المنطقة</label>
+    <input id="areaSearch" type="search" placeholder="ابحث باسم المنطقة" style="width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px">
+    <ul class="areas"><li><button type="button" data-area-item="maadi" data-name="المعادي" data-city="القاهرة"><span>المعادي<small> · القاهرة</small></span><small>٤٥ دقيقة · ٤٥ ج.م</small></button></li><li><button type="button" data-area-item="nasr" data-name="مدينة نصر" data-city="القاهرة"><span>مدينة نصر<small> · القاهرة</small></span><small>ساعة · ٥٥ ج.م</small></button></li><li><button type="button" data-area-item="zamalek" data-name="الزمالك" data-city="القاهرة"><span>الزمالك<small> · القاهرة</small></span><small>٥٠ دقيقة · ٥٠ ج.م</small></button></li><li><button type="button" data-area-item="downtown" data-name="وسط البلد" data-city="القاهرة"><span>وسط البلد<small> · القاهرة</small></span><small>٤٥ دقيقة · ٤٥ ج.م</small></button></li><li><button type="button" data-area-item="mohandessin" data-name="المهندسين" data-city="الجيزة"><span>المهندسين<small> · الجيزة</small></span><small>٤٥ دقيقة · ٤٥ ج.م</small></button></li><li><button type="button" data-area-item="dokki" data-name="الدقي" data-city="الجيزة"><span>الدقي<small> · الجيزة</small></span><small>٤٥ دقيقة · ٤٥ ج.م</small></button></li><li><button type="button" data-area-item="sheikh-zayed" data-name="الشيخ زايد" data-city="الجيزة"><span>الشيخ زايد<small> · الجيزة</small></span><small>ساعة وربع · ٦٥ ج.م</small></button></li><li><button type="button" data-area-item="smouha" data-name="سموحة" data-city="الإسكندرية"><span>سموحة<small> · الإسكندرية</small></span><small>ساعة · ٥٥ ج.م</small></button></li><li><button type="button" data-area-item="sidi-gaber" data-name="سيدي جابر" data-city="الإسكندرية"><span>سيدي جابر<small> · الإسكندرية</small></span><small>ساعة · ٥٥ ج.م</small></button></li></ul>
+    <p id="areaEmpty" class="notice" hidden>مفيش منطقة بالاسم ده. جرّب اسم تاني.</p>
+    <p class="notice">مكان التوصيل مش شرط للتصفح ولا للإضافة للسلة. تقدر تغيّره في أي وقت.</p>
+  </div>
+</div>
+<script>window.HW={"lang": "ar", "currency": "ج.م", "areas": [{"id": "maadi", "name": "المعادي", "city": "القاهرة", "fee": 45, "eta": "٤٥ دقيقة"}, {"id": "nasr", "name": "مدينة نصر", "city": "القاهرة", "fee": 55, "eta": "ساعة"}, {"id": "zamalek", "name": "الزمالك", "city": "القاهرة", "fee": 50, "eta": "٥٠ دقيقة"}, {"id": "downtown", "name": "وسط البلد", "city": "القاهرة", "fee": 45, "eta": "٤٥ دقيقة"}, {"id": "mohandessin", "name": "المهندسين", "city": "الجيزة", "fee": 45, "eta": "٤٥ دقيقة"}, {"id": "dokki", "name": "الدقي", "city": "الجيزة", "fee": 45, "eta": "٤٥ دقيقة"}, {"id": "sheikh-zayed", "name": "الشيخ زايد", "city": "الجيزة", "fee": 65, "eta": "ساعة وربع"}, {"id": "smouha", "name": "سموحة", "city": "الإسكندرية", "fee": 55, "eta": "ساعة"}, {"id": "sidi-gaber", "name": "سيدي جابر", "city": "الإسكندرية", "fee": 55, "eta": "ساعة"}], "products": [{"id": "tray-12", "name": "صينية الضيافة — ١٢ قطعة", "meta": "١٢ قطعة", "price": 850, "stock": 6, "img": "img/prod-tray.webp", "cat": "صواني الضيافة", "url": "products/tray-12.html"}, {"id": "tray-24", "name": "صينية الضيافة — ٢٤ قطعة", "meta": "٢٤ قطعة", "price": 1450, "stock": 4, "img": "img/prod-tray.webp", "cat": "صواني الضيافة", "url": "products/tray-24.html"}, {"id": "tray-48", "name": "صينية الضيافة — ٤٨ قطعة", "meta": "٤٨ قطعة", "price": 2450, "stock": 3, "img": "img/prod-tray.webp", "cat": "صواني الضيافة", "url": "products/tray-48.html"}, {"id": "tray-60", "name": "صينية الضيافة — ٦٠ قطعة", "meta": "٦٠ قطعة", "price": 2950, "stock": 0, "img": "img/prod-tray.webp", "cat": "صواني الضيافة", "url": "products/tray-60.html"}, {"id": "baklava-500", "name": "بقلاوة بالفستق الحلبي — ٥٠٠ جرام", "meta": "٥٠٠ جرام", "price": 950, "stock": 5, "img": "img/prod-baklava.webp", "cat": "بقلاوة", "url": "products/baklava-500.html"}, {"id": "baklava-1kg", "name": "بقلاوة بالفستق الحلبي — ١ كجم", "meta": "١ كجم", "price": 1750, "stock": 2, "img": "img/prod-baklava.webp", "cat": "بقلاوة", "url": "products/baklava-1kg.html"}, {"id": "baklava-2kg", "name": "بقلاوة بالفستق الحلبي — ٢ كجم", "meta": "٢ كجم", "price": 3300, "stock": 0, "img": "img/prod-baklava.webp", "cat": "بقلاوة", "url": "products/baklava-2kg.html"}, {"id": "kunafa-cream-9", "name": "كنافة بالقشطة — ٩ قطع", "meta": "٩ قطع", "price": 850, "stock": 4, "img": "img/prod-kunafa-cream.webp", "cat": "كنافة", "url": "products/kunafa-cream-9.html"}, {"id": "kunafa-cream-18", "name": "كنافة بالقشطة — ١٨ قطعة", "meta": "١٨ قطعة", "price": 1600, "stock": 3, "img": "img/prod-kunafa-cream.webp", "cat": "كنافة", "url": "products/kunafa-cream-18.html"}, {"id": "kunafa-pistachio-1kg", "name": "كنافة بالفستق — ١ كجم", "meta": "١ كجم", "price": 1300, "stock": 2, "img": "img/prod-kunafa-round.webp", "cat": "كنافة", "url": "products/kunafa-pistachio-1kg.html"}, {"id": "kunafa-pistachio-15", "name": "كنافة بالفستق — ١٫٥ كجم", "meta": "١٫٥ كجم", "price": 1850, "stock": 1, "img": "img/prod-kunafa-round.webp", "cat": "كنافة", "url": "products/kunafa-pistachio-15.html"}, {"id": "basbousa-12", "name": "بسبوسة بالقشطة — ١٢ قطعة", "meta": "١٢ قطعة", "price": 650, "stock": 6, "img": "img/prod-basbousa.webp", "cat": "بسبوسة", "url": "products/basbousa-12.html"}, {"id": "basbousa-24", "name": "بسبوسة بالقشطة — ٢٤ قطعة", "meta": "٢٤ قطعة", "price": 1200, "stock": 2, "img": "img/prod-basbousa.webp", "cat": "بسبوسة", "url": "products/basbousa-24.html"}, {"id": "maamoul-24", "name": "معمول بالتمر — ٢٤ حبة", "meta": "٢٤ حبة", "price": 750, "stock": 5, "img": "img/prod-maamoul.webp", "cat": "معمول وكحك", "url": "products/maamoul-24.html"}, {"id": "maamoul-48", "name": "معمول بالتمر — ٤٨ حبة", "meta": "٤٨ حبة", "price": 1400, "stock": 3, "img": "img/prod-maamoul.webp", "cat": "معمول وكحك", "url": "products/maamoul-48.html"}, {"id": "mixed-1kg", "name": "حلويات مشكّلة بالوزن — ١ كجم", "meta": "١ كجم", "price": 1250, "stock": 4, "img": "img/prod-tray.webp", "cat": "حلويات مشكّلة", "url": "products/mixed-1kg.html"}, {"id": "mixed-2kg", "name": "حلويات مشكّلة بالوزن — ٢ كجم", "meta": "٢ كجم", "price": 2400, "stock": 2, "img": "img/prod-tray.webp", "cat": "حلويات مشكّلة", "url": "products/mixed-2kg.html"}, {"id": "mixed-3kg", "name": "حلويات مشكّلة بالوزن — ٣ كجم", "meta": "٣ كجم", "price": 3450, "stock": 0, "img": "img/prod-tray.webp", "cat": "حلويات مشكّلة", "url": "products/mixed-3kg.html"}, {"id": "dates-20", "name": "تمر بالشوكولاتة — ٢٠ حبة", "meta": "٢٠ حبة", "price": 1100, "stock": 3, "img": "img/prod-dates-choc.webp", "cat": "تمر وشوكولاتة", "url": "products/dates-20.html"}, {"id": "dates-40", "name": "تمر بالشوكولاتة — ٤٠ حبة", "meta": "٤٠ حبة", "price": 2050, "stock": 1, "img": "img/prod-dates-choc.webp", "cat": "تمر وشوكولاتة", "url": "products/dates-40.html"}, {"id": "gift-16", "name": "صندوق شوكولاتة — ١٦ حبة", "meta": "١٦ حبة", "price": 1400, "stock": 5, "img": "img/prod-truffles.webp", "cat": "صناديق الهدايا", "url": "products/gift-16.html"}, {"id": "gift-32", "name": "صندوق شوكولاتة — ٣٢ حبة", "meta": "٣٢ حبة", "price": 2600, "stock": 2, "img": "img/prod-truffles.webp", "cat": "صناديق الهدايا", "url": "products/gift-32.html"}, {"id": "gift-48", "name": "صندوق شوكولاتة — ٤٨ حبة", "meta": "٤٨ حبة", "price": 3700, "stock": 0, "img": "img/prod-truffles.webp", "cat": "صناديق الهدايا", "url": "products/gift-48.html"}, {"id": "cake-8", "name": "كيك الفستق — ٨ أشخاص", "meta": "٨ أشخاص", "price": 1600, "stock": 2, "img": "img/prod-cake-pistachio.webp", "cat": "كيك وتورت", "url": "products/cake-8.html"}, {"id": "cake-12", "name": "كيك الفستق — ١٢ شخصاً", "meta": "١٢ شخصاً", "price": 2250, "stock": 1, "img": "img/prod-cake-pistachio.webp", "cat": "كيك وتورت", "url": "products/cake-12.html"}, {"id": "pack-oriental-6", "name": "عبوة شرقية ٦ قطع", "meta": "٦ قطع تختارها", "price": 8400, "stock": 8, "img": "img/prod-tray.webp", "cat": "عبوات التوفير", "url": "products/pack-oriental-6.html"}, {"id": "pack-oriental-12", "name": "عبوة شرقية ١٢ قطعة", "meta": "١٢ قطع تختارها", "price": 31200, "stock": 8, "img": "img/tile-gifts.webp", "cat": "عبوات التوفير", "url": "products/pack-oriental-12.html"}]};</script>
+<script src="assets/js/app.js" defer></script>
 </body>
 </html>
