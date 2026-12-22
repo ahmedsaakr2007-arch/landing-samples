@@ -45,6 +45,7 @@ h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.25;margin:0
 .tool svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6}
 .tool .lbl{display:none}
 @media(min-width:900px){.tool .lbl{display:inline}}
+.langlbl{font-size:13px;font-weight:600;letter-spacing:.04em}
 .count{position:absolute;inset-block-start:2px;inset-inline-end:2px;min-width:17px;height:17px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-size:11px;line-height:17px;text-align:center;font-weight:600;padding-inline:4px}
 /* category bar */
 .catbar{border-block-start:1px solid var(--line);background:#fff}
