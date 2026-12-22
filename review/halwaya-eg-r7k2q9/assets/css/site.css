@@ -190,6 +190,8 @@ body{padding-block-end:64px}
 .line__b{display:flex;flex-direction:column;gap:6px}
 .line__top{display:flex;gap:12px;justify-content:space-between;align-items:start}
 .line__name{font-weight:600;font-size:15px}
+.line__price{white-space:nowrap;font-weight:600}
+.search{flex:1 1 300px}
 .line__meta{font-size:12.5px;color:var(--ink2)}
 .line__ctrl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .line__rm{font-size:12.5px;color:var(--ink2);text-decoration:underline}
