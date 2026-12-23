@@ -1,0 +1,78 @@
+name: Strip personal links from review snapshots
+on:
+  push:
+    paths:
+      - '.github/workflows/strip-review.yml'
+permissions:
+  contents: write
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove social column and personal links under review/
+        run: |
+          python3 - <<'PY'
+          import os, re
+          LINKS = ('github.com/ahmedsaakr2007-arch', 'linkedin.com/in/ahmed-sakr')
+
+          def strip_column(s):
+              while True:
+                  m = re.search(r'<div[^>]*>\s*<h3[^>]*>\s*(?:تابعنا|Follow us|تابعونا)\s*</h3>', s)
+                  if not m:
+                      return s
+                  start = m.start()
+                  i = start
+                  depth = 0
+                  end = None
+                  while i < len(s):
+                      if s.startswith('<div', i):
+                          depth += 1
+                          i += 4
+                      elif s.startswith('</div>', i):
+                          depth -= 1
+                          i += 6
+                          if depth == 0:
+                              end = i
+                              break
+                      else:
+                          i += 1
+                  if end is None:
+                      return s
+                  s = s[:start] + s[end:]
+
+          def strip_links(s):
+              for url in LINKS:
+                  while True:
+                      m = re.search(r'<a\b[^>]*' + re.escape(url) + r'[^>]*>.*?</a>', s, re.S)
+                      if not m:
+                          break
+                      start, end = m.start(), m.end()
+                      li_start = s.rfind('<li', 0, start)
+                      li_end = s.find('</li>', end)
+                      if li_start != -1 and li_end != -1 and '</li>' not in s[li_start:start] and '<li' not in s[end:li_end]:
+                          s = s[:li_start] + s[li_end + 5:]
+                      else:
+                          s = s[:start] + s[end:]
+              return s
+
+          changed = 0
+          for root, dirs, files in os.walk('review'):
+              for f in files:
+                  if not f.endswith('.html'):
+                      continue
+                  p = os.path.join(root, f)
+                  s = open(p, encoding='utf-8').read()
+                  out = strip_links(strip_column(s))
+                  if out != s:
+                      open(p, 'w', encoding='utf-8').write(out)
+                      changed += 1
+          print('pages changed:', changed)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "ahmedsaakr2007-arch"
+          git config user.email "asmaasakr1786@gmail.com"
+          git add -A review
+          git commit -m "Review snapshots: remove the personal social block and links" || echo "nothing to commit"
+          git push
