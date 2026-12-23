@@ -1,0 +1,61 @@
+name: Strip personal social block
+on:
+  push:
+    paths:
+      - '.github/workflows/strip-social.yml'
+permissions:
+  contents: write
+jobs:
+  strip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove the تابعنا / Follow column from every page
+        run: |
+          python3 - <<'PY'
+          import os, re
+          changed = 0
+          for root, dirs, files in os.walk('sweets'):
+              for f in files:
+                  if not f.endswith('.html'):
+                      continue
+                  p = os.path.join(root, f)
+                  s = open(p, encoding='utf-8').read()
+                  if 'تابعنا' not in s and 'Follow us' not in s:
+                      continue
+                  out = s
+                  while True:
+                      m = re.search(r'<div>\s*<h3>\s*(?:تابعنا|Follow us)\s*</h3>', out)
+                      if not m:
+                          break
+                      start = m.start()
+                      i = start
+                      depth = 0
+                      end = None
+                      while i < len(out):
+                          if out.startswith('<div', i):
+                              depth += 1
+                              i += 4
+                          elif out.startswith('</div>', i):
+                              depth -= 1
+                              i += 6
+                              if depth == 0:
+                                  end = i
+                                  break
+                          else:
+                              i += 1
+                      if end is None:
+                          break
+                      out = out[:start] + out[end:]
+                  if out != s:
+                      open(p, 'w', encoding='utf-8').write(out)
+                      changed += 1
+          print('pages changed:', changed)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "ahmedsaakr2007-arch"
+          git config user.email "asmaasakr1786@gmail.com"
+          git add -A sweets
+          git commit -m "Remove the personal social block from every page" || echo "nothing to commit"
+          git push
