@@ -250,7 +250,8 @@
       var t = node.querySelector('[data-title]');
       if (t) { t.textContent = p.name || ''; if (t.tagName === 'A') t.setAttribute('href', p.url || '#'); }
       var m = node.querySelector('[data-meta]'); if (m) m.textContent = p.meta || '';
-      var pr = node.querySelector('[data-price]'); if (pr) pr.textContent = money(p.price);
+      var pr = node.querySelector('.card__price') || node.querySelector('[data-price]:not([data-card])');
+      if (pr) pr.textContent = money(p.price);
       var stock = node.querySelector('[data-stock]');
       if (stock) {
         stock.textContent = p.stock > 0 ? (L === 'ar' ? 'متبقي ' + p.stock + ' في المخزن' : p.stock + ' left in stock') : (L === 'ar' ? 'غير متوفر' : 'Out of stock');
