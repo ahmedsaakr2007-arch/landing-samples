@@ -471,3 +471,26 @@ html.sheet-open, html.sheet-open body{overflow:hidden}
 /* the free-shipping meter stays a meter: narrow track, visible groove */
 .progress{max-width:340px; height:4px; background:#ececee; margin:8px 0 2px}
 .progress i{background:var(--ink)}
+
+/* confirmation pass, 23 Dec: six fixes */
+/* the back control sits beside the breadcrumb at every width */
+.pdp-top{flex-wrap:nowrap; gap:10px}
+.pdp-top .crumbs{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+/* the header marks cart and tracking as current, like the phone tabs */
+.head-actions a[aria-current="page"]{color:var(--ink); font-weight:700; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px}
+
+/* payment radios keep their label beside them */
+.form input[type=radio], .form input[type=checkbox]{width:auto; min-width:0; max-width:none; margin:0}
+.pay-options label{justify-content:flex-start; gap:10px}
+
+/* summary rows: the money never wraps to a second line */
+.summary .row{flex-wrap:nowrap; align-items:baseline}
+.summary .row > span:first-child{min-width:0; overflow-wrap:anywhere}
+.summary .row > span:last-child{white-space:nowrap; flex:0 0 auto}
+
+/* on a phone the toast sits at the top, clear of the price and the action bar */
+@media (max-width:760px){
+  .toast{inset-block-start:calc(66px + env(safe-area-inset-top)); inset-block-end:auto; transform:translateX(50%) translateY(-12px)}
+  .toast[data-show="1"]{transform:translateX(50%) translateY(0)}
+}

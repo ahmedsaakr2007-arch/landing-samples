@@ -406,6 +406,10 @@ async function renderRoute() {
   const { seg, params } = parseHash();
   document.body.dataset.route = seg[0] || 'home';
   const tabOf = { shop: 'shop', c: 'shop', p: 'shop', bag: 'bag', checkout: 'bag', orders: 'orders', order: 'orders' };
+  const headOf = { bag: '#/bag', checkout: '#/bag', orders: '#/orders', order: '#/orders' };
+  document.querySelectorAll('.head-actions a').forEach(a => {
+    if (a.getAttribute('href') === headOf[seg[0]]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
   const activeTab = tabOf[seg[0]] || 'home';
   document.querySelectorAll('.tabbar a').forEach(a => {
     if (a.dataset.tab === activeTab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
