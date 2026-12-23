@@ -1,6 +1,6 @@
 /* HALWAYA storefront: white, black, one accent. Logical properties so RTL and LTR share one sheet. */
 :root{
-  --ink:#111111; --ink2:#5a5a5a; --ink3:#8a8a8a; --line:#e7e7e7; --wash:#f7f7f7;
+  --ink:#111111; --ink2:#5a5a5a; --ink3:#6b6b6b; --line:#e7e7e7; --wash:#f7f7f7;
   --accent:#0F7A45; --accent-ink:#ffffff; --radius:10px; --maxw:1240px;
   --display:"Amiri",Georgia,serif; --text:"IBM Plex Sans Arabic","Plex",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
