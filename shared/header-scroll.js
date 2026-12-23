@@ -20,6 +20,7 @@
     '[data-header-scroll]',
     'header.site-header', 'header.site-head', 'header.hdr', 'header.topbar',
     'header#siteHead', 'header#site-header', 'header#header',
+    '[data-banner]', 'nav[data-banner]', '.banner', 'header.site', 'header.top',
     'body > header', 'body > .header', 'body > .navbar', 'body > .topbar',
     '.navbar', '.nav-bar', '.topbar', '.top-bar', '.site-nav',
     'nav[role="banner"]', 'header'
@@ -53,36 +54,38 @@
     return null;
   }
 
-  function style() {
-    if (d.getElementById('instinct-hdr-style')) return;
-    var s = d.createElement('style');
-    s.id = 'instinct-hdr-style';
-    s.textContent = [
-      '[data-hdr-m]{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;box-sizing:border-box;',
-      'transition:transform .32s cubic-bezier(.33,.66,.2,1),height .32s cubic-bezier(.33,.66,.2,1),padding-top .32s cubic-bezier(.33,.66,.2,1),padding-bottom .32s cubic-bezier(.33,.66,.2,1),box-shadow .32s ease;',
-      'will-change:transform;backface-visibility:hidden}',
-      '[data-hdr-m].hdr-hidden{transform:translate3d(0,-102%,0)!important}',
-      '[data-hdr-m].hdr-slim{height:var(--hdr-slim-h)!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important}',
-      '[data-hdr-m].hdr-slim img{max-height:calc(var(--hdr-slim-h) - 18px)!important}',
-      '[data-hdr-m].hdr-slim .logo img,[data-hdr-m].hdr-slim .brand img{max-height:calc(var(--hdr-slim-h) - 14px)!important}',
-      '@media (prefers-reduced-motion:reduce){[data-hdr-m]{transition-duration:.01ms!important}}'
-    ].join('');
-    (d.head || d.documentElement).appendChild(s);
+  function setImp(prop, val) {
+    if (val === null) hdr.style.removeProperty(prop);
+    else hdr.style.setProperty(prop, val, 'important');
+  }
+
+  function applyBase() {
+    // styles go through the DOM, not a <style> block: sites with a strict
+    // Content-Security-Policy would drop an injected stylesheet
+    setImp('position', 'fixed');
+    setImp('top', '0');
+    setImp('left', '0');
+    setImp('right', '0');
+    setImp('width', '100%');
+    setImp('box-sizing', 'border-box');
+    var z = parseInt(getComputedStyle(hdr).zIndex, 10);
+    if (!z || z < 100) setImp('z-index', '900');
+    setImp('transition', 'transform .32s cubic-bezier(.33,.66,.2,1), height .32s cubic-bezier(.33,.66,.2,1), padding-top .32s cubic-bezier(.33,.66,.2,1), padding-bottom .32s cubic-bezier(.33,.66,.2,1), box-shadow .32s ease');
+    setImp('will-change', 'transform');
   }
 
   function measure() {
     if (!hdr) return;
-    var keep = hdr.style.height;
-    hdr.style.height = '';
+    setImp('height', null);
     var h = Math.round(hdr.getBoundingClientRect().height);
     if (h > 0) fullH = h;
-    hdr.style.height = keep || fullH + 'px';
     var vw = w.innerWidth || d.documentElement.clientWidth;
     slimH = vw <= 768 ? Math.min(fullH, MOBILE_MAX) : Math.max(48, Math.round(fullH * 0.78));
     if (slimH > fullH) slimH = fullH;
     d.documentElement.style.setProperty('--hdr-slim-h', slimH + 'px');
     d.documentElement.style.setProperty('--hdr-full-h', fullH + 'px');
     if (spacer) spacer.style.height = fullH + 'px';
+    setImp('height', (state === 'slim' ? slimH : fullH) + 'px');
   }
 
   function setState(next) {
@@ -90,6 +93,22 @@
     state = next;
     hdr.classList.toggle('hdr-hidden', next === 'hidden');
     hdr.classList.toggle('hdr-slim', next === 'slim');
+    if (next === 'hidden') {
+      setImp('transform', 'translate3d(0,-102%,0)');
+      setImp('height', fullH + 'px');
+      setImp('padding-top', null);
+      setImp('padding-bottom', null);
+    } else if (next === 'slim') {
+      setImp('transform', 'translate3d(0,0,0)');
+      setImp('height', slimH + 'px');
+      setImp('padding-top', '0px');
+      setImp('padding-bottom', '0px');
+    } else {
+      setImp('transform', 'translate3d(0,0,0)');
+      setImp('height', fullH + 'px');
+      setImp('padding-top', null);
+      setImp('padding-bottom', null);
+    }
     d.documentElement.setAttribute('data-hdr-state', next);
     var visibleH = next === 'hidden' ? 0 : (next === 'slim' ? slimH : fullH);
     d.documentElement.style.setProperty('--hdr-h', visibleH + 'px');
@@ -122,7 +141,7 @@
   function setup() {
     hdr = findHeader();
     if (!hdr) return;
-    style();
+    applyBase();
     var cs = getComputedStyle(hdr);
     var pos = cs.position;
     wasInFlow = pos !== 'fixed' && pos !== 'absolute';
@@ -130,14 +149,7 @@
     bodyPadBase = bodyPad;
     var r = hdr.getBoundingClientRect();
     fullH = Math.round(r.height);
-    if (cs.position !== 'fixed') {
-      // keep the page's own stacking order if it already has a z-index
-      if (cs.zIndex === 'auto' || parseInt(cs.zIndex, 10) < 100) hdr.style.zIndex = '900';
-      hdr.setAttribute('data-hdr-m', '');
-    } else {
-      hdr.setAttribute('data-hdr-m', '');
-    }
-    hdr.style.height = fullH + 'px';
+    hdr.setAttribute('data-hdr-m', '');
     spacer = d.querySelector('[data-hdr-space], .hdr__space');
     if (spacer) {
       spacer.style.height = fullH + 'px';
@@ -162,6 +174,22 @@
     header: function () { return hdr; }
   };
 
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', setup);
-  else setup();
+  function boot() {
+    setup();
+    if (hdr) return;
+    // single-page apps render the header later: watch briefly for it
+    if (!w.MutationObserver) return;
+    var tries = 0;
+    var mo = new MutationObserver(function () {
+      if (hdr) { mo.disconnect(); return; }
+      if (++tries > 40) { mo.disconnect(); return; }
+      setup();
+      if (hdr) mo.disconnect();
+    });
+    mo.observe(d.documentElement, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 8000);
+  }
+
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
