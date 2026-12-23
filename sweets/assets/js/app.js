@@ -254,7 +254,7 @@
       if (pr) pr.textContent = money(p.price);
       var stock = node.querySelector('[data-stock]');
       if (stock) {
-        stock.textContent = p.stock > 0 ? (L === 'ar' ? 'متبقي ' + p.stock + ' في المخزن' : p.stock + ' left in stock') : (L === 'ar' ? 'غير متوفر' : 'Out of stock');
+        stock.textContent = p.stock > 0 ? (L === 'ar' ? 'متوفر' : 'Available') : (L === 'ar' ? 'غير متوفر' : 'Out of stock');
         if (!p.stock) stock.classList.add('is-out');
       }
       var add = node.querySelector('[data-add]');
@@ -365,7 +365,7 @@
       node.querySelector('[data-meta]').textContent = p.meta;
       node.querySelector('[data-price]').textContent = money(p.price);
       var stock = node.querySelector('[data-stock]');
-      stock.textContent = p.stock > 0 ? (L === 'ar' ? 'متبقي ' + p.stock + ' في المخزن' : p.stock + ' left in stock') : (L === 'ar' ? 'غير متوفر' : 'Out of stock');
+      stock.textContent = p.stock > 0 ? (L === 'ar' ? 'متوفر' : 'Available') : (L === 'ar' ? 'غير متوفر' : 'Out of stock');
       if (!p.stock) { stock.classList.add('is-out'); node.querySelector('[data-add]').disabled = true; }
       node.querySelector('[data-add]').setAttribute('data-add', p.id);
       var fav = node.querySelector('[data-fav]'); fav.setAttribute('data-fav', p.id); fav.classList.add('is-on');
@@ -685,4 +685,15 @@
   }
   sync();
   if (lab && window.MutationObserver) new MutationObserver(sync).observe(lab, { childList: true, characterData: true, subtree: true });
+})();
+
+/* ---------- footer: drop the personal social column ---------- */
+(function () {
+  var heads = document.querySelectorAll('.ftr h3');
+  Array.prototype.forEach.call(heads, function (h) {
+    var t = (h.textContent || '').trim();
+    if (t.indexOf('تابعنا') === -1 && t.toLowerCase().indexOf('follow') === -1) return;
+    var col = h.parentElement;
+    if (col && col.parentElement) col.parentElement.removeChild(col);
+  });
 })();
