@@ -52,6 +52,7 @@ function cardHTML(p) {
     <div class="card-body">
       <span class="card-brand">${esc(p.brand)}</span>
       <h3 class="card-name"><a href="#/p/${encodeURIComponent(p.slug)}">${esc(p.name)}</a></h3>
+      <span class="card-type">${esc(p.type || '')}</span>
       <div class="card-shades">${shades}${more}</div>
       ${priceBlock(p.price_cents, p.compare_at_cents)}
     </div>
@@ -167,6 +168,7 @@ async function renderProduct(slug) {
     <div>
       <div class="brand">${esc(p.brand)}</div>
       <h1>${esc(p.name)}</h1>
+      <div class="pdp-type">${esc(p.type || '')}</div>
       <div class="price"><strong id="pdp-price">${money(first ? first.price_cents : 0)}</strong>${first && first.compare_at_cents ? `<span class="was">${num(first.compare_at_cents)}</span>` : ''}</div>
       ${shades.length ? `<div><div class="note">الدرجة: <span id="shade-label">${esc(first && first.kind === 'shade' ? first.label_ar : '')}</span></div>
         <div class="shade-strip" role="group" aria-label="الدرجات">${shades.map(v => `<button class="shade" data-variant="${v.id}" aria-pressed="${v.id === selected}" style="background:${esc(v.swatch_hex || '#eee')}" title="${esc(v.label_ar)}" aria-label="${esc(v.label_ar)}" ${v.stock === 0 ? 'data-out="1"' : ''}></button>`).join('')}</div></div>` : ''}

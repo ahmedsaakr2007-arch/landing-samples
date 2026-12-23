@@ -388,3 +388,8 @@ button{font:inherit; cursor:pointer}
   .card:hover .card-quick,.card:focus-within .card-quick{opacity:1; transform:none}
 }
 @media (hover:none){.card-quick{display:none}}
+
+/* product type line under the name, as the reference lists it */
+.card-type{display:block; font-size:12px; color:var(--muted); line-height:1.5; min-block-size:1.5em;
+  overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+.pdp-type{font-size:14px; color:var(--muted); margin:2px 0 6px}
