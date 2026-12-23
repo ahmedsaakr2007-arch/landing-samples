@@ -1,0 +1,499 @@
+:root{
+  --ink:#0b0b0c; --paper:#ffffff; --line:#e6e6e8; --muted:#6b6b72;
+  --accent:#e11d48; --accent-ink:#ffffff; --soft:#f6f6f7;
+  --r:14px; --pad:16px; --max:1220px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,-apple-system,system-ui,sans-serif;
+  font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block}
+a{color:inherit; text-decoration:none}
+button{font:inherit; cursor:pointer}
+.skip{position:absolute; inset-inline-start:-999px}
+.skip:focus{inset-inline-start:8px; top:8px; background:var(--ink); color:#fff; padding:8px 12px; border-radius:8px; z-index:60}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 var(--pad) 64px}
+
+/* ticker */
+.ticker{background:var(--ink); color:#fff; font-size:12.5px; padding:7px 14px}
+.ticker-track{display:flex; gap:10px 24px; flex-wrap:wrap; justify-content:center; white-space:normal; text-align:center; padding:0; max-width:var(--max); margin:0 auto}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* header */
+.site-head{position:sticky; top:0; z-index:40; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.head-inner{max-width:var(--max); margin:0 auto; padding:12px var(--pad); display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center}
+.logo-mark{font-weight:800; font-size:20px; letter-spacing:-.5px}
+.logo-mark::after{content:""; display:inline-block; width:7px; height:7px; background:var(--accent); border-radius:50%; margin-inline-start:4px; vertical-align:super}
+.search{display:flex; gap:8px; min-width:0}
+.search input{flex:1; min-width:0; padding:11px 14px; border:1px solid var(--line); border-radius:999px; background:var(--soft); font:inherit; color:var(--ink)}
+.search input:focus{outline:2px solid var(--accent); outline-offset:1px; background:#fff}
+.search button{padding:0 16px; border:0; border-radius:999px; background:var(--ink); color:#fff}
+.head-actions{display:flex; align-items:center; gap:14px}
+.head-link{font-size:14px; color:var(--muted)}
+.head-link:hover{color:var(--ink)}
+.head-bag{color:var(--ink); font-weight:600}
+.badge{display:inline-grid; place-items:center; min-width:20px; height:20px; padding:0 5px; border-radius:999px; background:var(--accent); color:#fff; font-size:11.5px; font-weight:700}
+
+/* hero */
+.hero{padding:26px 0 8px; display:grid; gap:18px; animation:rise .5s var(--ease) both}
+.hero h1{font-size:clamp(24px,5vw,40px); line-height:1.25; margin:0; letter-spacing:-.5px}
+.hero p{margin:0; color:var(--muted); max-width:52ch}
+@keyframes rise{from{opacity:0; transform:translateY(18px)}to{opacity:1; transform:none}}
+@keyframes slideIn{from{opacity:0; transform:translateX(28px)}to{opacity:1; transform:none}}
+
+/* layout: filters rail on the right (RTL) */
+.shop{display:grid; grid-template-columns:250px 1fr; gap:26px; align-items:start; margin-top:20px}
+.rail{position:sticky; top:78px; border:1px solid var(--line); border-radius:var(--r); padding:6px 0; animation:slideIn .45s var(--ease) both}
+.rail h2{font-size:13px; letter-spacing:.04em; color:var(--muted); margin:12px 16px 6px}
+.rail a,.rail button{display:flex; justify-content:space-between; width:100%; padding:9px 16px; border:0; background:none; text-align:start; font-size:14px; color:var(--ink)}
+.rail a[aria-current="page"],.rail button[aria-pressed="true"]{color:var(--accent); font-weight:700}
+.rail .count{color:var(--muted); font-size:12.5px}
+.rail .price-row{display:flex; gap:8px; padding:6px 16px 12px}
+.rail .price-row input{width:100%; padding:8px; border:1px solid var(--line); border-radius:10px; font:inherit}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px}
+.chip{display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:13px}
+.chip button{border:0; background:none; color:var(--muted); padding:0; font-size:15px; line-height:1}
+
+/* toolbar */
+.toolbar{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px}
+.toolbar .count{color:var(--muted); font-size:13.5px}
+.toolbar select{padding:9px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; font:inherit}
+.filter-open{display:none}
+
+/* grid */
+.grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px}
+.card{border:1px solid var(--line); border-radius:var(--r); overflow:hidden; background:#fff; display:flex; flex-direction:column; animation:rise .45s var(--ease) both}
+.card-media{position:relative; flex:none; inline-size:100%; aspect-ratio:4/5; background:var(--soft)}
+.card-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.card-tag{position:absolute; inset-block-start:10px; inset-inline-start:10px; background:#fff; border:1px solid var(--line); border-radius:999px; font-size:11.5px; padding:3px 9px}
+.card-body{padding:12px 13px 14px; display:flex; flex-direction:column; gap:5px; flex:1}
+.card-brand{font-size:12px; color:var(--muted)}
+.card-name{font-size:14px; margin:0; line-height:1.5}
+.card-shades{display:flex; gap:5px; align-items:center; margin-top:2px}
+.swatch{width:15px; height:15px; border-radius:50%; border:1px solid rgba(0,0,0,.15)}
+.card-price{margin-top:auto; display:flex; align-items:baseline; gap:8px; font-weight:700}
+.card-price .was{color:var(--muted); font-weight:400; text-decoration:line-through; font-size:12.5px}
+.card-price .off{color:var(--accent); font-size:12.5px}
+
+/* product page */
+.pdp{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; margin-top:22px}
+.pdp-media{border:1px solid var(--line); border-radius:var(--r); overflow:hidden; background:var(--soft); aspect-ratio:1/1}
+.pdp-media img{width:100%; height:100%; object-fit:cover}
+.crumbs{font-size:12.5px; color:var(--muted); margin:16px 0 0}
+.pdp h1{font-size:clamp(20px,3vw,28px); margin:6px 0 2px; line-height:1.35}
+.pdp .brand{color:var(--muted); font-size:13.5px}
+.pdp .price{display:flex; align-items:baseline; gap:10px; margin:14px 0}
+.pdp .price strong{font-size:24px}
+.shade-strip{display:flex; gap:10px; flex-wrap:wrap; margin:8px 0 4px}
+.shade{width:36px; height:36px; border-radius:50%; border:2px solid transparent; box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.shade[aria-pressed="true"]{border-color:var(--ink)}
+.size-pick{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0}
+.size-pick button{padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:#fff}
+.size-pick button[aria-pressed="true"]{border-color:var(--ink); font-weight:700}
+.stock-note{font-size:13px; color:var(--accent)}
+.buy{display:flex; gap:10px; margin:16px 0 6px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 20px; border-radius:999px; border:0; background:var(--ink); color:#fff; font-weight:700}
+.btn:hover{background:#000}
+.btn-accent{background:var(--accent); color:var(--accent-ink)}
+.btn-accent:hover{background:#c2143d}
+.btn-ghost{background:#fff; color:var(--ink); border:1px solid var(--ink)}
+.btn[disabled]{opacity:.45; cursor:not-allowed}
+.acc{border-top:1px solid var(--line); margin-top:18px}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{padding:14px 0; font-weight:600; cursor:pointer; list-style:none; display:flex; justify-content:space-between}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+"; color:var(--muted)}
+.acc details[open] summary::after{content:"–"}
+.acc p{margin:0 0 16px; color:#33333a}
+
+/* bag */
+.bag{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:28px; margin-top:20px; align-items:start}
+.line{display:grid; grid-template-columns:88px 1fr auto; gap:14px; padding:16px 0; border-bottom:1px solid var(--line)}
+.line img{width:88px; height:110px; object-fit:cover; border-radius:10px; background:var(--soft)}
+.line h3{margin:0 0 4px; font-size:15px}
+.line .meta{color:var(--muted); font-size:13px}
+.qty{display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:999px; overflow:hidden}
+.qty button{width:32px; height:32px; border:0; background:#fff}
+.qty span{min-width:28px; text-align:center; font-weight:600}
+.linkish{border:0; background:none; color:var(--muted); text-decoration:underline; padding:0; font-size:13px}
+.summary{border:1px solid var(--line); border-radius:var(--r); padding:18px; position:sticky; top:78px; animation:slideIn .4s var(--ease) both}
+.summary h2{margin:0 0 12px; font-size:16px}
+.row{display:flex; justify-content:space-between; gap:10px; padding:6px 0; font-size:14px}
+.row.total{font-weight:800; font-size:17px; border-top:1px solid var(--line); margin-top:8px; padding-top:12px}
+.progress{height:7px; background:var(--soft); border-radius:999px; overflow:hidden; margin:8px 0 4px}
+.progress i{display:block; height:100%; background:var(--accent); width:0}
+.note{font-size:12.5px; color:var(--muted)}
+.coupon{margin:14px 0 4px}
+.coupon summary{cursor:pointer; font-size:14px; padding:8px 0; list-style:none; display:flex; justify-content:space-between}
+.coupon summary::-webkit-details-marker{display:none}
+.coupon form{display:flex; gap:8px; margin:8px 0}
+.coupon input{flex:1; min-width:0; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit}
+.coupon button{padding:0 16px; border-radius:10px; border:0; background:var(--ink); color:#fff}
+.err{color:var(--accent); font-size:13px}
+.ok{color:#0a7a3d; font-size:13px}
+
+/* checkout */
+.steps{display:flex; gap:8px; margin:18px 0 8px; flex-wrap:wrap}
+.steps li{list-style:none; display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--muted)}
+.steps li[aria-current="step"]{color:var(--ink); font-weight:700}
+.steps .n{width:24px; height:24px; border-radius:50%; border:1px solid var(--line); display:grid; place-items:center; font-size:12.5px}
+.steps li[aria-current="step"] .n{background:var(--ink); color:#fff; border-color:var(--ink)}
+.form{display:grid; gap:12px; margin-top:12px}
+.field{display:grid; gap:6px}
+.field label{font-size:13px; color:#33333a}
+.field input,.field textarea,.field select{padding:12px 14px; border:1px solid var(--line); border-radius:10px; font:inherit; background:#fff; color:var(--ink)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--accent); outline-offset:1px}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.pay-options{display:grid; gap:10px; margin-top:8px}
+.pay-options label{display:flex; gap:10px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+.pay-options input{accent-color:var(--accent)}
+
+/* misc */
+.empty{text-align:center; padding:64px 0; animation:rise .4s var(--ease) both}
+.empty h2{margin:0 0 8px}
+.sample-line{color:var(--muted); font-size:13px; margin:0}
+.site-foot{border-top:1px solid var(--line); margin-top:40px; padding:24px var(--pad); display:grid; gap:6px; justify-items:center}
+.foot-meta{color:var(--muted); font-size:12.5px; margin:0}
+.toast{position:fixed; inset-block-end:22px; inset-inline-start:50%; transform:translateX(50%) translateY(12px); background:var(--ink); color:#fff; padding:12px 20px; border-radius:999px; font-size:14px; opacity:0; transition:.28s var(--ease); z-index:70}
+.toast[data-show="1"]{opacity:1; transform:translateX(50%) translateY(0)}
+
+/* filter sheet (phone) */
+.sheet{position:fixed; inset:0; background:#fff; z-index:60; display:flex; flex-direction:column; animation:rise .3s var(--ease) both}
+.sheet header{display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid var(--line)}
+.sheet .body{overflow:auto; padding:8px 16px 90px}
+.sheet footer{position:sticky; bottom:0; margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:12px 16px; border-top:1px solid var(--line); background:#fff}
+.sheet-backdrop{position:fixed; inset:0; background:rgba(11,11,12,.35); z-index:55}
+.sheet .group{border-bottom:1px solid var(--line); padding:12px 0}
+.sheet .group h3{margin:0 0 8px; font-size:14px}
+.sheet label{display:flex; align-items:center; gap:8px; padding:6px 0; font-size:14px}
+
+/* sticky buy bar on phone */
+.sticky-buy{display:none}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .shop{grid-template-columns:220px 1fr; gap:18px}
+  .pdp{grid-template-columns:1fr; gap:20px}
+  .bag{grid-template-columns:1fr}
+  .summary{position:static}
+}
+@media (max-width:760px){
+  :root{--pad:14px}
+  .head-inner{grid-template-columns:auto 1fr auto; gap:8px; padding:10px var(--pad)}
+  .search{order:3; grid-column:1 / -1}
+  .head-link{font-size:13px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  .shop{grid-template-columns:1fr}
+  .rail{display:none}
+  .filter-open{display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border:1px solid var(--line); border-radius:999px; background:#fff}
+  .toolbar{padding:8px 0}
+  .sticky-buy{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; position:fixed; inset-block-end:0; inset-inline:0; background:#fff; border-top:1px solid var(--line); padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom)); z-index:45}
+  .sticky-buy .p{font-weight:800}
+  .sticky-buy .btn{width:100%}
+  body{padding-bottom:76px}
+  .two{grid-template-columns:1fr}
+  .line{grid-template-columns:72px 1fr; }
+  .line img{width:72px; height:90px}
+  .line .line-end{grid-column:1 / -1; display:flex; justify-content:space-between; align-items:center}
+}
+@media (max-width:360px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .card-body{padding:10px}
+  .card-name{font-size:13px}
+  .swatch{width:13px; height:13px}
+  .hero h1{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+}
+
+[hidden]{display:none !important}
+
+/* fixes: price line, ticker clipping, image placeholders */
+.card-price{margin-top:auto; display:flex; align-items:baseline; gap:8px; flex-wrap:nowrap; font-weight:700; overflow:hidden}
+.card-price .now{white-space:nowrap}
+.card-price .was{white-space:nowrap; text-decoration:line-through}
+.card-price .off{white-space:nowrap}
+.card-media .ph{height:100%; width:100%; background:var(--soft)}
+@media (max-width:640px){
+  .ticker{overflow:visible}
+  .ticker-track{animation:none; flex-wrap:wrap; white-space:normal; justify-content:center; gap:4px 14px; padding:8px 14px; text-align:center; font-size:12px}
+}
+
+/* price bidi isolation: each token stays intact, no currency jumping */
+.card-price > span, .price > strong, .price > span, .row > span, .line-end > strong, .sticky-buy .p{unicode-bidi:isolate}
+.card-price{white-space:nowrap}
+
+/* one add button per width, honest strikethrough, count on one line */
+.price .was{color:var(--muted); font-weight:400; text-decoration:line-through; text-decoration-thickness:1px}
+.card-price .was{text-decoration:line-through; text-decoration-thickness:1px}
+.count{white-space:nowrap}
+@media (max-width:820px){ .buy{display:none} }
+@media (max-width:340px){ .count{font-size:12.5px} }
+
+/* admin tables become cards on a phone */
+.nowrap{white-space:nowrap; unicode-bidi:isolate}
+@media (max-width:820px){
+  table, thead, tbody, tr, td, th{display:block; width:auto}
+  thead{display:none}
+  table{margin:0}
+  tr{border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin:0 0 12px}
+  td{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:5px 0; border:0; text-align:start}
+  td + td{border-top:1px dashed var(--line)}
+  td::before{content:attr(data-label); color:var(--muted); font-size:12px; flex:0 0 auto; padding-top:2px}
+  td[data-label="إجراءات"]{justify-content:flex-end; gap:8px}
+  td[data-label="إجراءات"]::before{display:none}
+  .mini{margin:0 !important}
+}
+
+@media (max-width:820px){
+  .card2{overflow:hidden}
+  tr{overflow:hidden}
+  td{min-width:0; overflow-wrap:anywhere}
+  .vrow{display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:center; border-bottom:1px dashed var(--line); padding:8px 0}
+  .vrow > span{font-size:12.5px}
+  .vrow input, .vrow select{width:100%; min-width:0}
+}
+
+@media (max-width:820px){
+  td[data-label="الطلب"]{display:block}
+  td[data-label="الطلب"]::before{display:block; margin-bottom:4px}
+  td[data-label="الطلب"] strong{white-space:nowrap}
+}
+
+/* header: hides on scroll down, returns on scroll up, keeps its space */
+.site-head{transition:transform .22s ease; will-change:transform}
+.site-head.is-hidden{transform:translateY(-100%)}
+
+.card-text-only .card-media{height:3rem;aspect-ratio:auto;background:#fff;border-bottom:0}
+.pdp.pdp-text-only{grid-template-columns:minmax(0,1fr);max-width:720px;margin-inline:auto}
+/* Equal slots for the image, title, shades, price and action in every product grid. */
+.card-brand{display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.5}
+.card-name{block-size:3em; min-block-size:3em; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2}
+.card-shades{min-block-size:19px}
+
+
+/* ============================================================
+   Design pass, 23 Dec: follow what the four references do.
+   No card border, no in-card button, photo on a soft tile,
+   dark badge chips, one accent, price is the loudest line,
+   filter pills in one row with the count beside them,
+   four-tab bottom bar on the phone.
+   ============================================================ */
+:root{--tile:#f4f2ef}
+
+/* the promo strip is one line on a phone, like Sephora's */
+@media (max-width:760px){
+  .ticker{padding:8px 12px}
+  .ticker-track span:nth-child(n+2){display:none}
+  .ticker-track{font-size:12px; line-height:1.4}
+}
+
+/* one line above the grid */
+.hero{padding:18px 0 10px; gap:0; animation:none}
+.hero h1{font-size:clamp(19px,3.2vw,30px); line-height:1.3; letter-spacing:-.3px; margin:0; font-weight:800}
+.hero p{display:none}
+
+/* grid: photographs on tiles, no card edge */
+.grid{gap:26px 20px}
+.card{border:0; border-radius:0; background:transparent; overflow:visible}
+.card-media{border-radius:12px; overflow:hidden; background:var(--tile)}
+.card-media img{transition:transform .4s var(--ease)}
+.card:hover .card-media img{transform:scale(1.02)}
+.card-tag{inset-block-start:8px; inset-inline-end:8px; inset-inline-start:auto; background:var(--ink); color:#fff; border:0; border-radius:4px; font-size:11px; font-weight:600; padding:3px 7px; letter-spacing:.01em}
+.card-tag:empty{display:none}
+.card-body{padding:10px 2px 0; gap:3px}
+.card-brand{font-size:12px; font-weight:700; color:var(--ink); letter-spacing:0}
+.card-name{font-size:13.5px; font-weight:400; color:#4c4c54; line-height:1.55}
+.card-name a:hover{color:var(--ink)}
+.card-shades{margin-top:4px}
+.swatch{width:13px; height:13px}
+.card-price{margin-top:8px; font-size:15.5px; font-weight:800; color:var(--ink); gap:7px}
+.card-price .now{font-weight:800}
+.card-price .was{font-size:12.5px; font-weight:400; color:#8a8a92}
+.card-price .off{display:none}
+.card-text-only .card-media{height:0;aspect-ratio:auto;background:transparent}
+
+/* filter pills in one row, count beside them */
+.toolbar{display:flex; align-items:center; gap:8px; margin:2px 0 16px; flex-wrap:nowrap}
+.toolbar select,.filter-open{border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); font-size:13px; padding:9px 14px; min-height:38px}
+.toolbar select{appearance:none; -webkit-appearance:none; padding-inline-end:30px; background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%); background-position:calc(0% + 14px) 17px,calc(0% + 19px) 17px; background-size:5px 5px,5px 5px; background-repeat:no-repeat}
+.toolbar .count{margin-inline-start:auto; font-size:12.5px; color:var(--muted); white-space:nowrap}
+.filter-open{display:none}
+@media (max-width:760px){.filter-open{display:inline-flex; align-items:center}}
+
+/* phone tab bar */
+.tabbar{display:none}
+@media (max-width:760px){
+  .tabbar{display:grid; grid-template-columns:repeat(4,1fr); position:fixed; inset-block-end:0; inset-inline:0; background:#fff; border-top:1px solid var(--line); z-index:43; padding:5px 0 calc(5px + env(safe-area-inset-bottom))}
+  .tabbar a{display:grid; justify-items:center; gap:1px; padding:3px 0; font-size:11px; color:var(--muted); text-decoration:none}
+  .tabbar a[aria-current="page"]{color:var(--ink); font-weight:700}
+  .tabbar svg{width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+  body{padding-bottom:66px}
+  body[data-route="p"]{padding-bottom:78px}
+  body[data-route="p"] .tabbar{display:none}
+}
+
+/* product page: full-width primary add, heart beside it, like Ounass */
+.sticky-buy{grid-template-columns:1fr; padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom))}
+.sticky-buy .p{display:none}
+.sticky-buy .btn{width:100%; min-height:48px; border-radius:8px}
+.btn{border-radius:8px}
+.buy .btn{min-height:50px}
+.pdp-media{border:0; border-radius:12px; background:var(--tile)}
+
+/* bag + checkout: black primary, one accent */
+.btn-accent{background:var(--ink); color:#fff}
+.btn-accent:hover{background:#000}
+.progress i{background:var(--ink)}
+.badge{background:var(--ink)}
+.site-foot{padding-bottom:28px}
+
+/* wide screens: three larger cards beside the rail, the way Sephora sets it */
+@media (min-width:1100px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 24px}
+}
+
+/* motion pass: only what the references actually do */
+.card-media img{will-change:transform}
+@media (hover:hover) and (pointer:fine){
+  .card:hover .card-media img{transform:scale(1.03)}
+  .card:hover .card-name a{color:var(--ink)}
+}
+.btn{transition:background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease), transform .12s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn.is-added{background:#0a7a3d}
+.badge.pulse{animation:badgePulse .45s var(--ease)}
+@keyframes badgePulse{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+/* the filter sheet rises from the bottom edge, the way a phone sheet does */
+.sheet{animation:sheetUp .28s var(--ease) both}
+@keyframes sheetUp{from{transform:translateY(6%); opacity:.6}to{transform:none; opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .card-media img,.btn,.sheet,.badge{animation:none !important; transition:none !important; transform:none !important}
+}
+
+/* quick add on the photograph, pointer devices only: the affordance the references use */
+.card-shot{position:relative}
+.card-media{display:block}
+.card-quick{position:absolute; inset-block-end:8px; inset-inline-start:8px; border:0; border-radius:7px; background:rgba(11,11,12,.92); color:#fff; font-size:12.5px; font-weight:700; padding:9px 12px; opacity:0; transform:translateY(6px); transition:opacity .18s var(--ease), transform .18s var(--ease), background .18s var(--ease); z-index:2}
+.card-quick:hover,.card-quick:focus-visible{background:var(--ink)}
+.card-quick:disabled{opacity:.45; cursor:default}
+@media (hover:hover) and (pointer:fine){
+  .card:hover .card-quick,.card:focus-within .card-quick{opacity:1; transform:none}
+}
+@media (hover:none){.card-quick{display:none}}
+
+/* product type line under the name, as the reference lists it */
+.card-type{display:block; font-size:12px; color:var(--muted); line-height:1.5; min-block-size:1.5em;
+  overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
+.pdp-type{font-size:14px; color:var(--muted); margin:2px 0 6px}
+
+/* ============================================================
+   QA pass, 23 Dec: the peer's seven fixes.
+   ============================================================ */
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+
+/* toast clears the sticky buy bar on a phone */
+@media (max-width:760px){
+  .toast{inset-block-end:calc(86px + env(safe-area-inset-bottom))}
+}
+
+/* cart line: the price sits with its item, the remove link gets its own space */
+.line{align-items:start}
+.line h3{margin:0 0 4px}
+.line-end{display:grid; gap:8px; justify-items:end; text-align:end; min-width:104px}
+.line-end .linkish{padding:2px 0}
+@media (min-width:761px){
+  .line{grid-template-columns:88px minmax(0,1fr) 112px; gap:16px}
+}
+
+/* free-shipping line: labelled, thin, reads as a meter not a divider */
+.ship-line{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-top:16px}
+.ship-label{font-size:12.5px; font-weight:700; color:var(--ink)}
+.progress{height:5px; background:#efedea; margin:6px 0 2px}
+
+/* product page: a labelled way back, and its own quantity control */
+.pdp-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:10px 0 4px}
+.pdp-top .crumbs{margin:0}
+.back{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; padding:7px 12px; font-size:13px; color:var(--ink); text-decoration:none; background:#fff; white-space:nowrap}
+.back:hover{border-color:var(--ink)}
+.pdp-buy-row{display:flex; gap:12px; align-items:center}
+.pdp-buy-row .buy{flex:1}
+.sticky-qty{border-color:var(--line)}
+@media (max-width:820px){
+  .pdp-buy-row{display:none}
+  .sticky-buy{grid-template-columns:auto 1fr}
+  .sticky-qty{min-height:48px}
+  .sticky-qty button{width:34px; height:46px}
+}
+
+/* shop index: the تسوق tab has a destination of its own */
+.cats{display:grid; gap:12px; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:8px}
+.cat-card{display:flex; justify-content:space-between; align-items:center; gap:10px; border:1px solid var(--line); border-radius:12px; padding:16px 18px; text-decoration:none; color:var(--ink); font-weight:700}
+.cat-card:hover{border-color:var(--ink)}
+.cat-count{font-weight:400; color:var(--muted); font-size:12.5px}
+@media (max-width:760px){.cats{grid-template-columns:1fr}}
+
+/* checkout: one notice, above the fields; the total above the button */
+.demo-note{background:var(--soft); border-radius:10px; padding:10px 12px; color:#33333a; font-size:13px; text-align:center; margin:0 0 4px}
+.pay-total{display:none; justify-content:space-between; align-items:baseline; border-top:1px solid var(--line); margin-top:12px; padding-top:12px; font-size:16px; font-weight:800}
+@media (max-width:760px){.pay-total{display:flex}}
+
+/* filter sheet: bigger rows, and the page behind it does not scroll */
+html.sheet-open, html.sheet-open body{overflow:hidden}
+.sheet .group{padding:14px 0}
+.sheet label{padding:12px 0; min-height:46px; font-size:14.5px}
+.sheet .group h3{margin:0 0 4px}
+.sheet input[type=radio]{width:20px; height:20px}
+
+/* quick-add on touch: an explicit, visible control on the photograph */
+@media (hover:none){
+  .card-quick{display:block; opacity:1; transform:none; padding:8px 12px; font-size:12px; border-radius:999px}
+}
+
+/* header cart control: the icon and its count stay together */
+.head-bag{display:inline-flex; align-items:center; gap:6px; white-space:nowrap}
+
+
+/* the checkout form never pushes the page wider than the phone */
+.form, .field, .two, .pay-options, fieldset{min-width:0}
+.form input, .form textarea, .form select{width:100%; min-width:0; max-width:100%}
+.form fieldset{min-inline-size:0; padding:0; margin:8px 0 0; border:0}
+.pay-options label{min-width:0}
+@media (max-width:760px){ .two{grid-template-columns:1fr} }
+
+/* the free-shipping meter stays a meter: narrow track, visible groove */
+.progress{max-width:340px; height:4px; background:#ececee; margin:8px 0 2px}
+.progress i{background:var(--ink)}
+
+/* confirmation pass, 23 Dec: six fixes */
+/* the back control sits beside the breadcrumb at every width */
+.pdp-top{flex-wrap:nowrap; gap:10px}
+.pdp-top .crumbs{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+/* the header marks cart and tracking as current, like the phone tabs */
+.head-actions a[aria-current="page"]{color:var(--ink); font-weight:700; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:2px}
+
+/* payment radios keep their label beside them */
+.form input[type=radio], .form input[type=checkbox]{width:auto; min-width:0; max-width:none; margin:0}
+.pay-options label{justify-content:flex-start; gap:10px}
+
+/* summary rows: the money never wraps to a second line */
+.summary .row{flex-wrap:nowrap; align-items:baseline}
+.summary .row > span:first-child{min-width:0; overflow-wrap:anywhere}
+.summary .row > span:last-child{white-space:nowrap; flex:0 0 auto}
+
+/* on a phone the toast sits at the top, clear of the price and the action bar */
+@media (max-width:760px){
+  .toast{inset-block-start:calc(66px + env(safe-area-inset-top)); inset-block-end:auto; transform:translateX(50%) translateY(-12px)}
+  .toast[data-show="1"]{transform:translateX(50%) translateY(0)}
+}
+.pay-options label{justify-content:flex-start; gap:10px}
+.pay-options label > span{flex:0 0 auto; margin:0}
+.pay-options label > input{flex:0 0 auto}
