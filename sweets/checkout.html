@@ -67,14 +67,14 @@
           <label style="display:flex;gap:8px;align-items:center"><input type="radio" name="ful" value="delivery" checked> توصيل</label>
           <label style="display:flex;gap:8px;align-items:center;margin-block-start:8px"><input type="radio" name="ful" value="pickup"> استلام من الفرع</label>
         </fieldset>
-        <button class="btn" type="submit" id="coSubmit">إتمام الطلب</button>
+        <button class="btn" type="submit" id="coSubmit">إتمام الطلب</button><p class="hint" style="margin:2px 0 0;color:var(--ink2);font-size:13px">بإرسال الطلب تُستخدم بياناتك (الاسم والموبايل والعنوان) لتنفيذ التوصيل فقط. التفاصيل في <a href="terms-conditions.html">الشروط والخصوصية</a>.</p>
       </form>
       <aside class="summary">
         <h2>الإجمالي</h2>
         <div id="coLines"></div>
         <div class="summary__row"><span>الإجمالي الفرعي</span><b id="coSub">—</b></div>
         <div class="summary__row"><span>التوصيل</span><b id="coFee">—</b></div>
-        <div class="summary__row summary__total"><span>الإجمالي</span><b id="coTotal">—</b></div>
+        <div class="summary__row summary__total"><span>الإجمالي</span><b id="coTotal">—</b></div><p class="hint" id="coFeeNote" style="margin:6px 0 0;color:var(--ink2);font-size:13px">لم تُحدَّد منطقة التوصيل بعد: المبلغ فوق إجمالي فرعي، ورسوم التوصيل تُضاف بعد اختيار المنطقة.</p>
       </aside>
     </div>
     <div id="coDone" class="empty" hidden>
