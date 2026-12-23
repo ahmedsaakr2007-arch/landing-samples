@@ -366,3 +366,16 @@ body.sdrawer-open{overflow:hidden}
 /* ---------- hero carousel: keep off-screen slides composited so they paint when shown ---------- */
 .hero__slides{will-change:transform;backface-visibility:hidden}
 .hero__slide{transform:translateZ(0)}
+
+/* ---------- product page on phones: name and price above the fold ---------- */
+@media(max-width:899px){
+  .pdp__media img{max-height:44vh;width:100%;object-fit:cover}
+  .pdp__media{margin-block-end:10px}
+  .pdp h1{font-size:22px;margin-block:2px 6px}
+  .pdp__desc{font-size:14px;margin-block-end:6px}
+  .pdp__price{font-size:22px;margin-block:2px 8px}
+  .pdp__size{font-size:14px;color:var(--ink2);margin:0 0 8px}
+  .stickybuy{display:flex;align-items:center;gap:10px}
+  .stickybuy .sb-price{font-family:var(--display);font-size:17px;color:var(--ink);white-space:nowrap}
+  .stickybuy .btn{flex:1}
+}
