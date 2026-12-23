@@ -483,3 +483,111 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
 })();
+
+/* ---------- mobile drawer: built from the page's own header links ---------- */
+(function () {
+  var hdr = document.querySelector('.hdr');
+  var bar = hdr && hdr.querySelector('.hdr__in');
+  if (!hdr || !bar) return;
+
+  var logo = hdr.querySelector('.logo');
+  var logoHref = (logo && logo.getAttribute('href')) || 'index.html';
+  var prefix = logoHref.replace(/index\.html$/, '');
+
+  var burger = document.createElement('button');
+  burger.className = 'sburger';
+  burger.type = 'button';
+  burger.setAttribute('aria-label', 'افتح القائمة');
+  burger.setAttribute('aria-expanded', 'false');
+  burger.innerHTML = '<span></span>';
+  bar.insertBefore(burger, bar.firstChild);
+
+  var overlay = document.createElement('div');
+  overlay.className = 'soverlay';
+
+  var drawer = document.createElement('aside');
+  drawer.className = 'sdrawer';
+  drawer.setAttribute('aria-hidden', 'true');
+  drawer.setAttribute('aria-label', 'قائمة الموقع');
+
+  var head = document.createElement('div');
+  head.className = 'sdrawer__head';
+  head.innerHTML = '<b>حلوايا</b>';
+  var x = document.createElement('button');
+  x.className = 'sdrawer__x';
+  x.type = 'button';
+  x.setAttribute('aria-label', 'اقفل القائمة');
+  x.textContent = '\u2715';
+  head.appendChild(x);
+
+  var body = document.createElement('div');
+  body.className = 'sdrawer__body';
+
+  function addLink(href, text) {
+    if (!href || !text) return;
+    var a = document.createElement('a');
+    a.href = href;
+    a.textContent = text;
+    body.appendChild(a);
+  }
+  function addTitle(t) {
+    var p = document.createElement('p');
+    p.className = 'sdrawer__t';
+    p.textContent = t;
+    body.appendChild(p);
+  }
+
+  addTitle('الحساب');
+  addLink(logoHref, 'الرئيسية');
+  var tools = hdr.querySelectorAll('.tools a');
+  Array.prototype.forEach.call(tools, function (a) {
+    var lbl = (a.querySelector('.lbl') || a).textContent.trim();
+    if (lbl) addLink(a.getAttribute('href'), lbl);
+  });
+
+  addTitle('الأقسام');
+  var cats = hdr.querySelectorAll('.catbar a');
+  Array.prototype.forEach.call(cats, function (a) {
+    if (a.hasAttribute('data-open-cats')) return;
+    addLink(a.getAttribute('href'), a.textContent.trim());
+  });
+
+  addTitle('المزيد');
+  addLink(prefix + 'orders.html', 'طلباتي');
+  addLink(prefix + 'addresses.html', 'عناوين التوصيل');
+  addLink(prefix + 'our-branches.html', 'الفروع');
+  addLink(prefix + 'help-center.html', 'المساعدة');
+
+  var foot = document.createElement('div');
+  foot.className = 'sdrawer__foot';
+  foot.textContent = 'توصيل داخل القاهرة والإسكندرية · الدفع عند الاستلام';
+
+  drawer.appendChild(head);
+  drawer.appendChild(body);
+  drawer.appendChild(foot);
+  document.body.appendChild(overlay);
+  document.body.appendChild(drawer);
+
+  function open() {
+    drawer.classList.add('is-on');
+    overlay.classList.add('is-on');
+    drawer.setAttribute('aria-hidden', 'false');
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('sdrawer-open');
+    var first = drawer.querySelector('a,button');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function close() {
+    drawer.classList.remove('is-on');
+    overlay.classList.remove('is-on');
+    drawer.setAttribute('aria-hidden', 'true');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('sdrawer-open');
+  }
+
+  burger.addEventListener('click', open);
+  x.addEventListener('click', close);
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  drawer.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+})();
