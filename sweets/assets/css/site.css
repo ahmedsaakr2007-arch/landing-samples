@@ -362,3 +362,7 @@ body.sdrawer-open{overflow:hidden}
   .hdr__in .search{flex:1 1 100%;order:9}
   .hdr__in .search input{min-width:0;text-overflow:ellipsis}
 }
+
+/* ---------- hero carousel: keep off-screen slides composited so they paint when shown ---------- */
+.hero__slides{will-change:transform;backface-visibility:hidden}
+.hero__slide{transform:translateZ(0)}
