@@ -673,3 +673,16 @@
   fit();
   window.addEventListener('resize', fit);
 })();
+
+/* ---------- accessible label for the pin-only area button on phones ---------- */
+(function () {
+  var b = document.querySelector('.locbtn');
+  if (!b) return;
+  var lab = b.querySelector('[data-area-label]');
+  function sync() {
+    var t = (lab && lab.textContent || '').trim();
+    b.setAttribute('aria-label', t ? ('منطقة التوصيل: ' + t) : 'اختار منطقة التوصيل');
+  }
+  sync();
+  if (lab && window.MutationObserver) new MutationObserver(sync).observe(lab, { childList: true, characterData: true, subtree: true });
+})();
