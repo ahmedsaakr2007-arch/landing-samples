@@ -220,7 +220,9 @@
       var tpl = document.getElementById('cardTpl');
       if (!tpl || !box) return;
       var node = tpl.content.cloneNode(true);
-      var a = node.querySelector('[data-card]');
+      var a = node.querySelector('[data-card]') || node.querySelector('.card') || node.firstElementChild;
+      if (!a) return;
+      a.setAttribute('data-card', '');
       a.setAttribute('data-name', p.name); a.setAttribute('data-price', p.price);
       node.querySelector('[data-link]').setAttribute('href', p.url);
       var img = node.querySelector('img'); img.src = p.img; img.alt = p.name;
@@ -373,9 +375,21 @@
     });
     var fee = area ? area.fee : 0;
     var set = function (id, v) { var n = document.getElementById(id); if (n) n.textContent = v; };
-    set('coSub', money(sub)); set('coFee', area ? money(fee) : TX.loc); set('coTotal', money(sub + fee));
+    set('coSub', money(sub)); set('coFee', area ? money(fee) : TX.loc);
+    var totalRow = document.getElementById('coTotal');
+    var totalLabel = totalRow ? totalRow.parentElement.querySelector('span') : null;
+    var note = document.getElementById('coFeeNote');
+    if (area) {
+      set('coTotal', money(sub + fee));
+      if (totalLabel) totalLabel.textContent = TX.tot;
+      if (note) note.hidden = true;
+    } else {
+      set('coTotal', money(sub));
+      if (totalLabel) totalLabel.textContent = TX.sum;
+      if (note) note.hidden = false;
+    }
     var submit = document.getElementById('coSubmit');
-    if (submit) submit.disabled = !c.length;
+    if (submit) submit.disabled = !c.length || !area;
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -590,4 +604,29 @@
   overlay.addEventListener('click', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   drawer.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+})();
+
+/* ---------- guest vs signed-in: account navigation ---------- */
+(function () {
+  var signed = false;
+  try { signed = !!JSON.parse(localStorage.getItem('hw_user') || 'null'); } catch (e) { signed = false; }
+  if (signed) return;
+  var accountOnly = ['orders.html', 'addresses.html', 'cards.html', 'settings.html', 'notifications.html', 'newsletter.html'];
+  var navs = document.querySelectorAll('.acct__nav');
+  Array.prototype.forEach.call(navs, function (nav) {
+    Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
+      var href = (a.getAttribute('href') || '').split('/').pop();
+      var isLogout = /خروج|log ?out/i.test(a.textContent || '');
+      if (isLogout) { a.remove(); return; }
+      if (accountOnly.indexOf(href) !== -1) a.remove();
+    });
+    if (!nav.querySelector('a[href$="account.html"]')) {
+      var login = document.createElement('a');
+      login.href = nav.querySelector('a') ? nav.querySelector('a').getAttribute('href').replace(/[^/]+$/, 'account.html') : 'account.html';
+      login.textContent = 'دخول';
+      nav.insertBefore(login, nav.firstChild);
+    }
+  });
+  var headAccount = document.querySelector('.tools a[href$="account.html"] .lbl');
+  if (headAccount) headAccount.textContent = 'دخول';
 })();
