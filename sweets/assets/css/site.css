@@ -393,3 +393,9 @@ body.sdrawer-open{overflow:hidden}
 .card__meta{min-height:1.2em}
 .card__foot{margin-block-start:auto}
 @media(min-width:1040px){.ftr__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
+
+/* ---------- hero carousel: cross-fade instead of a translated track (no off-screen paint) ---------- */
+.hero__slides{display:grid;transform:none!important;will-change:auto}
+.hero__slide{grid-area:1/1;opacity:0;transition:opacity .45s ease;pointer-events:none;visibility:hidden}
+.hero__slide.is-on{opacity:1;pointer-events:auto;visibility:visible}
+@media(prefers-reduced-motion:reduce){.hero__slide{transition:none}}
