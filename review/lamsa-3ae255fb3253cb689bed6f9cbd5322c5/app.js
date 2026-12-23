@@ -45,7 +45,7 @@ function cardHTML(p) {
     <div class="card-shot">
     <a class="card-media" href="#/p/${encodeURIComponent(p.slug)}" aria-label="${esc(p.name)}">
       ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
-      ${!p.in_stock ? '<span class="card-tag">نفدت الكمية</span>' : (p.compare_at_cents ? '<span class="card-tag">خصم</span>' : '')}
+      ${!p.in_stock ? '<span class="card-tag">نفدت الكمية</span>' : (p.exclusive ? '<span class="card-tag">حصرياً</span>' : (p.compare_at_cents ? '<span class="card-tag">خصم</span>' : ''))}
     </a>
     <button class="card-quick" type="button" data-quick-add="${esc(p.slug)}" aria-label="أضيفي ${esc(p.name)} إلى السلة" ${p.in_stock ? '' : 'disabled'}>أضيفي إلى السلة</button>
     </div>
@@ -94,7 +94,7 @@ async function renderShop(params) {
 
   main.innerHTML = `
   <section class="hero">
-    <h1>${cat ? esc(catName) : 'مكياج وعناية بالبشرة'}</h1>
+    <h1>${q ? `نتائج البحث عن «${esc(q)}»` : (cat ? esc(catName) : 'مكياج وعناية بالبشرة')}</h1>
   </section>
   <div class="shop">
     <aside class="rail" aria-label="الفلاتر">
@@ -121,7 +121,8 @@ async function renderShop(params) {
         <span class="count">${data.count} منتج</span>
       </div>
       ${chips ? `<div class="chips">${chips}</div>` : ''}
-      ${data.items.length ? `<div class="grid">${data.items.map(cardHTML).join('')}</div>` : `<div class="empty"><h2>لا يوجد منتج بهذه الفلاتر</h2><p class="note">جرّبي إزالة فلتر واحد.</p></div>`}
+      <h2 class="sr-only">المنتجات</h2>
+      ${data.items.length ? `<div class="grid">${data.items.map(cardHTML).join('')}</div>` : `<div class="empty"><h2>${q ? 'لا نتيجة لهذا البحث' : 'لا يوجد منتج بهذه الفلاتر'}</h2><p class="note">${q ? `لم نجد شيئاً لـ «${esc(q)}». جرّبي كلمة أخرى أو أزيلي فلتراً.` : 'جرّبي إزالة فلتر واحد.'}</p></div>`}
     </section>
   </div>`;
 
@@ -130,6 +131,7 @@ async function renderShop(params) {
   document.querySelectorAll('[data-brand]').forEach(b => b.onclick = () => go({ ...params, brand: params.brand === b.dataset.brand ? '' : b.dataset.brand }));
   document.querySelectorAll('[data-clear]').forEach(b => b.onclick = () => go({ ...params, [b.dataset.clear]: '' }));
   $('#open-filters').onclick = () => openFilters(params, m);
+  const si = $('#search-input'); if (si) si.value = q || '';
 }
 
 function openFilters(params, m) {
@@ -138,11 +140,11 @@ function openFilters(params, m) {
     <div class="body">
       <div class="group"><h3>الأقسام</h3>${m.categories.map(c => `<label><input type="radio" name="fcat" value="${c.slug}" ${params.cat === c.slug ? 'checked' : ''}>${esc(c.name_ar)}</label>`).join('')}</div>
       <div class="group"><h3>الماركة</h3>${m.brands.map(b => `<label><input type="radio" name="fbrand" value="${esc(b)}" ${params.brand === b ? 'checked' : ''}>${esc(b)}</label>`).join('')}</div>
-      <div class="group"><h3>السعر</h3><label>أقصى سعر <input name="fmax" inputmode="numeric" value="${params.max ? +params.max / 100 : ''}" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;margin-inline-start:8px"></label></div>
+      <div class="group"><h3>السعر</h3><label for="fmax">أقصى سعر (ج.م)<input id="fmax" name="fmax" inputmode="numeric" placeholder="مثال: 1500" value="${params.max ? +params.max / 100 : ''}" style="flex:1;padding:10px;border:1px solid var(--line);border-radius:8px;margin-inline-start:8px"></label></div>
     </div>
     <footer><button class="btn btn-ghost" id="reset-filters">إعادة الضبط</button><button class="btn btn-accent" id="apply-filters">عرض النتائج</button></footer>`;
-  sheet.hidden = false; back.hidden = false;
-  const close = () => { sheet.hidden = true; back.hidden = true; };
+  sheet.hidden = false; back.hidden = false; document.documentElement.classList.add('sheet-open');
+  const close = () => { sheet.hidden = true; back.hidden = true; document.documentElement.classList.remove('sheet-open'); };
   $('#close-sheet').onclick = close; back.onclick = close;
   $('#reset-filters').onclick = () => { close(); go({}); };
   $('#apply-filters').onclick = () => {
@@ -160,9 +162,13 @@ async function renderProduct(slug) {
   const sizes = p.variants.filter(v => v.kind === 'size');
   const first = p.variants.find(v => v.stock > 0) || p.variants[0];
   let selected = first ? first.id : null;
+  let qty = 1;
 
   main.innerHTML = `
-  <nav class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/c/${p.category}">${esc(p.category_name)}</a> / ${esc(p.name)}</nav>
+  <div class="pdp-top">
+    <a class="back" href="#/c/${p.category}">→ رجوع إلى ${esc(p.category_name)}</a>
+    <nav class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/c/${p.category}">${esc(p.category_name)}</a> / ${esc(p.name)}</nav>
+  </div>
   <div class="pdp${p.image ? '' : ' pdp-text-only'}">
     ${p.image ? `<div class="pdp-media"><img src="${esc(p.image)}" alt="" onerror="this.closest('.pdp-media').remove()"></div>` : ''}
     <div>
@@ -174,7 +180,10 @@ async function renderProduct(slug) {
         <div class="shade-strip" role="group" aria-label="الدرجات">${shades.map(v => `<button class="shade" data-variant="${v.id}" aria-pressed="${v.id === selected}" style="background:${esc(v.swatch_hex || '#eee')}" title="${esc(v.label_ar)}" aria-label="${esc(v.label_ar)}" ${v.stock === 0 ? 'data-out="1"' : ''}></button>`).join('')}</div></div>` : ''}
       ${sizes.length ? `<div><div class="note">الحجم:</div><div class="size-pick">${sizes.map(v => `<button data-variant="${v.id}" aria-pressed="${v.id === selected}">${esc(v.label_ar)}</button>`).join('')}</div></div>` : ''}
       <div class="stock-note" id="stock-note"></div>
-      <div class="buy"><button class="btn btn-accent" id="add-to-bag">أضيفي إلى السلة</button></div>
+      <div class="pdp-buy-row">
+        <div class="qty" role="group" aria-label="الكمية"><button type="button" data-qty="-1" aria-label="أقل">−</button><span data-qty-n>1</span><button type="button" data-qty="1" aria-label="أكثر">+</button></div>
+        <div class="buy"><button class="btn btn-accent" id="add-to-bag">أضيفي إلى السلة</button></div>
+      </div>
       <div class="acc">
         <details open><summary>الوصف</summary><p>${esc(p.description || '')}</p></details>
         <details><summary>طريقة الاستخدام</summary><p>${esc(p.how_to || '')}</p></details>
@@ -184,27 +193,38 @@ async function renderProduct(slug) {
     </div>
   </div>
   ${p.related && p.related.length ? `<h2 style="margin-top:40px;font-size:18px">مع هذا المنتج</h2><div class="grid">${p.related.map(cardHTML).join('')}</div>` : ''}
-  <div class="sticky-buy"><span class="p" id="sticky-price">${money(first ? first.price_cents : 0)}</span><button class="btn btn-accent" id="add-to-bag-2">أضيفي إلى السلة</button></div>`;
+  <div class="sticky-buy"><div class="qty sticky-qty" role="group" aria-label="الكمية"><button type="button" data-qty="-1" aria-label="أقل">−</button><span data-qty-n>1</span><button type="button" data-qty="1" aria-label="أكثر">+</button></div><button class="btn btn-accent" id="add-to-bag-2">أضيفي إلى السلة</button></div>`;
 
   const pick = id => {
     selected = id;
     const v = p.variants.find(x => x.id === id);
     document.querySelectorAll('[data-variant]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.variant === id)));
     $('#pdp-price').textContent = money(v.price_cents);
-    $('#sticky-price').textContent = money(v.price_cents);
+    const sp = $('#sticky-price'); if (sp) sp.textContent = money(v.price_cents);
     if ($('#shade-label') && v.kind === 'shade') $('#shade-label').textContent = v.label_ar;
     $('#stock-note').textContent = v.stock === 0 ? 'نفدت هذه الدرجة' : (v.stock <= 3 ? `متبقي ${v.stock} فقط` : '');
     $('#add-to-bag').disabled = v.stock === 0;
     $('#add-to-bag-2').disabled = v.stock === 0;
+    qty = 1; paintQty();
   };
   document.querySelectorAll('[data-variant]').forEach(b => b.onclick = () => pick(+b.dataset.variant));
+  const paintQty = () => document.querySelectorAll('[data-qty-n]').forEach(el => { el.textContent = String(qty); });
+  const qtyCap = () => {
+    const v = p.variants.find(x => x.id === selected);
+    return v ? Math.min(20, Math.max(1, v.stock)) : 1;
+  };
+  document.querySelectorAll('[data-qty]').forEach(b => b.onclick = () => {
+    qty = Math.min(qtyCap(), Math.max(1, qty + Number(b.dataset.qty)));
+    paintQty();
+  });
   if (selected) pick(selected);
   const add = () => {
     const v = p.variants.find(x => x.id === selected);
     if (!v || v.stock === 0) return;
+    const room = Math.min(20, v.stock);
     const found = state.bag.find(i => i.variant_id === v.id);
-    if (found) found.qty = Math.min(v.stock, found.qty + 1); else state.bag.push({ variant_id: v.id, qty: 1 });
-    saveBag(); toast('أُضيف إلى السلة');
+    if (found) found.qty = Math.min(room, found.qty + qty); else state.bag.push({ variant_id: v.id, qty: Math.min(room, qty) });
+    saveBag(); toast(qty > 1 ? `أُضيف ${qty} إلى السلة` : 'أُضيف إلى السلة');
   };
   $('#add-to-bag').onclick = () => { add(); flashAdded($('#add-to-bag')); };
   $('#add-to-bag-2').onclick = () => { add(); flashAdded($('#add-to-bag-2')); };
@@ -214,7 +234,7 @@ async function renderProduct(slug) {
 async function renderBag() {
   const box = document.createElement('div');
   if (!state.bag.length) {
-    main.innerHTML = `<div class="empty"><h2>سلتك فارغة</h2><p class="note">ابدئي بقسم، أو تصفّحي الأكثر مبيعًا.</p><p style="margin-top:18px"><a class="btn" href="#/">تسوقي الآن</a></p></div>`;
+    main.innerHTML = `<div class="empty"><h1 style="font-size:24px;margin:0 0 8px">سلتك فارغة</h1><p class="note">ابدئي بقسم، أو تصفّحي الأكثر مبيعًا.</p><p style="margin-top:18px"><a class="btn" href="#/">تسوقي الآن</a></p></div>`;
     return;
   }
   const priced = await api('/api/cart/price', { method: 'POST', body: JSON.stringify({ items: state.bag, coupon: state.coupon }) });
@@ -230,8 +250,11 @@ async function renderBag() {
         </div>
         <div class="line-end"><strong>${money(l.line_total_cents)}</strong><button class="linkish" data-remove="${l.variant_id}">إزالة</button></div>
       </div>`).join('')}
-      <p class="note" style="margin-top:14px">${remaining > 0 ? `أضيفي ${money(remaining)} للحصول على توصيل مجاني.` : 'توصيل مجاني على هذا الطلب.'}</p>
-      <div class="progress"><i style="width:${Math.min(100, Math.round(priced.subtotal_cents / priced.free_shipping_over_cents * 100))}%"></i></div>
+      <div class="ship-line">
+        <span class="ship-label">التوصيل المجاني</span>
+        <span class="note">${remaining > 0 ? `أضيفي ${money(remaining)} للحصول عليه.` : 'شامل هذا الطلب.'}</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="التقدم نحو التوصيل المجاني" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, Math.round(priced.subtotal_cents / priced.free_shipping_over_cents * 100))}"><i style="width:${Math.min(100, Math.round(priced.subtotal_cents / priced.free_shipping_over_cents * 100))}%"></i></div>
     </section>
     <aside class="summary">
       <h2>ملخص الطلب</h2>
@@ -270,9 +293,9 @@ async function renderCheckout() {
   const m = await meta();
   const priced = await api('/api/cart/price', { method: 'POST', body: JSON.stringify({ items: state.bag, coupon: state.coupon }) });
   main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 0">إتمام الطلب</h1>
-  <ol class="steps"><li aria-current="step"><span class="n">1</span>بيانات التوصيل</li><li><span class="n">2</span>طريقة الدفع</li><li><span class="n">3</span>تأكيد</li></ol>
   <div class="bag">
     <form class="form" id="checkout-form" novalidate>
+      <p class="sample-line demo-note">هذا متجر تجريبي للعرض، ولا تُنفَّذ طلبات حقيقية ولا يُخصم أي مبلغ.</p>
       <div class="two">
         <div class="field"><label for="name">الاسم بالكامل</label><input id="name" name="name" required autocomplete="name"></div>
         <div class="field"><label for="phone">رقم الهاتف</label><input id="phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
@@ -287,12 +310,12 @@ async function renderCheckout() {
       <fieldset style="border:0;padding:0;margin:8px 0 0"><legend style="font-weight:700;margin-bottom:6px">طريقة الدفع</legend>
         <div class="pay-options">
           <label><input type="radio" name="payment_method" value="cod" checked> الدفع عند الاستلام</label>
-          <label><input type="radio" name="payment_method" value="card"> بطاقة بنكية (تجريبي، لن يُخصم أي مبلغ)</label>
+          <label><input type="radio" name="payment_method" value="card"> بطاقة بنكية</label>
         </div>
       </fieldset>
       <div class="err" id="form-err" hidden></div>
+      <div class="pay-total"><span>الإجمالي</span><strong>${money(priced.total_cents)}</strong></div>
       <button class="btn btn-accent" type="submit" style="width:100%;margin-top:8px">تأكيد الطلب</button>
-      <p class="sample-line" style="text-align:center">هذا متجر تجريبي للعرض، ولا تُنفَّذ طلبات حقيقية.</p>
     </form>
     <aside class="summary">
       <h2>ملخص الطلب</h2>
@@ -305,14 +328,10 @@ async function renderCheckout() {
     </aside>
   </div>`;
 
-  if (window.__STATIC__) {
-    const fields = {name:'عميلة تجريبية',phone:'01000000000',city:'القاهرة',area:'وسط البلد',address:'عنوان تجريبي',email:'',note:''};
-    for (const [key, value] of Object.entries(fields)) {
-      const el = $('#checkout-form').elements.namedItem(key);
-      el.value = value;
-      el.readOnly = true;
-      el.autocomplete = 'off';
-    }
+  const hints = {name:'مثال: سارة أحمد', phone:'01xxxxxxxxx', city:'مثال: القاهرة', area:'مثال: المعادي', address:'مثال: 12 شارع 9، الدور الثالث', email:'مثال: sara@example.com'};
+  for (const [key, hint] of Object.entries(hints)) {
+    const el = $('#checkout-form').elements.namedItem(key);
+    if (el) { el.placeholder = hint; el.value = ''; }
   }
   $('#checkout-form').onsubmit = async e => {
     e.preventDefault();
@@ -336,7 +355,7 @@ async function renderCheckout() {
 const STATUS = { new: 'تم استلام الطلب', confirmed: 'تم التأكيد', packed: 'قيد التجهيز', shipped: 'في الطريق', delivered: 'تم التوصيل', cancelled: 'ملغى' };
 async function renderOrder(code) {
   const o = await api('/api/orders/' + encodeURIComponent(code));
-  main.innerHTML = `<div class="empty"><h2>طلبك ${esc(o.code)}</h2><p class="note">${esc(STATUS[o.status] || o.status)}</p></div>
+  main.innerHTML = `<div class="empty"><h1 style="font-size:24px;margin:0 0 8px">طلبك ${esc(o.code)}</h1><p class="note">${esc(STATUS[o.status] || o.status)}</p></div>
   <div class="bag"><section class="summary" style="position:static">
     ${o.items.map(i => `<div class="row"><span>${esc(i.product_name)} · ${esc(i.variant_label)} × ${i.qty}</span><span>${money(i.line_total_cents)}</span></div>`).join('')}
     <div class="row"><span>التوصيل</span><span>${o.shipping_cents ? money(o.shipping_cents) : 'مجاني'}</span></div>
@@ -348,9 +367,26 @@ async function renderOrder(code) {
 }
 
 async function renderOrders() {
-  main.innerHTML = `<div class="empty"><h2>متابعة طلب</h2><p class="note">أدخلي رقم الطلب الذي وصلك بعد التأكيد.</p>
+  main.innerHTML = `<div class="empty"><h1 style="font-size:24px;margin:0 0 8px">تتبّع الطلب</h1><p class="note">أدخلي رقم الطلب الذي وصلك بعد التأكيد.</p>
     <form id="track" class="form" style="max-width:380px;margin:18px auto 0"><div class="field"><label for="code">رقم الطلب</label><input id="code" name="code" required autocomplete="off" placeholder="LM-XXXXX" aria-label="رقم الطلب"></div><button class="btn btn-accent" type="submit">متابعة</button></form></div>`;
   $('#track').onsubmit = e => { e.preventDefault(); const c = e.target.code.value.trim().toUpperCase(); if (c) location.hash = '#/order/' + encodeURIComponent(c); };
+}
+
+/* ---------- shop index (the تسوق tab) ---------- */
+async function renderShopIndex() {
+  const m = await meta();
+  const all = await api('/api/products');
+  const counts = {};
+  for (const it of all.items) counts[it.category] = (counts[it.category] || 0) + 1;
+  main.innerHTML = `
+  <section class="hero"><h1>تسوّقي حسب القسم</h1></section>
+  <div class="cats">
+    ${m.categories.map(c => `<a class="cat-card" href="#/c/${c.slug}">
+      <span class="cat-name">${esc(c.name_ar)}</span>
+      <span class="cat-count">${counts[c.slug] || 0} منتج</span>
+    </a>`).join('')}
+  </div>
+  <p class="note" style="margin-top:18px"><a href="#/">أو شاهدي كل المنتجات</a></p>`;
 }
 
 /* ---------- router ---------- */
@@ -369,12 +405,20 @@ function go(params) {
 async function renderRoute() {
   const { seg, params } = parseHash();
   document.body.dataset.route = seg[0] || 'home';
+  const tabOf = { shop: 'shop', c: 'shop', p: 'shop', bag: 'bag', checkout: 'bag', orders: 'orders', order: 'orders' };
+  const activeTab = tabOf[seg[0]] || 'home';
+  document.querySelectorAll('.tabbar a').forEach(a => {
+    if (a.dataset.tab === activeTab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  const si = $('#search-input');
+  if (si && !params.q) si.value = '';
   try {
     if (seg[0] === 'p' && seg[1]) await renderProduct(decodeURIComponent(seg[1]));
     else if (seg[0] === 'bag') await renderBag();
     else if (seg[0] === 'checkout') await renderCheckout();
     else if (seg[0] === 'order' && seg[1]) await renderOrder(decodeURIComponent(seg[1]));
     else if (seg[0] === 'orders') await renderOrders();
+    else if (seg[0] === 'shop') await renderShopIndex();
     else if (seg[0] === 'admin') location.href = 'admin.html';
     else {
       if (seg[0] === 'c' && seg[1]) params.cat = decodeURIComponent(seg[1]);
