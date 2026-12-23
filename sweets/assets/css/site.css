@@ -332,3 +332,20 @@ html{overflow-x:hidden}
 .sdrawer__foot{padding:14px 18px;border-block-start:1px solid var(--line);background:var(--wash);font-size:13px;color:var(--ink2)}
 body.sdrawer-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.sdrawer{transition:none}}
+
+/* ---------- review fixes: compact header, layers, toast, chevrons, contrast ---------- */
+.hdr{z-index:30}
+@media(max-width:899px){
+  .hdr.is-compact .locbtn{max-width:none;width:44px;padding:0;justify-content:center}
+  .hdr.is-compact .locbtn span{display:none!important}
+  .hdr.is-compact .locbtn svg{width:20px;height:20px}
+}
+.soverlay{z-index:60}
+.sdrawer{z-index:61}
+.modal,.locModal,[role="dialog"]{z-index:65}
+.toast{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+@media(min-width:900px){.toast{bottom:24px}}
+[dir="rtl"] .sdrawer__body a::after{content:"\2039"}
+[dir="ltr"] .sdrawer__body a::after{content:"\203A"}
+.ftr h3,.eyebrow,.sdrawer__t,.drawer__t{color:var(--ink)}
+.card__meta,.sec__sub,.ftr li a{color:var(--ink2)}
