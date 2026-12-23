@@ -739,3 +739,22 @@
     bar.insertBefore(sp, bar.firstChild);
   }
 })();
+
+/* ---------- category grid: first batch fills whole rows ---------- */
+(function () {
+  var grid = document.querySelector('[data-grid]');
+  if (!grid) return;
+  var cards = [].slice.call(grid.querySelectorAll('[data-card]'));
+  if (!cards.length) return;
+  var cols = window.innerWidth >= 1040 ? 4 : (window.innerWidth >= 700 ? 3 : 2);
+  var want = cols * 2;
+  var shown = cards.filter(function (c) { return !c.hidden; }).length;
+  if (shown < want) {
+    cards.slice(shown, want).forEach(function (c) { c.hidden = false; });
+  }
+  var more = document.querySelector('[data-more]');
+  if (more) {
+    var left = cards.filter(function (c) { return c.hidden; }).length;
+    if (!left) more.hidden = true;
+  }
+})();
