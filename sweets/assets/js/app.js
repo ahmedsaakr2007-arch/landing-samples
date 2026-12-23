@@ -707,3 +707,32 @@
     else if (/left in stock$/i.test(t)) n.textContent = 'Available';
   });
 })();
+
+/* ---------- product page: size line from the name, price in the sticky bar ---------- */
+(function () {
+  var pdp = document.querySelector('.pdp');
+  if (!pdp) return;
+  var L = (window.HW || {}).lang || 'ar';
+  var h1 = pdp.querySelector('h1');
+  var price = pdp.querySelector('.pdp__price');
+  var name = h1 ? (h1.textContent || '').trim() : '';
+
+  var size = '';
+  var m = name.match(/(\d+)\s*(?:قطعة|قطع|حبة|كجم|جم|جرام)/);
+  if (m) size = m[0];
+  else if (/—\s*(صغير|وسط|متوسط|كبير|عائلي)\s*$/.test(name)) size = name.split('—').pop().trim();
+  if (size && price) {
+    var line = document.createElement('p');
+    line.className = 'pdp__size';
+    line.textContent = (L === 'ar' ? 'الحجم: ' : 'Size: ') + size;
+    price.parentNode.insertBefore(line, price.nextSibling);
+  }
+
+  var bar = document.querySelector('.stickybuy');
+  if (bar && price && !bar.querySelector('.sb-price')) {
+    var sp = document.createElement('span');
+    sp.className = 'sb-price';
+    sp.textContent = (price.textContent || '').trim();
+    bar.insertBefore(sp, bar.firstChild);
+  }
+})();
