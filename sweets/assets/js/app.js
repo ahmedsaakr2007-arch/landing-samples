@@ -658,3 +658,18 @@
   var headAccount = document.querySelector('.tools a[href$="account.html"] .lbl');
   if (headAccount) headAccount.textContent = 'دخول';
 })();
+
+/* ---------- shorter search placeholder on narrow phones ---------- */
+(function () {
+  var q = document.getElementById('q');
+  if (!q) return;
+  var full = q.getAttribute('placeholder') || '';
+  function fit() {
+    var w = window.innerWidth;
+    if (w < 420) q.setAttribute('placeholder', 'ابحث');
+    else if (w < 560) q.setAttribute('placeholder', 'ابحث في القائمة');
+    else q.setAttribute('placeholder', full);
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
