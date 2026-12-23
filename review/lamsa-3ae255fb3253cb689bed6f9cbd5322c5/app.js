@@ -309,8 +309,8 @@ async function renderCheckout() {
       <div class="field"><label for="note">ملاحظة للتوصيل (اختياري)</label><textarea id="note" name="note" rows="2"></textarea></div>
       <fieldset style="border:0;padding:0;margin:8px 0 0"><legend style="font-weight:700;margin-bottom:6px">طريقة الدفع</legend>
         <div class="pay-options">
-          <label><input type="radio" name="payment_method" value="cod" checked> الدفع عند الاستلام</label>
-          <label><input type="radio" name="payment_method" value="card"> بطاقة بنكية</label>
+          <label><input type="radio" name="payment_method" value="cod" checked><span>الدفع عند الاستلام</span></label>
+          <label><input type="radio" name="payment_method" value="card"><span>بطاقة بنكية</span></label>
         </div>
       </fieldset>
       <div class="err" id="form-err" hidden></div>

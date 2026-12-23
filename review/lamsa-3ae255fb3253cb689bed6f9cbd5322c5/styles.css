@@ -494,3 +494,6 @@ html.sheet-open, html.sheet-open body{overflow:hidden}
   .toast{inset-block-start:calc(66px + env(safe-area-inset-top)); inset-block-end:auto; transform:translateX(50%) translateY(-12px)}
   .toast[data-show="1"]{transform:translateX(50%) translateY(0)}
 }
+.pay-options label{justify-content:flex-start; gap:10px}
+.pay-options label > span{flex:0 0 auto; margin:0}
+.pay-options label > input{flex:0 0 auto}
