@@ -446,14 +446,12 @@
   var dots = Array.prototype.slice.call(hero.querySelectorAll('[data-hero-dot]'));
   var i = 0, n = dots.length;
   if (n < 2) return;
-  var items = [].slice.call(slides.children);
   function go(k) {
     i = (k + n) % n;
-    items.forEach(function (el, j) { el.classList.toggle('is-on', j === i); });
+    slides.style.transform = 'translate3d(' + (document.dir === 'rtl' ? '' : '-') + (i * 100) + '%,0,0)';
     dots.forEach(function (d, j) { d.classList.toggle('is-on', j === i); });
   }
   dots.forEach(function (d, j) { d.addEventListener('click', function () { go(j); restart(); }); });
-  go(0);
   var timer = null;
   function restart() { clearInterval(timer); timer = setInterval(function () { go(i + 1); }, 6000); }
   restart();
