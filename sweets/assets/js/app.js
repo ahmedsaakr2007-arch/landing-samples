@@ -697,3 +697,13 @@
     if (col && col.parentElement) col.parentElement.removeChild(col);
   });
 })();
+
+/* ---------- stock wording: no invented counts ---------- */
+(function () {
+  var nodes = document.querySelectorAll('.card__stock, [data-stock]');
+  Array.prototype.forEach.call(nodes, function (n) {
+    var t = (n.textContent || '').trim();
+    if (/^متبقي\s/.test(t)) n.textContent = 'متوفر';
+    else if (/left in stock$/i.test(t)) n.textContent = 'Available';
+  });
+})();
