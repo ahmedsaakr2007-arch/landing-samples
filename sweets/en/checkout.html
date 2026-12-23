@@ -67,14 +67,14 @@
           <label style="display:flex;gap:8px;align-items:center"><input type="radio" name="ful" value="delivery" checked> Delivery</label>
           <label style="display:flex;gap:8px;align-items:center;margin-block-start:8px"><input type="radio" name="ful" value="pickup"> Branch pickup</label>
         </fieldset>
-        <button class="btn" type="submit" id="coSubmit">Place order</button>
+        <button class="btn" type="submit" id="coSubmit">Place order</button><p class="hint" style="margin:2px 0 0;color:var(--ink2);font-size:13px">Your name, mobile and address are used only to deliver this order. Details in <a href="../terms-conditions.html">الشروط والخصوصية</a>.</p>
       </form>
       <aside class="summary">
         <h2>Total</h2>
         <div id="coLines"></div>
         <div class="summary__row"><span>Subtotal</span><b id="coSub">—</b></div>
         <div class="summary__row"><span>Delivery</span><b id="coFee">—</b></div>
-        <div class="summary__row summary__total"><span>Total</span><b id="coTotal">—</b></div>
+        <div class="summary__row summary__total"><span>Total</span><b id="coTotal">—</b></div><p class="hint" id="coFeeNote" style="margin:6px 0 0;color:var(--ink2);font-size:13px">No delivery area chosen yet: the amount above is a subtotal; the delivery fee is added after you choose an area.</p>
       </aside>
     </div>
     <div id="coDone" class="empty" hidden>
