@@ -203,41 +203,68 @@
   }
 
   /* ---------- search ---------- */
-  var results = el('[data-results]');
-  if (results) {
+  function initSearch() {
+    var results = el('[data-results]');
+    if (!results) return;
     var params = new URLSearchParams(location.search);
     var q = (params.get('q') || '').trim();
-    var head = el('[data-q]'); if (head) head.textContent = q;
-    var list = (HW.products || []).filter(function (p) {
-      if (!q) return true;
-      var hay = (p.name + ' ' + p.meta + ' ' + p.cat).toLowerCase();
-      return hay.indexOf(q.toLowerCase()) !== -1;
-    });
+    var head = el('[data-q]');
     var box = el('[data-grid]', results);
     var empty = el('[data-empty]', results);
-    if (!list.length && empty) empty.hidden = false;
+    var prompt = el('[data-prompt]', results);
+    var count = el('[data-count]', results);
+    if (head) head.textContent = q ? q : (L === 'ar' ? 'ابحث في القائمة' : 'Search the menu');
+    if (!q) {
+      if (prompt) prompt.hidden = false;
+      if (empty) empty.hidden = true;
+      if (box) box.hidden = true;
+      if (count) count.hidden = true;
+      return;
+    }
+    if (prompt) prompt.hidden = true;
+    if (box) box.hidden = false;
+    if (count) count.hidden = false;
+    var list = ((window.HW || {}).products || []).filter(function (p) {
+      var hay = ((p.name || '') + ' ' + (p.meta || '') + ' ' + (p.cat || '')).toLowerCase();
+      return hay.indexOf(q.toLowerCase()) !== -1;
+    });
+    if (count) count.textContent = list.length + (L === 'ar' ? ' نتيجة' : ' results');
+    if (!list.length) {
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    var tpl = document.getElementById('cardTpl');
+    if (!tpl || !box) return;
     list.forEach(function (p) {
-      var tpl = document.getElementById('cardTpl');
-      if (!tpl || !box) return;
       var node = tpl.content.cloneNode(true);
       var a = node.querySelector('[data-card]') || node.querySelector('.card') || node.firstElementChild;
       if (!a) return;
       a.setAttribute('data-card', '');
-      a.setAttribute('data-name', p.name); a.setAttribute('data-price', p.price);
-      node.querySelector('[data-link]').setAttribute('href', p.url);
-      var img = node.querySelector('img'); img.src = p.img; img.alt = p.name;
-      node.querySelector('[data-title]').textContent = p.name;
-      node.querySelector('[data-meta]').textContent = p.meta;
-      node.querySelector('[data-price]').textContent = money(p.price);
+      a.setAttribute('data-name', p.name || '');
+      a.setAttribute('data-price', p.price);
+      var link = node.querySelector('[data-link]');
+      if (link) link.setAttribute('href', p.url || '#');
+      var img = node.querySelector('img');
+      if (img) { img.src = p.img || ''; img.alt = p.name || ''; }
+      var t = node.querySelector('[data-title]');
+      if (t) { t.textContent = p.name || ''; if (t.tagName === 'A') t.setAttribute('href', p.url || '#'); }
+      var m = node.querySelector('[data-meta]'); if (m) m.textContent = p.meta || '';
+      var pr = node.querySelector('[data-price]'); if (pr) pr.textContent = money(p.price);
       var stock = node.querySelector('[data-stock]');
-      stock.textContent = p.stock > 0 ? (L === 'ar' ? 'متبقي ' + p.stock + ' في المخزن' : p.stock + ' left in stock') : (L === 'ar' ? 'غير متوفر' : 'Out of stock');
-      if (!p.stock) { stock.classList.add('is-out'); node.querySelector('[data-add]').disabled = true; }
-      node.querySelector('[data-add]').setAttribute('data-add', p.id);
-      node.querySelector('[data-fav]').setAttribute('data-fav', p.id);
+      if (stock) {
+        stock.textContent = p.stock > 0 ? (L === 'ar' ? 'متبقي ' + p.stock + ' في المخزن' : p.stock + ' left in stock') : (L === 'ar' ? 'غير متوفر' : 'Out of stock');
+        if (!p.stock) stock.classList.add('is-out');
+      }
+      var add = node.querySelector('[data-add]');
+      if (add) { add.setAttribute('data-add', p.id); if (!p.stock) add.disabled = true; }
+      var fav = node.querySelector('[data-fav]'); if (fav) fav.setAttribute('data-fav', p.id);
       box.appendChild(node);
     });
-    paintFavs();
+    if (typeof paintFavs === 'function') paintFavs();
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSearch);
+  else initSearch();
 
   paintArea(); paintCart(); paintFavs();
 })();
