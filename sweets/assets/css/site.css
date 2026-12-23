@@ -350,12 +350,15 @@ body.sdrawer-open{overflow:hidden}
 .ftr h3,.eyebrow,.sdrawer__t,.drawer__t{color:var(--ink)}
 .card__meta,.sec__sub,.ftr li a{color:var(--ink2)}
 
-/* ---------- phone header: one row of controls, shorter search, badge beside the icon ---------- */
+/* ---------- phone header: pin-only area button, one row of tools, badge beside the icon ---------- */
 @media(max-width:899px){
-  .hdr__in{flex-wrap:nowrap;gap:8px}
-  .hdr__in .search{flex:1 1 auto;min-width:0}
-  .hdr__in .search input{min-width:0;text-overflow:ellipsis}
-  .hdr__in .tools{flex:0 0 auto;gap:2px}
+  .hdr__in{flex-wrap:wrap;gap:8px 10px}
+  .hdr__in .locbtn{width:44px;min-width:44px;padding:0;justify-content:center;max-width:none}
+  .hdr__in .locbtn span{display:none}
+  .hdr__in .locbtn svg{width:20px;height:20px}
+  .hdr__in .tools{flex-wrap:nowrap;gap:2px}
   .hdr__in .tools .tool{min-width:38px;padding:6px}
   .hdr__in .tools .count{position:static;margin-inline-start:2px;font-size:11px;min-width:16px;height:16px;line-height:16px;padding:0 4px;border-radius:8px}
+  .hdr__in .search{flex:1 1 100%;order:9}
+  .hdr__in .search input{min-width:0;text-overflow:ellipsis}
 }
