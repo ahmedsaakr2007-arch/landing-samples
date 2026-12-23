@@ -445,7 +445,7 @@
   if (n < 2) return;
   function go(k) {
     i = (k + n) % n;
-    slides.style.transform = 'translateX(' + (document.dir === 'rtl' ? '' : '-') + (i * 100) + '%)';
+    slides.style.transform = 'translate3d(' + (document.dir === 'rtl' ? '' : '-') + (i * 100) + '%,0,0)';
     dots.forEach(function (d, j) { d.classList.toggle('is-on', j === i); });
   }
   dots.forEach(function (d, j) { d.addEventListener('click', function () { go(j); restart(); }); });
