@@ -163,7 +163,10 @@
   if (moreBtn) {
     moreBtn.addEventListener('click', function () {
       var hidden = all('[data-card][hidden]');
-      hidden.slice(0, parseInt(moreBtn.getAttribute('data-page') || '3', 10)).forEach(function (c) { c.hidden = false; });
+      var cols = window.innerWidth >= 1040 ? 4 : (window.innerWidth >= 700 ? 3 : 2);
+      var step = parseInt(moreBtn.getAttribute('data-page') || '0', 10) || (cols * 2);
+      if (cols === 4) step = 8;
+      hidden.slice(0, step).forEach(function (c) { c.hidden = false; });
       if (!all('[data-card][hidden]').length) moreBtn.hidden = true;
     });
   }
