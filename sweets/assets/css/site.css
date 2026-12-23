@@ -4,13 +4,13 @@
   --accent:#0F7A45; --accent-ink:#ffffff; --radius:10px; --maxw:1240px;
   --display:"Amiri",Georgia,serif; --text:"IBM Plex Sans Arabic","Plex",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-@font-face{font-family:"Amiri";src:url("../fonts/sub-amiri-700-arabic.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url("../fonts/sub-plex-400-arabic.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url("../fonts/sub-plex-500-arabic.woff2") format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url("../fonts/sub-plex-600-arabic.woff2") format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url("../fonts/sub-plex-400-latin.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url("../fonts/sub-plex-500-latin.woff2") format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF}
-@font-face{font-family:"IBM Plex Sans Arabic";src:url("../fonts/sub-plex-600-latin.woff2") format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"Amiri";src:url("../../fonts/sub-amiri-700-arabic.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../../fonts/sub-plex-400-arabic.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../../fonts/sub-plex-500-arabic.woff2") format("woff2");font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../../fonts/sub-plex-600-arabic.woff2") format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../../fonts/sub-plex-400-latin.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../../fonts/sub-plex-500-latin.woff2") format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF}
+@font-face{font-family:"IBM Plex Sans Arabic";src:url("../../fonts/sub-plex-600-latin.woff2") format("woff2");font-weight:600;font-display:swap;unicode-range:U+0000-00FF}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
