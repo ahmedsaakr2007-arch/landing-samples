@@ -54,3 +54,6 @@ table.orders td.num{font-variant-numeric:tabular-nums}
 .state--new{background:#eef7f1;border-color:#cfe7d8;color:#0F7A45}
 .state--pack{background:#fff6e8;border-color:#f0dfc0;color:#8a5a00}
 .state--done{background:var(--wash);color:var(--ink2)}
+
+/* one hero photograph while the rotating row is off */
+.hero__dots{display:none}

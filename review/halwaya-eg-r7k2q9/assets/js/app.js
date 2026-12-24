@@ -408,7 +408,7 @@
   dots.forEach(function (d, j) { d.addEventListener('click', function () { go(j); restart(); }); });
   var timer = null;
   function restart() { clearInterval(timer); timer = setInterval(function () { go(i + 1); }, 6000); }
-  restart();
+  /* the rotating row is off until its RTL transform is rebuilt: a slide that translates off the row shows an empty frame */
 })();
 
 /* ---------- demo sign in ---------- */
