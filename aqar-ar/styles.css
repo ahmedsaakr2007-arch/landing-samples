@@ -308,14 +308,14 @@ body.menu-open .burger span:last-child{position:absolute;top:50%;left:50%;margin
   .head-cta{display:none}
   .burger{display:grid;margin-inline-start:auto}
   .nav{
-    position:fixed;top:0;left:0;right:auto;bottom:0;width:min(320px,86%);z-index:90;
+    position:fixed;top:0;left:0;right:auto;bottom:auto;height:100vh;width:min(320px,86%);z-index:90;
     background:var(--brand);flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;
     padding:92px 22px 24px;transform:translateX(-102%);pointer-events:none;
     transition:transform .42s var(--ease);box-shadow:24px 0 60px -40px rgba(0,0,0,.6);
   }
   .nav a{color:#fff!important;font-size:1.1rem;padding:15px 0;width:100%;text-align:start;opacity:1;
     border-bottom:1px solid rgba(255,255,255,.16)}
-  .nav-scrim{position:fixed;inset:0;z-index:88;background:rgba(10,14,10,.5);opacity:0;pointer-events:none;
+  .nav-scrim{position:fixed;top:0;left:0;right:0;height:100vh;z-index:88;background:rgba(10,14,10,.5);opacity:0;pointer-events:none;
     transition:opacity .35s var(--ease)}
   body.menu-open .nav-scrim{opacity:1;pointer-events:auto}
   .nav-cta{
