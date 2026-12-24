@@ -61,12 +61,12 @@ function cardHTML(p) {
 
 /* ---------- home + category ---------- */
 const CAT_LINE = {
-  face: 'أساس وكونسيلر وبلاش وبودرة، بدرجات تناسب البشرة المصرية والخليجية.',
-  eyes: 'ظلال وماسكارا وآيلاينر وحواجب، من الإطلالة الناعمة للجريئة.',
-  lips: 'أحمر وغلوس ومحدد وبلسم، بلمسة مطفية أو لامعة كما تحبين.',
-  skin: 'سيرومات ومرطبات وواقي شمس وغسولات، روتين بسيط يتكوّن خطوة بخطوة.',
-  body: 'زبدة وزيت ومقشر وكريمات، للجسم واليدين والقدمين.',
-  tools: 'فرش وإسفنجات ومرايا وأدوات صغيرة تُحسّن التطبيق.'
+  face: 'أساس وبلاشر وبودرة وبرايمر.',
+  eyes: 'ظلال وآيلاينر وكحل وحواجب.',
+  lips: 'أحمر وغلوس وبلسم وزيت شفاه.',
+  skin: 'سيروم ومرطب وغسول وتونر وماسك.',
+  body: 'لوشن وزبدة وزيت ومقشر وكريمات.',
+  tools: 'فرش ورولر وأدوات صغيرة.'
 };
 
 async function renderShop(params) {
@@ -184,7 +184,6 @@ async function renderProduct(slug) {
       <div class="acc">
         ${(p.description || '').trim() ? `<details open><summary>الوصف</summary><p>${esc(p.description)}</p></details>` : ''}
         ${(p.how_to || '').trim() ? `<details${(p.description || '').trim() ? '' : ' open'}><summary>الغرض من النوع</summary><p>${esc(p.how_to)}</p></details>` : ''}
-        <details><summary>التوصيل والإرجاع</summary><p>توصيل خلال 2 إلى 4 أيام عمل لكل المحافظات، وإرجاع مجاني خلال 14 يومًا للمنتجات غير المفتوحة.</p></details>
       </div>
     </div>
   </div>
@@ -237,7 +236,7 @@ async function renderBag() {
   const m = await meta();
   const remaining = Math.max(0, priced.free_shipping_over_cents - priced.subtotal_cents);
   main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 0">سلة التسوق</h1>
-  <p class="sample-line demo-note" style="margin:10px 0 0">سلة تجريبية: لا تُنفَّذ طلبات ولا تُحفظ بيانات.</p>
+  <p class="sample-line demo-note" style="margin:0 0 10px">سلة تجريبية: لا تُنفَّذ طلبات ولا تُحفظ بيانات.</p>
   <div class="bag">
     <section>
       ${priced.lines.map(l => `<div class="line">
@@ -247,24 +246,11 @@ async function renderBag() {
         </div>
         <div class="line-end"><strong>${money(l.line_total_cents)}</strong><button class="linkish" data-remove="${l.variant_id}">إزالة</button></div>
       </div>`).join('')}
-      <div class="ship-line">
-        <span class="ship-label">التوصيل المجاني</span>
-        <span class="note">${remaining > 0 ? `أضيفي ${money(remaining)} للحصول عليه.` : 'شامل هذا الطلب.'}</span>
-      </div>
-      <div class="progress" role="progressbar" aria-label="التقدم نحو التوصيل المجاني" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100, Math.round(priced.subtotal_cents / priced.free_shipping_over_cents * 100))}"><i style="width:${Math.min(100, Math.round(priced.subtotal_cents / priced.free_shipping_over_cents * 100))}%"></i></div>
     </section>
     <aside class="summary">
       <h2>ملخص الطلب</h2>
-      <div class="row"><span>المجموع الفرعي</span><span>${money(priced.subtotal_cents)}</span></div>
-      ${priced.discount_cents ? `<div class="row"><span>الخصم (${esc(priced.coupon.code)})</span><span style="color:var(--accent)">${money(priced.discount_cents)}</span></div>` : ''}
-      <div class="row"><span>التوصيل</span><span>${priced.shipping_cents ? money(priced.shipping_cents) : 'مجاني'}</span></div>
-      <div class="row total"><span>الإجمالي</span><span>${money(priced.total_cents)}</span></div>
-      <details class="coupon" ${state.coupon ? 'open' : ''}><summary>هل لديكِ كود خصم؟</summary>
-        <form id="coupon-form"><input name="code" placeholder="أدخلي الكود" value="${esc(state.coupon)}" aria-label="كود الخصم"><button type="submit">تطبيق</button></form>
-        ${priced.coupon_error ? `<div class="err">${esc(priced.coupon_error)}</div>` : ''}
-        ${priced.coupon ? `<div class="ok">تم تطبيق ${esc(priced.coupon.code)}</div>` : ''}
-      </details>
-      <a class="btn btn-accent" style="width:100%;margin-top:12px" href="#/checkout">إتمام الطلب</a>
+      <div class="row"><span>المجموع الفرعي</span><span>${money(priced.subtotal_cents)}</span></div>      <div class="row"><span>التوصيل</span><span>${priced.shipping_cents ? money(priced.shipping_cents) : 'مجاني'}</span></div>
+      <div class="row total"><span>الإجمالي</span><span>${money(priced.total_cents)}</span></div>      <a class="btn btn-accent" style="width:100%;margin-top:12px" href="#/checkout">إتمام الطلب</a>
       <p class="note" style="margin-top:10px">الأسعار تُحسب عند الدفع.</p>
     </aside>
   </div>`;
@@ -277,12 +263,7 @@ async function renderBag() {
   });
   main.querySelectorAll('[data-remove]').forEach(b => b.onclick = () => {
     state.bag = state.bag.filter(i => i.variant_id !== +b.dataset.remove); saveBag(); renderBag();
-  });
-  $('#coupon-form').onsubmit = e => {
-    e.preventDefault();
-    state.coupon = e.target.code.value.trim(); localStorage.setItem('lamsa_coupon', state.coupon); renderBag();
-  };
-}
+  });}
 
 /* ---------- checkout ---------- */
 async function renderCheckout() {
