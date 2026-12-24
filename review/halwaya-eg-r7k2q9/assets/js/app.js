@@ -353,8 +353,8 @@
   if (!form) return;
   var L = (window.HW || {}).lang || 'ar';
   var TX = {
-    ar: { sum: 'الإجمالي الفرعي', del: 'التوصيل', tot: 'الإجمالي', loc: 'اختار منطقة التوصيل', done: 'تم استلام طلبك', doneSub: 'ده نموذج تصميم: مفيش دفع ومفيش طلب حقيقي. رقم الطلب للعرض بس.', back: 'رجّعني للرئيسية' },
-    en: { sum: 'Subtotal', del: 'Delivery', tot: 'Total', loc: 'Choose a delivery area', done: 'Order received', doneSub: 'This is a design sample: no payment and no real order. The number is for display only.', back: 'Back to home' }
+    ar: { sum: 'الإجمالي الفرعي', del: 'التوصيل', tot: 'الإجمالي', loc: 'اختار منطقة التوصيل', done: 'دي معاينة الطلب', doneSub: 'ده نموذج تصميم: الطلب مااتسجلش ومفيش دفع ومفيش توصيل.', back: 'رجّعني للرئيسية' },
+    en: { sum: 'Subtotal', del: 'Delivery', tot: 'Total', loc: 'Choose a delivery area', done: 'Order preview', doneSub: 'This is a design sample: nothing was stored, no payment and no delivery.', back: 'Back to home' }
   }[L];
   function read(k, f) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch (e) { return f; } }
   function money(n) { return new Intl.NumberFormat(L === 'ar' ? 'ar-EG' : 'en-EG', { maximumFractionDigits: 0 }).format(n) + ' ' + (window.HW.currency || ''); }
@@ -381,12 +381,11 @@
     e.preventDefault();
     var c = read('hw_cart', []);
     if (!c.length) return;
-    var id = 'HW-' + String(Math.floor(100000 + Math.random() * 899999));
-    try { localStorage.setItem('hw_cart', '[]'); } catch (err) {}
     document.getElementById('coWrap').hidden = true;
     var done = document.getElementById('coDone');
-    done.hidden = false;
-    document.getElementById('coNumber').textContent = id;
+    if (done) done.hidden = false;
+    var sub = done && done.querySelector('[data-done-sub]');
+    if (sub) sub.textContent = TX.doneSub;
     document.querySelectorAll('[data-cart-count]').forEach(function (b) { b.hidden = true; });
   });
   document.addEventListener('hw:area', render);
