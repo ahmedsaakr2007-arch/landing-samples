@@ -403,10 +403,13 @@
   var slides = hero.querySelector('[data-hero-slides]');
   var dots = Array.prototype.slice.call(hero.querySelectorAll('[data-hero-dot]'));
   var i = 0, n = dots.length;
+  if (slides && slides.children.length) slides.children[0].classList.add('is-on');
   if (n < 2) return;
   function go(k) {
     i = (k + n) % n;
-    slides.style.transform = 'translateX(' + (document.dir === 'rtl' ? '' : '-') + (i * 100) + '%)';
+    Array.prototype.slice.call(slides.children).forEach(function (sl, j) {
+      sl.classList.toggle('is-on', j === i);
+    });
     dots.forEach(function (d, j) { d.classList.toggle('is-on', j === i); });
   }
   dots.forEach(function (d, j) { d.addEventListener('click', function () { go(j); restart(); }); });

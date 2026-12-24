@@ -54,3 +54,9 @@ table.orders td.num{font-variant-numeric:tabular-nums}
 .state--new{background:#eef7f1;border-color:#cfe7d8;color:#0F7A45}
 .state--pack{background:#fff6e8;border-color:#f0dfc0;color:#8a5a00}
 .state--done{background:var(--wash);color:var(--ink2)}
+
+/* ---------- hero: one photograph, held. The rotating row could not be trusted in RTL ---------- */
+.hero__slides{display:block;transform:none !important;transition:none}
+.hero__slide{display:none}
+.hero__slide:first-child{display:grid}
+.hero__dots{display:none}
