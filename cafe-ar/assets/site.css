@@ -363,7 +363,7 @@ ul{margin:0;padding:0;list-style:none}
 }
 
 /* mobile nav */
-.mobile-nav{position:fixed;top:0;right:0;height:100%;width:min(320px,88%);background:#fff;z-index:92;transform:translateX(102%);transition:transform .4s var(--ease);display:flex;flex-direction:column;padding:18px 20px calc(24px + env(safe-area-inset-bottom))}
+.mobile-nav{position:fixed;top:0;left:0;height:100%;width:min(320px,88%);background:#fff;z-index:92;transform:translateX(-102%);transition:transform .4s var(--ease);display:flex;flex-direction:column;padding:18px 20px calc(24px + env(safe-area-inset-bottom))}
 .mobile-nav.is-open{transform:translateX(0)}
 .mobile-nav .drawer-head{padding:0 0 14px;border-bottom:1px solid var(--line)}
 .mobile-nav nav{display:flex;flex-direction:column;margin-top:10px}
