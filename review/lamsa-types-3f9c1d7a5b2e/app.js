@@ -182,8 +182,8 @@ async function renderProduct(slug) {
         <div class="buy"><button class="btn btn-accent" id="add-to-bag">أضيفي إلى السلة</button></div>
       </div>
       <div class="acc">
-        <details open><summary>الوصف</summary><p>${esc(p.description || '')}</p></details>
-        <details><summary>الغرض من النوع</summary><p>${esc(p.how_to || '')}</p></details>
+        ${(p.description || '').trim() ? `<details open><summary>الوصف</summary><p>${esc(p.description)}</p></details>` : ''}
+        ${(p.how_to || '').trim() ? `<details${(p.description || '').trim() ? '' : ' open'}><summary>الغرض من النوع</summary><p>${esc(p.how_to)}</p></details>` : ''}
         <details><summary>التوصيل والإرجاع</summary><p>توصيل خلال 2 إلى 4 أيام عمل لكل المحافظات، وإرجاع مجاني خلال 14 يومًا للمنتجات غير المفتوحة.</p></details>
       </div>
     </div>
