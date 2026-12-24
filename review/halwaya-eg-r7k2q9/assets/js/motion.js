@@ -32,6 +32,8 @@
 
   heads.forEach(words);
   heads.forEach(function (h) { h.classList.add('reveal'); h.classList.add('head-mask'); });
+  // hero slides sit off-canvas in a flex row, so their headings never intersect: show them at once
+  Array.prototype.slice.call(document.querySelectorAll('.hero__body h1, .hero__body p')).forEach(function (h) { h.classList.add('is-in'); });
 
   cards.forEach(function (c, i) {
     c.classList.add('reveal');
@@ -47,21 +49,5 @@
 
   Array.prototype.slice.call(document.querySelectorAll('.reveal')).forEach(function (n) { io.observe(n); });
 
-  var heroImgs = Array.prototype.slice.call(document.querySelectorAll('.hero__media img'));
-  heroImgs.forEach(function (img) { img.style.transform = 'scale(1.06)'; });
-  var ticking = false;
-  function parallax() {
-    var y = window.pageYOffset || document.documentElement.scrollTop;
-    heroImgs.forEach(function (img) {
-      var box = img.closest('.hero__media');
-      if (!box) return;
-      var top = box.getBoundingClientRect().top;
-      if (top > window.innerHeight || top < -window.innerHeight) return;
-      img.style.transform = 'scale(1.06) translate3d(0,' + (y * 0.10) + 'px,0)';
-    });
-    ticking = false;
-  }
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; window.requestAnimationFrame(parallax); }
-  }, { passive: true });
+  // hero photograph stays static: a transform on the slide image fought the carousel's own translate
 })();
