@@ -35,7 +35,7 @@
     m[id] = stock; localStorage.setItem(STOCK_KEY, JSON.stringify(m));
   }
 
-  function priceCart(items, couponCode) {
+  function priceCart(items) {
     var lines = [], subtotal = 0;
     (Array.isArray(items) ? items : []).forEach(function (it) {
       var qty = Math.max(1, Math.min(20, parseInt(it.qty, 10) || 1));
@@ -55,23 +55,8 @@
         qty: qty, line_total_cents: line, stock: v.stock
       });
     });
-    var discount = 0, coupon = null, couponError = null;
-    if (couponCode) {
-      var c = (DATA.coupons || []).find(function (x) { return x.code.toUpperCase() === String(couponCode).trim().toUpperCase() && x.is_active; });
-      if (!c) couponError = 'كود الخصم غير صحيح';
-      else if (subtotal < c.min_subtotal_cents) couponError = 'الكود لا ينطبق على هذا الطلب';
-      else {
-        discount = c.kind === 'percent' ? Math.round(subtotal * c.value / 100) : c.value;
-        discount = Math.min(discount, subtotal);
-        coupon = { code: c.code, kind: c.kind, value: c.value };
-      }
-    }
-    var freeOver = DATA.meta.free_shipping_over_cents, baseShipping = DATA.meta.shipping_cents;
-    var shipping = subtotal >= freeOver ? 0 : baseShipping;
     return {
-      lines: lines, subtotal_cents: subtotal, discount_cents: discount, shipping_cents: shipping,
-      total_cents: subtotal - discount + shipping, coupon: coupon, coupon_error: couponError,
-      free_shipping_over_cents: freeOver, currency: DATA.meta.currency
+      lines: lines, subtotal_cents: subtotal, total_cents: subtotal, currency: DATA.meta.currency
     };
   }
 
@@ -120,7 +105,7 @@
       return send(200, Object.assign({}, DATA.details[slug], card, { related: filterCards({category:card.category}).filter(function(c){return c.slug!==slug;}).slice(0,4) }));
     }
     if (p === '/api/cart/price' && method === 'POST') {
-      try { return send(200, priceCart(body.items, body.coupon)); }
+      try { return send(200, priceCart(body.items)); }
       catch (e) { return fail(e.message, 400); }
     }
     if (p === '/api/orders' && method === 'POST') {
@@ -131,7 +116,7 @@
       }
       if (!/^0?1[0-9]{9}$|^[0-9+\s-]{8,15}$/.test(String(c.phone).trim())) return fail('رقم الهاتف غير صحيح', 400);
       var priced;
-      try { priced = priceCart(body.items, body.coupon); } catch (e) { return fail(e.message, 400); }
+      try { priced = priceCart(body.items); } catch (e) { return fail(e.message, 400); }
       if (!priced.lines.length) return fail('سلتك فارغة', 400);
       var code = 'LM-' + Date.now().toString(36).toUpperCase().slice(-5) +
         Math.random().toString(16).slice(2, 6).toUpperCase();
@@ -141,9 +126,7 @@
         code: code,
         customer_name: 'عميلة تجريبية', phone: '01000000000', email: null,
         city: 'القاهرة', area: 'وسط البلد', address: 'عنوان تجريبي', note: null,
-        subtotal_cents: priced.subtotal_cents, discount_cents: priced.discount_cents,
-        shipping_cents: priced.shipping_cents, total_cents: priced.total_cents,
-        coupon_code: priced.coupon ? priced.coupon.code : null,
+        subtotal_cents: priced.subtotal_cents, total_cents: priced.total_cents,
         payment_method: body.payment_method === 'card' ? 'card' : 'cod',
         status: 'new', created_at: new Date().toISOString(),
         items: priced.lines.map(function (l) {

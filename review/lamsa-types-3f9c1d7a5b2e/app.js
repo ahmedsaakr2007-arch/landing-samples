@@ -8,7 +8,7 @@ const api = async (path, opts = {}) => {
   if (!res.ok) throw new Error(data.error || 'حدث خطأ');
   return data;
 };
-const state = { meta: null, bag: JSON.parse(localStorage.getItem('lamsa_bag') || '[]'), coupon: localStorage.getItem('lamsa_coupon') || '' };
+const state = { meta: null, bag: JSON.parse(localStorage.getItem('lamsa_bag') || '[]') };
 const saveBag = () => { localStorage.setItem('lamsa_bag', JSON.stringify(state.bag)); paintBagCount(); };
 function paintBagCount() { $('#bag-count').textContent = state.bag.reduce((n, i) => n + i.qty, 0); }
 function toast(msg) {
@@ -232,9 +232,8 @@ async function renderBag() {
     main.innerHTML = `<div class="empty"><h1 style="font-size:24px;margin:0 0 8px">سلتك فارغة</h1><p class="sample-line demo-note" style="margin:0 0 10px">سلة تجريبية: لا تُنفَّذ طلبات ولا تُحفظ بيانات.</p><p class="note">ابدئي بقسم، أو تصفّحي الأكثر مبيعًا.</p><p style="margin-top:18px"><a class="btn" href="#/">تسوقي الآن</a></p></div>`;
     return;
   }
-  const priced = await api('/api/cart/price', { method: 'POST', body: JSON.stringify({ items: state.bag, coupon: state.coupon }) });
+  const priced = await api('/api/cart/price', { method: 'POST', body: JSON.stringify({ items: state.bag }) });
   const m = await meta();
-  const remaining = Math.max(0, priced.free_shipping_over_cents - priced.subtotal_cents);
   main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 0">سلة التسوق</h1>
   <p class="sample-line demo-note" style="margin:0 0 10px">سلة تجريبية: لا تُنفَّذ طلبات ولا تُحفظ بيانات.</p>
   <div class="bag">
@@ -249,7 +248,7 @@ async function renderBag() {
     </section>
     <aside class="summary">
       <h2>ملخص الطلب</h2>
-      <div class="row"><span>المجموع الفرعي</span><span>${money(priced.subtotal_cents)}</span></div>      <div class="row"><span>التوصيل</span><span>${priced.shipping_cents ? money(priced.shipping_cents) : 'مجاني'}</span></div>
+      <div class="row"><span>المجموع الفرعي</span><span>${money(priced.subtotal_cents)}</span></div>      
       <div class="row total"><span>الإجمالي</span><span>${money(priced.total_cents)}</span></div>      <a class="btn btn-accent" style="width:100%;margin-top:12px" href="#/checkout">إتمام الطلب</a>
       <p class="note" style="margin-top:10px">الأسعار تُحسب عند الدفع.</p>
     </aside>
@@ -269,7 +268,7 @@ async function renderBag() {
 async function renderCheckout() {
   if (!state.bag.length) { location.hash = '#/bag'; return; }
   const m = await meta();
-  const priced = await api('/api/cart/price', { method: 'POST', body: JSON.stringify({ items: state.bag, coupon: state.coupon }) });
+  const priced = await api('/api/cart/price', { method: 'POST', body: JSON.stringify({ items: state.bag }) });
   main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 0">إتمام الطلب</h1>
   <div class="bag">
     <form class="form" id="checkout-form" novalidate>
@@ -299,8 +298,7 @@ async function renderCheckout() {
       <h2>ملخص الطلب</h2>
       ${priced.lines.map(l => `<div class="row"><span>${esc(l.name)} · ${esc(l.label)} × ${l.qty}</span><span>${money(l.line_total_cents)}</span></div>`).join('')}
       <div class="row"><span>المجموع الفرعي</span><span>${money(priced.subtotal_cents)}</span></div>
-      ${priced.discount_cents ? `<div class="row"><span>الخصم</span><span style="color:var(--accent)">${money(priced.discount_cents)}</span></div>` : ''}
-      <div class="row"><span>التوصيل</span><span>${priced.shipping_cents ? money(priced.shipping_cents) : 'مجاني'}</span></div>
+      
       <div class="row total"><span>الإجمالي</span><span>${money(priced.total_cents)}</span></div>
       <p class="note" style="margin-top:10px">يُعاد حساب كل مبلغ قبل إنشاء الطلب.</p>
     </aside>
@@ -319,8 +317,8 @@ async function renderCheckout() {
     const btn = f.querySelector('button[type=submit]');
     btn.disabled = true; btn.textContent = 'جارٍ التأكيد…';
     try {
-      const res = await api('/api/orders', { method: 'POST', body: JSON.stringify({ items: state.bag, coupon: state.coupon, customer, payment_method: customer.payment_method }) });
-      state.bag = []; state.coupon = ''; localStorage.removeItem('lamsa_coupon'); saveBag();
+      const res = await api('/api/orders', { method: 'POST', body: JSON.stringify({ items: state.bag, customer, payment_method: customer.payment_method }) });
+      state.bag = []; saveBag();
       location.hash = '#/order/' + encodeURIComponent(res.code);
     } catch (ex) {
       err.textContent = ex.message; err.hidden = false;
@@ -336,7 +334,7 @@ async function renderOrder(code) {
   main.innerHTML = `<div class="empty"><h1 style="font-size:24px;margin:0 0 8px">طلبك ${esc(o.code)}</h1><p class="sample-line demo-note" style="margin:0 0 12px">طلب تجريبي للعرض فقط، وليس طلبًا حقيقيًا.</p><p class="note">${esc(STATUS[o.status] || o.status)}</p></div>
   <div class="bag"><section class="summary" style="position:static">
     ${o.items.map(i => `<div class="row"><span>${esc(i.product_name)} · ${esc(i.variant_label)} × ${i.qty}</span><span>${money(i.line_total_cents)}</span></div>`).join('')}
-    <div class="row"><span>التوصيل</span><span>${o.shipping_cents ? money(o.shipping_cents) : 'مجاني'}</span></div>
+    
     <div class="row total"><span>الإجمالي</span><span>${money(o.total_cents)}</span></div>
   </section>
   <section class="summary" style="position:static"><h2>التوصيل</h2>
