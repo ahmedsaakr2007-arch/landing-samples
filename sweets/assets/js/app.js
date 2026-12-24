@@ -386,8 +386,8 @@
   if (!form) return;
   var L = (window.HW || {}).lang || 'ar';
   var TX = {
-    ar: { sum: 'الإجمالي الفرعي', del: 'التوصيل', tot: 'الإجمالي', loc: 'اختار منطقة التوصيل', done: 'تم استلام طلبك', doneSub: 'ده نموذج تصميم: مفيش دفع ومفيش طلب حقيقي. رقم الطلب للعرض بس.', back: 'رجّعني للرئيسية' },
-    en: { sum: 'Subtotal', del: 'Delivery', tot: 'Total', loc: 'Choose a delivery area', done: 'Order received', doneSub: 'This is a design sample: no payment and no real order. The number is for display only.', back: 'Back to home' }
+    ar: { sum: 'الإجمالي الفرعي', del: 'التوصيل', tot: 'الإجمالي', loc: 'اختار منطقة التوصيل', done: 'تم استلام طلبك', doneSub: 'الطلب اتسجل والمتجر بيشوفه. مفيش دفع على الموقع ده.', back: 'رجّعني للرئيسية' },
+    en: { sum: 'Subtotal', del: 'Delivery', tot: 'Total', loc: 'Choose a delivery area', done: 'Order received', doneSub: 'Your order is recorded and the shop can see it. No payment is taken on this site.', back: 'Back to home' }
   }[L];
   function read(k, f) { try { var r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch (e) { return f; } }
   function money(n) { return new Intl.NumberFormat(L === 'ar' ? 'ar-EG' : 'en-EG', { maximumFractionDigits: 0 }).format(n) + ' ' + (window.HW.currency || ''); }
@@ -426,12 +426,11 @@
     e.preventDefault();
     var c = read('hw_cart', []);
     if (!c.length) return;
-    var id = 'HW-' + String(Math.floor(100000 + Math.random() * 899999));
     try { localStorage.setItem('hw_cart', '[]'); } catch (err) {}
     document.getElementById('coWrap').hidden = true;
     var done = document.getElementById('coDone');
     done.hidden = false;
-    document.getElementById('coNumber').textContent = id;
+    document.getElementById('coNumber').textContent = '…';
     document.querySelectorAll('[data-cart-count]').forEach(function (b) { b.hidden = true; });
   });
   document.addEventListener('hw:area', render);
@@ -793,6 +792,10 @@
     }).then(function (res) {
       if (!res.ok) throw new Error('orders ' + res.status);
       return res.json();
+    }).then(function (data) {
+      var number = document.getElementById('coNumber');
+      if (number && data && data.order_number) number.textContent = data.order_number;
+      return data;
     });
   }
 
@@ -829,7 +832,11 @@
     submitted = true;
     var payload = buildPayload();
     if (!payload) return;
-    send(payload).catch(function () { queue(payload); });
+    send(payload).catch(function () {
+      queue(payload);
+      var number = document.getElementById('coNumber');
+      if (number) number.textContent = 'الطلب لسه ما اتسجلش - جرّب تاني';
+    });
   }, true);
 
   flush();
