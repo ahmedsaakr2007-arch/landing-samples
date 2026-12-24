@@ -229,13 +229,13 @@ async function renderProduct(slug) {
 async function renderBag() {
   const box = document.createElement('div');
   if (!state.bag.length) {
-    main.innerHTML = `<div class="empty"><h1 style="font-size:24px;margin:0 0 8px">سلتك فارغة</h1><p class="sample-line demo-note" style="margin:0 0 10px">سلة تجريبية: لا تُنفَّذ طلبات ولا تُحفظ بيانات.</p><p class="note">ابدئي بقسم، أو تصفّحي الأكثر مبيعًا.</p><p style="margin-top:18px"><a class="btn" href="#/">تسوقي الآن</a></p></div>`;
+    main.innerHTML = `<div class="empty"><h1 style="font-size:24px;margin:0 0 8px">سلتك فارغة</h1><p class="sample-line demo-note" style="margin:0 0 10px">هذه سلة نموذج تصميم: لا نبيع شيئًا ولا تُنفَّذ طلبات، ولا تُحفظ بيانات.</p><p class="note">ابدئي بقسم، أو تصفّحي الأكثر مبيعًا.</p><p style="margin-top:18px"><a class="btn" href="#/">تسوقي الآن</a></p></div>`;
     return;
   }
   const priced = await api('/api/cart/price', { method: 'POST', body: JSON.stringify({ items: state.bag }) });
   const m = await meta();
   main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 0">سلة التسوق</h1>
-  <p class="sample-line demo-note" style="margin:0 0 10px">سلة تجريبية: لا تُنفَّذ طلبات ولا تُحفظ بيانات.</p>
+  <p class="sample-line demo-note" style="margin:0 0 10px">هذه سلة نموذج تصميم: لا نبيع شيئًا ولا تُنفَّذ طلبات، ولا تُحفظ بيانات.</p>
   <div class="bag">
     <section>
       ${priced.lines.map(l => `<div class="line">
@@ -272,7 +272,7 @@ async function renderCheckout() {
   main.innerHTML = `<h1 style="font-size:22px;margin:22px 0 0">إتمام الطلب</h1>
   <div class="bag">
     <form class="form" id="checkout-form" novalidate>
-      <p class="sample-line demo-note">هذا متجر تجريبي للعرض، ولا تُنفَّذ طلبات حقيقية ولا يُخصم أي مبلغ.</p>
+      <p class="sample-line demo-note">هذا نموذج تصميم للعرض: لا نبيع شيئًا ولا تُنفَّذ طلبات، ولا يُخصم أي مبلغ.</p>
       <div class="two">
         <div class="field"><label for="name">الاسم بالكامل</label><input id="name" name="name" required autocomplete="name"></div>
         <div class="field"><label for="phone">رقم الهاتف</label><input id="phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
@@ -331,7 +331,7 @@ async function renderCheckout() {
 const STATUS = { new: 'تم استلام الطلب', confirmed: 'تم التأكيد', packed: 'قيد التجهيز', shipped: 'في الطريق', delivered: 'تم التوصيل', cancelled: 'ملغى' };
 async function renderOrder(code) {
   const o = await api('/api/orders/' + encodeURIComponent(code));
-  main.innerHTML = `<div class="empty"><h1 style="font-size:24px;margin:0 0 8px">طلبك ${esc(o.code)}</h1><p class="sample-line demo-note" style="margin:0 0 12px">طلب تجريبي للعرض فقط، وليس طلبًا حقيقيًا.</p><p class="note">${esc(STATUS[o.status] || o.status)}</p></div>
+  main.innerHTML = `<div class="empty"><h1 style="font-size:24px;margin:0 0 8px">طلبك ${esc(o.code)}</h1><p class="sample-line demo-note" style="margin:0 0 12px">هذا عرض لطلب داخل نموذج تصميم، وليس طلبًا حقيقيًا.</p><p class="note">${esc(STATUS[o.status] || o.status)}</p></div>
   <div class="bag"><section class="summary" style="position:static">
     ${o.items.map(i => `<div class="row"><span>${esc(i.product_name)} · ${esc(i.variant_label)} × ${i.qty}</span><span>${money(i.line_total_cents)}</span></div>`).join('')}
     
@@ -343,7 +343,7 @@ async function renderOrder(code) {
 }
 
 async function renderOrders() {
-  main.innerHTML = `<div class="empty"><h1 style="font-size:24px;margin:0 0 8px">تتبّع الطلب</h1><p class="sample-line demo-note" style="margin:0 0 12px">تتبّع تجريبي: لا توجد طلبات حقيقية.</p><p class="note">أدخلي رقم الطلب الذي وصلك بعد التأكيد.</p>
+  main.innerHTML = `<div class="empty"><h1 style="font-size:24px;margin:0 0 8px">تتبّع الطلب</h1><p class="sample-line demo-note" style="margin:0 0 12px">هذا تتبّع داخل نموذج تصميم: لا توجد طلبات حقيقية.</p><p class="note">أدخلي رقم الطلب الذي وصلك بعد التأكيد.</p>
     <form id="track" class="form" style="max-width:380px;margin:18px auto 0"><div class="field"><label for="code">رقم الطلب</label><input id="code" name="code" required autocomplete="off" placeholder="LM-XXXXX" aria-label="رقم الطلب"></div><button class="btn btn-accent" type="submit">متابعة</button></form></div>`;
   $('#track').onsubmit = e => { e.preventDefault(); const c = e.target.code.value.trim().toUpperCase(); if (c) location.hash = '#/order/' + encodeURIComponent(c); };
 }

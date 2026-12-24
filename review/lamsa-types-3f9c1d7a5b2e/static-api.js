@@ -124,8 +124,8 @@
       var order = {
         id: (list.reduce(function (m, o) { return Math.max(m, o.id); }, 0) || 0) + 1,
         code: code,
-        customer_name: 'عميلة تجريبية', phone: '01000000000', email: null,
-        city: 'القاهرة', area: 'وسط البلد', address: 'عنوان تجريبي', note: null,
+        customer_name: String(c.name || '').trim() || 'زائرة', phone: String(c.phone || '').trim(), email: c.email || null,
+        city: String(c.city || '').trim(), area: String(c.area || '').trim(), address: String(c.address || '').trim(), note: null,
         subtotal_cents: priced.subtotal_cents, total_cents: priced.total_cents,
         payment_method: body.payment_method === 'card' ? 'card' : 'cod',
         status: 'new', created_at: new Date().toISOString(),
