@@ -12,6 +12,19 @@
   }
   onScrollHead();
 
+  document.querySelectorAll("[data-nav-close]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      document.body.classList.remove("menu-open");
+      burger.setAttribute("aria-expanded", "false");
+      burger.setAttribute("aria-label", "فتح القائمة");
+    });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      document.body.classList.remove("menu-open");
+      burger.setAttribute("aria-expanded", "false");
+    }
+  });
   burger.addEventListener("click", function () {
     var open = document.body.classList.toggle("menu-open");
     burger.setAttribute("aria-expanded", open ? "true" : "false");
