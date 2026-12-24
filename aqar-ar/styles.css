@@ -55,6 +55,7 @@ dl,dd{margin:0}
 /* ---------- header ---------- */
 .site-head{
   position:fixed;inset-inline:0;top:0;z-index:100;
+  background:linear-gradient(180deg,rgba(9,26,20,.62) 0%,rgba(9,26,20,.34) 62%,rgba(9,26,20,0) 100%);
   transition:background .4s var(--ease),box-shadow .4s var(--ease),padding .4s var(--ease);
   padding:18px 0;
 }
