@@ -396,6 +396,10 @@
 (function () {
   var hero = document.querySelector('[data-hero]');
   if (!hero) return;
+  // decode every hero photograph before the first rotation so a slide never paints an empty frame
+  Array.prototype.slice.call(hero.querySelectorAll('.hero__media img')).forEach(function (im) {
+    if (im.decode) { im.decode().catch(function () {}); }
+  });
   var slides = hero.querySelector('[data-hero-slides]');
   var dots = Array.prototype.slice.call(hero.querySelectorAll('[data-hero-dot]'));
   var i = 0, n = dots.length;
