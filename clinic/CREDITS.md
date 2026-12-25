@@ -1,23 +1,24 @@
 # Photo credits: clinic sample
 
-All photographs on this sample page are licensed stock from Pexels, used under the Pexels
-licence (https://www.pexels.com/license/): free to use, no attribution required, and nothing
-here is hotlinked. The Pexels photo ID is in the file name of the source download.
+Six photographs on this page are licensed stock from Pexels, used under the Pexels licence
+(https://www.pexels.com/license/): free to use, no attribution required, nothing hotlinked.
+Each was downloaded from the Pexels CDN with the URL pattern
+`https://images.pexels.com/photos/<id>/pexels-photo-<id>.jpeg?auto=compress&cs=tinysrgb&w=1600`
+and converted to webp for the page.
 
-| File | Pexels photo ID | Used for |
-|---|---|---|
-| img/hero-clinic.webp | 12454146 | hero, a modern consultation room |
-| img/consult.webp | 16571732 | doctor talking with a patient at a desk |
-| img/exam.webp | 39192382 | examination room with a couch and desk |
-| img/child.webp | 6129040 | a child's appointment with a parent present |
-| img/room-dental.webp | 7789616 | dental room with a turquoise chair |
-| img/tools.webp | 8460083 | dental instruments |
-| img/clinic-room.jpg | 7422520 | treatment room with a dental chair (earlier build) |
-| img/clinic-tools.jpg | 6812477 | dental unit handpieces (earlier build) |
+| File on the page | Pexels photo ID | Pexels page | What the picture shows |
+|---|---|---|---|
+| img/hero-clinic.webp | 16571732 | https://www.pexels.com/photo/a-modern-doctors-office-16571732/ | a modern dental treatment room |
+| img/consult.webp | 39192382 | https://www.pexels.com/photo/doctor-consultation-in-modern-clinic-office-39192382/ | a doctor at a desk with a patient |
+| img/exam.webp | 7789616 | https://www.pexels.com/photo/special-medical-bed-desk-and-chairs-in-medical-cabinet-7789616/ | an empty examination room |
+| img/child.webp | 8460095 | https://www.pexels.com/photo/a-patient-at-a-doctor-s-office-8460095/ | a doctor with an adult patient in a consulting room |
+| img/room-dental.webp | 7422520 | pre-existing file clinic-room.jpg | a dental chair |
+| img/tools.webp | 6812477 | pre-existing file clinic-tools.jpg | dental handpieces |
 
-The six webp files are crops of the Pexels originals, exported for the page. Every image is
-marked in its alt text as an illustrative photograph.
+Two further Pexels photos were downloaded and not used: 12454146 (empty office corridor, too
+poor quality) and 6129040 (a hospital bed scene, too clinical). 8460083 was also downloaded and
+not used.
 
-The photographs show dentistry in general, not this clinic's own premises or staff. The clinic,
-its name, address, prices, hours and staff roles on the page are illustrative, and the page says
-so in its top bar and footer.
+The photographs show medical and dental settings in general, not this clinic's own premises or
+staff. The clinic, its name, address, prices, hours and staff roles on the page are illustrative,
+and every page says so in the top bar.
