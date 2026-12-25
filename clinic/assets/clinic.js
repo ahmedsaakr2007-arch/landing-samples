@@ -119,6 +119,8 @@
     var rt=$("[data-result-title]"), rx=$("[data-result-text]");
     if(rt){var tt=has?(cfg.resultTitleWhatsapp||""):(cfg.resultTitleNoWhatsapp||""); if(tt) rt.textContent=tt;}
     if(rx){var xx=has?(cfg.resultWhatsapp||""):(cfg.resultNoWhatsapp||""); if(xx) rx.textContent=xx;}
+    var hi=$("[data-hint]");
+    if(hi){var ht=has?(cfg.hintWhatsapp||""):(cfg.hintNoWhatsapp||""); if(ht) hi.textContent=ht;}
     var pn=$("[data-phone-note]");
     if(pn){
       var t2=has?(cfg.phoneNoteWhatsapp||""):(cfg.phoneNoteNoWhatsapp||"");
