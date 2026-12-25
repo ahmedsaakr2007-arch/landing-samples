@@ -151,6 +151,7 @@
             +'<p class="small" style="margin:0 0 10px">هتتبعت على رقم العيادة: <b dir="ltr">'+prettyNumber(waNumber())+'</b></p>'
             +'<a class="btn btn-block" data-wa href="'+wa+'" target="_blank" rel="noopener">افتح واتساب وابعت الرسالة</a>'
             +'<p class="small" style="display:block;margin-top:8px">مفيش حاجة بتتفتح لوحدها. انت اللي بتدوس، وانت اللي بتبعت من واتساب بتاعك.</p>'
+            +'<p class="small" style="display:block;margin-top:4px">'+(String((window.CLINIC_CONFIG||{}).onlyWhatsapp||"")||"")+'</p>'
             +'</div>';
         }
         if(done){done.classList.add("show");done.setAttribute("tabindex","-1");done.focus({preventScroll:true});
@@ -183,11 +184,28 @@
     window.addEventListener("pageshow",clearDraft);
   }
 
+  function photoSlots(){
+    /* A figure with data-photo expects img/<name>. If that file exists it replaces the
+       labelled frame; if it does not, the frame stays exactly as it is. */
+    $$("figure[data-photo]").forEach(function(fig){
+      var name=fig.getAttribute("data-photo"); if(!name) return;
+      var probe=new Image();
+      probe.onload=function(){
+        var img=document.createElement("img");
+        img.src="img/"+name; img.alt="صورة توضيحية"; img.loading="lazy";
+        img.style.cssText="width:100%;height:auto;border-radius:12px;display:block";
+        fig.innerHTML=""; fig.style.border="0"; fig.style.padding="0"; fig.appendChild(img);
+      };
+      probe.onerror=function(){};
+      probe.src="img/"+name;
+    });
+  }
+
   function armForm(){
     /* the submit button ships disabled so a failed script cannot fall back to a native
        submit; the handler is attached first, then the button is enabled */
     $$("[data-submit]").forEach(function(b){b.disabled=false});
   }
 
-  document.addEventListener("DOMContentLoaded",function(){head();drawer();reveal();days();forms();notices();draftGuards();armForm();sticky()});
+  document.addEventListener("DOMContentLoaded",function(){head();drawer();reveal();days();forms();notices();draftGuards();armForm();photoSlots();sticky()});
 })();
