@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Nova Studio design sample</title>
+<meta name="description" content="A demonstration project brief form: it validates, confirms, and sends nothing. Design sample for a small web, video and automation studio.">
+<meta name="theme-color" content="#12100e">
+<link rel="stylesheet" href="assets/nova.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap">
+  <span><span class="demo-chip">Design sample</span> &nbsp;Nova Studio is a demo site, not a working studio.</span>
+  <span>Sample prices &middot; sample projects &middot; demo form</span>
+</div></div>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="Nova Studio home"><b>Nova</b><span>Studio</span></a>
+    <nav class="nav" aria-label="Main"><a href="work.html">Work</a><a href="services.html">Services</a><a href="process.html">Process</a><a href="contact.html" aria-current="page">Contact</a></nav>
+    <a class="btn btn-sm head-cta" href="contact.html">Start a project</a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer" data-open-menu><span></span></button>
+  </div>
+</header>
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu">
+  <div class="drawer-head"><b>Nova Studio</b><button class="drawer-close" type="button" aria-label="Close menu" data-close-menu>&#215;</button></div>
+  <nav aria-label="Mobile"><a href="work.html">Work<span>→</span></a><a href="services.html">Services<span>→</span></a><a href="process.html">Process<span>→</span></a><a href="contact.html">Contact<span>→</span></a></nav>
+  <div class="drawer-foot">
+    <a class="btn btn-block" href="contact.html">Start a project</a>
+    <p class="small">Design sample. No real studio, no real orders.</p>
+  </div>
+</aside>
+<main id="main">
+<section class="page-head"><div class="wrap">
+  <p class="label">Contact</p>
+  <h1>Tell us about the project.</h1>
+  <p>This form is a demonstration of the flow a real brief would use. It checks the fields, shows a confirmation, and sends nothing anywhere.</p>
+</div></section>
+<section>
+  <div class="wrap split" style="align-items:start">
+    <div data-rv>
+      <div class="form-demo" style="margin-bottom:20px"><b>Demo form</b>Nothing you type is sent, stored or read. No quote follows, and no one is waiting on the other end.</div>
+      <form class="form" data-form novalidate>
+        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required autocomplete="name" placeholder="Your name"><span class="err">Please add a name.</span></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"><span class="err">Please add a valid email address.</span></div>
+        <div class="field"><label for="need">I need</label>
+          <select id="need" name="need" required>
+            <option value="">Choose one</option>
+            <option>A website</option><option>A video</option><option>Automation</option><option>Data and scraping</option>
+          </select><span class="err">Please choose what the project is.</span></div>
+        <div class="field"><label for="budget">Budget (sample bands)</label>
+          <select id="budget" name="budget" required>
+            <option value="">Choose one</option>
+            <option>Under $100</option><option>$100 to $300</option><option>$300 to $800</option><option>$800 and up</option><option>Not sure yet</option>
+          </select><span class="err">Please pick a band.</span></div>
+        <div class="field"><label for="when">When should it be live?</label>
+          <select id="when" name="when">
+            <option value="">No fixed date</option>
+            <option>This week</option><option>In 2 to 4 weeks</option><option>In 1 to 2 months</option>
+          </select></div>
+        <div class="field"><label for="site">Is there a site now?</label>
+          <select id="site" name="site">
+            <option value="">Choose one</option>
+            <option>No site yet</option><option>Yes, but it is out of date</option><option>Yes, and it is fine</option>
+          </select></div>
+        <div class="field"><label for="details">Details</label><textarea id="details" name="details" placeholder="What the business does, and what a visitor should do on the site."></textarea></div>
+        <button class="btn" type="submit">Try the demo form</button>
+        <p class="form-note">Demonstration only: submitting shows a confirmation and sends nothing. No email is stored, no quote is produced.</p>
+      </form>
+      <div class="form-done" data-form-done role="status">
+        <b style="display:block;font-family:var(--display);font-size:22px;margin-bottom:6px">Demo complete.</b>
+        Nothing was sent, and no quote was requested. On a real site this is where the brief would land and a reply would follow.
+      </div>
+    </div>
+    <div data-rv>
+      <p class="label">What a real brief covers</p>
+      <h2 style="font-size:clamp(26px,3.4vw,38px);margin-top:12px">Four answers are enough to start.</h2>
+      <ul style="list-style:none;display:grid;gap:14px;margin-top:18px;font-size:15px">
+        <li><b style="color:var(--ink)">What the business does</b><br>One sentence, in the customer's words.</li>
+        <li><b style="color:var(--ink)">What a visitor should do</b><br>Call, book, buy, or read. One main action per page.</li>
+        <li><b style="color:var(--ink)">What exists already</b><br>A logo, photos, an old site, or nothing at all.</li>
+        <li><b style="color:var(--ink)">When it needs to be live</b><br>A date, or an honest "no fixed date".</li>
+      </ul>
+      <p class="small" style="margin-top:22px">Sample address: Studio 2, no such building &middot; Sample hours: Mon&ndash;Fri, 9&ndash;6<br>There is no inbox behind this page. It is a design sample.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="foot-brand">Nova Studio</p>
+        <p class="small" style="margin-top:10px;max-width:34ch">A design sample: a five-page studio site built to show layout, type and build quality. Not a trading business.</p>
+        <p class="small" style="margin-top:10px">Sample address: Studio 2, no such building<br>Sample hours: Mon&ndash;Fri, 9&ndash;6 (illustrative)</p>
+      </div>
+      <div><h4>Site</h4><ul>
+        <li><a href="work.html">Work</a></li><li><a href="services.html">Services &amp; prices</a></li>
+        <li><a href="process.html">Process</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Studio</h4><ul>
+        <li><a href="process.html">How we work</a></li><li><a href="services.html">What is included</a></li>
+        <li><a href="contact.html">Start a project</a></li></ul></div>
+      <div><h4>Sample notes</h4><ul>
+        <li>Prices are illustrative</li><li>Projects are demos</li>
+        <li>Form sends nothing</li><li>No real address</li></ul></div>
+    </div>
+    <div class="foot-note">
+      <span>&copy; 2026 Nova Studio &middot; design sample</span>
+      <span>Sample projects built by the same hand as this page &middot; <a href="https://ahmedsaakr2007-arch.github.io/">portfolio</a></span>
+    </div>
+  </div>
+</footer>
+<div class="sticky-cta"><a class="btn btn-outline" href="work.html">See the work</a><a class="btn" href="contact.html">Start a project</a></div>
+<script src="assets/nova.js"></script>
+</body>
+</html>
