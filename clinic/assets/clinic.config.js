@@ -1,13 +1,17 @@
 /* Clinic sample configuration.
-   whatsappNumber: digits only, country code first, no + and no spaces (e.g. "201234567890").
-   Leave it empty and the booking form offers no WhatsApp draft: the local result stands alone.
-   phoneNoteNoWhatsapp: "ده نموذج تجريبي: الرقم مش بيتحفظ ومحدش هيتصل بيك.",
-  phoneNoteWhatsapp: "لو دوست على زرار واتساب، بياناتك بتروح للعيادة على واتساب. الصفحة نفسها مش بتخزن حاجة.",
-  whatsappMessage: the draft the visitor sends from their own WhatsApp. {name} {phone}
-   {service} {day} {slot} {notes} are replaced with what they typed. Nothing is sent by the page. */
+
+   whatsappNumber - the clinic's WhatsApp number, digits only with the country code,
+   no "+" and no spaces (e.g. "201234567890"). Leave it empty and the booking form
+   offers no WhatsApp draft at all: the sample result stands alone.
+   whatsappMessage - the draft the visitor may choose to send. {day} and {slot} are the
+   only things put into it. Nothing personal, nothing clinical, nothing else.
+   The three notice strings below are the disclosure the visitor reads before clicking.
+   The page itself never sends, stores or books anything. */
 window.CLINIC_CONFIG = {
   whatsappNumber: "",
+  whatsappMessage: "مرحبًا، عايز أستفسر عن ميعاد يوم {day} الساعة {slot}.",
+  noticeNoWhatsapp: "النموذج ده تجريبي: املا بيانات تجريبية لو حابب تجرب. مفيش حاجة بتتبعت، ومفيش حجز بيتسجل، ومحدش هيتواصل معاك.",
+  noticeWhatsapp: "لو دوست على زرار واتساب، الرسالة بتتفتح في واتساب بتاعك وانت اللي بتبعتاها. العيادة بتستلمها بس لو انت دوست إرسال هناك. مفيش حجز موجود غير لما العيادة تأكد، ومفيش رد مضمون.",
   phoneNoteNoWhatsapp: "ده نموذج تجريبي: الرقم مش بيتحفظ ومحدش هيتصل بيك.",
-  phoneNoteWhatsapp: "لو دوست على زرار واتساب، بياناتك بتروح للعيادة على واتساب. الصفحة نفسها مش بتخزن حاجة.",
-  whatsappMessage: "مرحبًا، عايز أحجز موعد.\nالاسم: {name}\nالرقم: {phone}\nالتخصص: {service}\nاليوم: {day}\nالميعاد: {slot}\nملاحظات: {notes}"
+  phoneNoteWhatsapp: "لو بعتت الرسالة على واتساب، العيادة بتشوف رقمك من واتساب. الصفحة نفسها مش بتخزن حاجة."
 };

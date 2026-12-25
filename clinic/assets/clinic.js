@@ -71,37 +71,78 @@
     if(el.tagName==="SELECT"){var o=el.options[el.selectedIndex]; return o&&o.value?String(o.textContent).trim():""}
     return String(el.value||"").trim();
   }
-  function waLink(t){
-    var cfg=window.CLINIC_CONFIG||{};
-    var num=String(cfg.whatsappNumber||"").replace(/[^0-9]/g,"");
+  function waNumber(){
+    var raw=String((window.CLINIC_CONFIG||{}).whatsappNumber||"").trim();
+    /* fail closed: plain digits with the country code, 8 to 15 of them.
+       A "+", a space, a letter, too short or too long means no draft at all. */
+    return /^[0-9]{8,15}$/.test(raw)?raw:"";
+  }
+  function clearDraft(){
+    var done=document.querySelector("[data-done]"); if(!done) return;
+    done.classList.remove("show");
+    var slot=done.querySelector("[data-wa-slot]"); if(slot) slot.innerHTML="";
+  }
+  function prettyNumber(num){
     if(!num) return "";
+    return "+" + num;
+  }
+  function draftText(t){
+    var cfg=window.CLINIC_CONFIG||{};
     var tpl=String(cfg.whatsappMessage||"");
     if(!tpl) return "";
-    var msg=tpl.replace(/\{(name|phone|service|day|slot|notes)\}/g,function(m,k){return t[k]||"-"});
+    return tpl.replace(/\{(day|slot)\}/g,function(m,k){return t[k]||"-"});
+  }
+  function waLink(t){
+    var num=waNumber(); if(!num) return "";
+    var msg=draftText(t); if(!msg) return "";
     return "https://wa.me/"+num+"?text="+encodeURIComponent(msg);
+  }
+  function notices(){
+    var cfg=window.CLINIC_CONFIG||{};
+    var has=waNumber().length>0;
+    var fn=$("[data-form-notice]");
+    if(fn){
+      var txt=has?(cfg.noticeWhatsapp||""):(cfg.noticeNoWhatsapp||"");
+      if(txt){
+        var b=fn.querySelector("b");
+        fn.textContent=txt;
+        if(b){var nb=document.createElement("b"); nb.textContent=(has?"نموذج تجريبي · واتساب":"نموذج تجريبي"); fn.insertBefore(nb,fn.firstChild);}
+      }
+    }
+    var pn=$("[data-phone-note]");
+    if(pn){
+      var t2=has?(cfg.phoneNoteWhatsapp||""):(cfg.phoneNoteNoWhatsapp||"");
+      if(t2) pn.textContent=t2;
+    }
   }
 
   function forms(){
     $$("[data-form]").forEach(function(f){
       f.addEventListener("submit",function(e){
-        e.preventDefault(); var ok=true;
+        e.preventDefault(); notices(); var ok=true;
         $$(".field",f).forEach(function(fl){
           var inp=fl.querySelector("input,select,textarea"); if(!inp) return;
           var bad=!inp.checkValidity()||(inp.required&&!String(inp.value).trim());
           fl.classList.toggle("bad",bad); if(bad) ok=false;
         });
         if(!ok){var first=f.querySelector(".field.bad input,.field.bad select,.field.bad textarea"); if(first) first.focus(); return}
-        var vals={name:$("#name",f),phone:$("#phone",f),service:$("#svc",f),day:$("#day",f),slot:$("#slot",f),notes:$("#notes",f)};
-        var text={name:val(vals.name),phone:val(vals.phone),service:label(vals.service),day:label(vals.day),slot:label(vals.slot),notes:val(vals.notes)};
+        var text={day:label($("#day",f)),slot:label($("#slot",f))};
+        clearDraft(); f.reset();
         var done=f.parentNode.querySelector("[data-done]");
         var slot=done?done.querySelector("[data-wa-slot]"):null;
         if(slot) slot.innerHTML="";
         var wa=waLink(text);
-        if(slot&&wa){slot.innerHTML='<a class="btn btn-block" data-wa style="margin-top:12px" href="'+wa+'" target="_blank" rel="noopener">ابعت التفاصيل على واتساب</a><span class="small" style="display:block;margin-top:6px">الرسالة دي انت اللي بتبعتاها من واتساب بتاعك. الصفحة مش بتبعت حاجة لوحدها.</span>';}
-        if(wa){try{window.open(wa,"_blank","noopener")}catch(e){}}
+        if(slot&&wa){
+          slot.innerHTML='<div style="margin-top:14px;text-align:start">'
+            +'<p class="small" style="margin:0 0 6px"><b>الرسالة اللي هتتبعت</b></p>'
+            +'<p style="margin:0 0 10px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:14px">'+draftText(text).replace(/</g,"&lt;")+'</p>'
+            +'<p class="small" style="margin:0 0 10px">هتتبعت على رقم العيادة: <b dir="ltr">'+prettyNumber(waNumber())+'</b></p>'
+            +'<a class="btn btn-block" data-wa href="'+wa+'" target="_blank" rel="noopener">افتح واتساب وابعت الرسالة</a>'
+            +'<p class="small" style="display:block;margin-top:8px">مفيش حاجة بتتفتح لوحدها. انت اللي بتدوس، وانت اللي بتبعت من واتساب بتاعك.</p>'
+            +'</div>';
+        }
         if(done){done.classList.add("show");done.setAttribute("tabindex","-1");done.focus({preventScroll:true});
           done.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"})}
-        f.reset();
       });
       $$(".field input,.field select,.field textarea",f).forEach(function(i){
         i.addEventListener("input",function(){var fl=i.closest(".field"); if(fl&&fl.classList.contains("bad")&&i.checkValidity()&&String(i.value).trim()) fl.classList.remove("bad")});
@@ -123,5 +164,12 @@
     if(txt) el.textContent=txt;
   }
 
-  document.addEventListener("DOMContentLoaded",function(){head();drawer();reveal();days();forms();phoneNote();sticky()});
+  function draftGuards(){
+    ["#day","#slot","#svc"].forEach(function(sel){var el=$(sel); if(el) el.addEventListener("change",clearDraft);});
+    var f=document.querySelector("[data-form]");
+    if(f) f.addEventListener("reset",clearDraft);
+    window.addEventListener("pageshow",clearDraft);
+  }
+
+  document.addEventListener("DOMContentLoaded",function(){head();drawer();reveal();days();forms();notices();draftGuards();sticky()});
 })();
