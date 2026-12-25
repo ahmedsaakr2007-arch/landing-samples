@@ -39,7 +39,9 @@
   <div>
     <div class="notice" style="margin-bottom:16px" data-form-notice><b>نموذج تجريبي</b>اللي بتكتبه هنا مش بيتبعت ولا بيتخزن، ومفيش حجز بيتسجل، ومفيش حد هيتواصل معاك.</div>
     <div class="notice" style="margin-bottom:16px" data-demo-field><b>الاسم والرقم والملاحظات للعرض بس</b>الحقول دي مش بتتبعت ولا بتتخزن، ومش بيدخلوا في رسالة واتساب. الرسالة فيها اليوم والميعاد بس.</div>
-    <form class="form" data-form novalidate onsubmit="return false">
+    <noscript><div class="panel" style="margin:0 0 14px;border:1px solid #e3d9c9;background:#fffdf7;padding:12px 14px;border-radius:10px"><b>الجافاسكريبت مقفول في المتصفح.</b><p class="small" style="margin:6px 0 0">الصفحة بتتقرأ عادي، لكن نموذج الحجز مش هيشتغل: مفيش اختيار مواعيد، ولا رسالة واتساب، والزرار مش هيتفعّل. فعّل الجافاسكريبت في المتصفح لو عايز تجرب النموذج.</p></div></noscript>
+      <p class="small" data-config-issue hidden style="display:none;margin:0 0 12px;padding:10px 12px;border:1px solid #f0d3d3;background:#fdf3f3;border-radius:10px"></p>
+      <form class="form" data-form novalidate onsubmit="return false">
       <div class="field" data-demo-field><label for="name">الاسم بالكامل</label><input id="name" type="text" required autocomplete="name" placeholder="اكتب اسمك"><span class="err">محتاجين الاسم.</span></div>
       <div class="field" data-demo-field><label for="phone">رقم الموبايل</label><input id="phone" type="tel" required inputmode="tel" placeholder="01xxxxxxxxx" pattern="[0-9+ ]{8,}"><span class="err">اكتب رقم صحيح (٨ أرقام على الأقل).</span><p class="small" style="margin-top:6px" data-phone-note data-demo-field>ده نموذج تجريبي: الرقم مش بيتحفظ ومحدش هيتصل بيك.</p></div>
       <div class="field"><label for="svc">التخصص</label><select id="svc" name="svc" required><option value="">اختار التخصص</option><option>الكشف العام</option><option>طب الأطفال</option><option>طب الأسنان</option><option>التحاليل المعملية</option><option>التغذية العلاجية</option><option>الجلدية</option></select><span class="err">اختار التخصص.</span></div>

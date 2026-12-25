@@ -65,7 +65,6 @@
     }
   }
 
-  function val(el){return el&&el.value?String(el.value).trim():""}
   function label(el){
     if(!el) return "";
     if(el.tagName==="SELECT"){var o=el.options[el.selectedIndex]; return o&&o.value?String(o.textContent).trim():""}
@@ -86,10 +85,6 @@
     done.classList.remove("show");
     var slot=done.querySelector("[data-wa-slot]"); if(slot) slot.innerHTML="";
   }
-  function prettyNumber(num){
-    if(!num) return "";
-    return "+" + num;
-  }
   function draftText(t){
     var cfg=window.CLINIC_CONFIG||{};
     var tpl=String(cfg.whatsappMessage||"");
@@ -102,6 +97,27 @@
     var msg=draftText(t); if(!msg) return "";
     return "https://wa.me/"+num+"?text="+encodeURIComponent(msg);
   }
+  /* A half-filled config fails closed. Say which key is wrong, so whoever sets the
+     package up sees the reason instead of an empty panel. Demo mode (both keys empty)
+     is a deliberate state and never reports an issue. */
+  function configIssue(){
+    var cfg=window.CLINIC_CONFIG||{};
+    var num=String(cfg.whatsappNumber||"");
+    var msg=String(cfg.whatsappMessage||"").trim();
+    if(!num && !msg) return "";
+    if(num && !/^[1-9][0-9]{7,14}$/.test(num)) return "whatsappNumber مش صالح: أرقام بس، كود الدولة الأول، من ٨ لـ ١٥ رقم، من غير + ومن غير مسافات.";
+    if(!num) return "whatsappNumber ناقص: سيبه فاضي لو عايز النموذج التجريبي، أو اكتب رقم واتساب بالكود الدولي.";
+    if(!msg) return "whatsappMessage ناقص: الرسالة اللي بتتبعت.";
+    return "";
+  }
+  function configCue(){
+    var el=$("[data-config-issue]"); if(!el) return;
+    var issue=configIssue();
+    el.textContent=issue;
+    el.hidden=!issue;
+    el.style.display=issue?"":"none";
+  }
+
   function notices(){
     var cfg=window.CLINIC_CONFIG||{};
     var has=draftReady();
@@ -121,11 +137,7 @@
     if(rx){var xx=has?(cfg.resultWhatsapp||""):(cfg.resultNoWhatsapp||""); if(xx) rx.textContent=xx;}
     var hi=$("[data-hint]");
     if(hi){var ht=has?(cfg.hintWhatsapp||""):(cfg.hintNoWhatsapp||""); if(ht) hi.textContent=ht;}
-    var pn=$("[data-phone-note]");
-    if(pn){
-      var t2=has?(cfg.phoneNoteWhatsapp||""):(cfg.phoneNoteNoWhatsapp||"");
-      if(t2) pn.textContent=t2;
-    }
+    configCue();
   }
 
   function forms(){
@@ -148,10 +160,10 @@
           slot.innerHTML='<div style="margin-top:14px;text-align:start">'
             +'<p class="small" style="margin:0 0 6px"><b>الرسالة اللي هتتبعت</b></p>'
             +'<p style="margin:0 0 10px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:14px">'+draftText(text).replace(/</g,"&lt;")+'</p>'
-            +'<p class="small" style="margin:0 0 10px">هتتبعت على رقم العيادة: <b dir="ltr">'+prettyNumber(waNumber())+'</b></p>'
             +'<a class="btn btn-block" data-wa href="'+wa+'" target="_blank" rel="noopener">افتح واتساب وابعت الرسالة</a>'
             +'<p class="small" style="display:block;margin-top:8px">مفيش حاجة بتتفتح لوحدها. انت اللي بتدوس، وانت اللي بتبعت من واتساب بتاعك.</p>'
             +'<p class="small" style="display:block;margin-top:4px">'+(String((window.CLINIC_CONFIG||{}).onlyWhatsapp||"")||"")+'</p>'
+            +'<p class="small" style="display:block;margin-top:4px">'+(String((window.CLINIC_CONFIG||{}).waTerms||"")||"")+'</p>'
             +'</div>';
         }
         if(done){done.classList.add("show");done.setAttribute("tabindex","-1");done.focus({preventScroll:true});
@@ -167,14 +179,6 @@
     var b=$(".sticky"); var hero=$(".hero,.page-head");
     if(!b||!hero||!("IntersectionObserver" in window)) return;
     new IntersectionObserver(function(es){b.classList.toggle("show",!es[0].isIntersecting)},{threshold:0}).observe(hero);
-  }
-
-  function phoneNote(){
-    var cfg=window.CLINIC_CONFIG||{};
-    var el=$("[data-phone-note]"); if(!el) return;
-    var has=String(cfg.whatsappNumber||"").replace(/[^0-9]/g,"").length>0;
-    var txt=has?(cfg.phoneNoteWhatsapp||""):(cfg.phoneNoteNoWhatsapp||"");
-    if(txt) el.textContent=txt;
   }
 
   function draftGuards(){

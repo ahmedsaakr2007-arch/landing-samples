@@ -5,7 +5,9 @@
    offers no WhatsApp draft at all: the sample result stands alone.
    whatsappMessage - the draft the visitor may choose to send. {day} and {slot} are the
    only things put into it. Nothing personal, nothing clinical, nothing else.
-   The three notice strings below are the disclosure the visitor reads before clicking.
+   waTerms - one line telling the visitor that the message opens in WhatsApp and the
+   conversation there follows WhatsApp's terms, not the clinic's.
+   The notice strings below are the disclosure the visitor reads before clicking.
    The page itself never sends, stores or books anything. */
 window.CLINIC_CONFIG = {
   whatsappNumber: "", /* أرقام بس، كود الدولة الأول، من غير صفر في الأول، من غير + أو مسافات */
@@ -19,6 +21,5 @@ window.CLINIC_CONFIG = {
   hintWhatsapp: "لو ظهر زرار واتساب، انت اللي بتبعت الرسالة من تليفونك.",
   noticeNoWhatsapp: "النموذج ده تجريبي: الحقول اللي تحت موجودة عشان تشوف شكل النموذج بس. اكتب بيانات وهمية، مفيش حاجة بتتبعت، ومفيش حجز بيتسجل، ومحدش هيتواصل معاك.",
   noticeWhatsapp: "لو دوست على زرار واتساب، نص الرسالة بيسيب الصفحة وبيتسلم لواتساب في اللحظة دي، والرسالة بتتفتح في واتساب بتاعك وانت اللي بتدوس إرسال. العيادة بتستلمها بس لو انت بعتتها. مفيش حجز موجود غير لما العيادة تأكد، ومفيش رد مضمون.",
-  phoneNoteNoWhatsapp: "ده نموذج تجريبي: الرقم مش بيتحفظ ومحدش هيتصل بيك.",
-  phoneNoteWhatsapp: "لو بعتت الرسالة على واتساب، العيادة بتشوف رقمك من واتساب. الصفحة نفسها مش بتخزن حاجة."
+  waTerms: "الرسالة بتتفتح في واتساب، والمحادثة هناك خاضعة لشروط واتساب مش لشروط العيادة."
 };
