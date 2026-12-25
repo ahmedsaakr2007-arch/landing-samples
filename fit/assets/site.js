@@ -13,9 +13,9 @@
   ];
 
   var COACHES = [
-    { id: "yusuf", name: "Yusuf Adeyemi", role: "Head coach", img: "img/coach-2.webp", bio: "Twelve years on the platform and six coaching. Writes every strength block in the club." },
-    { id: "dee", name: "Dee Whitlock", role: "Conditioning", img: "img/coach-1.webp", bio: "Ex-rower. Runs the engine room and the Saturday sweat, and scales it for first-timers." },
-    { id: "sam", name: "Sam Rivera", role: "Boxing and PT", img: "img/coach-3.webp", bio: "Amateur champion turned coach. Pads, technique, and one-to-one programming." }
+    { id: "yusuf", name: "Head coach", role: "Strength", img: "img/coach-2.webp", bio: "Sample profile. Writes the strength blocks and runs the free-weight inductions." },
+    { id: "dee", name: "Conditioning coach", role: "Conditioning", img: "img/coach-1.webp", bio: "Sample profile. Runs the conditioning classes and scales every interval." },
+    { id: "sam", name: "Boxing and PT coach", role: "Boxing", img: "img/coach-3.webp", bio: "Sample profile. Takes the boxing classes and one-to-one sessions." }
   ];
 
   var SCHEDULE = [
