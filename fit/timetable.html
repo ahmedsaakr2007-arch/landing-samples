@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timetable — PulseFit Manchester</title>
+<meta name="description" content="This week's coached classes at PulseFit: strength, conditioning, boxing and mobility, with the coach, length and places left. Book a place in two taps.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b0c0f'/><path d='M8 34h10l6-18 10 32 8-22 4 8h10' fill='none' stroke='%23c6ff3d' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><span class="dot" aria-hidden="true"></span><b>Open 24/7</b> for members · staffed 06:00–21:00</span>
+    <span><b>First week free</b> · every class, no card</span>
+    <span><b>39 classes</b> a week · Garden Street, Manchester</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="PulseFit — home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0b0c0f"/><path d="M8 34h10l6-18 10 32 8-22 4 8h10" fill="none" stroke="#c6ff3d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>PulseFit</b>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="classes.html">Classes</a>
+      <a href="timetable.html" aria-current="page">Timetable</a>
+      <a href="coaches.html">Coaches</a>
+      <a href="membership.html">Membership</a>
+      <a href="visit.html">Visit</a>
+    </nav>
+    <a class="btn btn-accent btn-sm head-cta" href="membership.html#trial">Book a free week</a>
+    <button class="burger" type="button" data-open-menu aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head">
+    <b>PulseFit</b>
+    <button class="drawer-close" type="button" data-close-menu aria-label="Close menu">✕</button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="classes.html">Classes</a>
+    <a href="timetable.html">Timetable</a>
+    <a href="coaches.html">Coaches</a>
+    <a href="membership.html">Membership</a>
+    <a href="visit.html">Visit</a>
+  </nav>
+  <div class="drawer-foot">
+    <a class="btn btn-accent btn-block" href="membership.html#trial">Book a free week</a>
+    <p>14 Garden Street, Manchester M4 5JD · Open 24/7 for members</p>
+  </div>
+</aside>
+
+<main id="main">
+
+<div class="wrap page-head">
+  <p class="eyebrow">This week</p>
+  <h1>Timetable</h1>
+  <p>39 coached classes a week. Pick a day, filter by programme, and book a place — it stays booked on this device for the demo.</p>
+</div>
+
+<div class="wrap">
+  <div class="filters">
+    <div class="days" role="group" aria-label="Day">
+      <button class="day" type="button" data-day="0">Mon</button>
+      <button class="day" type="button" data-day="1">Tue</button>
+      <button class="day" type="button" data-day="2">Wed</button>
+      <button class="day" type="button" data-day="3">Thu</button>
+      <button class="day" type="button" data-day="4">Fri</button>
+      <button class="day" type="button" data-day="5">Sat</button>
+      <button class="day" type="button" data-day="6">Sun</button>
+    </div>
+    <div class="chips" role="group" aria-label="Programme">
+      <button class="chip" type="button" data-prog="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-prog="strength" aria-pressed="false">Strength</button>
+      <button class="chip" type="button" data-prog="conditioning" aria-pressed="false">Conditioning</button>
+      <button class="chip" type="button" data-prog="boxing" aria-pressed="false">Boxing</button>
+      <button class="chip" type="button" data-prog="mobility" aria-pressed="false">Mobility</button>
+    </div>
+  </div>
+
+  <div class="schedule" data-schedule aria-live="polite"></div>
+  <p class="empty" data-schedule-empty hidden>No classes on that day for this programme. Try another filter.</p>
+
+  <div class="bookings" style="margin-top:34px">
+    <h2>Your classes</h2>
+    <p class="empty" data-booked-count>No classes booked</p>
+    <div data-my-bookings></div>
+    <p class="form-note">Bookings are held in this browser only. In the real club they would sit on your member account, and the free week would be credited automatically.</p>
+  </div>
+</div>
+
+<section class="band" aria-labelledby="tt-help">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Good to know</p>
+        <h2 id="tt-help">How booking works</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>When does booking open?</summary>
+        <p>Classes open seven days ahead at 20:00. The 17:30 and 18:30 slots are the first to go, so book those the night before.</p>
+      </details>
+      <details>
+        <summary>What if I cannot make it?</summary>
+        <p>Cancel up to two hours before the class and the place goes back to the room. Three no-shows in a month and booking moves to the waitlist for two weeks.</p>
+      </details>
+      <details>
+        <summary>Is the free week really every class?</summary>
+        <p>Every class on this timetable, plus the strength floor and one coach intro. No card needed, and nothing rolls into a membership unless you ask.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="foot-brand">PulseFit</p>
+        <p style="margin-top:10px;max-width:34ch">A strength gym and class studio on Garden Street, Manchester. Coached classes, capped rooms, no contracts.</p>
+        <p style="margin-top:14px"><a href="membership.html#trial">Book a free week →</a></p>
+      </div>
+      <div>
+        <h4>Train</h4>
+        <ul>
+          <li><a href="classes.html">Classes</a></li>
+          <li><a href="timetable.html">Timetable</a></li>
+          <li><a href="coaches.html">Coaches</a></li>
+          <li><a href="membership.html">Membership</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>14 Garden Street</li>
+          <li>Manchester M4 5JD</li>
+          <li><a href="visit.html">Opening hours</a></li>
+          <li><a href="visit.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Members</h4>
+        <ul>
+          <li>24/7 floor access</li>
+          <li>Staffed 06:00–21:00</li>
+          <li>Classes 06:30–20:30</li>
+          <li><a href="timetable.html">Book a class</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>Photography from Pexels, free to use under the Pexels licence.</span>
+      <span>Design sample: PulseFit is a fictional club, and no booking here takes a payment.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-accent" href="membership.html#trial">Book a free week</a>
+  <a class="btn btn-ghost btn-sm" href="classes.html">Classes</a>
+</div>
+
+</body>
+</html>
