@@ -108,11 +108,25 @@
     toggleBooking(b.getAttribute("data-book"));
   });
 
+  function minutesNow() {
+    var d = new Date();
+    return d.getHours() * 60 + d.getMinutes();
+  }
+  function started(s) {
+    if (s.d !== (new Date().getDay() + 6) % 7) return false;
+    var parts = s.t.split(":");
+    return Number(parts[0]) * 60 + Number(parts[1]) <= minutesNow();
+  }
+
   function renderToday() {
     var host = $("[data-today-list]");
     if (!host) return;
     var today = (new Date().getDay() + 6) % 7;
-    var list = SCHEDULE.filter(function (s) { return s.d === today; }).slice(0, 4);
+    var list = SCHEDULE.filter(function (s) { return s.d === today && !started(s); }).slice(0, 4);
+    if (!list.length) {
+      host.innerHTML = '<li><div><div class="t-name">That is everything for today</div>' +
+        '<div class="t-meta">See the timetable for the rest of the week.</div></div></li>';
+    }
     var label = $("[data-today-label]");
     if (label) label.textContent = DAYS[today];
     host.innerHTML = list.map(function (s) {
@@ -145,13 +159,14 @@
       var left = spotsLeft(s);
       var mine = isBooked(s.id);
       var prog = PROGRAMMES.filter(function (p) { return p.id === s.p; })[0];
-      var label = mine ? "Booked" : left === 0 ? "Waitlist" : "Book";
+      var past = started(s);
+      var label = past ? "Started" : mine ? "Booked" : left === 0 ? "Waitlist" : "Book";
       return '<div class="slot' + (mine ? " is-mine" : "") + '">' +
         '<time>' + s.t + '</time>' +
         '<div><div class="s-name">' + prog.name + '</div><div class="s-meta">' + coachName(s.c) + ' · ' + prog.len + ' · ' + prog.level + '</div></div>' +
         '<div class="s-side"><span class="s-spots">' + (left === 0 ? "Full" : left + " of " + s.cap + " left") + '</span>' +
-        '<button class="s-book' + (mine ? " booked" : "") + '" type="button" data-book="' + s.id + '"' +
-        (left === 0 && !mine ? " disabled" : "") + (mine ? ' aria-pressed="true"' : "") + ">" + label + "</button></div></div>";
+        '<button class="s-book' + (mine ? " booked" : "") + (past ? " started" : "") + '" type="button" data-book="' + s.id + '"' +
+        (past || (left === 0 && !mine) ? " disabled" : "") + (mine ? ' aria-pressed="true"' : "") + ">" + label + "</button></div></div>";
     }).join("");
   }
 
@@ -201,10 +216,11 @@
     function paint() {
       $$("[data-price-month]", wrap).forEach(function (el) {
         var m = Number(el.getAttribute("data-price-month"));
-        el.textContent = annual ? Math.round(m * 10 / 12) : m;
+        var y = Number(el.getAttribute("data-price-year"));
+        el.textContent = annual ? y : m;
       });
       $$("[data-price-note]", wrap).forEach(function (el) {
-        el.textContent = annual ? "per month, billed yearly" : "per month, rolling";
+        el.textContent = annual ? "a year, two months free" : "per month, rolling";
       });
       $$("[data-toggle]", wrap.parentNode).forEach(function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-toggle") === (annual ? "annual" : "monthly") ? "true" : "false");
