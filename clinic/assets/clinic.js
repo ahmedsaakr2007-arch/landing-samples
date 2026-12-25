@@ -106,7 +106,7 @@
     var cfg=window.CLINIC_CONFIG||{};
     var has=draftReady();
     $$("[data-demo-field]").forEach(function(el){el.hidden=has; el.style.display=has?"none":"";});
-    $$("#name,#phone,#notes").forEach(function(el){if(has){el.removeAttribute("required")}else{el.setAttribute("required","")}});
+    $$("#name,#phone").forEach(function(el){if(has){el.removeAttribute("required")}else{el.setAttribute("required","")}});
     var fn=$("[data-form-notice]");
     if(fn){
       var txt=has?(cfg.noticeWhatsapp||""):(cfg.noticeNoWhatsapp||"");
@@ -183,5 +183,11 @@
     window.addEventListener("pageshow",clearDraft);
   }
 
-  document.addEventListener("DOMContentLoaded",function(){head();drawer();reveal();days();forms();notices();draftGuards();sticky()});
+  function armForm(){
+    /* the submit button ships disabled so a failed script cannot fall back to a native
+       submit; the handler is attached first, then the button is enabled */
+    $$("[data-submit]").forEach(function(b){b.disabled=false});
+  }
+
+  document.addEventListener("DOMContentLoaded",function(){head();drawer();reveal();days();forms();notices();draftGuards();armForm();sticky()});
 })();
