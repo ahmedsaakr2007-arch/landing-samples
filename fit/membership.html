@@ -18,6 +18,7 @@
 
 <div class="topbar">
   <div class="wrap">
+    <span class="demo-chip">Design sample · fictional club</span>
     <span><span class="dot" aria-hidden="true"></span><b>Open 24/7</b> for members · staffed 06:00–21:00</span>
     <span><b>First week free</b> · every class, no card</span>
     <span><b>39 classes</b> a week · Garden Street, Manchester</span>
@@ -37,7 +38,7 @@
       <a href="membership.html" data-nav="membership" aria-current="page">Membership</a>
       <a href="visit.html" data-nav="visit">Visit</a>
     </nav>
-    <a class="btn btn-accent btn-sm head-cta" href="membership.html#trial">Book a free week</a>
+    <a class="btn btn-accent btn-sm head-cta" href="membership.html#trial">Try the demo form</a>
     <button class="burger" type="button" data-open-menu aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true"></span></button>
   </div>
 </header>
@@ -56,7 +57,7 @@
     <a href="visit.html">Visit</a>
   </nav>
   <div class="drawer-foot">
-    <a class="btn btn-accent btn-block" href="membership.html#trial">Book a free week</a>
+    <a class="btn btn-accent btn-block" href="membership.html#trial">Try the demo form</a>
     <p>14 Garden Street, Manchester M4 5JD · Open 24/7 for members</p>
   </div>
 </aside>
@@ -65,19 +66,19 @@
 <div class="wrap page-head">
   <p class="eyebrow">No contract, no joining fee</p>
   <h1>Membership</h1>
-  <p>One club, three ways to pay for it. Every membership includes the full floor, the classes and the induction; the difference is how much coaching you want with it.</p>
+  <p>Three sample plans, with illustrative prices, so you can see how a membership page would read. Every plan includes the full floor, the classes and the induction; the difference is how much coaching comes with it.</p>
 </div>
 
 <div class="wrap" style="padding-block:34px">
   <div data-plans-wrap>
     <div class="toggle" role="group" aria-label="Billing period">
       <button type="button" data-toggle="monthly" aria-pressed="true">Monthly</button>
-      <button type="button" data-toggle="annual" aria-pressed="false">Yearly · 2 months free</button>
+      <button type="button" data-toggle="annual" aria-pressed="false">Yearly · two months free</button>
     </div>
     <div class="plans" data-plans style="margin-top:22px">
       <article class="plan">
         <h3>Day pass</h3>
-        <p class="price"><b>£12</b><span>one visit</span></p>
+        <p class="price"><b>£12</b><span>sample price, one visit</span></p>
         <ul>
           <li>Full access for one day</li>
           <li>One class included</li>
@@ -88,7 +89,7 @@
       <article class="plan featured">
         <span class="pill">Most members</span>
         <h3>Full club</h3>
-        <p class="price"><b>£<span data-price-month="39">39</span></b><span data-price-note>per month, rolling</span></p>
+        <p class="price"><b>£<span data-price-month="39" data-price-year="390">39</span></b><span data-price-note>per month, rolling</span></p>
         <ul>
           <li>24/7 access to the floor</li>
           <li>Every class, no booking fee</li>
@@ -96,18 +97,18 @@
           <li>Freeze up to three months a year</li>
           <li>Cancel from your account</li>
         </ul>
-        <a class="btn btn-accent btn-block" href="#trial">Start free week</a>
+        <a class="btn btn-accent btn-block" href="#trial">Try the demo form</a>
       </article>
       <article class="plan">
         <h3>Coached</h3>
-        <p class="price"><b>£<span data-price-month="89">89</span></b><span data-price-note>per month, rolling</span></p>
+        <p class="price"><b>£<span data-price-month="89" data-price-year="890">89</span></b><span data-price-note>per month, rolling</span></p>
         <ul>
           <li>Everything in Full club</li>
           <li>Two one-to-one sessions a month</li>
           <li>A written programme, updated monthly</li>
           <li>Priority booking on evening classes</li>
         </ul>
-        <a class="btn btn-ghost btn-block" href="#trial">Start free week</a>
+        <a class="btn btn-ghost btn-block" href="#trial">Try the demo form</a>
       </article>
     </div>
   </div>
@@ -118,8 +119,8 @@
     <div class="sec-head">
       <div>
         <p class="eyebrow">Included either way</p>
-        <h2 id="inc-h">What every member gets</h2>
-        <p>The things that should never be an upsell: showers, towels, lockers, the induction, and a coach who knows your name.</p>
+        <h2 id="inc-h">What every plan would include</h2>
+        <p>Illustrative content, so the page has something concrete to show. Prices on this page are samples and nothing can be bought.</p>
       </div>
     </div>
     <div class="visit-grid">
@@ -146,27 +147,28 @@
     <div class="sec-head">
       <div>
         <p class="eyebrow">First week free</p>
-        <h2 id="trial-h">Book your free week</h2>
-        <p>Every class, the full floor and one coach intro. No card, and nothing rolls into a membership unless you ask for it.</p>
+        <h2 id="trial-h">The free-week form</h2>
+        <p>This is the demo form. Nothing is sent, no card is taken, and no membership is created. Please do not enter real contact details.</p>
       </div>
     </div>
     <form class="form" data-form novalidate>
+      <div class="form-demo"><b>This is a demo form</b>Nothing is sent, stored or booked. Please do not enter real contact details.</div>
       <div class="field">
         <label for="t-name">Your name</label>
         <input id="t-name" name="name" type="text" required autocomplete="name">
-        <span class="err">Add your name so we know who is coming in.</span>
+        <span class="err">Add a name, or a placeholder name.</span>
       </div>
       <div class="field">
         <label for="t-email">Email</label>
         <input id="t-email" name="email" type="email" required autocomplete="email">
-        <span class="err">Add an email we can send the confirmation to.</span>
+        <span class="err">Add an email address, or a placeholder one.</span>
       </div>
       <div class="field">
         <label for="t-plan">Which membership are you trying?</label>
         <select id="t-plan" name="plan" required>
           <option value="">Choose one</option>
-          <option>Full club · £39 a month</option>
-          <option>Coached · £89 a month</option>
+          <option>Full club (sample plan)</option>
+          <option>Coached (sample plan)</option>
           <option>Not sure yet</option>
         </select>
         <span class="err">Pick one, or choose not sure yet.</span>
@@ -176,10 +178,10 @@
         <input id="t-date" name="start" type="date" required>
         <span class="err">Pick a start date.</span>
       </div>
-      <button class="btn btn-accent" type="submit">Book my free week</button>
-      <p class="form-note">This is a demo: nothing is sent, no card is taken, and no membership is created.</p>
+      <button class="btn btn-accent" type="submit">Try the demo form</button>
+      <p class="form-note">Nothing is sent, no card is taken, and no membership is created.</p>
     </form>
-    <div class="form-done" data-form-done>Booked. In the real club you would get an email with the week’s timetable and a code for the door, and a coach would meet you at the desk on your first visit.</div>
+    <div class="form-done" data-form-done>Demo complete. No booking was made, and nothing was sent.</div>
   </div>
 </section>
 
@@ -194,7 +196,7 @@
     <div class="faq">
       <details>
         <summary>Can I cancel whenever I want?</summary>
-        <p>Yes. Monthly memberships are rolling and you cancel from your account with no phone call. Yearly memberships run for twelve months and can be frozen for up to three months.</p>
+        <p>In a real club, monthly memberships would be rolling and you would cancel from your account. Yearly memberships would run for twelve months and could be frozen for up to three months.</p>
       </details>
       <details>
         <summary>What is the difference between Full club and Coached?</summary>
@@ -206,7 +208,7 @@
       </details>
       <details>
         <summary>Is there a joining fee?</summary>
-        <p>No, and no admin fee either. The price on this page is the price you pay.</p>
+        <p>No. In a real club the price on the page would be the price you pay, with no admin fee.</p>
       </details>
     </div>
   </div>
@@ -219,7 +221,7 @@
       <div>
         <p class="foot-brand">PulseFit</p>
         <p style="margin-top:10px;max-width:34ch">A strength gym and class studio on Garden Street, Manchester. Coached classes, capped rooms, no contracts.</p>
-        <p style="margin-top:14px"><a href="membership.html#trial">Book a free week →</a></p>
+        <p style="margin-top:14px"><a href="membership.html#trial">Try the demo form →</a></p>
       </div>
       <div>
         <h4>Train</h4>
@@ -257,7 +259,7 @@
 </footer>
 
 <div class="sticky-cta">
-  <a class="btn btn-accent" href="membership.html#trial">Book a free week</a>
+  <a class="btn btn-accent" href="membership.html#trial">Try the demo form</a>
   <a class="btn btn-ghost btn-sm" href="timetable.html">Timetable</a>
 </div>
 
