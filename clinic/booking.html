@@ -40,15 +40,15 @@
     <div class="notice" style="margin-bottom:16px"><b>نموذج تجريبي</b>اللي بتكتبه هنا مش بيتبعت ولا بيتخزن، ومفيش حجز بيتسجل، ومفيش حد هيتواصل معاك.</div>
     <form class="form" data-form novalidate>
       <div class="field"><label for="name">الاسم بالكامل</label><input id="name" name="name" type="text" required autocomplete="name" placeholder="اكتب اسمك"><span class="err">محتاجين الاسم.</span></div>
-      <div class="field"><label for="phone">رقم الموبايل</label><input id="phone" name="phone" type="tel" required inputmode="tel" placeholder="01xxxxxxxxx" pattern="[0-9+ ]{8,}"><span class="err">اكتب رقم صحيح (٨ أرقام على الأقل).</span></div>
+      <div class="field"><label for="phone">رقم الموبايل</label><input id="phone" name="phone" type="tel" required inputmode="tel" placeholder="01xxxxxxxxx" pattern="[0-9+ ]{8,}"><span class="err">اكتب رقم صحيح (٨ أرقام على الأقل).</span><p class="small" style="margin-top:6px">ده نموذج تجريبي: الرقم مش بيتحفظ ومحدش هيتصل بيك.</p></div>
       <div class="field"><label for="svc">التخصص</label><select id="svc" name="svc" required><option value="">اختار التخصص</option><option>الكشف العام</option><option>طب الأطفال</option><option>طب الأسنان</option><option>التحاليل المعملية</option><option>التغذية العلاجية</option><option>الجلدية</option></select><span class="err">اختار التخصص.</span></div>
       <div class="field"><label for="day">اليوم</label><select id="day" name="day" required data-days><option value="">اختار اليوم</option></select><span class="err">اختار اليوم.</span></div>
       <div class="field"><label for="slot">الميعاد</label><select id="slot" name="slot" required><option value="">اختار الميعاد</option><option>٩:٠٠ ص</option><option>٩:٤٥ ص</option><option>١٠:٣٠ ص</option><option>١١:١٥ ص</option><option>١٢:٠٠ م</option><option>١:٠٠ م</option><option>٥:٠٠ م</option><option>٥:٤٥ م</option><option>٦:٣٠ م</option><option>٧:١٥ م</option><option>٨:٠٠ م</option></select><span class="err">اختار الميعاد.</span></div>
       <div class="field"><label for="notes">ملاحظات (اختياري)</label><textarea id="notes" name="notes" placeholder="أي حاجة تحب تقولها قبل الزيارة"></textarea></div>
       <button class="btn" type="submit">جرّب نموذج الحجز</button>
-      <p class="small">النموذج تجريبي: بيبعت رسالة تأكيد على الشاشة بس، ومفيش بيانات بتخرج من الصفحة.</p>
+      <p class="small">النموذج تجريبي: التأكيد بيظهر على الشاشة بس. لو ظهر زرار واتساب، انت اللي بتبعت الرسالة من تليفونك، والصفحة نفسها مش بتبعت حاجة.</p>
     </form>
-    <div class="done" data-done role="status"><b style="display:block;font-family:var(--display);font-size:20px;margin-bottom:4px">تمت التجربة.</b>مفيش حجز اتعمل، ومفيش رسالة اتبعتت، ومفيش حد هيتواصل معاك. في عيادة حقيقية كانت الرسالة دي هتيجي بتفاصيل الزيارة.</div>
+    <div class="done" data-done role="status"><b style="display:block;font-family:var(--display);font-size:20px;margin-bottom:4px">تمت التجربة.</b>مفيش حجز اتعمل، ومفيش رسالة اتبعتت، ومفيش حد هيتواصل معاك. في عيادة حقيقية كانت الرسالة دي هتيجي بتفاصيل الزيارة.<span data-wa-slot></span></div>
   </div>
   <div>
     <p class="label">قبل ما تحجز</p>
@@ -88,6 +88,7 @@
   </div>
 </footer>
 <div class="sticky"><a class="btn btn-outline" href="prices.html">الأسعار</a><a class="btn" href="booking.html">جرّب نموذج الحجز</a></div>
+<script src="assets/clinic.config.js"></script>
 <script src="assets/clinic.js"></script>
 </body>
 </html>
