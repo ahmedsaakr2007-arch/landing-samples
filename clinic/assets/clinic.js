@@ -65,6 +65,22 @@
     }
   }
 
+  function val(el){return el&&el.value?String(el.value).trim():""}
+  function label(el){
+    if(!el) return "";
+    if(el.tagName==="SELECT"){var o=el.options[el.selectedIndex]; return o&&o.value?String(o.textContent).trim():""}
+    return String(el.value||"").trim();
+  }
+  function waLink(t){
+    var cfg=window.CLINIC_CONFIG||{};
+    var num=String(cfg.whatsappNumber||"").replace(/[^0-9]/g,"");
+    if(!num) return "";
+    var tpl=String(cfg.whatsappMessage||"");
+    if(!tpl) return "";
+    var msg=tpl.replace(/\{(name|phone|service|day|slot|notes)\}/g,function(m,k){return t[k]||"-"});
+    return "https://wa.me/"+num+"?text="+encodeURIComponent(msg);
+  }
+
   function forms(){
     $$("[data-form]").forEach(function(f){
       f.addEventListener("submit",function(e){
@@ -75,7 +91,14 @@
           fl.classList.toggle("bad",bad); if(bad) ok=false;
         });
         if(!ok){var first=f.querySelector(".field.bad input,.field.bad select,.field.bad textarea"); if(first) first.focus(); return}
+        var vals={name:$("#name",f),phone:$("#phone",f),service:$("#svc",f),day:$("#day",f),slot:$("#slot",f),notes:$("#notes",f)};
+        var text={name:val(vals.name),phone:val(vals.phone),service:label(vals.service),day:label(vals.day),slot:label(vals.slot),notes:val(vals.notes)};
         var done=f.parentNode.querySelector("[data-done]");
+        var slot=done?done.querySelector("[data-wa-slot]"):null;
+        if(slot) slot.innerHTML="";
+        var wa=waLink(text);
+        if(slot&&wa){slot.innerHTML='<a class="btn btn-block" data-wa style="margin-top:12px" href="'+wa+'" target="_blank" rel="noopener">ابعت التفاصيل على واتساب</a><span class="small" style="display:block;margin-top:6px">الرسالة دي انت اللي بتبعتاها من واتساب بتاعك. الصفحة مش بتبعت حاجة لوحدها.</span>';}
+        if(wa){try{window.open(wa,"_blank","noopener")}catch(e){}}
         if(done){done.classList.add("show");done.setAttribute("tabindex","-1");done.focus({preventScroll:true});
           done.scrollIntoView({block:"center",behavior:reduce?"auto":"smooth"})}
         f.reset();
