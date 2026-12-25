@@ -72,10 +72,14 @@
     return String(el.value||"").trim();
   }
   function waNumber(){
-    var raw=String((window.CLINIC_CONFIG||{}).whatsappNumber||"").trim();
-    /* fail closed: plain digits with the country code, 8 to 15 of them.
-       A "+", a space, a letter, too short or too long means no draft at all. */
-    return /^[0-9]{8,15}$/.test(raw)?raw:"";
+    var raw=String((window.CLINIC_CONFIG||{}).whatsappNumber||"");
+    /* fail closed and strict: digits only, country code first, so no leading zero,
+       no "+", no spaces, no trimming, 8 to 15 digits. Anything else: no draft. */
+    return /^[1-9][0-9]{7,14}$/.test(raw)?raw:"";
+  }
+  function draftReady(){
+    var cfg=window.CLINIC_CONFIG||{};
+    return waNumber().length>0 && String(cfg.whatsappMessage||"").trim().length>0;
   }
   function clearDraft(){
     var done=document.querySelector("[data-done]"); if(!done) return;
@@ -93,13 +97,16 @@
     return tpl.replace(/\{(day|slot)\}/g,function(m,k){return t[k]||"-"});
   }
   function waLink(t){
+    if(!draftReady()) return "";
     var num=waNumber(); if(!num) return "";
     var msg=draftText(t); if(!msg) return "";
     return "https://wa.me/"+num+"?text="+encodeURIComponent(msg);
   }
   function notices(){
     var cfg=window.CLINIC_CONFIG||{};
-    var has=waNumber().length>0;
+    var has=draftReady();
+    $$("[data-demo-field]").forEach(function(el){el.hidden=has; el.style.display=has?"none":"";});
+    $$("#name,#phone,#notes").forEach(function(el){if(has){el.removeAttribute("required")}else{el.setAttribute("required","")}});
     var fn=$("[data-form-notice]");
     if(fn){
       var txt=has?(cfg.noticeWhatsapp||""):(cfg.noticeNoWhatsapp||"");
@@ -124,7 +131,7 @@
       f.addEventListener("submit",function(e){
         e.preventDefault(); notices(); var ok=true;
         $$(".field",f).forEach(function(fl){
-          var inp=fl.querySelector("input,select,textarea"); if(!inp) return;
+          var inp=fl.querySelector("input,select,textarea"); if(!inp||inp.hidden||fl.hidden||fl.style.display==="none") return;
           var bad=!inp.checkValidity()||(inp.required&&!String(inp.value).trim());
           fl.classList.toggle("bad",bad); if(bad) ok=false;
         });
