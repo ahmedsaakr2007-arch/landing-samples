@@ -115,5 +115,13 @@
     new IntersectionObserver(function(es){b.classList.toggle("show",!es[0].isIntersecting)},{threshold:0}).observe(hero);
   }
 
-  document.addEventListener("DOMContentLoaded",function(){head();drawer();reveal();days();forms();sticky()});
+  function phoneNote(){
+    var cfg=window.CLINIC_CONFIG||{};
+    var el=$("[data-phone-note]"); if(!el) return;
+    var has=String(cfg.whatsappNumber||"").replace(/[^0-9]/g,"").length>0;
+    var txt=has?(cfg.phoneNoteWhatsapp||""):(cfg.phoneNoteNoWhatsapp||"");
+    if(txt) el.textContent=txt;
+  }
+
+  document.addEventListener("DOMContentLoaded",function(){head();drawer();reveal();days();forms();phoneNote();sticky()});
 })();
