@@ -58,7 +58,8 @@
     for(var i=0;i<10;i++){
       var d=new Date(today.getTime()+i*86400000);
       var o=document.createElement("option");
-      o.value=d.toISOString().slice(0,10);
+      var pad=function(n){return (n<10?"0":"")+n};
+      o.value=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
       o.textContent=names[d.getDay()]+"، "+d.getDate()+" "+months[d.getMonth()]+(i===0?" (النهارده)":"");
       sel.appendChild(o);
     }
