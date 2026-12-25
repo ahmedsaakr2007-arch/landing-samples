@@ -104,11 +104,20 @@
     var cfg=window.CLINIC_CONFIG||{};
     var num=String(cfg.whatsappNumber||"");
     var msg=String(cfg.whatsappMessage||"").trim();
-    if(!num && !msg) return "";
-    if(num && !/^[1-9][0-9]{7,14}$/.test(num)) return "whatsappNumber مش صالح: أرقام بس، كود الدولة الأول، من ٨ لـ ١٥ رقم، من غير + ومن غير مسافات.";
-    if(!num) return "whatsappNumber ناقص: سيبه فاضي لو عايز النموذج التجريبي، أو اكتب رقم واتساب بالكود الدولي.";
+    /* A blank number is the intended demo state, whatever the template says:
+       nothing is sent and nothing warns. Only a number that is set can be wrong. */
+    if(!num) return "";
+    if(!/^[1-9][0-9]{7,14}$/.test(num)) return "whatsappNumber مش صالح: أرقام بس، كود الدولة الأول، من ٨ لـ ١٥ رقم، من غير + ومن غير مسافات.";
     if(!msg) return "whatsappMessage ناقص: الرسالة اللي بتتبعت.";
     return "";
+  }
+  function waOnlyNote(){
+    var cfg=window.CLINIC_CONFIG||{};
+    var el=$("[data-wa-only-note]"); if(!el) return;
+    var txt=draftReady()?[String(cfg.onlyWhatsapp||""),String(cfg.waTerms||"")].filter(Boolean).join(" ") : "";
+    el.textContent=txt;
+    el.hidden=!txt;
+    el.style.display=txt?"":"none";
   }
   function configCue(){
     var el=$("[data-config-issue]"); if(!el) return;
@@ -138,6 +147,7 @@
     var hi=$("[data-hint]");
     if(hi){var ht=has?(cfg.hintWhatsapp||""):(cfg.hintNoWhatsapp||""); if(ht) hi.textContent=ht;}
     configCue();
+    waOnlyNote();
   }
 
   function forms(){
@@ -162,8 +172,8 @@
             +'<p style="margin:0 0 10px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:14px">'+draftText(text).replace(/</g,"&lt;")+'</p>'
             +'<a class="btn btn-block" data-wa href="'+wa+'" target="_blank" rel="noopener">افتح واتساب وابعت الرسالة</a>'
             +'<p class="small" style="display:block;margin-top:8px">مفيش حاجة بتتفتح لوحدها. انت اللي بتدوس، وانت اللي بتبعت من واتساب بتاعك.</p>'
-            +'<p class="small" style="display:block;margin-top:4px">'+(String((window.CLINIC_CONFIG||{}).onlyWhatsapp||"")||"")+'</p>'
-            +'<p class="small" style="display:block;margin-top:4px">'+(String((window.CLINIC_CONFIG||{}).waTerms||"")||"")+'</p>'
+
+
             +'</div>';
         }
         if(done){done.classList.add("show");done.setAttribute("tabindex","-1");done.focus({preventScroll:true});
@@ -197,8 +207,8 @@
       probe.onload=function(){
         var img=document.createElement("img");
         img.src="img/"+name; img.alt="صورة توضيحية"; img.loading="lazy";
-        img.style.cssText="width:100%;height:auto;border-radius:12px;display:block";
-        fig.innerHTML=""; fig.style.border="0"; fig.style.padding="0"; fig.appendChild(img);
+        img.className="photo-img";
+        fig.innerHTML=""; fig.classList.add("filled"); fig.style.border="0"; fig.style.padding="0"; fig.appendChild(img);
       };
       probe.onerror=function(){};
       probe.src="img/"+name;
