@@ -1,0 +1,37 @@
+/* Photo slots: the ZIP ships without the demo photography.
+   Every empty slot becomes a designed placeholder rather than a gap: a soft panel,
+   a faint grid, an inset dashed frame, and a picture mark with the image's own alt
+   text centred in the slot. The mark is clamped to the viewport so it stays visible
+   even when the slot (a full-height hero) is taller than the screen. */
+.photo-fallback{
+  position:relative;display:block;
+  width:100%;height:100%;min-height:120px;box-sizing:border-box;overflow:hidden;
+  background:radial-gradient(130% 110% at 50% 0%,#f7f4f1 0%,#eee8e3 58%,#e6dfd9 100%);
+  color:#8b7d73;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.photo-fallback::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(109,96,88,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(109,96,88,.08) 1px,transparent 1px);
+  background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(circle at 50% 40%,#000 0%,rgba(0,0,0,.35) 70%,transparent 100%);
+  mask-image:radial-gradient(circle at 50% 40%,#000 0%,rgba(0,0,0,.35) 70%,transparent 100%);
+}
+.photo-fallback::after{
+  content:"";position:absolute;inset:14px;border:1px dashed rgba(109,96,88,.30);
+  border-radius:3px;pointer-events:none;
+}
+.photo-fallback .pf-inner{
+  position:absolute;z-index:1;left:50%;top:min(50%,34vh);transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.2vh,14px);
+  width:min(80%,40ch);text-align:center;pointer-events:none;
+  padding:clamp(10px,1.8vh,18px) clamp(14px,2vw,22px);border-radius:10px;
+  background:rgba(255,255,255,.82);box-shadow:0 1px 2px rgba(60,48,42,.06);
+  color:#6f625a;
+}
+.photo-fallback .pf-glyph{display:block;line-height:0;opacity:.6}
+.photo-fallback .pf-glyph svg{width:clamp(34px,7.5vh,78px);height:auto;stroke:currentColor;fill:none;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+.photo-fallback .pf-label{font-size:clamp(12.5px,1.6vh,15px);line-height:1.5;font-weight:500}
+.photo-fallback.pf-short::after{inset:8px}
+.photo-fallback.pf-short .pf-glyph{display:none}
+.photo-fallback.pf-short .pf-label{font-size:11.5px;line-height:1.4}
