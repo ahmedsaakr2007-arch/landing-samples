@@ -109,6 +109,9 @@
         if(b){var nb=document.createElement("b"); nb.textContent=(has?"نموذج تجريبي · واتساب":"نموذج تجريبي"); fn.insertBefore(nb,fn.firstChild);}
       }
     }
+    var rt=$("[data-result-title]"), rx=$("[data-result-text]");
+    if(rt){var tt=has?(cfg.resultTitleWhatsapp||""):(cfg.resultTitleNoWhatsapp||""); if(tt) rt.textContent=tt;}
+    if(rx){var xx=has?(cfg.resultWhatsapp||""):(cfg.resultNoWhatsapp||""); if(xx) rx.textContent=xx;}
     var pn=$("[data-phone-note]");
     if(pn){
       var t2=has?(cfg.phoneNoteWhatsapp||""):(cfg.phoneNoteNoWhatsapp||"");
