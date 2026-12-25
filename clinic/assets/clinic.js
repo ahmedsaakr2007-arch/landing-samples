@@ -74,7 +74,8 @@
     var raw=String((window.CLINIC_CONFIG||{}).whatsappNumber||"");
     /* fail closed and strict: digits only, country code first, so no leading zero,
        no "+", no spaces, no trimming, 8 to 15 digits. Anything else: no draft. */
-    return /^[1-9][0-9]{7,14}$/.test(raw)?raw:"";
+    var t=raw.trim();
+    return /^[1-9][0-9]{7,14}$/.test(t)?t:"";
   }
   function draftReady(){
     var cfg=window.CLINIC_CONFIG||{};
@@ -106,8 +107,8 @@
     var msg=String(cfg.whatsappMessage||"").trim();
     /* A blank number is the intended demo state, whatever the template says:
        nothing is sent and nothing warns. Only a number that is set can be wrong. */
-    if(!num) return "";
-    if(!/^[1-9][0-9]{7,14}$/.test(num)) return "whatsappNumber مش صالح: أرقام بس، كود الدولة الأول، من ٨ لـ ١٥ رقم، من غير + ومن غير مسافات.";
+    if(!num.trim()) return "";
+    if(!/^[1-9][0-9]{7,14}$/.test(num.trim())) return "whatsappNumber مش صالح: أرقام بس، كود الدولة الأول، من ٨ لـ ١٥ رقم، من غير + ومن غير مسافات.";
     if(!msg) return "whatsappMessage ناقص: الرسالة اللي بتتبعت.";
     return "";
   }
@@ -221,5 +222,11 @@
     $$("[data-submit]").forEach(function(b){b.disabled=false});
   }
 
-  document.addEventListener("DOMContentLoaded",function(){head();drawer();reveal();days();forms();notices();draftGuards();armForm();photoSlots();sticky()});
+  function scriptNote(){
+    /* Shown by default in the HTML so a page whose script never loaded still explains
+       itself; the script hides it the moment it runs. */
+    $$("[data-script-note]").forEach(function(el){el.hidden=true;el.style.display="none"});
+  }
+
+  document.addEventListener("DOMContentLoaded",function(){scriptNote();head();drawer();reveal();days();forms();notices();draftGuards();armForm();photoSlots();sticky()});
 })();
