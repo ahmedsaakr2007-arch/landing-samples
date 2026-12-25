@@ -141,6 +141,9 @@ section{padding-block:clamp(44px,6vw,84px)}
 .sticky.show{transform:none}
 .sticky .btn{flex:1}
 [data-rv]{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s;transition-delay:var(--d,0ms)}
+/* shown until the page's own script runs, so a visitor without JavaScript is told what will not work */
+.nojs-note{display:block}
+html:not(.no-js) .nojs-note{display:none}
 /* without JavaScript nothing fades in, so the content must be visible from the start */
 .no-js [data-rv]{opacity:1;transform:none}
 [data-rv].in{opacity:1;transform:none}
