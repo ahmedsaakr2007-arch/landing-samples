@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PulseFit — Strength, classes and coaching in Manchester</title>
+<meta name="description" content="PulseFit is a strength gym and class studio on Garden Street, Manchester: barbell coaching, conditioning, boxing and mobility, 39 classes a week. First week free.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b0c0f'/><path d='M8 34h10l6-18 10 32 8-22 4 8h10' fill='none' stroke='%23c6ff3d' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-gym.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HealthClub","name":"PulseFit","address":{"@type":"PostalAddress","streetAddress":"14 Garden Street","addressLocality":"Manchester","postalCode":"M4 5JD","addressCountry":"GB"},"openingHours":"Mo-Su 00:00-24:00","telephone":"+44 161 000 0000"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><span class="dot" aria-hidden="true"></span><b>Open 24/7</b> for members · staffed 06:00–21:00</span>
+    <span><b>First week free</b> · every class, no card</span>
+    <span><b>39 classes</b> a week · Garden Street, Manchester</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="PulseFit — home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="12" fill="#0b0c0f"/><path d="M8 34h10l6-18 10 32 8-22 4 8h10" fill="none" stroke="#c6ff3d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>PulseFit</b>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="classes.html">Classes</a>
+      <a href="timetable.html">Timetable</a>
+      <a href="coaches.html">Coaches</a>
+      <a href="membership.html">Membership</a>
+      <a href="visit.html">Visit</a>
+    </nav>
+    <a class="btn btn-accent btn-sm head-cta" href="membership.html#trial">Book a free week</a>
+    <button class="burger" type="button" data-open-menu aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span aria-hidden="true"></span></button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head">
+    <b>PulseFit</b>
+    <button class="drawer-close" type="button" data-close-menu aria-label="Close menu">✕</button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="classes.html">Classes</a>
+    <a href="timetable.html">Timetable</a>
+    <a href="coaches.html">Coaches</a>
+    <a href="membership.html">Membership</a>
+    <a href="visit.html">Visit</a>
+  </nav>
+  <div class="drawer-foot">
+    <a class="btn btn-accent btn-block" href="membership.html#trial">Book a free week</a>
+    <p>14 Garden Street, Manchester M4 5JD · Open 24/7 for members</p>
+  </div>
+</aside>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-media">
+    <img src="img/hero-gym.webp" alt="Members training on the strength floor at PulseFit" width="1400" height="933" fetchpriority="high" data-parallax>
+  </div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow on-dark">Garden Street, Manchester</p>
+      <h1 id="hero-h">
+        <span class="mask" style="--i:0"><span>Train hard.</span></span>
+        <span class="mask" style="--i:1"><span>Feel <em>unstoppable.</em></span></span>
+      </h1>
+      <p class="lede">A strength floor, a conditioning deck and 39 coached classes a week, in a club small enough that the coaches know your name. First week is on us.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="membership.html#trial">Start your free week</a>
+        <a class="btn btn-ghost-light" href="timetable.html">See this week’s timetable</a>
+      </div>
+      <p class="hero-note">No card, no contract. The free week covers every class and one coach intro.</p>
+      <div class="hero-facts">
+        <div><b>24/7</b><span>Member access</span></div>
+        <div><b data-count="39">39</b><span>Classes a week</span></div>
+        <div><b data-count="3">3</b><span>Lead coaches</span></div>
+      </div>
+    </div>
+    <aside class="today-card" aria-labelledby="today-h">
+      <h2 id="today-h">Today <small data-today-label></small></h2>
+      <ul class="today-list" data-today-list></ul>
+      <a class="link-arrow" href="timetable.html">Full timetable <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</section>
+
+<section aria-labelledby="progs-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">What you can do here</p>
+        <h2 id="progs-h">Four ways to train</h2>
+        <p>Every class is coached, capped, and scaled to the person in front of it. Pick one, or mix all four across the week.</p>
+      </div>
+      <a class="link-arrow" href="classes.html">How the classes work <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="progs">
+      <a class="prog" href="classes.html#strength" data-rv>
+        <img src="img/strength.webp" alt="Member in the strength area before a class" width="1400" height="933" loading="lazy" decoding="async">
+        <div class="prog-in">
+          <span class="tag">Barbell</span>
+          <h3>Strength</h3>
+          <p>A coach writes the block, you lift the weight. Squat, press, pull, every week.</p>
+          <div class="meta"><span>60 min</span><span>All levels</span></div>
+        </div>
+      </a>
+      <a class="prog" href="classes.html#conditioning" data-rv>
+        <img src="img/conditioning.webp" alt="Member mid box jump in the conditioning class" width="1400" height="2100" loading="lazy" decoding="async">
+        <div class="prog-in">
+          <span class="tag">Engine</span>
+          <h3>Conditioning</h3>
+          <p>Rowers, sleds and intervals. Short, hard, and scaled to what you can hold today.</p>
+          <div class="meta"><span>45 min</span><span>Intermediate</span></div>
+        </div>
+      </a>
+      <a class="prog" href="classes.html#boxing" data-rv>
+        <img src="img/boxing.webp" alt="Members training in the boxing area" width="1400" height="933" loading="lazy" decoding="async">
+        <div class="prog-in">
+          <span class="tag">Pads</span>
+          <h3>Boxing</h3>
+          <p>Wraps on, bag work and pad rounds. No sparring, no contact needed.</p>
+          <div class="meta"><span>50 min</span><span>All levels</span></div>
+        </div>
+      </a>
+      <a class="prog" href="classes.html#mobility" data-rv>
+        <img src="img/mobility.webp" alt="Two members working through a mobility session" width="1400" height="2100" loading="lazy" decoding="async">
+        <div class="prog-in">
+          <span class="tag">Recover</span>
+          <h3>Mobility</h3>
+          <p>Hips, shoulders and spine. The session that keeps the other three honest.</p>
+          <div class="meta"><span>40 min</span><span>All levels</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band-dark" aria-labelledby="coach-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow on-dark">Coaching, not crowd control</p>
+        <h2 id="coach-h">Someone is watching your set</h2>
+        <p>Classes are capped at 12 to 18 so a coach can see every rep. Free-weight inductions come with the free week, and a coach writes the strength block each week instead of leaving you to guess.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-count="39">39</b><span>classes on the timetable each week</span></div>
+      <div class="stat"><b data-count="4">4</b><span>programmes, all coached</span></div>
+      <div class="stat"><b>12–18</b><span>people per class, capped</span></div>
+      <div class="stat"><b>0</b><span>contracts, ever</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="fac-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">The club</p>
+        <h2 id="fac-h">Built for lifting</h2>
+        <p>Four platforms, twelve racks, a turf lane, a bag room and a recovery corner, on one floor so nothing is a walk across town.</p>
+      </div>
+    </div>
+    <div class="facilities">
+      <figure class="facility" data-rv>
+        <img src="img/facility-rack.webp" alt="Medicine balls and racks on the strength floor" width="1400" height="933" loading="lazy" decoding="async">
+        <figcaption>Strength floor · racks, platforms, medicine balls</figcaption>
+      </figure>
+      <figure class="facility" data-rv>
+        <img src="img/facility-bags.webp" alt="Heavy bags hanging in the boxing room" width="1400" height="933" loading="lazy" decoding="async">
+        <figcaption>Bag room · heavy bags and a mat area</figcaption>
+      </figure>
+      <figure class="facility" data-rv>
+        <img src="img/facility-floor.webp" alt="Treadmills and cross-trainers at the far end of the club" width="1400" height="933" loading="lazy" decoding="async">
+        <figcaption>Cardio deck · treadmills and cross-trainers</figcaption>
+      </figure>
+    </div>
+    <ul class="facility-list">
+      <li>Changing rooms with showers, towels and day lockers included</li>
+      <li>Free-weight induction in your first week, booked from the timetable</li>
+      <li>Recovery corner: foam rollers, bands, and a quiet room after 20:00</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="team-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">The team</p>
+        <h2 id="team-h">Three coaches you will know by name</h2>
+        <p>Each one writes their own sessions. If you want one-to-one, every coach takes personal training from the coaches page.</p>
+      </div>
+      <a class="link-arrow" href="coaches.html">Meet the coaches <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="coaches">
+      <article class="coach" data-rv>
+        <img src="img/coach-2.webp" alt="Yusuf Adeyemi, head coach at PulseFit" width="900" height="900" loading="lazy" decoding="async">
+        <div>
+          <h3>Yusuf Adeyemi</h3>
+          <p class="role">Head coach · Strength</p>
+          <p>Twelve years on the platform, six coaching. Writes every strength block in the club.</p>
+        </div>
+      </article>
+      <article class="coach" data-rv>
+        <img src="img/coach-1.webp" alt="Dee Whitlock, conditioning coach at PulseFit" width="900" height="900" loading="lazy" decoding="async">
+        <div>
+          <h3>Dee Whitlock</h3>
+          <p class="role">Conditioning</p>
+          <p>Ex-rower. Runs the engine room and the Saturday sweat, scaled for first-timers.</p>
+        </div>
+      </article>
+      <article class="coach" data-rv>
+        <img src="img/coach-3.webp" alt="Sam Rivera, boxing coach at PulseFit, working pads with a member" width="900" height="900" loading="lazy" decoding="async">
+        <div>
+          <h3>Sam Rivera</h3>
+          <p class="role">Boxing · Personal training</p>
+          <p>Amateur champion turned coach. Pads, technique, and one-to-one programming.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="mem-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Membership</p>
+        <h2 id="mem-h">No contract, no joining fee</h2>
+        <p>Pay monthly or yearly, freeze it when life gets in the way, and cancel from your account. The first week is free either way.</p>
+      </div>
+      <a class="link-arrow" href="membership.html">Compare memberships <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="plans">
+      <article class="plan" data-rv>
+        <h3>Day pass</h3>
+        <p class="price"><b>£12</b><span>one visit</span></p>
+        <ul>
+          <li>Full access for one day</li>
+          <li>One class included</li>
+          <li>No commitment</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="visit.html">Plan a visit</a>
+      </article>
+      <article class="plan featured" data-rv>
+        <span class="pill">Most members</span>
+        <h3>Full club</h3>
+        <p class="price"><b>£39</b><span>per month</span></p>
+        <ul>
+          <li>24/7 access to the floor</li>
+          <li>Every class, no booking fee</li>
+          <li>Free-weight induction</li>
+          <li>Freeze up to 3 months a year</li>
+        </ul>
+        <a class="btn btn-accent btn-block" href="membership.html#trial">Start free week</a>
+      </article>
+      <article class="plan" data-rv>
+        <h3>Coached</h3>
+        <p class="price"><b>£89</b><span>per month</span></p>
+        <ul>
+          <li>Everything in Full club</li>
+          <li>Two one-to-one sessions</li>
+          <li>A written programme, updated monthly</li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="membership.html">See what is included</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Before you come</p>
+        <h2 id="faq-h">Questions we get asked</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>I have never trained before. Can I just turn up to a class?</summary>
+        <p>Yes, and it is the best place to start. Every class is scaled, and the coach asks what you have done before in the first two minutes. If you would rather have the room to yourself, book a free-weight induction first and we will walk you through the floor.</p>
+      </details>
+      <details>
+        <summary>What do I need to bring?</summary>
+        <p>Trainers, something you can move in, and a water bottle. We supply towels, wraps for the boxing classes, and day lockers. Showers are free.</p>
+      </details>
+      <details>
+        <summary>Is there a contract?</summary>
+        <p>No. Memberships are rolling, monthly or yearly, and you can cancel from your account at any time. Yearly memberships can be frozen for up to three months.</p>
+      </details>
+      <details>
+        <summary>How busy does it get?</summary>
+        <p>The floor is quietest before 07:00 and between 10:00 and 16:00. Classes at 17:30 and 18:30 are the first to fill, so book those a day ahead.</p>
+      </details>
+      <details>
+        <summary>Do you have parking and step-free access?</summary>
+        <p>There are six spaces behind the building off Garden Street, and the whole club is step-free from the street entrance, including the changing rooms and the bag room.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-h">
+  <img src="img/member-band.webp" alt="Member working a heavy bag in the boxing room" width="1400" height="2100" loading="lazy" decoding="async">
+  <div class="wrap cta-in">
+    <p class="eyebrow on-dark">First week free</p>
+    <h2 id="cta-h">Come and train with us for a week</h2>
+    <p>Every class, the full floor and one coach intro. No card, no contract, no sales tour at the end.</p>
+    <a class="btn btn-accent" href="membership.html#trial">Book your free week</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <p class="foot-brand">PulseFit</p>
+        <p style="margin-top:10px;max-width:34ch">A strength gym and class studio on Garden Street, Manchester. Coached classes, capped rooms, no contracts.</p>
+        <p style="margin-top:14px"><a href="membership.html#trial">Book a free week →</a></p>
+      </div>
+      <div>
+        <h4>Train</h4>
+        <ul>
+          <li><a href="classes.html">Classes</a></li>
+          <li><a href="timetable.html">Timetable</a></li>
+          <li><a href="coaches.html">Coaches</a></li>
+          <li><a href="membership.html">Membership</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>14 Garden Street</li>
+          <li>Manchester M4 5JD</li>
+          <li><a href="visit.html">Opening hours</a></li>
+          <li><a href="visit.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Members</h4>
+        <ul>
+          <li>24/7 floor access</li>
+          <li>Staffed 06:00–21:00</li>
+          <li>Classes 06:30–20:30</li>
+          <li><a href="timetable.html">Book a class</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>Photography from Pexels, free to use under the Pexels licence.</span>
+      <span>Design sample: PulseFit is a fictional club, and no booking here takes a payment.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-accent" href="membership.html#trial">Book a free week</a>
+  <a class="btn btn-ghost btn-sm" href="timetable.html">Timetable</a>
+</div>
+
+</body>
+</html>
