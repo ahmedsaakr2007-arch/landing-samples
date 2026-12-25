@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work | Nova Studio design sample</title>
-<meta name="description" content="Five sample builds shown in a studio portfolio layout: two shops, a gym landing page, a brand page and a property page. All live demos.">
+<meta name="description" content="Two in-house sample projects shown in a studio site layout: a brand page and a property page. External demos, availability not guaranteed.">
 <meta name="theme-color" content="#12100e">
 <link rel="stylesheet" href="assets/nova.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 
+<link rel="stylesheet" href="assets/photo-fallback.css">
+<script src="assets/photo-fallback.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,60 +38,33 @@
 <main id="main">
 <section class="page-head"><div class="wrap">
   <p class="label">Selected work</p>
-  <h1>Five builds, all live.</h1>
-  <p>Each one is a demonstration build made for this portfolio. Open any of them; every link works. Filter by the kind of site below.</p>
+  <h1>Two in-house sample projects.</h1>
+  <p>Dar and Rawasi are the seller's own in-house sample projects. The links open external demos, and demo availability is not guaranteed. Filter by the kind of site below.</p>
 </div></section>
 <section style="padding-top:clamp(26px,3.5vw,44px)">
   <div class="wrap">
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(22px,3vw,34px)" role="group" aria-label="Filter work by type"><button class="btn btn-sm btn-outline" type="button" data-filter="all" aria-pressed="true">All</button><button class="btn btn-sm btn-outline" type="button" data-filter="shop" aria-pressed="false">Shop</button><button class="btn btn-sm btn-outline" type="button" data-filter="landing" aria-pressed="false">Landing page</button><button class="btn btn-sm btn-outline" type="button" data-filter="brand" aria-pressed="false">Brand page</button><button class="btn btn-sm btn-outline" type="button" data-filter="property" aria-pressed="false">Property</button></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(22px,3vw,34px)" role="group" aria-label="Filter work by type"><button class="btn btn-sm btn-outline" type="button" data-filter="all" aria-pressed="true">All</button><button class="btn btn-sm btn-outline" type="button" data-filter="brand" aria-pressed="false">Brand page</button><button class="btn btn-sm btn-outline" type="button" data-filter="property" aria-pressed="false">Property</button></div>
     <div class="work-grid">
-      <a class="case" href="https://wasla-store-weld.vercel.app/" data-kind="shop" data-rv>
-        <div class="case-shot"><img src="img/case-wasla.webp" alt="Screenshot of the Wasla sample site home page" loading="lazy" width="1280" height="800"></div>
-        <div class="case-body">
-          <p class="kind">Shop &middot; sample project</p>
-          <h3>Wasla</h3>
-          <p>Bilingual storefront with a full Arabic right-to-left layout and a working catalogue.</p>
-          <span class="tagline">Live demo</span>
-        </div>
-      </a>
-      <a class="case" href="../sweets/" data-kind="shop" data-rv>
-        <div class="case-shot"><img src="img/case-halwaya.webp" alt="Screenshot of the Halwaya sample site home page" loading="lazy" width="1280" height="800"></div>
-        <div class="case-body">
-          <p class="kind">Shop &middot; sample project</p>
-          <h3>Halwaya</h3>
-          <p>Arabic sweets shop with a product grid, categories and a cart flow.</p>
-          <span class="tagline">Live demo</span>
-        </div>
-      </a>
-      <a class="case" href="../fit/" data-kind="landing" data-rv>
-        <div class="case-shot"><img src="img/case-pulsefit.webp" alt="Screenshot of the PulseFit sample site home page" loading="lazy" width="1280" height="800"></div>
-        <div class="case-body">
-          <p class="kind">Landing page &middot; sample project</p>
-          <h3>PulseFit</h3>
-          <p>Gym landing page with a weekly timetable and a demo booking flow.</p>
-          <span class="tagline">Live demo</span>
-        </div>
-      </a>
-      <a class="case" href="https://dar-store.vercel.app/" data-kind="brand" data-rv>
-        <div class="case-shot"><img src="img/case-dar.webp" alt="Screenshot of the Dar sample site home page" loading="lazy" width="1280" height="800"></div>
+      <a class="case" href="https://dar-store.asmaasakr1786.workers.dev/" data-kind="brand" data-rv>
+        <div class="case-shot"><img src="img/case-dar.webp" alt="Placeholder for the home page of the Dar sample site" loading="lazy" width="1280" height="800"></div>
         <div class="case-body">
           <p class="kind">Brand page &middot; sample project</p>
           <h3>Dar</h3>
           <p>Fragrance house page, Arabic-first, built around a single product shot.</p>
-          <span class="tagline">Live demo</span>
+          <span class="tagline">External demo</span>
         </div>
       </a>
-      <a class="case" href="../aqar-ar/" data-kind="property" data-rv>
-        <div class="case-shot"><img src="img/case-rawasi.webp" alt="Screenshot of the Rawasi sample site home page" loading="lazy" width="1280" height="800"></div>
+      <a class="case" href="https://ahmedsaakr2007-arch.github.io/landing-samples/aqar-ar/" data-kind="property" data-rv>
+        <div class="case-shot"><img src="img/case-rawasi.webp" alt="Placeholder for the home page of the Rawasi sample site" loading="lazy" width="1280" height="800"></div>
         <div class="case-body">
           <p class="kind">Property &middot; sample project</p>
           <h3>Rawasi</h3>
           <p>Property developer page with a project enquiry form.</p>
-          <span class="tagline">Live demo</span>
+          <span class="tagline">External demo</span>
         </div>
       </a>
     </div>
-    <p class="small" style="margin-top:26px">Sample projects, not client work. Screenshots are of the live pages, captured at 1280&times;800.</p>
+    <p class="small" style="margin-top:26px">In-house sample projects, not client work. The demo sites and their assets are not included in this package, and buying it grants no right to display or reuse them. The linked demos use licensed stock photographs for display only. No photographs are included in this package.</p>
   </div>
 </section>
 <section class="cta-band"><div class="wrap cta-in">
@@ -117,7 +92,7 @@
     </div>
     <div class="foot-note">
       <span>&copy; 2026 Nova Studio &middot; design sample</span>
-      <span>Sample projects built by the same hand as this page &middot; <a href="https://ahmedsaakr2007-arch.github.io/">portfolio</a></span>
+      <span>In-house sample projects, not client work.</span>
     </div>
   </div>
 </footer>
