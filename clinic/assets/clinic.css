@@ -167,3 +167,4 @@ section{padding-block:clamp(44px,6vw,84px)}
 table caption{caption-side:top}
 tbody tr td{padding:14px 8px;border-bottom:1px solid var(--line-2)}
 tbody tr td:first-child{font-weight:600;color:var(--ink)}
+@media (min-width:900px){[data-split]>div:last-child{position:sticky;top:88px;align-self:start}}
