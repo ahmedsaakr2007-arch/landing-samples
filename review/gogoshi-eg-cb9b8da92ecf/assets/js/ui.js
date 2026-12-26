@@ -31,24 +31,22 @@ const GogoUI = (() => {
     });
   }
   function card(p) {
-    const ribbon = p.tag === 'best' ? '<span class="ribbon">الأكثر مبيعًا</span>'
-                 : p.tag === 'new' ? '<span class="ribbon dark">جديد</span>' : '';
     const fav = (window.GogoFav && GogoFav.has(p.id)) ? ' on' : '';
     const old = p.oldPrice ? '<span class="old">' + p.oldPrice + ' ج.م</span>' : '';
+    const rating = p.rating ? '<div class="rating"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5 4.7 1.3 6.8L12 17.8 5.9 20.6 7.2 13.8 2.2 9.1l6.9-.8z"/></svg><span>' + p.rating + '</span>' + (p.reviews ? '<i>(' + p.reviews + ')</i>' : '') + '</div>' : '';
     return '<article class="pcard" id="' + p.id + '" data-id="' + p.id + '">' +
       '<div class="ph">' +
         '<button class="heart' + fav + '" data-fav="' + p.id + '" aria-label="المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.35-7-9a4 4 0 017-2.65A4 4 0 0119 11c0 4.65-7 9-7 9z"/></svg></button>' +
-        ribbon +
-        '<a href="menu.html#' + p.id + '"><img src="' + p.image + '" alt="' + p.nameAr + '" loading="lazy" width="800" height="800"></a>' +
+        (p.rating ? '<div class="ratepill"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5 4.7 1.3 6.8L12 17.8 5.9 20.6 7.2 13.8 2.2 9.1l6.9-.8z"/></svg><span>' + p.rating + '</span></div>' : '') +
+        '<a class="phlink" href="menu.html#' + p.id + '"><img src="' + p.image + '" alt="' + p.nameAr + '" loading="lazy" width="800" height="800"></a>' +
       '</div>' +
       '<div class="body">' +
         '<div class="nm">' + p.nameAr + '</div>' +
         '<div class="en">' + p.name + '</div>' +
-        '<div class="rating"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5 4.7 1.3 6.8L12 17.8 5.9 20.6 7.2 13.8 2.2 9.1l6.9-.8z"/></svg><span>' + (p.rating ? p.rating : '—') + (p.reviews ? ' (' + p.reviews + ')' : '') + '</span></div>' +
-        '<div class="sizes" data-sizes="' + p.id + '"><button class="on" data-size="regular">عادي</button><button data-size="mini">ميني</button></div>' +
+        rating +
         '<div class="foot">' +
           '<div class="price">' + old + '<span data-price>' + p.price + '</span><span class="cur">ج.م</span></div>' +
-          '<button class="plus" data-add="' + p.id + '" aria-label="أضف">+</button>' +
+          '<button class="plus" data-add="' + p.id + '" aria-label="أضف للسلة"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>' +
         '</div>' +
       '</div></article>';
   }
@@ -68,7 +66,7 @@ const GogoUI = (() => {
     root.querySelectorAll('[data-add]').forEach(function (b) {
       b.addEventListener('click', function () {
         const id = b.getAttribute('data-add');
-        const on = b.closest('.pcard').querySelector('[data-sizes] button.on');
+        const on = null;
         const size = on ? on.getAttribute('data-size') : 'regular';
         GogoStore.add(id, size, 1);
         toast('تمت الإضافة للسلة', true);

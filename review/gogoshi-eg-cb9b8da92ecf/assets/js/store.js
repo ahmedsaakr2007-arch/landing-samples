@@ -17,8 +17,12 @@ const GogoStore = (() => {
     const base = await res.json();
     const savedProducts = read(K.products, null);
     const savedSettings = read(K.settings, null);
+    let cloudProducts = null;
+    if (typeof GogoCloud !== 'undefined') {
+      try { cloudProducts = await GogoCloud.products(); } catch (e) { GogoCloud.error = e; }
+    }
     catalog = {
-      products: savedProducts || base.products,
+      products: cloudProducts || savedProducts || base.products,
       categories: base.categories,
       bundles: base.bundles,
       settings: Object.assign({}, base.settings, savedSettings || {})
@@ -79,6 +83,14 @@ const GogoStore = (() => {
   }
 
   function getOrders() { return read(K.orders, []); }
+  // order numbers must stay unique: a plain millisecond tail repeats every 1000 seconds
+  function nextOrderNo(orders) {
+    for (let i = 0; i < 40; i++) {
+      const n = 'GG-' + String(Date.now()).slice(-5) + Math.floor(Math.random() * 10);
+      if (!orders.some(o => o.no === n)) return n;
+    }
+    return 'GG-' + String(Date.now()).slice(-5) + Math.floor(Math.random() * 10);
+  }
   function placeOrder(customer) {
     const t = totals(); const c = getCart();
     if (!t.canOrder) throw new Error('minimum');
@@ -89,12 +101,16 @@ const GogoStore = (() => {
     });
     if (t.bundle) lines.push({ id: t.bundle.id, name: t.bundle.name, size: '', qty: 1, unit: t.bundle.price || 0 });
     const orders = getOrders();
-    const no = 'GG-' + String(Date.now()).slice(-6);
-    const order = { no: no, id: 'ord-' + Date.now(), createdAt: new Date().toISOString(),
+    const no = nextOrderNo(orders);
+    const order = { no: no, id: 'ord-' + Date.now() + '-' + Math.floor(Math.random() * 900 + 100), createdAt: new Date().toISOString(),
                     customer: customer, lines: lines, subtotal: t.subtotal, delivery: t.delivery,
                     total: t.total, pieces: t.pieces, payment: 'cod', status: 'new' };
     orders.unshift(order); write(K.orders, orders);
     clearCart();
+    if (typeof GogoCloud !== 'undefined') {
+      GogoCloud.addOrder(order).then(function () { order.synced = true; })
+        .catch(function (e) { GogoCloud.error = e; order.synced = false; try { write(K.outbox || 'gogoshi_outbox_v1', (read('gogoshi_outbox_v1', []) || []).concat([order])); } catch (x) {} });
+    }
     return order;
   }
   function updateOrder(id, patch) {

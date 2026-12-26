@@ -35,9 +35,39 @@
     .dtop .left{width:100%}
     .welcome{text-align:start;width:100%}
   }
+  .snav-bd{display:none;position:fixed;inset:0;background:rgba(46,31,26,.34);z-index:75}
+  body.navopen .snav-bd{display:block}
+  .snav{display:none;place-items:center;width:42px;height:42px;flex:0 0 auto;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .snav svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+  @media(max-width:720px){
+    .dash{padding:10px 0 80px;gap:12px}
+    /* header = logo + one control, nothing else */
+    .side{position:sticky;top:8px;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:16px;box-shadow:0 8px 24px rgba(214,120,140,.14)}
+    .side .brandrow{display:flex;align-items:center;gap:8px;border:0!important;margin:0!important;padding:0!important;text-align:start!important}
+    .side .brandrow .tiny{display:none}
+    .snav{display:grid}
+    /* the sidebar nav becomes a sheet behind the control */
+    .side nav{display:none;position:fixed;left:12px;right:12px;top:80px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 44px rgba(46,31,26,.18);padding:8px;flex-direction:column;gap:2px;z-index:90;max-height:calc(100vh - 96px);overflow:auto}
+    .side.open nav{display:flex}
+    .side nav a{padding:12px 14px;border-radius:12px;font-size:14px}
+    .side .promo-card{display:none}
+    /* phone: an order row keeps the number, the customer's name, the total, the status and the actions */
+    .panel .otable th:nth-child(2),.panel .otable td:nth-child(2){display:table-cell}
+    .panel .otable td:nth-child(2) .tiny,.panel .otable td:nth-child(2) .mini-ic{display:none}
+    .panel .otable td:nth-child(1),.panel .otable th:nth-child(1){white-space:nowrap}
+    .otable td,.otable th{font-size:11.5px}
+    .panel .otable td:nth-child(6){white-space:nowrap}
+    .panel .otable td:nth-child(6) .pill{white-space:nowrap;font-size:10.5px;padding:3px 8px}
+    .dtop{flex-direction:column;align-items:stretch;gap:10px}
+    .welcome{order:-1}
+    .dtop .left{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+    .dsearch{grid-column:1/-1}
+    .dtop .left .btn{width:100%;justify-content:center}
+  }
 </style>
 </head>
 <body>
+<div class="snav-bd" id="snavBd"></div>
 <div id="gate" class="gate" style="display:none">
   <h2 style="font-size:20px;margin-bottom:6px">دخول لوحة التحكم</h2>
   <p class="tiny muted">اللوحة دي لصاحب المحل.</p>
@@ -48,12 +78,13 @@
 
 <div class="wrap dash" id="app" style="display:none">
   <aside class="side">
-    <div style="text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:12px">
+    <div class="brandrow" style="text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:12px">
       <div style="font-weight:800;font-size:22px;color:var(--pink-deep);display:flex;gap:7px;align-items:center;justify-content:center">
         <svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="var(--pink)"/><circle cx="20" cy="20" r="6" fill="var(--bg)"/></svg>Gogoshi</div>
       <div class="tiny" style="letter-spacing:.2em;color:var(--pink)">DONUTS · لوحة التحكم</div>
     </div>
-    <nav>
+    <button class="snav" id="snavBtn" aria-label="القائمة" aria-expanded="false" aria-controls="sidenav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav id="sidenav">
       <a class="on" href="#" data-tab="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>لوحة التحكم</a>
       <a href="#" data-tab="products"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>المنتجات</a>
       <a href="#" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 2l1.5 3h9L18 2"/><path d="M3.5 6h17l-1.6 10.2a2 2 0 01-2 1.8H7.1a2 2 0 01-2-1.8z"/></svg>الطلبات<span class="n" id="nOrders">0</span></a>
@@ -81,6 +112,7 @@
   </main>
 </div>
 
+<script src="assets/js/cloud.js"></script>
 <script src="assets/js/store.js"></script>
 <script src="assets/js/ui.js"></script>
 <script>
@@ -92,18 +124,42 @@
   const money = function (n) { return Number(n || 0).toLocaleString('en-US'); };
   const fdate = function (iso) { const d = new Date(iso); return d.toLocaleDateString('ar-EG', { day: '2-digit', month: 'short' }) + ' · ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); };
 
-  function openApp() { gate.style.display = 'none'; app.style.display = 'grid'; document.getElementById('promoFree').textContent = cat.settings.freeDeliveryOver; show('overview'); }
+  function openApp() { gate.style.display = 'none'; app.style.display = 'grid'; document.getElementById('promoFree').textContent = cat.settings.freeDeliveryOver; pullOrders().then(function(rows){ CLOUD_ORDERS = rows; show('overview'); }); }
   document.getElementById('enter').onclick = function () {
-    if (document.getElementById('pass').value === cat.settings.adminPass) { sessionStorage.setItem(KEY, '1'); openApp(); }
+    if (document.getElementById('pass').value === cat.settings.adminPass) { sessionStorage.setItem(KEY, '1'); sessionStorage.setItem('gogoshi_pass', document.getElementById('pass').value); openApp(); }
     else document.getElementById('gerr').textContent = 'كلمة السر غلط.';
   };
   document.getElementById('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('enter').click(); });
   document.getElementById('logout').onclick = function (e) { e.preventDefault(); sessionStorage.removeItem(KEY); location.reload(); };
   document.querySelectorAll('[data-tab]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); show(a.getAttribute('data-tab')); }); });
+  const sideEl = document.querySelector('.side'), snavBtn = document.getElementById('snavBtn');
+  const sideNav = document.getElementById('sidenav');
+  function closeSide() { sideEl.classList.remove('open'); document.body.classList.remove('navopen'); snavBtn.setAttribute('aria-expanded', 'false'); }
+  snavBtn.onclick = function (e) {
+    e.stopPropagation();
+    const on = sideEl.classList.toggle('open');
+    document.body.classList.toggle('navopen', on);
+    snavBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (on) sideNav.style.top = Math.round(sideEl.getBoundingClientRect().bottom + 8) + 'px';
+  };
+  document.getElementById('snavBd').onclick = closeSide;
+  document.addEventListener('click', function (e) { if (sideEl.classList.contains('open') && !sideEl.contains(e.target)) closeSide(); });
+  document.querySelectorAll('.side nav a').forEach(function (a) { a.addEventListener('click', function () { closeSide(); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSide(); });
   document.getElementById('addBtn').onclick = function () { show('products'); };
-  if (sessionStorage.getItem(KEY) === '1') openApp(); else gate.style.display = 'block';
 
   function setSide(name) { document.querySelectorAll('.side nav a[data-tab]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-tab') === name); }); }
+  let CLOUD_ORDERS = null;
+  const pass = () => sessionStorage.getItem('gogoshi_pass') || cat.settings.adminPass || '';
+  async function pullOrders() {
+    if (typeof GogoCloud === 'undefined') return null;
+    try {
+      const rows = await GogoCloud.adminOrders(pass());
+      return rows.map(r => ({ no: r.no, id: r.id, createdAt: r.created_at, customer: r.customer,
+        lines: r.lines, subtotal: r.subtotal, delivery: r.delivery, total: r.total,
+        pieces: r.pieces, payment: r.payment, status: r.status }));
+    } catch (e) { GogoCloud.error = e; return null; }
+  }
   function show(name) {
     setSide(name);
     const v = document.getElementById('view');
@@ -114,16 +170,24 @@
     return settings(v);
   }
   function stats() {
-    const all = GogoStore.getOrders();
+    const all = CLOUD_ORDERS || GogoStore.getOrders();
     const today = new Date().toDateString();
     const t = all.filter(function (o) { return new Date(o.createdAt).toDateString() === today; });
     return { all: all, today: t, revenue: t.reduce(function (s, o) { return s + o.total; }, 0),
              pending: all.filter(function (o) { return o.status === 'new' || o.status === 'preparing'; }).length,
              customers: new Set(all.map(function (o) { return o.customer.phone; })).size };
   }
+  function deltaChip() {
+    // delta needs a previous period; until there is one the chip stays neutral, not invented
+    var d = window.__delta || null;
+    if (d === null) return '<span class="delta neutral" title="مقارنة بالفترة اللي فاتت - لسه مفيش بيانات كفاية">—</span>';
+    var up = d >= 0;
+    return '<span class="delta ' + (up ? 'up' : 'down') + '">' + (up ? '▲' : '▼') + ' ' + Math.abs(d) + '%</span>';
+  }
   function kpi(label, val, sub, icon) {
     const paths = { bag: '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 016 0"/>', box: '<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>', donut: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>' };
-    return '<div class="kpi"><div class="top-row"><span class="lab">' + label + '</span><span class="ic"><svg viewBox="0 0 24 24">' + (paths[icon] || '') + '</svg></span></div><b>' + val + '</b><span class="lab">' + sub + '</span></div>';
+    var delta = deltaChip();
+    return '<div class="kpi"><div class="top-row"><span class="lab">' + label + '</span><span class="ic"><svg viewBox="0 0 24 24">' + (paths[icon] || '') + '</svg></span></div><b>' + val + '</b><div class="kpi-foot"><span class="lab">' + sub + '</span>' + delta + '</div></div>';
   }
   function overview(v) {
     const s = stats();
@@ -156,10 +220,10 @@
   }
   function ordersTable(list) {
     if (!list.length) return '<div class="empty">مفيش طلبات لسه. أول ما حد يطلب من الموقع هيظهر هنا.</div>';
-    return '<div class="table-wrap"><table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>المنتجات</th><th>التاريخ</th><th>الإجمالي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>' +
+    return '<div class="table-wrap"><table class="otable"><thead><tr><th>رقم الطلب</th><th>العميل</th><th>المنتجات</th><th>التاريخ</th><th>الإجمالي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>' +
       list.map(function (o) {
         const cls = o.status === 'new' ? 'new' : o.status === 'delivered' ? 'ok' : o.status === 'cancelled' ? 'bad' : 'wait';
-        return '<tr><td><b>#' + o.no + '</b></td>' +
+        return '<tr><td><b dir="ltr" style="display:inline-block">#' + o.no + '</b></td>' +
           '<td><div style="display:flex;align-items:center;gap:8px"><span class="mini-ic">' + o.customer.name.slice(0, 1) + '</span><div><div style="font-weight:800">' + o.customer.name + '</div><div class="tiny muted">' + o.customer.phone + '</div></div></div></td>' +
           '<td class="tiny">' + o.lines.map(function (l) { return l.name + ' ×' + l.qty; }).join('<br>') + '</td>' +
           '<td class="tiny">' + fdate(o.createdAt) + '</td><td><b>' + money(o.total) + ' ج.م</b></td>' +
@@ -173,7 +237,7 @@
       b.onclick = function () {
         const o = GogoStore.getOrders().find(function (x) { return x.id === b.getAttribute('data-next'); });
         const next = { new: 'preparing', preparing: 'delivered', delivered: 'delivered', cancelled: 'cancelled' }[o.status];
-        GogoStore.updateOrder(o.id, { status: next }); show('overview');
+        GogoStore.updateOrder(o.id, { status: next }); if (typeof GogoCloud !== 'undefined') GogoCloud.setStatus(pass(), o.no, next).catch(function(e){GogoCloud.error=e;}); show('overview');
       };
     });
   }
@@ -206,11 +270,11 @@
         row[f] = f === 'available' ? inp.checked : (f === 'price' || f === 'mini') ? Number(inp.value) : inp.value;
       };
     });
-    document.getElementById('save').onclick = function () { GogoStore.saveProducts(draft); cat.products = draft; GogoUI.toast('اتحفظت التغييرات', true); };
+    document.getElementById('save').onclick = function () { GogoStore.saveProducts(draft); cat.products = draft; if (typeof GogoCloud !== 'undefined') GogoCloud.saveProducts(pass(), draft.map(function(p){return {id:p.id,price:p.price,mini:p.mini,available:p.available};})).then(function(){GogoUI.toast('اتحفظت التغييرات', true);}).catch(function(e){GogoCloud.error=e;GogoUI.toast('اتحفظت محليًا فقط', true);}); else GogoUI.toast('اتحفظت التغييرات', true); };
     document.getElementById('reset').onclick = function () { if (confirm('ترجع كل الأسعار للأصل؟')) { GogoStore.resetProducts(); location.reload(); } };
   }
   function orders(v) {
-    const all = GogoStore.getOrders(); const per = 8; let page = 1;
+    const all = CLOUD_ORDERS || GogoStore.getOrders(); const per = 8; let page = 1;
     function draw() {
       const slice = all.slice((page - 1) * per, page * per);
       const pages = Math.max(1, Math.ceil(all.length / per));
@@ -254,6 +318,8 @@
     const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gogoshi-report.json'; a.click();
   };
+  // boot last: a restored session must not reach pass() before it is initialised
+  if (sessionStorage.getItem(KEY) === '1') openApp(); else gate.style.display = 'block';
 })();
 </script>
 </body></html>
