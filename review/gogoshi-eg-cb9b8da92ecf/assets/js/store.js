@@ -46,7 +46,12 @@ const GogoStore = (() => {
      the settings and turns the motion layer off the moment the catalogue lands */
   function applyMotion(c) {
     if (typeof GogoI18N === 'undefined' || !GogoI18N || !GogoI18N.setMotionOff) return;
-    try { GogoI18N.setMotionOff(!!(c && c.settings && c.settings.motionOff)); } catch (e) {}
+    try {
+      const off = !!(c && c.settings && c.settings.motionOff);
+      GogoI18N.setMotionOff(off);
+      const s = read(K.settings, null);
+      if (s && s.motionOff !== off) { s.motionOff = off; write(K.settings, s); }
+    } catch (e) {}
   }
 
   async function fresh() {

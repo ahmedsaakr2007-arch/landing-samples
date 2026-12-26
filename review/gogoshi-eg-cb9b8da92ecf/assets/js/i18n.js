@@ -198,6 +198,10 @@ const GogoI18N = (() => {
 
   function mount() {
     try { const s = localStorage.getItem(LKEY); if (s) lang = s; } catch (e) {}
+    try {
+      const st = JSON.parse(localStorage.getItem('gogoshi_settings_v1') || 'null');
+      if (st && st.motionOff) setMotionOff(true);
+    } catch (e) {}
     const hdr = document.querySelector('.top .wrap');
     if (hdr && !hdr.querySelector('[data-lang-btn]')) {
       const box = document.createElement('div');

@@ -4,7 +4,7 @@
    entirely when the phone asks for reduced motion. */
 const GogoMotion = (() => {
   const reduce = function () {
-    if (window.GogoI18N && GogoI18N.motionOff && GogoI18N.motionOff()) return true;
+    if (typeof GogoI18N !== 'undefined' && GogoI18N.motionOff && GogoI18N.motionOff()) return true;
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   };
   let ready = false;
