@@ -25,16 +25,6 @@ const GogoUI = (() => {
     document.querySelectorAll('[data-bump-count]').forEach(function (el) {
       el.textContent = t.pieces; el.style.display = t.pieces ? 'grid' : 'none';
     });
-    document.body.classList.toggle('has-cartbar', !!t.pieces);
-    const bar = document.querySelector('.cartbar');
-    if (bar) {
-      bar.hidden = !t.pieces;
-      if (t.pieces) {
-        const n = bar.querySelector('[data-cb-n]'), tot = bar.querySelector('[data-cb-tot]');
-        if (n) n.textContent = t.pieces + ' قطعة';
-        if (tot) tot.textContent = Math.round(t.total).toLocaleString('en-US') + ' ج.م';
-      }
-    }
   }
 
   function toast(msg, ok) {
@@ -72,12 +62,6 @@ const GogoUI = (() => {
         return '<a class="' + (t.id === active ? 'on' : '') + '" href="' + t.href + '">' + t.icon + t.label + '</a>';
       }).join('');
       document.body.appendChild(nav);
-    }
-    if (!document.querySelector('.cartbar')) {
-      const a = document.createElement('a');
-      a.className = 'cartbar'; a.href = 'cart.html'; a.hidden = true;
-      a.innerHTML = '<span class="cb-n" data-cb-n>0 قطعة</span><span class="cb-cta">عرض السلة ‹</span><span class="cb-tot" data-cb-tot>0 ج.م</span>';
-      document.body.appendChild(a);
     }
     prefetch();
     badge();
