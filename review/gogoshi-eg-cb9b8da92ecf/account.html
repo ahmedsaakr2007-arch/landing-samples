@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl" style="background:#fff8f6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حسابي — Gogoshi Donuts</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23e2467b'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23fff8f3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="iconbtn" href="index.html" aria-label="الرئيسية"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></a>
+  <a class="brand" href="index.html"><span class="word"><svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ec3a6e"/><circle cx="20" cy="20" r="6" fill="#fff8f6"/></svg>Gogoshi</span><span class="sub">DONUTS · حسابي</span></a>
+  <a class="iconbtn" href="cart.html" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M6 2l1.5 3h9L18 2"/><path d="M3.5 6h17l-1.6 10.2a2 2 0 01-2 1.8H7.1a2 2 0 01-2-1.8z"/></svg><span class="badge" data-cart-count>0</span></a>
+</div></header>
+
+<main class="wrap" style="padding:22px 18px 40px">
+  <h1 style="font-size:22px">حسابي</h1>
+  <p class="muted" style="max-width:58ch;margin-bottom:16px">بياناتك وطلباتك ونكهاتك المفضلة في مكان واحد.</p>
+  <div class="chips" id="atabs">
+    <button class="chip on" data-at="orders">طلباتي</button>
+    <button class="chip" data-at="profile">بياناتي</button>
+    <button class="chip" data-at="fav">المفضلة</button>
+  </div>
+  <div id="av"></div>
+</main>
+
+<script src="assets/js/cloud.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+(async function () {
+  const cat = await GogoStore.load();
+  GogoUI.header(); GogoUI.chrome('account');
+  const av = document.getElementById('av');
+  const STATUS = { new: 'جديد', preparing: 'قيد التحضير', delivered: 'مكتمل', cancelled: 'ملغي', canceled: 'ملغي' };
+  const CLS = { new: 'new', preparing: 'wait', delivered: 'ok', cancelled: 'bad', canceled: 'bad' };
+  const money = function (n) { return Number(n || 0).toLocaleString('en-US'); };
+  const fdate = function (iso) { const d = new Date(iso); return d.toLocaleDateString('ar-EG', { day: '2-digit', month: 'short', year: 'numeric' }); };
+  const esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
+  let tab = (location.hash === '#fav') ? 'fav' : 'orders';
+
+  function setTab(name) {
+    tab = name;
+    document.querySelectorAll('#atabs [data-at]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-at') === name); });
+    draw();
+  }
+
+  function ordersView() {
+    const mine = GogoStore.getOrders();
+    if (!mine.length) {
+      return '<div class="empty">لسه مفيش طلبات على الجهاز ده.<br><a class="btn btn-p btn-sm" href="menu.html" style="margin-top:14px">شوف المنيو</a></div>';
+    }
+    return mine.map(function (o) {
+      return '<div class="panel" style="margin-bottom:12px">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">' +
+          '<b dir="ltr" style="display:inline-block">#' + esc(o.no) + '</b>' +
+          '<span class="pill ' + (CLS[o.status] || 'wait') + '" data-status-for="' + esc(o.no) + '">' + (STATUS[o.status] || o.status) + '</span>' +
+        '</div>' +
+        '<div class="tiny muted" style="margin-top:4px">' + fdate(o.createdAt) + ' · ' + (o.pieces || 0) + ' قطعة</div>' +
+        '<div class="tiny" style="margin-top:10px">' + o.lines.map(function (l) { return esc(l.name) + ' ×' + l.qty; }).join('<br>') + '</div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap">' +
+          '<b>' + money(o.total) + ' ج.م</b>' +
+          '<span style="display:flex;gap:8px;flex-wrap:wrap">' +
+            '<button class="btn btn-o btn-sm" data-again="' + esc(o.no) + '">اطلب تاني</button>' +
+            '<a class="btn btn-p btn-sm" href="' + GogoStore.whatsappLink(o) + '" target="_blank" rel="noopener">واتساب</a>' +
+          '</span>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  function profileView() {
+    const c = GogoStore.getCustomer() || {};
+    return '<div class="panel"><h3>بياناتي</h3><div class="hint">بنستخدمها عشان نملّي الطلب لك في المرة الجاية.</div>' +
+      '<div class="field"><label for="p-name">الاسم بالكامل</label><input id="p-name" value="' + esc(c.name) + '" autocomplete="name"></div>' +
+      '<div class="field"><label for="p-phone">رقم الموبايل</label><input id="p-phone" inputmode="tel" value="' + esc(c.phone) + '" autocomplete="tel"></div>' +
+      '<div class="field"><label for="p-area">المنطقة</label><select id="p-area">' + cat.settings.areas.map(function (a) {
+        return '<option' + (a === c.area ? ' selected' : '') + '>' + esc(a) + '</option>';
+      }).join('') + '</select></div>' +
+      '<div class="field"><label for="p-address">العنوان</label><textarea id="p-address" rows="2">' + esc(c.address) + '</textarea></div>' +
+      '<button class="btn btn-p btn-sm" id="p-save">حفظ البيانات</button> ' +
+      '<button class="btn btn-o btn-sm" id="p-clear">مسح البيانات</button></div>' +
+      '<div class="panel" style="margin-top:12px"><h3>محتاج مساعدة؟</h3><div class="hint">' + esc(cat.settings.hours || '') + '</div>' +
+      '<a class="btn btn-o btn-sm" href="https://wa.me/' + cat.settings.whatsapp + '" target="_blank" rel="noopener" style="margin-top:10px">كلّمنا على واتساب</a></div>';
+  }
+
+  function favView() {
+    const ids = GogoUI.fav.all();
+    const list = cat.products.filter(function (p) { return ids.indexOf(p.id) > -1; });
+    if (!list.length) return '<div class="empty">لسه مضفتش حاجة للمفضلة. دوس على القلب في أي منتج.</div>';
+    return '<div class="grid" id="fgrid">' + list.map(GogoUI.card).join('') + '</div>';
+  }
+
+  function draw() {
+    av.innerHTML = tab === 'orders' ? ordersView() : tab === 'profile' ? profileView() : favView();
+    if (tab === 'orders') {
+      av.querySelectorAll('[data-again]').forEach(function (b) {
+        b.onclick = function () {
+          const no = b.getAttribute('data-again');
+          const o = GogoStore.getOrders().find(function (x) { return x.no === no; });
+          if (!o) return;
+          o.lines.forEach(function (l) { if (GogoStore.product(l.id)) GogoStore.add(l.id, l.size || 'regular', l.qty); });
+          location.href = 'cart.html';
+        };
+      });
+      refreshStatuses();
+    }
+    if (tab === 'profile') {
+      document.getElementById('p-save').onclick = function () {
+        const c = { name: document.getElementById('p-name').value.trim(), phone: document.getElementById('p-phone').value.trim(),
+                    area: document.getElementById('p-area').value, address: document.getElementById('p-address').value.trim() };
+        if (c.name.length < 3 || c.phone.length < 8) { GogoUI.toast('اكتب الاسم والموبايل'); return; }
+        GogoStore.saveCustomer(c); GogoUI.toast('اتحفظت بياناتك', true);
+      };
+      document.getElementById('p-clear').onclick = function () {
+        if (!confirm('نمسح البيانات المحفوظة؟')) return;
+        localStorage.removeItem(GogoStore.keys.customer); draw(); GogoUI.toast('اتمسحت البيانات');
+      };
+    }
+    if (tab === 'fav') {
+      const g = document.getElementById('fgrid');
+      if (g) { GogoUI.wireCards(g); GogoUI.wireFav(g); }
+    }
+  }
+
+  // order status: the live table is the source of truth, the device copy is the fallback
+  async function refreshStatuses() {
+    if (typeof GogoCloud === 'undefined') return;
+    const mine = GogoStore.getOrders();
+    if (!mine.length) return;
+    try {
+      const rows = await GogoCloud.publicOrders(mine.map(function (o) { return o.no; }));
+      (rows || []).forEach(function (r) {
+        const pill = av.querySelector('[data-status-for="' + r.no + '"]');
+        if (pill) { pill.textContent = STATUS[r.status] || r.status; pill.className = 'pill ' + (CLS[r.status] || 'wait'); }
+        const local = GogoStore.getOrders().find(function (x) { return x.no === r.no; });
+        if (local) GogoStore.updateOrder(local.id, { status: r.status });
+      });
+    } catch (e) { /* offline: keep the local status */ }
+  }
+
+  document.getElementById('atabs').addEventListener('click', function (e) {
+    const b = e.target.closest('[data-at]'); if (!b) return;
+    history.replaceState(null, '', b.getAttribute('data-at') === 'fav' ? '#fav' : location.pathname);
+    setTab(b.getAttribute('data-at'));
+  });
+  document.addEventListener('cart:change', GogoUI.badge);
+  setTab(tab);
+})();
+</script>
+</body></html>

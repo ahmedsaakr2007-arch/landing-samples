@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" style="background:#fff8f6">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -37,12 +37,17 @@
 <script>
 (async function () {
   const cat = await GogoStore.load();
-  GogoUI.header(); GogoUI.badge();
+  GogoUI.header(); GogoUI.chrome('menu');
   const grid = document.getElementById('grid');
   const chips = document.getElementById('chips');
-  let active = 'all', term = '';
-  chips.innerHTML = '<button class="chip on" data-c="all">الكل</button>' +
-    cat.categories.map(function (c) { return '<button class="chip" data-c="' + c.id + '">' + c.name + '</button>'; }).join('');
+  const params = new URLSearchParams(location.search);
+  const wantCat = params.get('c') || 'all';
+  const known = ['all'].concat(cat.categories.map(function (c) { return c.id; }));
+  let active = known.indexOf(wantCat) > -1 ? wantCat : 'all';
+  let term = (params.get('q') || '').trim().toLowerCase();
+  document.getElementById('q').value = params.get('q') || '';
+  chips.innerHTML = '<button class="chip' + (active === 'all' ? ' on' : '') + '" data-c="all">الكل</button>' +
+    cat.categories.map(function (c) { return '<button class="chip' + (active === c.id ? ' on' : '') + '" data-c="' + c.id + '">' + c.name + '</button>'; }).join('');
   function render() {
     const list = cat.products.filter(function (p) {
       const okCat = active === 'all' || p.category === active;

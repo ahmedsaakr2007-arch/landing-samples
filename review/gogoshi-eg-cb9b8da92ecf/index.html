@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" style="background:#fff8f6">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -43,20 +43,20 @@
     <a class="filt" href="menu.html" aria-label="المنيو"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg></a>
   </div>
 
-  <section class="hero">
-    <div class="hero-photo" aria-hidden="true"></div>
+  <section class="hero" id="hero">
+    <div class="hero-photo" id="heroPhoto" aria-hidden="true"></div>
     <div class="hero-in">
       <div class="hero-copy">
-        <div class="kicker">LIFE IS SHORT · EAT DONUTS FIRST</div>
-        <h1>الحياة قصيرة…<em>كل الدونات الأول</em></h1>
-        <p>دوناتس تتعمل كل يوم في المطبخ، ٥٠ نكهة، وتوصلك لباب البيت.</p>
+        <div class="kicker" id="heroKicker">LIFE IS SHORT · EAT DONUTS FIRST</div>
+        <h1><span id="heroTitle">الحياة قصيرة… كل الدونات الأول</span></h1>
+        <p id="heroSub">دوناتس تتعمل كل يوم في المطبخ، ٥٠ نكهة، وتوصلك لباب البيت.</p>
         <div class="hero-cta">
-          <a class="btn btn-white" href="menu.html">اطلب الآن ←</a>
+          <a class="btn btn-white" id="heroCta" href="menu.html">اطلب الآن ←</a>
           <span class="pill-white" id="heroOffer">توصيل مجاني فوق ٧٠٠ ج</span>
         </div>
       </div>
     </div>
-    <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="dots" id="dots"><button class="on" aria-label="سلايد 1"></button></div>
   </section>
 
   <div class="sect-head"><h2>التصنيفات</h2><a href="menu.html">عرض الكل ‹</a></div>
@@ -77,19 +77,12 @@
 <footer><div class="wrap">
   <div><div class="brand" style="align-items:flex-start"><span class="word" style="color:#fff;font-size:22px">Gogoshi</span><span class="sub" style="color:#f6a8bf">DONUTS · جوجوشي دونتس</span></div>
     <p style="margin-top:12px;font-size:14px">اطلب على واتساب <a href="https://wa.me/201080783792" style="color:#fff;font-weight:800">01080783792</a></p></div>
-  <div><div class="sub" style="color:#f6a8bf;letter-spacing:.2em;font-size:10px">ROWS</div><p style="font-size:14px"><a href="menu.html">المنيو</a><br><a href="cart.html">السلة</a><br><a href="admin.html">لوحة التحكم</a></p></div>
+  <div><div class="sub" style="color:#f6a8bf;letter-spacing:.2em;font-size:10px">ROWS</div><p style="font-size:14px"><a href="menu.html">المنيو</a><br><a href="cart.html">السلة</a></p></div>
   <div><div class="sub" style="color:#f6a8bf;letter-spacing:.2em;font-size:10px">ORDER</div><p style="font-size:14px">توصيل المعادي<br>كاش عند الاستلام<br>الحد الأدنى ١٦ قطعة</p></div>
 </div>
 <div class="wrap"><div class="bottom"><span>© 2026 Gogoshi Donuts</span><span>نسخة تجريبية للمراجعة — الصور بديلة لحد ما صور المحل الأصلية توصل</span></div></div>
 </footer>
 
-<nav class="tabbar">
-  <a class="on" href="index.html"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>الرئيسية</a>
-  <a href="menu.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5M16 4v5"/></svg>المتجر</a>
-  <a class="mid" href="cart.html"><span class="bump"><svg viewBox="0 0 24 24"><path d="M6 2l1.5 3h9L18 2"/><path d="M3.5 6h17l-1.6 10.2a2 2 0 01-2 1.8H7.1a2 2 0 01-2-1.8z"/></svg></span></a>
-  <a href="index.html#fav"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.35-7-9a4 4 0 017-2.65A4 4 0 0119 11c0 4.65-7 9-7 9z"/></svg>المفضلة</a>
-  <a href="admin.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>حسابي</a>
-</nav>
 
 <script src="assets/js/cloud.js"></script>
 <script src="assets/js/store.js"></script>
@@ -97,9 +90,52 @@
 <script>
 (async function () {
   const cat = await GogoStore.load();
-  GogoUI.header(); GogoUI.badge();
+  GogoUI.header(); GogoUI.chrome('home');
   document.getElementById('hours').textContent = cat.settings.hours || '';
   document.getElementById('heroOffer').textContent = 'توصيل مجاني فوق ' + cat.settings.freeDeliveryOver + ' ج';
+  // hero slider: one slide per banner row, auto-advance, dots are real buttons
+  const slides = (cat.banners || []).filter(function (b) { return b.active !== false; });
+  const heroPhoto = document.getElementById('heroPhoto');
+  const dotsEl = document.getElementById('dots');
+  let si = 0, timer = null;
+  function paint(i) {
+    const b = slides[i]; if (!b) return;
+    const prod = b.product_id ? cat.products.find(function (p) { return p.id === b.product_id; }) : null;
+    document.getElementById('heroKicker').textContent = b.kicker || '';
+    document.getElementById('heroTitle').textContent = b.title_ar || '';
+    document.getElementById('heroSub').textContent = b.sub_ar || '';
+    const cta = document.getElementById('heroCta');
+    cta.textContent = (b.cta_label || 'اطلب الآن') + ' ←';
+    cta.href = b.cta_href || 'menu.html';
+    if (prod && !b.image) {
+      heroPhoto.style.backgroundImage = 'url("' + prod.image + '"), radial-gradient(closest-side,#fff 96%,rgba(255,255,255,0) 100%)';
+      heroPhoto.style.backgroundSize = '80% auto, 88% 88%';
+      heroPhoto.style.backgroundPosition = 'center, center';
+    } else if (b.image) {
+      heroPhoto.style.backgroundImage = 'url("' + b.image + '")';
+      heroPhoto.style.backgroundSize = 'cover';
+      heroPhoto.style.backgroundPosition = 'left center';
+    } else {
+      heroPhoto.style.backgroundImage = 'url("images/hero-group-wide.png")';
+      heroPhoto.style.backgroundSize = 'cover';
+      heroPhoto.style.backgroundPosition = 'left center';
+    }
+    heroPhoto.style.backgroundRepeat = 'no-repeat';
+    dotsEl.innerHTML = slides.map(function (_, k) {
+      return '<button class="' + (k === i ? 'on' : '') + '" data-dot="' + k + '" aria-label="سلايد ' + (k + 1) + '"></button>';
+    }).join('');
+  }
+  function go(i) {
+    const copy = document.querySelector('.hero-copy');
+    copy.style.opacity = '0';
+    setTimeout(function () { si = i; paint(si); copy.style.opacity = '1'; }, 140);
+  }
+  function start() { stop(); if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { go((si + 1) % slides.length); }, 5000); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  if (slides.length) { paint(0); start(); }
+  dotsEl.addEventListener('click', function (e) { const b = e.target.closest('[data-dot]'); if (!b) return; go(Number(b.getAttribute('data-dot'))); start(); });
+  const heroEl = document.getElementById('hero');
+  heroEl.addEventListener('pointerenter', stop); heroEl.addEventListener('pointerleave', start);
   const icons = { donuts: 'images/products/classic-glazed.jpg', desserts: 'images/products/london-chocolate-cake.jpg', oriental: 'images/products/konafa-manga-mega.jpg', bites: 'images/products/dubai-chewy-cookie.jpg', drinks: 'images/products/boba-latte.jpg', all: 'images/products/vice-city.jpg' };
   const cats = [{ id: 'all', name: 'الكل', icon: '🍩' }].concat(cat.categories);
   document.getElementById('cats').innerHTML = cats.map(function (c, i) {

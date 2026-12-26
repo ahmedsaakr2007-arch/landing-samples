@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوحة التحكم — Gogoshi Donuts</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ec3a6e'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23fff8f6'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -25,7 +27,7 @@
   .row-actions svg{width:14px;height:14px;stroke:var(--ink-2);fill:none;stroke-width:2}
   .gate{max-width:400px;margin:70px auto;background:#fff;border-radius:20px;padding:26px;box-shadow:var(--sh)}
   @media(max-width:1080px){
-    .dash{grid-template-columns:minmax(0,1fr);padding:14px 0 70px}
+    .dash{grid-template-columns:minmax(0,1fr);padding:14px 18px 70px}
     .dtop .left{min-width:0}
     .side{position:static}
     .side nav{flex-direction:row;flex-wrap:wrap;gap:6px;padding-bottom:4px;min-width:0;max-width:100%}
@@ -40,7 +42,8 @@
   .snav{display:none;place-items:center;width:42px;height:42px;flex:0 0 auto;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
   .snav svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
   @media(max-width:720px){
-    .dash{padding:10px 0 80px;gap:12px}
+    .dash{padding:10px 15px 80px;gap:12px}
+    .two-up{grid-template-columns:1fr}
     /* header = logo + one control, nothing else */
     .side{position:sticky;top:8px;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:16px;box-shadow:0 8px 24px rgba(214,120,140,.14)}
     .side .brandrow{display:flex;align-items:center;gap:8px;border:0!important;margin:0!important;padding:0!important;text-align:start!important}
@@ -89,6 +92,7 @@
       <a href="#" data-tab="products"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>المنتجات</a>
       <a href="#" data-tab="orders"><svg viewBox="0 0 24 24"><path d="M6 2l1.5 3h9L18 2"/><path d="M3.5 6h17l-1.6 10.2a2 2 0 01-2 1.8H7.1a2 2 0 01-2-1.8z"/></svg>الطلبات<span class="n" id="nOrders">0</span></a>
       <a href="#" data-tab="prices"><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-8-8V4h8z"/><circle cx="8" cy="8" r="1.6"/></svg>الأسعار</a>
+      <a href="#" data-tab="banners"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="8" cy="15" r="1.4"/></svg>البانرات</a>
       <a href="#" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1l2-1.5-2-3.4-2.3 1a7 7 0 00-1.7-1L14.6 3h-4l-.4 2.6a7 7 0 00-1.7 1l-2.3-1-2 3.4L6 11a7 7 0 000 2l-2 1.5 2 3.4 2.3-1a7 7 0 001.7 1l.4 2.6h4l.4-2.6a7 7 0 001.7-1l2.3 1 2-3.4-2-1.5c.1-.3.1-.7.1-1z"/></svg>الإعدادات</a>
       <a href="index.html"><svg viewBox="0 0 24 24"><path d="M9 21V9h6v12M3 21h18"/></svg>المتجر</a>
       <a href="#" id="logout"><svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 17l-5-5 5-5M5 12h10"/></svg>تسجيل الخروج</a>
@@ -176,6 +180,7 @@
     if (name === 'products') return products(v);
     if (name === 'orders') return orders(v);
     if (name === 'prices') return prices(v);
+    if (name === 'banners') return bannersView(v);
     return settings(v);
   }
   function stats() {
@@ -305,6 +310,92 @@
     wirePriceSteps(v);
     document.getElementById('savePrices').onclick = function () { GogoStore.saveProducts(cat.products); GogoUI.toast('اتحفظت الأسعار', true); };
   }
+  function bannersView(v) {
+    const list = (cat.banners || []).map(function (b) { return Object.assign({}, b); });
+    const prodOpts = function (sel) {
+      return '<option value="">بدون منتج</option>' + cat.products.map(function (p) {
+        return '<option value="' + p.id + '"' + (p.id === sel ? ' selected' : '') + '>' + p.nameAr + '</option>';
+      }).join('');
+    };
+    function draw() {
+      v.innerHTML = '<div class="panel"><h3>بانرات الصفحة الرئيسية</h3>' +
+        '<div class="hint">كل سلايد هنا بيظهر في السلايدر اللي فوق في الصفحة الرئيسية، بالترتيب ده. السلايدر بيلف لوحده كل ٥ ثواني.</div>' +
+        '<div id="blist">' + (list.length ? list.map(function (b, i) {
+          const prod = b.product_id ? cat.products.find(function (p) { return p.id === b.product_id; }) : null;
+          const thumb = b.image || (prod ? prod.image : '');
+          return '<div class="panel" style="margin:12px 0;background:#fff">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+              '<b>سلايد ' + (i + 1) + '</b>' +
+              '<span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
+                '<button class="btn btn-o btn-sm" data-up="' + i + '" aria-label="فوق">&#9650;</button>' +
+                '<button class="btn btn-o btn-sm" data-down="' + i + '" aria-label="تحت">&#9660;</button>' +
+                '<button class="btn btn-o btn-sm" data-del="' + i + '">حذف</button>' +
+                '<label class="tiny" style="display:flex;align-items:center;gap:5px"><input type="checkbox" data-act="' + i + '"' + (b.active !== false ? ' checked' : '') + '>ظاهر</label>' +
+              '</span>' +
+            '</div>' +
+            '<div style="display:flex;gap:12px;align-items:flex-start;margin-top:10px;flex-wrap:wrap">' +
+              (thumb ? '<img src="' + thumb + '" alt="" style="width:64px;height:64px;object-fit:contain;border-radius:12px;background:#fdf1f3">' : '') +
+              '<div style="flex:1 1 100%;min-width:0"><div class="two-up">' +
+                '<div class="field"><label>العنوان</label><input data-f="title_ar" data-i="' + i + '" value="' + (b.title_ar || '') + '"></div>' +
+                '<div class="field"><label>السطر الصغير فوق العنوان</label><input data-f="kicker" data-i="' + i + '" value="' + (b.kicker || '') + '"></div>' +
+                '<div class="field"><label>الوصف تحت العنوان</label><input data-f="sub_ar" data-i="' + i + '" value="' + (b.sub_ar || '') + '"></div>' +
+                '<div class="field"><label>المنتج اللي يظهر في السلايد</label><select data-f="product_id" data-i="' + i + '">' + prodOpts(b.product_id) + '</select></div>' +
+                '<div class="field"><label>صورة بدل المنتج (اختياري)</label><input data-f="image" data-i="' + i + '" value="' + (b.image || '') + '" placeholder="images/..."></div>' +
+                '<div class="field"><label>نص الزر</label><input data-f="cta_label" data-i="' + i + '" value="' + (b.cta_label || '') + '"></div>' +
+                '<div class="field"><label>لينك الزر</label><input data-f="cta_href" data-i="' + i + '" value="' + (b.cta_href || '') + '"></div>' +
+              '</div></div>' +
+            '</div></div>';
+        }).join('') : '<div class="empty">مفيش سلايدات. ضيف أول واحد.</div>') + '</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">' +
+          '<button class="btn btn-o btn-sm" id="b-add">+ إضافة سلايد</button>' +
+          '<button class="btn btn-p btn-sm" id="b-save">حفظ في الموقع</button>' +
+        '</div></div>';
+      wire();
+    }
+    function wire() {
+      v.querySelectorAll('[data-f]').forEach(function (inp) {
+        inp.onchange = function () { list[Number(inp.getAttribute('data-i'))][inp.getAttribute('data-f')] = inp.value; };
+      });
+      v.querySelectorAll('[data-act]').forEach(function (c) {
+        c.onchange = function () { list[Number(c.getAttribute('data-act'))].active = c.checked; };
+      });
+      v.querySelectorAll('[data-up]').forEach(function (b) {
+        b.onclick = function () { const i = Number(b.getAttribute('data-up')); if (i > 0) { const t = list[i - 1]; list[i - 1] = list[i]; list[i] = t; draw(); } };
+      });
+      v.querySelectorAll('[data-down]').forEach(function (b) {
+        b.onclick = function () { const i = Number(b.getAttribute('data-down')); if (i < list.length - 1) { const t = list[i + 1]; list[i + 1] = list[i]; list[i] = t; draw(); } };
+      });
+      v.querySelectorAll('[data-del]').forEach(function (b) {
+        b.onclick = function () { list.splice(Number(b.getAttribute('data-del')), 1); draw(); };
+      });
+      document.getElementById('b-add').onclick = function () {
+        list.push({ id: '', sort: list.length + 1, kicker: '', title_ar: '', sub_ar: '', image: '', product_id: '', cta_label: 'اطلب الآن', cta_href: 'menu.html', active: true });
+        draw();
+      };
+      document.getElementById('b-save').onclick = async function () {
+        const rows = list.map(function (b, i) {
+          return { id: b.id || '', sort: i + 1, kicker: b.kicker || '', title_ar: b.title_ar || '', sub_ar: b.sub_ar || '',
+                   image: b.image || '', product_id: b.product_id || '', cta_label: b.cta_label || '',
+                   cta_href: b.cta_href || 'menu.html', active: b.active !== false };
+        }).filter(function (b) { return (b.title_ar || '').trim().length; });
+        if (!rows.length) { GogoUI.toast('اكتب عنوان لسلايد واحد على الأقل'); return; }
+        if (typeof GogoCloud === 'undefined') { GogoUI.toast('محتاج نت عشان يتحفظ في الموقع'); return; }
+        this.disabled = true; this.textContent = 'بيتحفظ…';
+        try {
+          await GogoCloud.saveBanners(pass(), rows);
+          cat.banners = rows;
+          GogoStore.saveBannersLocal(rows);
+          GogoUI.toast('اتحفظت البانرات في الموقع', true);
+          show('banners');
+        } catch (e) {
+          GogoUI.toast('مش قادر يحفظ — ' + e.message);
+          this.disabled = false; this.textContent = 'حفظ في الموقع';
+        }
+      };
+    }
+    draw();
+  }
+
   function settings(v) {
     const s = cat.settings;
     v.innerHTML = '<div class="panel"><h3>إعدادات المحل</h3><div class="hint">بتنطبق على المتجر وعلى حساب التوصيل</div>' +

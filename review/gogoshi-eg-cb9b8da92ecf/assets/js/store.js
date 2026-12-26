@@ -4,7 +4,9 @@ const GogoStore = (() => {
     cart: 'gogoshi_cart_v1',
     orders: 'gogoshi_orders_v1',
     products: 'gogoshi_products_v1',
-    settings: 'gogoshi_settings_v1'
+    settings: 'gogoshi_settings_v1',
+    customer: 'gogoshi_customer_v1',
+    banners: 'gogoshi_banners_v1'
   };
   let catalog = null;
 
@@ -17,15 +19,17 @@ const GogoStore = (() => {
     const base = await res.json();
     const savedProducts = read(K.products, null);
     const savedSettings = read(K.settings, null);
-    let cloudProducts = null;
+    let cloudProducts = null, cloudBanners = null;
     if (typeof GogoCloud !== 'undefined') {
       try { cloudProducts = await GogoCloud.products(); } catch (e) { GogoCloud.error = e; }
+      try { cloudBanners = await GogoCloud.banners(); } catch (e) { GogoCloud.error = e; }
     }
     catalog = {
       products: cloudProducts || savedProducts || base.products,
       categories: base.categories,
       bundles: base.bundles,
-      settings: Object.assign({}, base.settings, savedSettings || {})
+      settings: Object.assign({}, base.settings, savedSettings || {}),
+      banners: (cloudBanners && cloudBanners.length) ? cloudBanners : (read(K.banners, null) || base.banners || [])
     };
     return catalog;
   }
@@ -83,6 +87,8 @@ const GogoStore = (() => {
   }
 
   function getOrders() { return read(K.orders, []); }
+  function getCustomer() { return read(K.customer, null); }
+  function saveCustomer(c) { if (c && c.phone) write(K.customer, c); }
   // order numbers must stay unique: a plain millisecond tail repeats every 1000 seconds
   function nextOrderNo(orders) {
     for (let i = 0; i < 40; i++) {
@@ -100,6 +106,7 @@ const GogoStore = (() => {
                unit: i.size === 'mini' ? (p.mini || p.price) : p.price };
     });
     if (t.bundle) lines.push({ id: t.bundle.id, name: t.bundle.name, size: '', qty: 1, unit: t.bundle.price || 0 });
+    saveCustomer(customer);
     const orders = getOrders();
     const no = nextOrderNo(orders);
     const order = { no: no, id: 'ord-' + Date.now() + '-' + Math.floor(Math.random() * 900 + 100), createdAt: new Date().toISOString(),
@@ -118,6 +125,7 @@ const GogoStore = (() => {
     write(K.orders, orders);
   }
 
+  function saveBannersLocal(rows) { write(K.banners, rows); if (catalog) catalog.banners = rows; }
   function saveProducts(list) { write(K.products, list); catalog.products = list; }
   function saveSettings(s) { write(K.settings, s); catalog.settings = Object.assign({}, catalog.settings, s); }
   function resetProducts() { localStorage.removeItem(K.products); localStorage.removeItem(K.settings); catalog = null; }
@@ -137,7 +145,9 @@ const GogoStore = (() => {
 
   return { load: load, product: product, getCart: getCart, setCart: setCart, add: add, setQty: setQty,
            removeLine: removeLine, setBundle: setBundle, clearCart: clearCart, totals: totals,
-           getOrders: getOrders, placeOrder: placeOrder, updateOrder: updateOrder,
+           getOrders: getOrders, getCustomer: getCustomer, saveCustomer: saveCustomer,
+           placeOrder: placeOrder, updateOrder: updateOrder,
+           saveBannersLocal: saveBannersLocal,
            saveProducts: saveProducts, saveSettings: saveSettings, resetProducts: resetProducts,
            whatsappLink: whatsappLink, keys: K };
 })();

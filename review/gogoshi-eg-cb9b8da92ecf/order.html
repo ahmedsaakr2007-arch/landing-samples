@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" style="background:#fff8f6">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تم الطلب — Gogoshi Donuts</title>
@@ -22,7 +22,7 @@
 <script>
 (async function () {
   await GogoStore.load();
-  GogoUI.header(); GogoUI.badge();
+  GogoUI.header(); GogoUI.chrome('cart');
   const no = new URLSearchParams(location.search).get('no');
   const order = GogoStore.getOrders().find(function (o) { return o.no === no; });
   const card = document.getElementById('card');

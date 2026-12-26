@@ -33,11 +33,22 @@ const GogoCloud = (() => {
     return txt ? JSON.parse(txt) : null;
   }
 
+  async function banners() {
+    const r = await fetch(URL + '/rest/v1/banners?select=*&order=sort.asc', { headers: H, cache: 'no-store' });
+    if (!r.ok) throw new Error('banners ' + r.status);
+    const rows = await r.json();
+    return rows.filter(b => b.active !== false).map(b => ({ id: b.id, sort: b.sort, kicker: b.kicker || '',
+      title_ar: b.title_ar, sub_ar: b.sub_ar || '', image: b.image || '', product_id: b.product_id || '',
+      cta_label: b.cta_label || '', cta_href: b.cta_href || 'menu.html', active: b.active !== false }));
+  }
+  const saveBanners = (pass, rows) => rpc('admin_save_banners', { pass, rows });
+  const publicOrders = nos => rpc('public_orders', { nos });
+
   const adminOrders = pass => rpc('admin_orders', { pass });
   const setStatus = (pass, no, status) => rpc('set_order_status', { pass, order_no: no, new_status: status });
   const saveProducts = (pass, rows) => rpc('admin_save_products', { pass, rows });
   const setAdminPass = (pass, newPass) => rpc('set_admin_pass', { pass, new_pass: newPass });
 
-  return { products, addOrder, adminOrders, setStatus, saveProducts, setAdminPass,
+  return { products, banners, saveBanners, publicOrders, addOrder, adminOrders, setStatus, saveProducts, setAdminPass,
            get error() { return lastError; }, set error(e) { lastError = e; } };
 })();

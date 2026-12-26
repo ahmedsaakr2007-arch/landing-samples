@@ -747,5 +747,55 @@
    "price": 0,
    "note": "هدية جاهزة — السعر من الفرع"
   }
+ ],
+ "banners": [
+  {
+   "id": "b-hero",
+   "sort": 1,
+   "kicker": "LIFE IS SHORT · EAT DONUTS FIRST",
+   "title_ar": "الحياة قصيرة…",
+   "sub_ar": "كل الدونات الأول — ٥٠ نكهة تتعمل كل يوم في المطبخ.",
+   "image": "images/hero-group-wide.png",
+   "product_id": "",
+   "cta_label": "اطلب الآن",
+   "cta_href": "menu.html",
+   "active": true
+  },
+  {
+   "id": "b-box12",
+   "sort": 2,
+   "kicker": "عرض الأسبوع",
+   "title_ar": "بوكس ١٢ قطعة",
+   "sub_ar": "اختار نكهاتك ووفّر — التوصيل مجاني فوق ٧٠٠ ج.",
+   "image": "",
+   "product_id": "",
+   "cta_label": "شوف البوكسات",
+   "cta_href": "menu.html?c=bundles",
+   "active": true
+  },
+  {
+   "id": "b-straw",
+   "sort": 3,
+   "kicker": "الأكثر مبيعًا",
+   "title_ar": "سترابيري كرانش",
+   "sub_ar": "فراولة طازة وكريمة على دونات طري.",
+   "image": "",
+   "product_id": "strawberry-crunch",
+   "cta_label": "اطلبها",
+   "cta_href": "menu.html#strawberry-crunch",
+   "active": true
+  },
+  {
+   "id": "b-deliver",
+   "sort": 4,
+   "kicker": "توصيل",
+   "title_ar": "بنوصلك لباب البيت",
+   "sub_ar": "زهراء المعادي والمعادي — يوميًا ١٢ ظهرًا لـ ٢ صباحًا.",
+   "image": "",
+   "product_id": "",
+   "cta_label": "اعرف أكتر",
+   "cta_href": "menu.html",
+   "active": true
+  }
  ]
 }
