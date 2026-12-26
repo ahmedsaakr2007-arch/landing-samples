@@ -5,8 +5,8 @@
 <title>سلة الطلب — Gogoshi Donuts</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ec3a6e'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23fff8f6'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261227e">
-<link rel="stylesheet" href="assets/css/extras.css?v=20261227e">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227f">
+<link rel="stylesheet" href="assets/css/extras.css?v=20261227f">
 <script>try{var _l=localStorage.getItem("gogoshi_lang_v1")||"ar";document.documentElement.lang=_l;document.documentElement.dir=_l==="en"?"ltr":"rtl";}catch(e){}</script>
 </head>
 <body>
@@ -38,10 +38,8 @@
 
   <div class="block">
     <h3><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>طريقة الدفع</h3>
-    <div class="pay">
-      <label class="on"><input type="radio" name="pay" checked> الدفع عند الاستلام <span class="tiny muted">— كاش للسواق</span></label>
-      <label class="off"><input type="radio" name="pay" disabled> الدفع بالبطاقة <span class="tiny muted">— قريبًا</span></label>
-    </div>
+    <div class="pay" id="payBox"></div>
+    <div id="payRefs"></div>
   </div>
 
   <div class="block">
@@ -57,11 +55,11 @@
 </main>
 
 
-<script src="assets/js/cloud.js?v=20261227e"></script>
-<script src="assets/js/store.js?v=20261227e"></script>
-<script src="assets/js/ui.js?v=20261227e"></script>
-<script src="assets/js/motion.js?v=20261227e"></script>
-<script src="assets/js/i18n.js?v=20261227e"></script>
+<script src="assets/js/cloud.js?v=20261227f"></script>
+<script src="assets/js/store.js?v=20261227f"></script>
+<script src="assets/js/ui.js?v=20261227f"></script>
+<script src="assets/js/motion.js?v=20261227f"></script>
+<script src="assets/js/i18n.js?v=20261227f"></script>
 <script>
 (async function () {
   const cat = await GogoStore.load();
@@ -71,6 +69,31 @@
     if (saved.name) document.getElementById('name').value = saved.name;
     if (saved.phone) document.getElementById('phone').value = saved.phone;
     if (saved.address) document.getElementById('address').value = saved.address;
+  }
+  const PAY = [
+    { id: 'cod', label: 'الدفع عند الاستلام', hint: 'كاش للسواق', num: '' },
+    { id: 'instapay', label: 'إنستاباي', hint: 'تحويل على الرقم', num: (cat.settings.instapayNumber || '').trim() },
+    { id: 'vodafone', label: 'فودافون كاش', hint: 'تحويل على الرقم', num: (cat.settings.vodafoneNumber || '').trim() }
+  ];
+  let chosen = 'cod';
+  function payBox() {
+    const box = document.getElementById('payBox');
+    box.innerHTML = PAY.map(function (m) {
+      const off = m.id !== 'cod' && !m.num;
+      return '<label class="' + (m.id === chosen ? 'on' : '') + (off ? ' off' : '') + '">' +
+        '<input type="radio" name="pay" value="' + m.id + '"' + (m.id === chosen ? ' checked' : '') + (off ? ' disabled' : '') + '>' +
+        m.label + ' <span class="tiny muted">— ' + (off ? 'غير متاح دلوقتي' : m.hint) + '</span></label>';
+    }).join('');
+    box.querySelectorAll('input[name=pay]').forEach(function (r) {
+      r.onchange = function () { chosen = r.value; payBox(); refBox(); render(); };
+    });
+  }
+  function refBox() {
+    const m = PAY.filter(function (x) { return x.id === chosen; })[0];
+    const box = document.getElementById('payRefs');
+    if (!m || m.id === 'cod') { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="note" style="margin-bottom:10px">حوّل ' + m.label + ' على <b dir="ltr">' + m.num + '</b> وبعدها اكتب رقم العملية هنا.</div>' +
+      '<div class="field"><label for="payref">رقم عملية التحويل</label><input id="payref" placeholder="مثال: 123456789" dir="ltr"></div>';
   }
   const sel = document.getElementById('area');
   sel.innerHTML = '<option value="">اختار المنطقة</option>' + cat.settings.areas.map(function (a) { return '<option>' + a + '</option>'; }).join('');
@@ -112,24 +135,23 @@
     document.getElementById('sub').textContent = t.subtotal + ' ج.م';
     document.getElementById('del').textContent = t.delivery ? t.delivery + ' ج.م' : 'مجاني';
     document.getElementById('tot').textContent = t.total + ' ج.م';
-    const remain = Math.max(0, s.freeDeliveryOver - t.subtotal);
-    document.getElementById('progBar').style.width = Math.min(100, Math.round(t.subtotal / s.freeDeliveryOver * 100)) + '%';
-    document.getElementById('progText').textContent = remain > 0 ? 'أضف ' + remain + ' ج واصل على توصيل مجاني!' : 'مبروك — التوصيل مجاني على الطلب ده';
+    const progBox = document.getElementById('progBox');
+    if (t.freeOn) {
+      progBox.style.display = '';
+      const remain = Math.max(0, s.freeDeliveryOver - t.subtotal);
+      document.getElementById('progBar').style.width = Math.min(100, Math.round(t.subtotal / s.freeDeliveryOver * 100)) + '%';
+      document.getElementById('progText').textContent = remain > 0 ? 'أضف ' + remain + ' ج واصل على توصيل مجاني!' : 'مبروك — التوصيل مجاني على الطلب ده';
+    } else { progBox.style.display = 'none'; }
     const note = document.getElementById('note');
-    if (!t.subtotal) { note.className = 'note'; note.textContent = 'الحد الأدنى ' + s.minPieces + ' قطعة.'; }
-    else if (t.shortPieces > 0) { note.className = 'note warn'; note.textContent = 'ناقصك ' + t.shortPieces + ' قطعة للحد الأدنى (' + s.minPieces + ' قطعة).'; }
-    else if (t.shortAmount > 0) { note.className = 'note warn'; note.textContent = 'الحد الأدنى للطلب ' + s.minOrder + ' ج — ناقصك ' + t.shortAmount + ' ج.'; }
-    else { note.className = 'note'; note.textContent = 'تمام — الطلب جاهز، الدفع كاش عند الاستلام.'; }
+    if (!t.subtotal) { note.className = 'note'; note.textContent = 'اختار حاجة من المنيو الأول.'; }
+    else { note.className = 'note'; note.textContent = 'تمام — الطلب جاهز، الدفع ' + GogoStore.payLabel(chosen) + '.'; }
     const btn = document.getElementById('submit');
     btn.disabled = !t.canOrder;
     if (t.canOrder) {
       btn.innerHTML = 'تأكيد الطلب عبر واتساب';
       btn.style.background = ''; btn.style.color = ''; btn.style.border = '';
     } else {
-      const reason = !t.subtotal ? 'اختار منتجات الأول'
-        : t.shortPieces > 0 ? 'ناقصك ' + t.shortPieces + ' قطعة للحد الأدنى'
-        : 'ناقصك ' + t.shortAmount + ' ج للحد الأدنى';
-      btn.innerHTML = reason + ' ← كمّل الطلب';
+      btn.innerHTML = 'اختار منتجات الأول ← كمّل الطلب';
       btn.style.background = '#fff'; btn.style.color = 'var(--pink-deep)';
       btn.style.border = '2px solid var(--pink)'; btn.style.opacity = '1';
       btn.disabled = false;
@@ -148,11 +170,17 @@
     if (!area) { GogoUI.toast('اختار المنطقة'); sel.focus(); return; }
     if (address.length < 6) { GogoUI.toast('اكتب العنوان بالتفصيل'); document.getElementById('address').focus(); return; }
     const lm = document.getElementById('landmark').value.trim();
-    const order = GogoStore.placeOrder({ name: name, phone: phone, area: area, address: address + (lm ? ' — ' + lm : ''), notes: '' });
+    let ref = '';
+    if (chosen !== 'cod') {
+      const rf = document.getElementById('payref');
+      ref = rf ? rf.value.trim() : '';
+      if (ref.length < 4) { GogoUI.toast('اكتب رقم عملية التحويل الأول'); if (rf) rf.focus(); return; }
+    }
+    const order = GogoStore.placeOrder({ name: name, phone: phone, area: area, address: address + (lm ? ' — ' + lm : ''), notes: '' }, { method: chosen, ref: ref });
     window.open(GogoStore.whatsappLink(order), '_blank');
     location.href = 'order.html?no=' + encodeURIComponent(order.no);
   };
-  render();
+  payBox(); refBox(); render();
 })();
 </script>
 </body></html>

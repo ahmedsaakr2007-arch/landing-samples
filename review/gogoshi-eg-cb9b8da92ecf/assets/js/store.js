@@ -80,12 +80,12 @@ const GogoStore = (() => {
       bundle = catalog.bundles.find(b => b.id === c.bundle);
       if (bundle && bundle.price) { subtotal += bundle.price; pieces += bundle.pieces; }
     }
-    const delivery = subtotal === 0 || subtotal >= s.freeDeliveryOver ? 0 : s.deliveryFee;
-    const shortPieces = Math.max(0, s.minPieces - pieces);
-    const shortAmount = Math.max(0, s.minOrder - subtotal);
+    /* no minimum order: an order only needs something in the cart.
+       free delivery is a switch in the dashboard, not a hard-coded rule */
+    const freeOn = s.freeDeliveryEnabled !== false;
+    const delivery = (subtotal === 0 || !freeOn || subtotal >= s.freeDeliveryOver) ? 0 : s.deliveryFee;
     return { subtotal: subtotal, delivery: delivery, total: subtotal + delivery, pieces: pieces, bundle: bundle,
-             shortPieces: shortPieces, shortAmount: shortAmount,
-             canOrder: subtotal > 0 && shortPieces === 0 && shortAmount === 0 };
+             freeOn: freeOn, canOrder: subtotal > 0 };
   }
 
   function getOrders() { return read(K.orders, []); }
@@ -99,7 +99,7 @@ const GogoStore = (() => {
     }
     return 'GG-' + String(Date.now()).slice(-5) + Math.floor(Math.random() * 10);
   }
-  function placeOrder(customer) {
+  function placeOrder(customer, payment) {
     const t = totals(); const c = getCart();
     if (!t.canOrder) throw new Error('minimum');
     const lines = c.items.map(i => {
@@ -111,9 +111,10 @@ const GogoStore = (() => {
     saveCustomer(customer);
     const orders = getOrders();
     const no = nextOrderNo(orders);
+    const pay = payment || {};
     const order = { no: no, id: 'ord-' + Date.now() + '-' + Math.floor(Math.random() * 900 + 100), createdAt: new Date().toISOString(),
                     customer: customer, lines: lines, subtotal: t.subtotal, delivery: t.delivery,
-                    total: t.total, pieces: t.pieces, payment: 'cod', status: 'new' };
+                    total: t.total, pieces: t.pieces, payment: pay.method || 'cod', paymentRef: pay.ref || '', status: 'new' };
     orders.unshift(order); write(K.orders, orders);
     clearCart();
     if (typeof GogoCloud !== 'undefined') {
@@ -133,6 +134,9 @@ const GogoStore = (() => {
   function saveSettings(s) { write(K.settings, s); catalog.settings = Object.assign({}, catalog.settings, s); }
   function resetProducts() { localStorage.removeItem(K.products); localStorage.removeItem(K.settings); catalog = null; }
 
+  const PAY_LABELS = { cod: 'كاش عند الاستلام', instapay: 'إنستاباي', vodafone: 'فودافون كاش' };
+  function payLabel(id) { return PAY_LABELS[id] || PAY_LABELS.cod; }
+
   function lineName(l) {
     const p = product(l.id);
     return (p && p.name) ? p.name : (l.nameEn || l.name);
@@ -146,7 +150,7 @@ const GogoStore = (() => {
       'الاسم: ' + order.customer.name + '\nالموبايل: ' + order.customer.phone + '\n' +
       'العنوان: ' + order.customer.area + ' — ' + order.customer.address + '\n' +
       (order.customer.notes ? 'ملاحظات: ' + order.customer.notes + '\n' : '') +
-      'الدفع: كاش عند الاستلام';
+      'الدفع: ' + payLabel(order.payment) + (order.paymentRef ? ' — رقم العملية: ' + order.paymentRef : '');
     return 'https://wa.me/' + s.whatsapp + '?text=' + encodeURIComponent(msg);
   }
 
@@ -156,5 +160,5 @@ const GogoStore = (() => {
            placeOrder: placeOrder, updateOrder: updateOrder,
            saveBannersLocal: saveBannersLocal, saveBannersEn: saveBannersEn,
            saveProducts: saveProducts, saveSettings: saveSettings, resetProducts: resetProducts,
-           whatsappLink: whatsappLink, lineName: lineName, keys: K };
+           whatsappLink: whatsappLink, lineName: lineName, payLabel: payLabel, keys: K };
 })();
