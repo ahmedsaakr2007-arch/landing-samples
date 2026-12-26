@@ -434,10 +434,9 @@ footer .bottom{border-top:1px solid var(--footer-line);margin-top:24px;padding-t
 .dots button.on{background:#fff;width:22px}
 .hero-copy{transition:opacity .18s ease}
 
-/* navigation: cross-fade between pages instead of a white flash */
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.16s}
+/* navigation: paint the brand background instantly, no cross-fade between documents */
 html{background:#fff8f6}
+html,body{background-color:#fff8f6}
 
 /* hero slide subtitle: fits inside the banner on phones, never cut mid-line */
 @media(max-width:720px){
@@ -453,3 +452,21 @@ html{background:#fff8f6}
   .hero-copy .kicker{text-shadow:0 2px 8px rgba(110,0,40,.5)}
   .dots{z-index:3}
 }
+
+/* ---------- motion layer ---------- */
+@media(prefers-reduced-motion:no-preference){
+  html.has-motion [data-rv]{opacity:0;transform:translateY(16px)}
+  html.has-motion [data-rv].in{opacity:1;transform:none;
+    transition:opacity .44s cubic-bezier(.22,.7,.3,1) var(--rv-delay,0ms),transform .44s cubic-bezier(.22,.7,.3,1) var(--rv-delay,0ms)}
+  html.has-motion .hero-photo{transform:translate3d(0,var(--drift,0px),0) scale(1.05);will-change:transform}
+  html.has-motion .pcard:active,html.has-motion .btn:active,html.has-motion .plus:active,html.has-motion .cat:active{transform:scale(.97);transition:transform .12s}
+  html.has-motion .pcard{transition:transform .18s ease,box-shadow .18s ease}
+  html.has-motion .pcard:hover{transform:translateY(-3px)}
+  html.has-motion .cat:hover .ic,html.has-motion .cat:hover{transform:translateY(-2px)}
+  html.has-motion .cat{transition:transform .18s ease}
+  html.has-motion .plus:hover{transform:scale(1.08)}
+  html.has-motion .bump-count.pulse,html.has-motion [data-cart-count].pulse{animation:badgePulse .46s ease}
+  html.has-motion .dots button.on{transition:width .2s,background .2s}
+}
+@keyframes badgePulse{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
+html.no-motion [data-rv]{opacity:1;transform:none}
