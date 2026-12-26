@@ -57,7 +57,9 @@
    "tag": "",
    "image": "images/products/menu/classic-glazed.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 314,
+   "h": 302
   },
   {
    "id": "bowtie-donut",
@@ -70,7 +72,9 @@
    "tag": "",
    "image": "images/products/menu/bowtie-donut.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 389,
+   "h": 302
   },
   {
    "id": "oreo-cream",
@@ -83,7 +87,9 @@
    "tag": "",
    "image": "images/products/menu/oreo-cream.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 346,
+   "h": 335
   },
   {
    "id": "lotus-stuffed",
@@ -96,7 +102,9 @@
    "tag": "",
    "image": "images/products/menu/lotus-stuffed.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 345,
+   "h": 335
   },
   {
    "id": "custard-stuffed",
@@ -109,7 +117,9 @@
    "tag": "",
    "image": "images/products/menu/custard-stuffed.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 352,
+   "h": 288
   },
   {
    "id": "cream-brule",
@@ -122,7 +132,9 @@
    "tag": "",
    "image": "images/products/menu/cream-brule.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 376,
+   "h": 256
   },
   {
    "id": "nutella-volcano",
@@ -135,7 +147,9 @@
    "tag": "",
    "image": "images/products/menu/nutella-volcano.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 324,
+   "h": 324
   },
   {
    "id": "blueberry-cheesecake",
@@ -148,7 +162,9 @@
    "tag": "",
    "image": "images/products/menu/blueberry-cheesecake.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 313,
+   "h": 324
   },
   {
    "id": "ferrero-chocolate",
@@ -161,7 +177,9 @@
    "tag": "",
    "image": "images/products/menu/ferrero-chocolate.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 324,
+   "h": 313
   },
   {
    "id": "matilda-cake",
@@ -174,7 +192,9 @@
    "tag": "",
    "image": "images/products/menu/matilda-cake.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 346,
+   "h": 324
   },
   {
    "id": "strawberry-ball",
@@ -187,7 +207,9 @@
    "tag": "",
    "image": "images/products/menu/strawberry-ball.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 356,
+   "h": 302
   },
   {
    "id": "kinder-bueno",
@@ -200,7 +222,9 @@
    "tag": "",
    "image": "images/products/menu/kinder-bueno.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 346,
+   "h": 281
   },
   {
    "id": "dubai-chocolate",
@@ -213,7 +237,9 @@
    "tag": "",
    "image": "images/products/menu/dubai-chocolate.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 360,
+   "h": 340
   },
   {
    "id": "time-to-mango",
@@ -226,7 +252,9 @@
    "tag": "",
    "image": "images/products/menu/time-to-mango.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 352,
+   "h": 332
   },
   {
    "id": "tiramisu",
@@ -239,7 +267,9 @@
    "tag": "",
    "image": "images/products/menu/tiramisu.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 378,
+   "h": 389
   },
   {
    "id": "flan",
@@ -252,7 +282,9 @@
    "tag": "",
    "image": "images/products/menu/flan.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 335,
+   "h": 291
   },
   {
    "id": "cloud-cake",
@@ -265,7 +297,9 @@
    "tag": "",
    "image": "images/products/menu/cloud-cake.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 410,
+   "h": 345
   },
   {
    "id": "franui",
@@ -278,7 +312,9 @@
    "tag": "",
    "image": "images/products/menu/franui.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 335,
+   "h": 302
   },
   {
    "id": "double-sauce",
@@ -291,7 +327,9 @@
    "tag": "",
    "image": "images/products/menu/double-sauce.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 335,
+   "h": 302
   },
   {
    "id": "cinnamon-roll",
@@ -304,7 +342,9 @@
    "tag": "",
    "image": "images/products/menu/cinnamon-roll.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 314,
+   "h": 313
   },
   {
    "id": "boba-latte",
@@ -317,7 +357,9 @@
    "tag": "",
    "image": "images/products/menu/boba-latte.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 335,
+   "h": 313
   },
   {
    "id": "el-mordjene-hazelnut-cream",
@@ -330,7 +372,9 @@
    "tag": "",
    "image": "images/products/menu/el-mordjene-hazelnut-cream.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 312,
+   "h": 288
   },
   {
    "id": "mordjene-chocolate",
@@ -343,7 +387,9 @@
    "tag": "",
    "image": "images/products/menu/mordjene-chocolate.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 308,
+   "h": 312
   },
   {
    "id": "share-box-16",
@@ -356,7 +402,9 @@
    "tag": "",
    "image": "images/products/menu/share-box-16.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 335,
+   "h": 302
   },
   {
    "id": "share-box-20",
@@ -369,7 +417,9 @@
    "tag": "",
    "image": "images/products/menu/share-box-20.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 346,
+   "h": 302
   },
   {
    "id": "share-box-32",
@@ -382,7 +432,9 @@
    "tag": "",
    "image": "images/products/menu/share-box-32.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 346,
+   "h": 303
   },
   {
    "id": "hazelnut-lover-bundle",
@@ -395,7 +447,9 @@
    "tag": "",
    "image": "images/products/menu/hazelnut-lover-bundle.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 360,
+   "h": 464
   },
   {
    "id": "classic-glazed-lover",
@@ -408,7 +462,9 @@
    "tag": "",
    "image": "images/products/menu/classic-glazed-lover.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 420,
+   "h": 325
   },
   {
    "id": "best-seller-bundle",
@@ -421,7 +477,9 @@
    "tag": "",
    "image": "images/products/menu/best-seller-bundle.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 420,
+   "h": 333
   },
   {
    "id": "happy-birthday-card",
@@ -434,7 +492,9 @@
    "tag": "",
    "image": "images/products/menu/happy-birthday-card.png",
    "available": true,
-   "confidence": "menu"
+   "confidence": "menu",
+   "w": 420,
+   "h": 292
   },
   {
    "id": "cotton-candy",
@@ -1067,7 +1127,7 @@
    "kicker": "عرض الأسبوع",
    "title_ar": "بوكس ١٦ قطعة",
    "sub_ar": "اختار نكهاتك ووفّر — التوصيل مجاني فوق ٧٠٠ ج.",
-   "image": "",
+   "image": "images/products/menu/share-box-16.png",
    "product_id": "",
    "cta_label": "شوف البوكسات",
    "cta_href": "menu.html?c=boxes",
@@ -1079,7 +1139,7 @@
    "kicker": "الأكثر مبيعًا",
    "title_ar": "Strawberry Ball",
    "sub_ar": "فراولة طازة وكريمة على دونات طري.",
-   "image": "",
+   "image": "images/products/menu/strawberry-ball.png",
    "product_id": "strawberry-ball",
    "cta_label": "اطلبها",
    "cta_href": "menu.html#strawberry-ball",
@@ -1090,8 +1150,8 @@
    "sort": 4,
    "kicker": "توصيل",
    "title_ar": "بنوصلك لباب البيت",
-   "sub_ar": "زهراء المعادي والمعادي — يوميًا ١٢ ظهرًا لـ ٢ صباحًا.",
-   "image": "",
+   "sub_ar": "بنوصلك لباب البيت — مفتوح ٢٤ ساعة، زهراء المعادي والمعادي.",
+   "image": "images/products/menu/classic-glazed-lover.png",
    "product_id": "",
    "cta_label": "اعرف أكتر",
    "cta_href": "menu.html",

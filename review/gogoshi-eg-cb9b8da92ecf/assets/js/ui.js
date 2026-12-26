@@ -129,7 +129,19 @@ const GogoUI = (() => {
     });
   }
 
-  function card(p) {
+  /* one <picture> per product: WebP first, the original PNG as the fallback.
+     width and height are the file's real pixels so nothing jumps while it loads */
+  function picture(p, eager) {
+    const webp = (p.image || '').replace(/\.png$/i, '.webp');
+    const w = p.w || 420, h = p.h || 420;
+    return '<picture>' +
+      '<source srcset="' + webp + '" type="image/webp">' +
+      '<img src="' + p.image + '" alt="' + p.name + '" width="' + w + '" height="' + h + '"' +
+      ' loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async"' + (eager ? ' fetchpriority="high"' : '') + '>' +
+      '</picture>';
+  }
+
+  function card(p, eager) {
     const fav = (window.GogoFav && GogoFav.has(p.id)) ? ' on' : '';
     const old = p.oldPrice ? '<span class="old">' + p.oldPrice + ' ج.م</span>' : '';
     const rating = p.rating ? '<div class="rating"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5 4.7 1.3 6.8L12 17.8 5.9 20.6 7.2 13.8 2.2 9.1l6.9-.8z"/></svg><span>' + p.rating + '</span>' + (p.reviews ? '<i>(' + p.reviews + ')</i>' : '') + '</div>' : '';
@@ -138,7 +150,7 @@ const GogoUI = (() => {
       '<div class="ph">' +
         '<button class="heart' + fav + '" data-fav="' + p.id + '" aria-label="المفضلة"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.35-7-9a4 4 0 017-2.65A4 4 0 0119 11c0 4.65-7 9-7 9z"/></svg></button>' +
         (p.rating ? '<div class="ratepill"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5 4.7 1.3 6.8L12 17.8 5.9 20.6 7.2 13.8 2.2 9.1l6.9-.8z"/></svg><span>' + p.rating + '</span></div>' : '') +
-        '<a class="phlink" href="menu.html#' + p.id + '"><img src="' + p.image + '" alt="' + p.name + '" loading="lazy" width="800" height="800"></a>' +
+        '<a class="phlink" href="menu.html#' + p.id + '">' + picture(p, eager) + '</a>' +
       '</div>' +
       '<div class="body">' +
         rating +
@@ -193,6 +205,6 @@ const GogoUI = (() => {
     });
   }
 
-  return { badge: badge, toast: toast, header: header, chrome: chrome, card: card, quickView: quickView, closeQuickView: closeQuickView, wireQuickView: wireQuickView,
+  return { badge: badge, toast: toast, header: header, chrome: chrome, card: card, picture: picture, quickView: quickView, closeQuickView: closeQuickView, wireQuickView: wireQuickView,
            wireCards: wireCards, wireFav: wireFav, fav: GogoFav };
 })();

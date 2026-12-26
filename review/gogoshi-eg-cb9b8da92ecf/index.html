@@ -7,8 +7,9 @@
 <meta name="description" content="دوناتس طازة كل يوم في المعادي. اطلب على واتساب، الدفع كاش عند الاستلام.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ec3a6e'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23fff8f6'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261227h">
-<link rel="stylesheet" href="assets/css/extras.css?v=20261227h">
+<link rel="preload" as="image" href="images/hero-group-wide.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227i">
+<link rel="stylesheet" href="assets/css/extras.css?v=20261227i">
 <script>try{var _l=localStorage.getItem("gogoshi_lang_v1")||"ar";document.documentElement.lang=_l;document.documentElement.dir=_l==="en"?"ltr":"rtl";}catch(e){}</script>
 </head>
 <body>
@@ -69,8 +70,10 @@
     <div class="grid" id="catGrid"></div>
   </section>
 
+  <section id="bestSection">
   <div class="sect-head"><h2>الأكثر مبيعًا</h2><a href="menu.html">عرض الكل ‹</a></div>
   <div class="grid" id="bestGrid"></div>
+  </section>
 
   <div class="promo" id="promo" hidden>
     <div>
@@ -90,11 +93,11 @@
 </footer>
 
 
-<script src="assets/js/cloud.js?v=20261227h"></script>
-<script src="assets/js/store.js?v=20261227h"></script>
-<script src="assets/js/ui.js?v=20261227h"></script>
-<script src="assets/js/motion.js?v=20261227h"></script>
-<script src="assets/js/i18n.js?v=20261227h"></script>
+<script src="assets/js/cloud.js?v=20261227i"></script>
+<script src="assets/js/store.js?v=20261227i"></script>
+<script src="assets/js/ui.js?v=20261227i"></script>
+<script src="assets/js/motion.js?v=20261227i"></script>
+<script src="assets/js/i18n.js?v=20261227i"></script>
 <script>
 (async function () {
   const cat = await GogoStore.load();
@@ -171,20 +174,13 @@
     const cta = document.getElementById('heroCta');
     cta.textContent = (e.cta || b.cta_label || 'اطلب الآن') + ' ←';
     cta.href = b.cta_href || 'menu.html';
-    if (prod && !b.image) {
-      heroPhoto.style.backgroundImage = 'url("' + prod.image + '"), radial-gradient(closest-side,#fff 96%,rgba(255,255,255,0) 100%)';
-      heroPhoto.style.backgroundSize = '80% auto, 88% 88%';
-      heroPhoto.style.backgroundPosition = 'center, center';
-    } else if (b.image) {
-      heroPhoto.style.backgroundImage = 'url("' + b.image + '")';
-      heroPhoto.style.backgroundSize = 'cover';
-      heroPhoto.style.backgroundPosition = 'left center';
-    } else {
-      heroPhoto.style.backgroundImage = 'url("images/hero-group-wide.png")';
-      heroPhoto.style.backgroundSize = 'cover';
-      heroPhoto.style.backgroundPosition = 'left center';
-    }
-    heroPhoto.style.backgroundRepeat = 'no-repeat';
+    const src = b.image || (prod && prod.image) || 'images/hero-group-wide.png';
+    const webp = src.replace(/\.png$/i, '.webp');
+    const iw = (prod && prod.w) ? prod.w : 900, ih = (prod && prod.h) ? prod.h : 334;
+    const first = i === 0;
+    heroPhoto.innerHTML = '<picture><source srcset="' + webp + '" type="image/webp">' +
+      '<img src="' + src + '" alt="" width="' + iw + '" height="' + ih + '"' +
+      ' decoding="async" loading="' + (first ? 'eager' : 'lazy') + '"' + (first ? ' fetchpriority="high"' : '') + '></picture>';
     dotsEl.innerHTML = slides.map(function (_, k) {
       return '<button class="' + (k === i ? 'on' : '') + '" data-dot="' + k + '" aria-label="سلايد ' + (k + 1) + '"></button>';
     }).join('');
@@ -194,12 +190,33 @@
     copy.style.opacity = '0';
     setTimeout(function () { si = i; paint(si); copy.style.opacity = '1'; }, 140);
   }
-  function start() { stop(); if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { go((si + 1) % slides.length); }, 5000); }
+  let handStopped = false;
+  function start() {
+    stop();
+    if (handStopped) return;
+    if (slides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(function () { go((si + 1) % slides.length); }, 5000);
+    }
+  }
   function stop() { if (timer) clearInterval(timer); timer = null; }
+  function byHand(i) { handStopped = true; stop(); go(i); }
   if (slides.length) { paint(0); start(); }
-  dotsEl.addEventListener('click', function (e) { const b = e.target.closest('[data-dot]'); if (!b) return; go(Number(b.getAttribute('data-dot'))); start(); });
+  dotsEl.addEventListener('click', function (e) { const b = e.target.closest('[data-dot]'); if (!b) return; byHand(Number(b.getAttribute('data-dot'))); });
   const heroEl = document.getElementById('hero');
-  heroEl.addEventListener('pointerenter', stop); heroEl.addEventListener('pointerleave', start);
+  heroEl.addEventListener('pointerenter', stop);
+  heroEl.addEventListener('pointerleave', start);
+  heroEl.addEventListener('touchstart', stop, { passive: true });
+  heroEl.addEventListener('touchend', function () { if (!handStopped) start(); }, { passive: true });
+  let tx = null, ty = null;
+  heroEl.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  heroEl.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    tx = null; ty = null;
+    if (Math.abs(dx) < 45 || Math.abs(dy) > Math.abs(dx)) return;
+    const next = dx < 0 ? (si + 1) % slides.length : (si - 1 + slides.length) % slides.length;
+    byHand(next);
+  }, { passive: true });
   const icons = { standard: 'images/products/menu/classic-glazed.png', premium: 'images/products/menu/cloud-cake.png', special: 'images/products/menu/double-sauce.png', boxes: 'images/products/menu/share-box-16.png', all: 'images/products/menu/classic-glazed.png' };
   const cats = [{ id: 'all', name: 'الكل' }].concat(cat.categories);
   const catsEl = document.getElementById('cats');
@@ -213,7 +230,7 @@
     const list = cat.products.filter(function (p) { return p.available !== false && (id === 'all' || p.category === id); });
     const row = cats.filter(function (c) { return c.id === id; })[0];
     inlineTitle.textContent = id === 'all' ? 'كل الأصناف' : (row ? row.name : '');
-    inlineGrid.innerHTML = list.map(GogoUI.card).join('');
+    inlineGrid.innerHTML = list.map(function (p, k) { return GogoUI.card(p, k < 2); }).join('');
     GogoUI.wireCards(inlineGrid); GogoUI.wireFav(inlineGrid); GogoUI.wireQuickView(inlineGrid);
     inline.hidden = false;
     catsEl.querySelectorAll('.cat').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-cat') === id); });
@@ -232,7 +249,8 @@
   });
   const picks = cat.products.filter(function (p) { return p.tag === 'best' && p.available !== false; }).slice(0, 8);
   const grid = document.getElementById('bestGrid');
-  if (!picks.length) { const sec = grid.previousElementSibling; if (sec) sec.style.display = 'none'; grid.style.display = 'none'; }
+  const bestSection = document.getElementById('bestSection');
+  if (!picks.length) { bestSection.hidden = true; bestSection.style.display = 'none'; }
   grid.innerHTML = picks.map(GogoUI.card).join('');
   GogoUI.wireCards(grid); GogoUI.wireFav(grid); GogoUI.wireQuickView(grid);
   document.addEventListener('cart:change', GogoUI.badge);
