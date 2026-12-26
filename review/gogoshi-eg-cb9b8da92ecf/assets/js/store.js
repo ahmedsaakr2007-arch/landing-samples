@@ -207,7 +207,9 @@ const GogoStore = (() => {
   function saveBannersLocal(rows) { write(K.banners, rows); if (catalog) catalog.banners = rows; }
   function saveBannersEn(map) { write(K.bannersEn, map || {}); if (catalog) catalog.bannersEn = map || {}; }
   function saveProducts(list) { write(K.products, list); catalog.products = list; }
-  function saveSettings(s) { write(K.settings, s); catalog.settings = Object.assign({}, catalog.settings, s); }
+  /* mutate in place: the dashboard holds a reference to this object and reads
+     the values back when it pushes them to the server */
+  function saveSettings(s) { write(K.settings, s); catalog.settings = Object.assign(catalog.settings || {}, s); return catalog.settings; }
   function resetProducts() { localStorage.removeItem(K.products); localStorage.removeItem(K.settings); catalog = null; }
 
   const PAY_LABELS = { cod: { ar: 'كاش عند الاستلام', en: 'Cash on delivery' },
