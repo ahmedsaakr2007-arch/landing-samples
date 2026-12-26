@@ -1029,8 +1029,13 @@ html.no-motion .hero{--drift:0px!important}
     return rows;
   }
   function siteSettingsRow(motionOff) {
-    return { id: 'site-settings', sort: 0, kicker: 'motion', title_ar: motionOff ? 'off' : 'on', sub_ar: '',
-             image: '', product_id: '', cta_label: '', cta_href: '', active: true };
+    const en = {};
+    (cat.banners || []).forEach(function (b) {
+      const m = (cat.bannersEn || {})[b.id];
+      if (b.id && m && (m.title || m.sub || m.cta)) en[b.id] = m;
+    });
+    return { id: 'site-settings', sort: 0, kicker: 'motion', title_ar: motionOff ? 'off' : 'on',
+             sub_ar: JSON.stringify(en), image: '', product_id: '', cta_label: '', cta_href: '', active: true };
   }
   async function pushSiteSettings(motionOff) {
     const rows = bannerRows(siteSettingsRow(motionOff));
@@ -1049,6 +1054,7 @@ html.no-motion .hero{--drift:0px!important}
       v.innerHTML = '<div class="panel"><h3>بانرات الصفحة الرئيسية</h3>' +
         '<div class="hint">كل سلايد هنا بيظهر في السلايدر اللي فوق في الصفحة الرئيسية، بالترتيب ده. السلايدر بيلف لوحده كل ٥ ثواني.</div>' +
         '<div id="blist">' + (list.length ? list.map(function (b, i) {
+          const en = (cat.bannersEn || {})[b.id] || {};
           const prod = b.product_id ? cat.products.find(function (p) { return p.id === b.product_id; }) : null;
           const thumb = b.image || (prod ? prod.image : '');
           return '<div class="panel" style="margin:12px 0;background:#fff">' +
@@ -1071,9 +1077,9 @@ html.no-motion .hero{--drift:0px!important}
                 '<div class="field"><label>صورة بدل المنتج (اختياري)</label><input data-f="image" data-i="' + i + '" value="' + (b.image || '') + '" placeholder="images/..."></div>' +
                 '<div class="field"><label>نص الزر</label><input data-f="cta_label" data-i="' + i + '" value="' + (b.cta_label || '') + '"></div>' +
                 '<div class="field"><label>لينك الزر</label><input data-f="cta_href" data-i="' + i + '" value="' + (b.cta_href || '') + '"></div>' +
-                '<div class="field"><label>العنوان بالإنجليزي</label><input data-fe="title" data-i="' + i + '" value="' + (b.title_en || '') + '" placeholder="Share box 16"></div>' +
-                '<div class="field"><label>الوصف بالإنجليزي</label><input data-fe="sub" data-i="' + i + '" value="' + (b.sub_en || '') + '"></div>' +
-                '<div class="field"><label>نص الزر بالإنجليزي</label><input data-fe="cta" data-i="' + i + '" value="' + (b.cta_en || '') + '" placeholder="See the boxes"></div>' +
+                '<div class="field"><label>العنوان بالإنجليزي</label><input data-fe="title" data-i="' + i + '" value="' + (en.title || b.title_en || '') + '" placeholder="Share box 16"></div>' +
+                '<div class="field"><label>الوصف بالإنجليزي</label><input data-fe="sub" data-i="' + i + '" value="' + (en.sub || b.sub_en || '') + '"></div>' +
+                '<div class="field"><label>نص الزر بالإنجليزي</label><input data-fe="cta" data-i="' + i + '" value="' + (en.cta || b.cta_en || '') + '" placeholder="See the boxes"></div>' +
               '</div></div>' +
             '</div></div>';
         }).join('') : '<div class="empty">مفيش سلايدات. ضيف أول واحد.</div>') + '</div>' +
@@ -1123,11 +1129,12 @@ html.no-motion .hero{--drift:0px!important}
           await GogoCloud.saveBanners(pass(), rows);
           cat.banners = rows.filter(function (r) { return r.id !== 'site-settings'; });
           GogoStore.saveBannersLocal(rows);
-          const enMap = {};
+          const enMap = Object.assign({}, cat.bannersEn || {});
           list.forEach(function (b) {
             if (!b.id) return;
             if (b.title_en || b.sub_en || b.cta_en) enMap[b.id] = { title: b.title_en || '', sub: b.sub_en || '', cta: b.cta_en || '' };
           });
+          cat.bannersEn = enMap;
           GogoStore.saveBannersEn(enMap);
           GogoUI.toast('اتحفظت البانرات في الموقع', true);
           show('banners');

@@ -31,7 +31,15 @@ const GogoStore = (() => {
     const siteRow = rows.filter(function (r) { return r.id === 'site-settings'; })[0] || null;
     const slides = rows.filter(function (r) { return r.id !== 'site-settings'; });
     const settings = Object.assign({}, base.settings, savedSettings || {});
-    if (siteRow) settings.motionOff = String(siteRow.title_ar || '').trim() === 'off';
+    if (siteRow) {
+      settings.motionOff = String(siteRow.title_ar || '').trim() === 'off';
+      /* the English banner copy travels in the same record, so a visitor sees
+         what the shop typed instead of what their own browser remembers */
+      const blob = String(siteRow.sub_ar || '').trim();
+      if (blob.charAt(0) === '{') {
+        try { const map = JSON.parse(blob); if (map && typeof map === 'object') bannersEn = Object.assign({}, bannersEn || {}, map); } catch (e) {}
+      }
+    }
     return {
       products: savedProducts || base.products,
       categories: base.categories,
