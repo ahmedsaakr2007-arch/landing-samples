@@ -30,7 +30,7 @@ const GogoStore = (() => {
       categories: base.categories,
       bundles: base.bundles,
       settings: Object.assign({}, base.settings, savedSettings || {}),
-      banners: read(K.banners, null) || base.banners || [],
+      banners: read(K.banners, null) || (cloudBanners && cloudBanners.length ? cloudBanners : (base.banners || [])),
       bannersEn: read(K.bannersEn, {}) || {}
     };
     return catalog;
