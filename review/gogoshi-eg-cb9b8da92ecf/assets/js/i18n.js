@@ -55,7 +55,13 @@ const GogoI18N = (() => {
     'نسخة تجريبية للمراجعة — الصور بديلة لحد ما صور المحل الأصلية توصل': 'Review build — placeholder photos until the shop sends the originals',
     'محتاج نت عشان تدخل.': 'Needs a connection to sign in.', 'بيدخل…': 'Signing in…', 'كلمة السر غلط.': 'Wrong password.',
     'مش قادر أوصل للسيرفر، جرّب تاني.': 'Cannot reach the server, try again.',
-    'DONUTS · جوجوشي دونتس': 'DONUTS · GOGOSHI', 'DONUTS · المنيو': 'DONUTS · MENU', 'DONUTS · لوحة التحكم': 'DONUTS · DASHBOARD'
+    'DONUTS · جوجوشي دونتس': 'DONUTS · GOGOSHI', 'DONUTS · المنيو': 'DONUTS · MENU', 'DONUTS · لوحة التحكم': 'DONUTS · DASHBOARD',
+    'المنيو · DONUTS': 'MENU · DONUTS', 'لوحة التحكم · DONUTS': 'DASHBOARD · DONUTS',
+    'أضف للسلة': 'Add to cart', 'رجوع للمنيو': 'Back to the menu', 'اضغط للتكبير': 'Tap to zoom',
+    'اطلب على واتساب': 'Order on WhatsApp', 'كلّمنا على واتساب': 'Message us on WhatsApp',
+    'دوّر على نكهة… مثال: تيراميسو، بوبا، كنافة': 'Search a flavour… e.g. tiramisu, boba, konafa',
+    'ابحث': 'Search', 'المنيو كامل': 'The full menu', 'سلة الطلب': 'Your cart',
+    'تمت الإضافة للسلة': 'Added to cart', 'المنتج مش موجود': 'Product not found'
   };
 
   const RULES = [
@@ -68,6 +74,7 @@ const GogoI18N = (() => {
   ];
 
   let lang = 'ar';
+  try { const saved = localStorage.getItem(LKEY); if (saved === 'en' || saved === 'ar') lang = saved; } catch (e) {}
   const orig = new WeakMap();
 
   function translateNode(node) {
