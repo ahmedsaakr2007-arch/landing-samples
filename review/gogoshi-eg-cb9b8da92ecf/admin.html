@@ -125,9 +125,18 @@
   const fdate = function (iso) { const d = new Date(iso); return d.toLocaleDateString('ar-EG', { day: '2-digit', month: 'short' }) + ' · ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); };
 
   function openApp() { gate.style.display = 'none'; app.style.display = 'grid'; document.getElementById('promoFree').textContent = cat.settings.freeDeliveryOver; pullOrders().then(function(rows){ CLOUD_ORDERS = rows; show('overview'); }); }
-  document.getElementById('enter').onclick = function () {
-    if (document.getElementById('pass').value === cat.settings.adminPass) { sessionStorage.setItem(KEY, '1'); sessionStorage.setItem('gogoshi_pass', document.getElementById('pass').value); openApp(); }
-    else document.getElementById('gerr').textContent = 'كلمة السر غلط.';
+  document.getElementById('enter').onclick = async function () {
+    const v = document.getElementById('pass').value;
+    const err = document.getElementById('gerr');
+    err.textContent = '';
+    if (typeof GogoCloud === 'undefined') { err.textContent = 'محتاج نت عشان تدخل.'; return; }
+    this.disabled = true; this.textContent = 'بيدخل…';
+    try {
+      await GogoCloud.adminOrders(v);            // the server holds the real passcode
+      sessionStorage.setItem(KEY, '1'); sessionStorage.setItem('gogoshi_pass', v); openApp();
+    } catch (e) {
+      err.textContent = (e.message && e.message.indexOf('unauthorized') > -1) ? 'كلمة السر غلط.' : 'مش قادر أوصل للسيرفر، جرّب تاني.';
+    } finally { this.disabled = false; this.textContent = 'دخول'; }
   };
   document.getElementById('pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('enter').click(); });
   document.getElementById('logout').onclick = function (e) { e.preventDefault(); sessionStorage.removeItem(KEY); location.reload(); };
@@ -304,13 +313,23 @@
       '<div class="field"><label>الحد الأدنى للقطع</label><input id="s-pcs" type="number" value="' + s.minPieces + '"></div>' +
       '<div class="field"><label>الحد الأدنى للطلب (ج)</label><input id="s-min" type="number" value="' + s.minOrder + '"></div>' +
       '<div class="field"><label>توصيل مجاني بعد (ج)</label><input id="s-free" type="number" value="' + s.freeDeliveryOver + '"></div>' +
-      '<div class="field"><label>كلمة سر اللوحة</label><input id="s-pass" value="' + s.adminPass + '"></div></div>' +
+      '<div class="field"><label>كلمة سر جديدة للوحة</label><input id="s-pass" type="password" autocomplete="new-password" placeholder="سيبها فاضية لو مش عايز تغيّرها"></div></div>' +
       '<div class="field"><label>مناطق التوصيل (كل منطقة في سطر)</label><textarea id="s-areas" rows="4">' + s.areas.join('\n') + '</textarea></div>' +
       '<div class="field"><label>مواعيد العمل</label><input id="s-hours" value="' + (s.hours || '') + '"></div>' +
       '<button class="btn btn-p btn-sm" id="s-save">حفظ الإعدادات</button></div>';
-    document.getElementById('s-save').onclick = function () {
-      GogoStore.saveSettings({ whatsapp: document.getElementById('s-wa').value.trim(), deliveryFee: Number(document.getElementById('s-fee').value), minPieces: Number(document.getElementById('s-pcs').value), minOrder: Number(document.getElementById('s-min').value), freeDeliveryOver: Number(document.getElementById('s-free').value), adminPass: document.getElementById('s-pass').value, hours: document.getElementById('s-hours').value, areas: document.getElementById('s-areas').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) });
-      GogoUI.toast('اتحفظت الإعدادات', true);
+    document.getElementById('s-save').onclick = async function () {
+      const np = document.getElementById('s-pass').value.trim();
+      const cur = pass();
+      if (np && np !== cur) {
+        if (np.length < 4) { GogoUI.toast('كلمة السر ٤ حروف على الأقل'); return; }
+        try {
+          await GogoCloud.setAdminPass(cur, np);
+          sessionStorage.setItem('gogoshi_pass', np);
+          document.getElementById('s-pass').value = '';
+        } catch (e) { GogoUI.toast('مش قادر يغيّر كلمة السر — ' + e.message); return; }
+      }
+      GogoStore.saveSettings({ whatsapp: document.getElementById('s-wa').value.trim(), deliveryFee: Number(document.getElementById('s-fee').value), minPieces: Number(document.getElementById('s-pcs').value), minOrder: Number(document.getElementById('s-min').value), freeDeliveryOver: Number(document.getElementById('s-free').value), hours: document.getElementById('s-hours').value, areas: document.getElementById('s-areas').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) });
+      GogoUI.toast(np && np !== cur ? 'اتغيّرت كلمة السر واتحفظت الإعدادات' : 'اتحفظت الإعدادات', true);
     };
   }
   document.getElementById('exportBtn').onclick = function () {
