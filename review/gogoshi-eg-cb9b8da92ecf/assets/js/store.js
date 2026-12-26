@@ -6,7 +6,8 @@ const GogoStore = (() => {
     products: 'gogoshi_products_v2',
     settings: 'gogoshi_settings_v1',
     customer: 'gogoshi_customer_v1',
-    banners: 'gogoshi_banners_v1'
+    banners: 'gogoshi_banners_v1',
+    bannersEn: 'gogoshi_banners_en_v1'
   };
   let catalog = null;
 
@@ -29,7 +30,8 @@ const GogoStore = (() => {
       categories: base.categories,
       bundles: base.bundles,
       settings: Object.assign({}, base.settings, savedSettings || {}),
-      banners: read(K.banners, null) || base.banners || []
+      banners: read(K.banners, null) || base.banners || [],
+      bannersEn: read(K.bannersEn, {}) || {}
     };
     return catalog;
   }
@@ -126,6 +128,7 @@ const GogoStore = (() => {
   }
 
   function saveBannersLocal(rows) { write(K.banners, rows); if (catalog) catalog.banners = rows; }
+  function saveBannersEn(map) { write(K.bannersEn, map || {}); if (catalog) catalog.bannersEn = map || {}; }
   function saveProducts(list) { write(K.products, list); catalog.products = list; }
   function saveSettings(s) { write(K.settings, s); catalog.settings = Object.assign({}, catalog.settings, s); }
   function resetProducts() { localStorage.removeItem(K.products); localStorage.removeItem(K.settings); catalog = null; }
@@ -151,7 +154,7 @@ const GogoStore = (() => {
            removeLine: removeLine, setBundle: setBundle, clearCart: clearCart, totals: totals,
            getOrders: getOrders, getCustomer: getCustomer, saveCustomer: saveCustomer,
            placeOrder: placeOrder, updateOrder: updateOrder,
-           saveBannersLocal: saveBannersLocal,
+           saveBannersLocal: saveBannersLocal, saveBannersEn: saveBannersEn,
            saveProducts: saveProducts, saveSettings: saveSettings, resetProducts: resetProducts,
            whatsappLink: whatsappLink, lineName: lineName, keys: K };
 })();

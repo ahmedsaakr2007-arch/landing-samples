@@ -7,8 +7,8 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ec3a6e'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23fff8f6'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261227d">
-<link rel="stylesheet" href="assets/css/extras.css?v=20261227d">
+<link rel="stylesheet" href="assets/css/style.css?v=20261227e">
+<link rel="stylesheet" href="assets/css/extras.css?v=20261227e">
 <script>try{var _l=localStorage.getItem("gogoshi_lang_v1")||"ar";document.documentElement.lang=_l;document.documentElement.dir=_l==="en"?"ltr":"rtl";}catch(e){}</script>
 <style>
   body{background:var(--bg)}
@@ -133,9 +133,9 @@
   </main>
 </div>
 
-<script src="assets/js/cloud.js?v=20261227d"></script>
-<script src="assets/js/store.js?v=20261227d"></script>
-<script src="assets/js/ui.js?v=20261227d"></script>
+<script src="assets/js/cloud.js?v=20261227e"></script>
+<script src="assets/js/store.js?v=20261227e"></script>
+<script src="assets/js/ui.js?v=20261227e"></script>
 <script>
 (async function () {
   const cat = await GogoStore.load();
@@ -360,6 +360,9 @@
                 '<div class="field"><label>صورة بدل المنتج (اختياري)</label><input data-f="image" data-i="' + i + '" value="' + (b.image || '') + '" placeholder="images/..."></div>' +
                 '<div class="field"><label>نص الزر</label><input data-f="cta_label" data-i="' + i + '" value="' + (b.cta_label || '') + '"></div>' +
                 '<div class="field"><label>لينك الزر</label><input data-f="cta_href" data-i="' + i + '" value="' + (b.cta_href || '') + '"></div>' +
+                '<div class="field"><label>العنوان بالإنجليزي</label><input data-fe="title" data-i="' + i + '" value="' + (b.title_en || '') + '" placeholder="Share box 16"></div>' +
+                '<div class="field"><label>الوصف بالإنجليزي</label><input data-fe="sub" data-i="' + i + '" value="' + (b.sub_en || '') + '"></div>' +
+                '<div class="field"><label>نص الزر بالإنجليزي</label><input data-fe="cta" data-i="' + i + '" value="' + (b.cta_en || '') + '" placeholder="See the boxes"></div>' +
               '</div></div>' +
             '</div></div>';
         }).join('') : '<div class="empty">مفيش سلايدات. ضيف أول واحد.</div>') + '</div>' +
@@ -372,6 +375,12 @@
     function wire() {
       v.querySelectorAll('[data-f]').forEach(function (inp) {
         inp.onchange = function () { list[Number(inp.getAttribute('data-i'))][inp.getAttribute('data-f')] = inp.value; };
+      });
+      v.querySelectorAll('[data-fe]').forEach(function (inp) {
+        inp.onchange = function () {
+          const f = inp.getAttribute('data-fe');
+          list[Number(inp.getAttribute('data-i'))][f === 'title' ? 'title_en' : (f === 'sub' ? 'sub_en' : 'cta_en')] = inp.value;
+        };
       });
       v.querySelectorAll('[data-act]').forEach(function (c) {
         c.onchange = function () { list[Number(c.getAttribute('data-act'))].active = c.checked; };
@@ -402,6 +411,12 @@
           await GogoCloud.saveBanners(pass(), rows);
           cat.banners = rows;
           GogoStore.saveBannersLocal(rows);
+          const enMap = {};
+          list.forEach(function (b) {
+            if (!b.id) return;
+            if (b.title_en || b.sub_en || b.cta_en) enMap[b.id] = { title: b.title_en || '', sub: b.sub_en || '', cta: b.cta_en || '' };
+          });
+          GogoStore.saveBannersEn(enMap);
           GogoUI.toast('اتحفظت البانرات في الموقع', true);
           show('banners');
         } catch (e) {
@@ -456,5 +471,5 @@
   if (sessionStorage.getItem(KEY) === '1') openApp(); else gate.style.display = 'block';
 })();
 </script>
-<script src="assets/js/i18n.js?v=20261227d"></script>
+<script src="assets/js/i18n.js?v=20261227e"></script>
 </body></html>

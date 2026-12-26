@@ -64,6 +64,10 @@ const GogoI18N = (() => {
     'تمت الإضافة للسلة': 'Added to cart', 'المنتج مش موجود': 'Product not found',
     '٢٤ ساعة يوميًا': 'Open 24 hours daily', '٢٤ ساعة': '24 hours', 'قطعة': 'pieces',
     'ابحث عن دونتس أو نكهة...': 'Search a donut or a flavour…',
+    'عرض الأسبوع': 'This week', 'شوف البوكسات': 'See the boxes', 'اطلبها': 'Order it',
+    'بنوصلك لباب البيت': 'We deliver to your door', 'اعرف أكتر': 'Learn more',
+    'الأكثر مبيعًا': 'Best seller', 'توصيل': 'Delivery',
+    'توصيل مجاني فوق': 'Free delivery over',
     'مفتوح ٢٤ ساعة': 'Open 24 hours', 'اقفل': 'Close', 'من المنيو': 'From the menu',
     'كل الأصناف': 'Everything on the menu',
     'مفتوح الآن': 'Open now', 'مقفول الآن': 'Closed now'
@@ -119,7 +123,8 @@ const GogoI18N = (() => {
     root.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el => {
       if (!el.dataset.phAr) el.dataset.phAr = el.getAttribute('placeholder') || '';
       const ar = el.dataset.phAr;
-      el.setAttribute('placeholder', lang === 'en' ? (MAP[el.getAttribute('placeholder')] || ar) : ar);
+      const en = el.dataset.phEn || MAP[ar] || ar;
+      el.setAttribute('placeholder', lang === 'en' ? en : ar);
     });
   }
 
@@ -128,7 +133,7 @@ const GogoI18N = (() => {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     walk(root || document.body);
     document.querySelectorAll('[data-lang-btn]').forEach(b => {
-      b.textContent = lang === 'ar' ? 'EN' : 'ع';
+      b.textContent = lang === 'ar' ? 'EN' : 'AR';
       b.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل للعربية');
     });
     document.dispatchEvent(new CustomEvent('gogoshi:lang', { detail: { lang: lang } }));
