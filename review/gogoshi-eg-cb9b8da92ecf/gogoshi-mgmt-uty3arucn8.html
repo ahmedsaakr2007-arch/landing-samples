@@ -1034,8 +1034,13 @@ html.no-motion .hero{--drift:0px!important}
       const m = (cat.bannersEn || {})[b.id];
       if (b.id && m && (m.title || m.sub || m.cta)) en[b.id] = m;
     });
+    const shop = {};
+    ['whatsapp','phone','deliveryFee','freeDeliveryOver','freeDeliveryEnabled','freeDeliveryLine',
+     'instapayNumber','vodafoneNumber','hoursAlwaysOpen','hoursOpen','hoursClose','areas'].forEach(function (k) {
+      if (cat.settings[k] !== undefined) shop[k] = cat.settings[k];
+    });
     return { id: 'site-settings', sort: 0, kicker: 'motion', title_ar: motionOff ? 'off' : 'on',
-             sub_ar: JSON.stringify(en), image: '', product_id: '', cta_label: '', cta_href: '', active: true };
+             sub_ar: JSON.stringify({ en: en, shop: shop }), image: '', product_id: '', cta_label: '', cta_href: '', active: true };
   }
   async function pushSiteSettings(motionOff) {
     const rows = bannerRows(siteSettingsRow(motionOff));
@@ -1158,9 +1163,12 @@ html.no-motion .hero{--drift:0px!important}
       '<label class="tiny" style="display:flex;align-items:center;gap:7px;font-weight:800;margin:2px 0 8px"><input type="checkbox" id="s-freedel"' + (s.freeDeliveryEnabled !== false ? ' checked' : '') + ' style="width:18px;height:18px"> التوصيل المجاني شغال</label>' +
       '<div class="field"><label>السطر اللي يظهر في الرئيسية والسلة</label><input id="s-freeline" value="' + (s.freeDeliveryLine || '') + '" placeholder="توصيل مجاني فوق ٧٠٠ ج"></div>' +
       '<div class="hint" style="margin-top:-4px">لو السويتش مقفول، السطر في الرئيسية وشريط التقدم في السلة بيختفوا خالص.</div></div>' +
-      '<div class="field"><label>رقم إنستاباي</label><input id="s-instapay" dir="ltr" value="' + (s.instapayNumber || '') + '" placeholder="اكتب رقم إنستاباي بتاع المحل"></div>' +
-      '<div class="field"><label>رقم فودافون كاش</label><input id="s-vodafone" dir="ltr" value="' + (s.vodafoneNumber || '') + '" placeholder="اكتب رقم فودافون كاش بتاع المحل"></div>' +
-      '<div class="hint" style="margin-top:-4px">لو الرقم فاضي، طريقة الدفع دي بتظهر «غير متاح دلوقتي» في الشيك أوت. مفيش أرقام وهمية.</div>' +
+      '<div class="panel" style="margin:6px 0 12px;background:var(--pink-wash);border:1px solid var(--pink-line)">' +
+      '<h3 style="margin:0 0 4px">أرقام الدفع</h3>' +
+      '<div class="hint" style="margin:0 0 10px">الأرقام دي بتظهر للعميل في صفحة الطلب. لو رقم فاضي، طريقة الدفع بتظهر «غير متاح دلوقتي» ومحدش يقدر يختارها.</div>' +
+      '<div class="field"><label>رقم إنستاباي</label><input id="s-instapay" dir="ltr" inputmode="tel" value="' + (s.instapayNumber || '') + '" placeholder="اكتب رقم إنستاباي بتاع المحل"></div>' +
+      '<div class="field"><label>رقم فودافون كاش</label><input id="s-vodafone" dir="ltr" inputmode="tel" value="' + (s.vodafoneNumber || '') + '" placeholder="اكتب رقم فودافون كاش بتاع المحل"></div>' +
+      '<div class="tiny" style="font-weight:800">إنستاباي: ' + ((s.instapayNumber || '').trim() ? 'متاح للعميل' : 'غير متاح — الرقم فاضي') + ' · فودافون كاش: ' + ((s.vodafoneNumber || '').trim() ? 'متاح للعميل' : 'غير متاح — الرقم فاضي') + '</div></div>' +
       '<div class="field"><label>مواعيد العمل</label>' +
       '<label class="tiny" style="display:flex;align-items:center;gap:7px;font-weight:800;margin:2px 0 8px"><input type="checkbox" id="s-24"' + (s.hoursAlwaysOpen !== false ? ' checked' : '') + ' style="width:18px;height:18px"> مفتوح ٢٤ ساعة (يقفل السويتش لو حبيت تحدد ميعاد)</label>' +
       '<div class="two-up"><div class="field"><label>يفتح الساعة</label><input id="s-open" type="time" value="' + (s.hoursOpen || '00:00') + '"></div>' +
@@ -1190,8 +1198,8 @@ html.no-motion .hero{--drift:0px!important}
       if (typeof GogoI18N !== 'undefined' && GogoI18N.setMotionOff) GogoI18N.setMotionOff(motionOff);
       GogoUI.toast(np && np !== cur ? 'اتغيّرت كلمة السر واتحفظت الإعدادات' : 'اتحفظت الإعدادات', true);
       if (typeof GogoCloud !== 'undefined') {
-        pushSiteSettings(motionOff).then(function () { GogoUI.toast(T('اتحفظت الحركة للموقع كله', 'Motion setting saved for the whole site'), true); })
-          .catch(function (e) { GogoUI.toast(T('مش قادر يحفظ الحركة في السيرفر — ', 'Cannot save the motion switch to the server — ') + e.message); });
+        pushSiteSettings(motionOff).then(function () { GogoUI.toast(T('اتحفظ لكل الزوار', 'Saved for every visitor'), true); })
+          .catch(function (e) { GogoUI.toast(T('مش قادر يحفظ في السيرفر — ', 'Cannot save to the server — ') + e.message); });
       }
     };
   }

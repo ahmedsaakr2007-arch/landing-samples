@@ -37,7 +37,14 @@ const GogoStore = (() => {
          what the shop typed instead of what their own browser remembers */
       const blob = String(siteRow.sub_ar || '').trim();
       if (blob.charAt(0) === '{') {
-        try { const map = JSON.parse(blob); if (map && typeof map === 'object') bannersEn = Object.assign({}, bannersEn || {}, map); } catch (e) {}
+        try {
+          const map = JSON.parse(blob);
+          if (map && typeof map === 'object') {
+            const en = map.en || (Object.keys(map).some(function (k) { return k.indexOf('b-') === 0; }) ? map : null);
+            if (en) bannersEn = Object.assign({}, bannersEn || {}, en);
+            if (map.shop && typeof map.shop === 'object') Object.assign(settings, map.shop);
+          }
+        } catch (e) {}
       }
     }
     return {
