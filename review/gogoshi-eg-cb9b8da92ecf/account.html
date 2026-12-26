@@ -60,7 +60,7 @@
           '<span class="pill ' + (CLS[o.status] || 'wait') + '" data-status-for="' + esc(o.no) + '">' + (STATUS[o.status] || o.status) + '</span>' +
         '</div>' +
         '<div class="tiny muted" style="margin-top:4px">' + fdate(o.createdAt) + ' · ' + (o.pieces || 0) + ' قطعة</div>' +
-        '<div class="tiny" style="margin-top:10px">' + o.lines.map(function (l) { return esc(l.name) + ' ×' + l.qty; }).join('<br>') + '</div>' +
+        '<div class="tiny" style="margin-top:10px">' + o.lines.map(function (l) { return esc(GogoStore.lineName(l)) + ' ×' + l.qty; }).join('<br>') + '</div>' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap">' +
           '<b>' + money(o.total) + ' ج.م</b>' +
           '<span style="display:flex;gap:8px;flex-wrap:wrap">' +

@@ -81,8 +81,8 @@
         const p = GogoStore.product(i.id);
         const unit = i.size === 'mini' ? (p.mini || p.price) : p.price;
         return '<div class="cline">' +
-          '<img src="' + p.image + '" alt="' + p.nameAr + '">' +
-          '<div><div class="t">' + p.nameAr + (i.size === 'mini' ? ' <span class="tiny muted">(ميني)</span>' : '') + '</div>' +
+          '<img src="' + p.image + '" alt="' + p.name + '">' +
+          '<div><div class="t">' + p.name + (i.size === 'mini' ? ' <span class="tiny muted">(ميني)</span>' : '') + '</div>' +
           '<div class="d">' + p.desc.slice(0, 40) + '</div>' +
           '<div style="display:flex;align-items:center;gap:10px;margin-top:6px">' +
             '<span class="stepper"><button data-m="' + i.id + '|' + i.size + '">−</button><span>' + i.qty + '</span><button data-p="' + i.id + '|' + i.size + '">+</button></span>' +

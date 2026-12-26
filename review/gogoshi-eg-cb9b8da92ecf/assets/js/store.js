@@ -102,7 +102,7 @@ const GogoStore = (() => {
     if (!t.canOrder) throw new Error('minimum');
     const lines = c.items.map(i => {
       const p = product(i.id);
-      return { id: i.id, name: p.nameAr, nameEn: p.name, size: i.size, qty: i.qty,
+      return { id: i.id, name: p.name, nameEn: p.name, nameAr: p.nameAr, size: i.size, qty: i.qty,
                unit: i.size === 'mini' ? (p.mini || p.price) : p.price };
     });
     if (t.bundle) lines.push({ id: t.bundle.id, name: t.bundle.name, size: '', qty: 1, unit: t.bundle.price || 0 });
@@ -130,9 +130,13 @@ const GogoStore = (() => {
   function saveSettings(s) { write(K.settings, s); catalog.settings = Object.assign({}, catalog.settings, s); }
   function resetProducts() { localStorage.removeItem(K.products); localStorage.removeItem(K.settings); catalog = null; }
 
+  function lineName(l) {
+    const p = product(l.id);
+    return (p && p.name) ? p.name : (l.nameEn || l.name);
+  }
   function whatsappLink(order) {
     const s = catalog.settings;
-    const lines = order.lines.map(l => '- ' + l.name + (l.size === 'mini' ? ' (ميني)' : '') + ' × ' + l.qty + ' = ' + (l.unit * l.qty) + ' ج').join('\n');
+    const lines = order.lines.map(l => '- ' + lineName(l) + (l.size === 'mini' ? ' (ميني)' : '') + ' × ' + l.qty + ' = ' + (l.unit * l.qty) + ' ج').join('\n');
     const msg = 'طلب جديد من موقع Gogoshi\n' +
       'رقم الطلب: ' + order.no + '\n\n' + lines + '\n\n' +
       'الإجمالي: ' + order.subtotal + ' ج\nالتوصيل: ' + order.delivery + ' ج\nالمطلوب: ' + order.total + ' ج\n\n' +
@@ -149,5 +153,5 @@ const GogoStore = (() => {
            placeOrder: placeOrder, updateOrder: updateOrder,
            saveBannersLocal: saveBannersLocal,
            saveProducts: saveProducts, saveSettings: saveSettings, resetProducts: resetProducts,
-           whatsappLink: whatsappLink, keys: K };
+           whatsappLink: whatsappLink, lineName: lineName, keys: K };
 })();

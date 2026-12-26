@@ -66,6 +66,21 @@
     .dtop .left{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
     .dsearch{grid-column:1/-1}
     .dtop .left .btn{width:100%;justify-content:center}
+    /* products table on a phone: the English name, the two prices and the toggle fit; Arabic stays on wider screens */
+    /* phone: each product becomes a small stacked row - English name on top, then the two prices and the toggle */
+    .panel .ptable,.panel .ptable tbody,.panel .ptable td{display:block!important}
+    .ptable thead{display:none}
+    .panel .ptable tr{display:grid;grid-template-columns:1fr 1fr 62px;gap:8px;align-items:end;padding:10px 2px;border-bottom:1px solid var(--line)}
+    .panel .ptable td{border:0;padding:0}
+    .panel .ptable td:nth-child(1),.panel .ptable td:nth-child(3){display:none!important}
+    .ptable td:nth-child(2){grid-column:1/-1}
+    .ptable td:nth-child(4)::before{content:"سعر عادي";display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px}
+    .ptable td:nth-child(5)::before{content:"سعر ميني";display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px}
+    .ptable td:nth-child(6)::before{content:"متاح";display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px}
+    .ptable td:nth-child(6){justify-self:center}
+    .ptable td:nth-child(2) input{width:100%;font-size:13.5px;padding:8px 10px;font-weight:700}
+    .ptable td input[type=number]{width:100%!important;font-size:13px;padding:8px 4px;text-align:center}
+    .ptable td input[type=checkbox]{width:20px;height:20px}
   }
 </style>
 </head>
@@ -225,7 +240,7 @@
       '<div class="chart-x">' + dayNames.map(function (d) { return '<span>' + d + '</span>'; }).join('') + '</div></div>' +
       '<div class="panel"><h3>تعديل الأسعار بسرعة</h3><div class="hint">حدّث أسعار المنتجات الأكثر مبيعًا</div><div class="price-edit">' +
       cat.products.filter(function (p) { return p.tag === 'best'; }).slice(0, 4).map(function (p) {
-        return '<div class="pe-row"><img src="' + p.image + '" alt=""><div><div class="nm">' + p.nameAr + '</div><div class="en">' + p.name + '</div></div><span class="pe-step"><button data-dec="' + p.id + '">−</button><span data-price-for="' + p.id + '">' + p.price + '</span><button data-inc="' + p.id + '">+</button></span></div>';
+        return '<div class="pe-row"><img src="' + p.image + '" alt=""><div><div class="nm">' + p.name + '</div></div><span class="pe-step"><button data-dec="' + p.id + '">−</button><span data-price-for="' + p.id + '">' + p.price + '</span><button data-inc="' + p.id + '">+</button></span></div>';
       }).join('') + '</div><button class="btn btn-p btn-sm" id="saveQuick" style="width:100%;margin-top:14px">حفظ التغييرات</button></div></div>' +
       '<div class="panel"><h3>أحدث الطلبات</h3><div class="hint">آخر الطلبات المستلمة من الموقع</div>' + ordersTable(s.all.slice(0, 5)) + '</div>';
     wirePriceSteps(v);
@@ -239,7 +254,7 @@
         const cls = o.status === 'new' ? 'new' : o.status === 'delivered' ? 'ok' : o.status === 'cancelled' ? 'bad' : 'wait';
         return '<tr><td><b dir="ltr" style="display:inline-block">#' + o.no + '</b></td>' +
           '<td><div style="display:flex;align-items:center;gap:8px"><span class="mini-ic">' + o.customer.name.slice(0, 1) + '</span><div><div style="font-weight:800">' + o.customer.name + '</div><div class="tiny muted">' + o.customer.phone + '</div></div></div></td>' +
-          '<td class="tiny">' + o.lines.map(function (l) { return l.name + ' ×' + l.qty; }).join('<br>') + '</td>' +
+          '<td class="tiny">' + o.lines.map(function (l) { var pr = (cat && cat.products ? cat.products : []).find(function (x) { return x.id === l.id; }); return (pr && pr.name ? pr.name : (l.nameEn || l.name)) + ' ×' + l.qty; }).join('<br>') + '</td>' +
           '<td class="tiny">' + fdate(o.createdAt) + '</td><td><b>' + money(o.total) + ' ج.م</b></td>' +
           '<td><span class="pill ' + cls + '">' + (STATUS[o.status] || o.status) + '</span></td>' +
           '<td><div class="row-actions"><a href="' + GogoStore.whatsappLink(o) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-13.4 7.9L3 21l1.2-4.5A9 9 0 1121 12z"/></svg></a>' +
@@ -266,13 +281,13 @@
     });
   }
   function products(v) {
-    v.innerHTML = '<div class="panel"><h3>المنتجات والأسعار</h3><div class="hint">التعديل بيظهر في المتجر على طول</div><div class="table-wrap"><table><thead><tr><th>الصورة</th><th>الاسم</th><th>الإنجليزي</th><th>سعر عادي</th><th>سعر ميني</th><th>متاح</th></tr></thead><tbody id="prows"></tbody></table></div><div style="display:flex;gap:10px;margin-top:14px"><button class="btn btn-p btn-sm" id="save">حفظ التغييرات</button><button class="btn btn-o btn-sm" id="reset">استرجاع الافتراضي</button></div></div>';
+    v.innerHTML = '<div class="panel"><h3>المنتجات والأسعار</h3><div class="hint">التعديل بيظهر في المتجر على طول</div><div class="table-wrap"><table class="ptable"><thead><tr><th>الصورة</th><th>الاسم بالإنجليزي</th><th>عربي</th><th>سعر عادي</th><th>سعر ميني</th><th>متاح</th></tr></thead><tbody id="prows"></tbody></table></div><div style="display:flex;gap:10px;margin-top:14px"><button class="btn btn-p btn-sm" id="save">حفظ التغييرات</button><button class="btn btn-o btn-sm" id="reset">استرجاع الافتراضي</button></div></div>';
     const rows = document.getElementById('prows');
     const draft = cat.products.map(function (p) { return Object.assign({}, p); });
     rows.innerHTML = draft.map(function (p) {
       return '<tr><td><img src="' + p.image + '" style="width:42px;height:42px;object-fit:contain" alt=""></td>' +
-        '<td><input type="text" data-f="nameAr" data-id="' + p.id + '" value="' + p.nameAr + '"></td>' +
         '<td><input type="text" data-f="name" data-id="' + p.id + '" value="' + p.name + '"></td>' +
+        '<td><input type="text" data-f="nameAr" data-id="' + p.id + '" value="' + p.nameAr + '"></td>' +
         '<td><input type="number" data-f="price" data-id="' + p.id + '" value="' + p.price + '" style="width:80px"></td>' +
         '<td><input type="number" data-f="mini" data-id="' + p.id + '" value="' + (p.mini || p.price) + '" style="width:80px"></td>' +
         '<td><input type="checkbox" data-f="available" data-id="' + p.id + '"' + (p.available !== false ? ' checked' : '') + '></td></tr>';
@@ -305,7 +320,7 @@
   function prices(v) {
     v.innerHTML = '<div class="panel"><h3>الأسعار</h3><div class="hint">عدّل السعر بالزيادة أو النقصان</div><div class="price-edit" id="plist"></div><button class="btn btn-p btn-sm" id="savePrices" style="margin-top:14px">حفظ الأسعار</button></div>';
     document.getElementById('plist').innerHTML = cat.products.map(function (p) {
-      return '<div class="pe-row"><img src="' + p.image + '" alt=""><div><div class="nm">' + p.nameAr + '</div><div class="en">' + p.name + '</div></div><span class="pe-step"><button data-dec="' + p.id + '">−</button><span data-price-for="' + p.id + '">' + p.price + '</span><button data-inc="' + p.id + '">+</button></span></div>';
+      return '<div class="pe-row"><img src="' + p.image + '" alt=""><div><div class="nm">' + p.name + '</div></div><span class="pe-step"><button data-dec="' + p.id + '">−</button><span data-price-for="' + p.id + '">' + p.price + '</span><button data-inc="' + p.id + '">+</button></span></div>';
     }).join('');
     wirePriceSteps(v);
     document.getElementById('savePrices').onclick = function () { GogoStore.saveProducts(cat.products); GogoUI.toast('اتحفظت الأسعار', true); };
@@ -314,7 +329,7 @@
     const list = (cat.banners || []).map(function (b) { return Object.assign({}, b); });
     const prodOpts = function (sel) {
       return '<option value="">بدون منتج</option>' + cat.products.map(function (p) {
-        return '<option value="' + p.id + '"' + (p.id === sel ? ' selected' : '') + '>' + p.nameAr + '</option>';
+        return '<option value="' + p.id + '"' + (p.id === sel ? ' selected' : '') + '>' + p.name + '</option>';
       }).join('');
     };
     function draw() {

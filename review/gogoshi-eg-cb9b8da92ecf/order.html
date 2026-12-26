@@ -38,7 +38,7 @@
     '</div>' +
     '<div style="border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px">' +
       order.lines.map(function (l) {
-        return '<div class="sum-row"><span class="k">' + l.name + (l.size === 'mini' ? ' (ميني)' : '') + ' × ' + l.qty + '</span><b>' + (l.unit * l.qty) + ' ج.م</b></div>';
+        return '<div class="sum-row"><span class="k">' + GogoStore.lineName(l) + (l.size === 'mini' ? ' (ميني)' : '') + ' × ' + l.qty + '</span><b>' + (l.unit * l.qty) + ' ج.م</b></div>';
       }).join('') +
       '<div class="sum-row"><span class="k">التوصيل</span><b>' + (order.delivery ? order.delivery + ' ج.م' : 'مجاني') + '</b></div>' +
       '<div class="sum-row total"><span>الإجمالي</span><b>' + order.total + ' ج.م</b></div>' +
