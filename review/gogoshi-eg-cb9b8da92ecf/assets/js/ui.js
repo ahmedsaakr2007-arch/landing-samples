@@ -25,6 +25,7 @@ const GogoUI = (() => {
     document.querySelectorAll('[data-bump-count]').forEach(function (el) {
       el.textContent = t.pieces; el.style.display = t.pieces ? 'grid' : 'none';
     });
+    document.body.classList.toggle('has-cartbar', !!t.pieces);
     const bar = document.querySelector('.cartbar');
     if (bar) {
       bar.hidden = !t.pieces;
@@ -67,7 +68,7 @@ const GogoUI = (() => {
       nav.className = 'tabbar';
       nav.innerHTML = TABS.map(function (t) {
         if (t.mid) return '<a class="mid' + (active === 'cart' ? ' on' : '') + '" href="' + t.href + '" aria-label="السلة">' +
-          '<span class="bump">' + ICON.cart + '<b class="bump-count" data-bump-count style="display:none">0</b></span></a>';
+          '<span class="bump">' + ICON.cart + '</span></a>';
         return '<a class="' + (t.id === active ? 'on' : '') + '" href="' + t.href + '">' + t.icon + t.label + '</a>';
       }).join('');
       document.body.appendChild(nav);

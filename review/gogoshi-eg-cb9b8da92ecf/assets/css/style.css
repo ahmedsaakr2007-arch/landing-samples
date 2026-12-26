@@ -427,7 +427,11 @@ footer .bottom{border-top:1px solid var(--footer-line);margin-top:24px;padding-t
 /* count on the raised cart button */
 .tabbar .bump{position:relative}
 .bump-count{position:absolute;top:-3px;inset-inline-end:-4px;min-width:20px;height:20px;border-radius:999px;background:#fff;color:var(--pink);font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid var(--pink);box-sizing:content-box}
-@media(max-width:720px){body{padding-bottom:74px}}
+/* room under the fixed bars so nothing ever sits underneath them */
+@media(max-width:720px){
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  body.has-cartbar{padding-bottom:calc(158px + env(safe-area-inset-bottom,0px))}
+}
 
 /* hero dots are real buttons */
 .dots button{width:16px;height:4px;border-radius:99px;background:rgba(255,255,255,.55);border:0;padding:0;cursor:pointer;transition:width .2s,background .2s}
