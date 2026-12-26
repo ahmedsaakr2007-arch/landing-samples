@@ -89,18 +89,20 @@ const GogoI18N = (() => {
 
   function translateNode(node) {
     const raw = node.nodeValue;
-    if (!raw || !/[\u0600-\u06FF]/.test(raw)) return;
+    if (!raw) return;
     const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
     const core = raw.trim();
     if (!core) return;
     let out = null;
     if (lang === 'en') {
+      if (!/[\u0600-\u06FF]/.test(core)) return;
       if (!orig.has(node)) orig.set(node, core);
       out = MAP[core] || null;
       if (!out) { for (const r of RULES) { const m = core.match(r[0]); if (m) { out = r[1].apply(null, m); break; } } }
     } else {
-      const back = orig.get(node);
-      if (back) out = back;
+      /* back to Arabic: the stored original is the only way back, and the
+         English text no longer contains Arabic to key off */
+      out = orig.get(node) || null;
     }
     if (out && out !== core) node.nodeValue = lead + out + trail;
   }
