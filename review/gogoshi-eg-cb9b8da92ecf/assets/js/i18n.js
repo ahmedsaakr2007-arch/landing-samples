@@ -116,7 +116,7 @@ const GogoI18N = (() => {
     }
   }
 
-  function apply(root) {
+  function apply(root, silent) {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     walk(root || document.body);
@@ -125,7 +125,7 @@ const GogoI18N = (() => {
       b.textContent = lang === 'ar' ? 'EN' : 'AR';
       b.setAttribute('aria-label', lang === 'ar' ? 'التبديل للإنجليزية' : 'Switch to Arabic');
     });
-    document.dispatchEvent(new CustomEvent('gogoshi:lang', { detail: { lang: lang } }));
+    if (!silent) document.dispatchEvent(new CustomEvent('gogoshi:lang', { detail: { lang: lang } }));
   }
 
   function setLang(l) {
@@ -213,7 +213,7 @@ const GogoI18N = (() => {
     document.addEventListener('gogoshi:lang', paintClock);
 
     let timer = null;
-    new MutationObserver(function (muts) {
+    window.__gogoI18nMO = new MutationObserver(function (muts) {
       if (lang !== 'en') return;
       for (let i = 0; i < muts.length; i++) {
         const m = muts[i];
@@ -223,7 +223,8 @@ const GogoI18N = (() => {
           return;
         }
       }
-    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    });
+    window.__gogoI18nMO.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   return { mount: mount, setLang: setLang, toggleLang: toggleLang, lang: () => lang, apply: apply, t: t,

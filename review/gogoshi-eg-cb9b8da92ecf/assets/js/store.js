@@ -26,15 +26,27 @@ const GogoStore = (() => {
     return null;
   }
 
-  function merge(base, savedProducts, savedSettings, banners, bannersEn) {
+  function merge(base, savedProducts, savedSettings, cloudRows, bannersEn) {
+    const rows = cloudRows || [];
+    const siteRow = rows.filter(function (r) { return r.id === 'site-settings'; })[0] || null;
+    const slides = rows.filter(function (r) { return r.id !== 'site-settings'; });
+    const settings = Object.assign({}, base.settings, savedSettings || {});
+    if (siteRow) settings.motionOff = String(siteRow.title_ar || '').trim() === 'off';
     return {
       products: savedProducts || base.products,
       categories: base.categories,
       bundles: base.bundles,
-      settings: Object.assign({}, base.settings, savedSettings || {}),
-      banners: read(K.banners, null) || banners || base.banners || [],
+      settings: settings,
+      banners: read(K.banners, null) || (slides.length ? slides : null) || base.banners || [],
       bannersEn: bannersEn || {}
     };
+  }
+
+  /* the dashboard's motion switch applies to every visitor, so it rides with
+     the settings and turns the motion layer off the moment the catalogue lands */
+  function applyMotion(c) {
+    if (typeof GogoI18N === 'undefined' || !GogoI18N || !GogoI18N.setMotionOff) return;
+    try { GogoI18N.setMotionOff(!!(c && c.settings && c.settings.motionOff)); } catch (e) {}
   }
 
   async function fresh() {
@@ -56,6 +68,7 @@ const GogoStore = (() => {
       const before = JSON.stringify(catalog);
       catalog = next;
       try { write(CK, next); } catch (e) {}
+      applyMotion(next);
       if (before !== JSON.stringify(next)) document.dispatchEvent(new CustomEvent('gogoshi:catalog'));
       return next;
     }).catch(function () { return catalog; }).then(function (v) { refreshing = null; return v; });
@@ -67,11 +80,13 @@ const GogoStore = (() => {
     const hit = cached();
     if (hit) {
       catalog = hit;
+      applyMotion(hit);
       refresh();                     /* background: the page is already drawn */
       return catalog;
     }
     catalog = await fresh();
     try { write(CK, catalog); } catch (e) {}
+    applyMotion(catalog);
     return catalog;
   }
 

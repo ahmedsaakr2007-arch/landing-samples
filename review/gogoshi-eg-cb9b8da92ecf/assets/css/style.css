@@ -559,3 +559,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:2
 .pcard .heart{top:10px;inset-inline-start:10px}
 .pcard .ratepill{top:10px;inset-inline-end:10px}
 @media(max-width:720px){.grid{gap:10px}.pcard{border-radius:16px}.pcard .nm{font-size:13px}.pcard .body{padding:4px 10px 10px}.pcard .price{font-size:15px}}
+
+/* ---- motion switch from the dashboard: everything stops, nothing is softened ---- */
+html.no-motion *,html.no-motion *::before,html.no-motion *::after{
+  transition:none!important;animation:none!important;scroll-behavior:auto!important;
+}
+html.no-motion [data-rv]{opacity:1!important;transform:none!important;filter:none!important}
+html.no-motion .hero{--drift:0px!important}

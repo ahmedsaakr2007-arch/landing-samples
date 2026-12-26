@@ -4,6 +4,7 @@
    entirely when the phone asks for reduced motion. */
 const GogoMotion = (() => {
   const reduce = function () {
+    if (window.GogoI18N && GogoI18N.motionOff && GogoI18N.motionOff()) return true;
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   };
   let ready = false;
@@ -106,7 +107,8 @@ const GogoMotion = (() => {
     }, { rootMargin: '0px 0px -4% 0px', threshold: 0.04 }) : null;
 
     scan(io);
-    new MutationObserver(function () { scan(io); }).observe(document.body, { childList: true, subtree: true });
+    window.__gogoMotionMO = new MutationObserver(function () { scan(io); });
+    window.__gogoMotionMO.observe(document.body, { childList: true, subtree: true });
 
     document.addEventListener('click', function (e) {
       const btn = e.target.closest ? e.target.closest('[data-add]') : null;
@@ -124,6 +126,14 @@ const GogoMotion = (() => {
     el.style.transform = 'scale(1.08)';
     setTimeout(function () { el.style.transform = 'none'; }, 190);
   }
+
+  document.addEventListener('gogoshi:motion', function (e) {
+    if (e.detail && e.detail.off) {
+      document.documentElement.classList.remove('has-motion');
+      document.documentElement.classList.add('no-motion');
+      markAll();
+    }
+  });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
