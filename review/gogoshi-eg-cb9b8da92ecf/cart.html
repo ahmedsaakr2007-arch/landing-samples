@@ -876,7 +876,7 @@ html.no-motion .hero{--drift:0px!important}
   }
   document.addEventListener('cart:change', function () { render(); GogoUI.badge(); });
   document.addEventListener('gogoshi:lang', function () { payBox(); refBox(); render(); });
-  document.getElementById('submit').onclick = function (e) {
+  document.getElementById('submit').onclick = async function (e) {
     e.preventDefault();
     const t = GogoStore.totals();
     if (!t.canOrder) { location.href = 'menu.html'; return; }
@@ -901,7 +901,11 @@ html.no-motion .hero{--drift:0px!important}
     }
     const order = GogoStore.placeOrder({ name: name, phone: phone, area: area, address: address + (lm ? ' — ' + lm : ''), notes: '' }, { method: chosen, ref: ref }, g);
     window.open(GogoStore.whatsappLink(order), '_blank');
-    location.href = 'order.html?no=' + encodeURIComponent(order.no);
+    const go = function () { location.href = 'order.html?no=' + encodeURIComponent(order.no); };
+    if (typeof GogoCloud !== 'undefined' && GogoCloud.addOrder) {
+      await Promise.race([GogoCloud.addOrder(order).catch(function () {}), new Promise(function (r) { setTimeout(r, 1500); })]);
+    }
+    go();
   };
   payBox(); refBox(); syncGift(); render();
   document.addEventListener('cart:change', syncGift);

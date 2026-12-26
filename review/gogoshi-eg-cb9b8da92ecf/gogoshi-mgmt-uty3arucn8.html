@@ -1116,25 +1116,24 @@ html.no-motion .hero{--drift:0px!important}
         draw();
       };
       document.getElementById('b-save').onclick = async function () {
+        const enMap = Object.assign({}, cat.bannersEn || {});
+        list.forEach(function (b) {
+          if (!b.id) return;
+          if (b.title_en || b.sub_en || b.cta_en) enMap[b.id] = { title: b.title_en || '', sub: b.sub_en || '', cta: b.cta_en || '' };
+        });
+        cat.bannersEn = enMap;
         const rows = list.map(function (b, i) {
           return { id: b.id || '', sort: i + 1, kicker: b.kicker || '', title_ar: b.title_ar || '', sub_ar: b.sub_ar || '',
                    image: b.image || '', product_id: b.product_id || '', cta_label: b.cta_label || '',
                    cta_href: b.cta_href || 'menu.html', active: b.active !== false };
         }).filter(function (b) { return (b.title_ar || '').trim().length; });
         rows.push(siteSettingsRow(!!cat.settings.motionOff));
-        if (!rows.length) { GogoUI.toast('اكتب عنوان لسلايد واحد على الأقل'); return; }
         if (typeof GogoCloud === 'undefined') { GogoUI.toast('محتاج نت عشان يتحفظ في الموقع'); return; }
         this.disabled = true; this.textContent = 'بيتحفظ…';
         try {
           await GogoCloud.saveBanners(pass(), rows);
           cat.banners = rows.filter(function (r) { return r.id !== 'site-settings'; });
-          GogoStore.saveBannersLocal(rows);
-          const enMap = Object.assign({}, cat.bannersEn || {});
-          list.forEach(function (b) {
-            if (!b.id) return;
-            if (b.title_en || b.sub_en || b.cta_en) enMap[b.id] = { title: b.title_en || '', sub: b.sub_en || '', cta: b.cta_en || '' };
-          });
-          cat.bannersEn = enMap;
+          GogoStore.saveBannersLocal(cat.banners);
           GogoStore.saveBannersEn(enMap);
           GogoUI.toast('اتحفظت البانرات في الموقع', true);
           show('banners');

@@ -20,7 +20,9 @@ const GogoCloud = (() => {
     const body = { no: o.no, customer: o.customer, lines: o.lines, subtotal: o.subtotal,
       delivery: o.delivery, total: o.total, pieces: o.pieces, payment: o.payment || 'cod',
       status: o.status || 'new' };
-    const r = await fetch(URL + '/rest/v1/orders', { method: 'POST',
+    /* keepalive: the page navigates to the confirmation straight after this,
+       and without it the request is cancelled and the order never reaches the shop */
+    const r = await fetch(URL + '/rest/v1/orders', { method: 'POST', keepalive: true,
       headers: Object.assign({ Prefer: 'return=minimal' }, H), body: JSON.stringify(body) });
     if (!r.ok) throw new Error('order ' + r.status + ' ' + (await r.text()).slice(0, 120));
     return true;
