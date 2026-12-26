@@ -99,7 +99,7 @@ const GogoStore = (() => {
     }
     return 'GG-' + String(Date.now()).slice(-5) + Math.floor(Math.random() * 10);
   }
-  function placeOrder(customer, payment) {
+  function placeOrder(customer, payment, gift) {
     const t = totals(); const c = getCart();
     if (!t.canOrder) throw new Error('minimum');
     const lines = c.items.map(i => {
@@ -114,7 +114,9 @@ const GogoStore = (() => {
     const pay = payment || {};
     const order = { no: no, id: 'ord-' + Date.now() + '-' + Math.floor(Math.random() * 900 + 100), createdAt: new Date().toISOString(),
                     customer: customer, lines: lines, subtotal: t.subtotal, delivery: t.delivery,
-                    total: t.total, pieces: t.pieces, payment: pay.method || 'cod', paymentRef: pay.ref || '', status: 'new' };
+                    total: t.total, pieces: t.pieces, payment: pay.method || 'cod', paymentRef: pay.ref || '',
+                    gift: (gift && gift.on) ? { on: true, from: gift.from || '', to: gift.to || '', message: gift.message || '' } : null,
+                    status: 'new' };
     orders.unshift(order); write(K.orders, orders);
     clearCart();
     if (typeof GogoCloud !== 'undefined') {
@@ -150,7 +152,8 @@ const GogoStore = (() => {
       'الاسم: ' + order.customer.name + '\nالموبايل: ' + order.customer.phone + '\n' +
       'العنوان: ' + order.customer.area + ' — ' + order.customer.address + '\n' +
       (order.customer.notes ? 'ملاحظات: ' + order.customer.notes + '\n' : '') +
-      'الدفع: ' + payLabel(order.payment) + (order.paymentRef ? ' — رقم العملية: ' + order.paymentRef : '');
+      'الدفع: ' + payLabel(order.payment) + (order.paymentRef ? ' — رقم العملية: ' + order.paymentRef : '') +
+      (order.gift ? '\n\nهدية 🎁\nمن: ' + order.gift.from + '\nإلى: ' + order.gift.to + (order.gift.message ? '\nرسالة الكارت: ' + order.gift.message : '') : '');
     return 'https://wa.me/' + s.whatsapp + '?text=' + encodeURIComponent(msg);
   }
 

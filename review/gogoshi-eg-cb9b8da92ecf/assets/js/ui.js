@@ -86,7 +86,7 @@ const GogoUI = (() => {
       back.addEventListener('click', closeQuickView);
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeQuickView(); });
     }
-    const L = (window.GogoI18N && GogoI18N.lang()) || 'ar';
+    const L = ((typeof GogoI18N !== "undefined" ? GogoI18N : null) && GogoI18N.lang()) || 'ar';
     const addLabel = L === 'en' ? 'Add to cart' : 'أضف للسلة';
     const fullLabel = L === 'en' ? 'Open the full page' : 'افتح صفحة المنتج';
     box.innerHTML = '<button class="qv-close" aria-label="close">×</button>' +
