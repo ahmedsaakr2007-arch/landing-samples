@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المنيو — Gogoshi Donuts</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23e2467b'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23fff8f3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="index.html"><svg class="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#e2467b"/><circle cx="20" cy="20" r="6.5" fill="#fff8f3"/><circle cx="13" cy="12" r="1.6" fill="#fff"/><circle cx="27" cy="13" r="1.6" fill="#fff"/><circle cx="11" cy="24" r="1.6" fill="#fff"/><circle cx="28" cy="25" r="1.6" fill="#fff"/><circle cx="20" cy="29" r="1.6" fill="#fff"/></svg><span>Gogoshi<small>DONUTS · MAADI</small></span></a>
+  <nav class="nav"><a href="index.html">الرئيسية</a><a href="menu.html">المنيو</a><a href="index.html#bundles">البوكسات</a><a href="index.html#story">عننا</a></nav>
+  <div class="hdr-act"><a class="cart-btn" href="cart.html">السلة <span class="n" data-cart-count>0</span></a><button class="burger">☰</button></div>
+</div></header>
+
+<main class="wrap" style="padding:34px 20px 70px">
+  <div class="en">MENU</div>
+  <h1 style="font-size:clamp(26px,3.4vw,40px)">المنيو كامل</h1>
+  <p class="muted" style="max-width:60ch">كل دوناتة بتتعمل في نفس اليوم. اختار عادي أو ميني، والحد الأدنى للطلب ١٦ قطعة.</p>
+  <div class="search" style="margin-top:22px">
+    <span>🔎</span><input id="q" type="search" placeholder="دوّر على نكهة… مثال: تيراميسو، بوبا، كنافة" aria-label="بحث">
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">مفيش نتايج للبحث ده. جرّب كلمة تانية.</div>
+</main>
+
+<footer><div class="wrap">
+  <div><div class="logo" style="color:#fff">Gogoshi<small style="color:var(--pink-mid)">DONUTS · MAADI</small></div><p style="margin-top:14px">اطلب على واتساب <a href="https://wa.me/201080783792" style="color:#fff;font-weight:700">01080783792</a></p></div>
+  <div><div class="en">LINKS</div><p><a href="index.html">الرئيسية</a><br><a href="cart.html">السلة</a></p></div>
+  <div><div class="en">ORDER</div><p>توصيل المعادي<br>كاش عند الاستلام<br>الحد الأدنى ١٦ قطعة</p></div>
+</div></footer>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+(async function () {
+  const cat = await GogoStore.load();
+  GogoUI.header(); GogoUI.badge();
+  const grid = document.getElementById('grid');
+  const chips = document.getElementById('chips');
+  let active = 'all', term = '';
+  chips.innerHTML = '<button class="chip on" data-c="all">الكل</button>' +
+    cat.categories.map(function (c) { return '<button class="chip" data-c="' + c.id + '">' + c.name + '</button>'; }).join('');
+  function render() {
+    const list = cat.products.filter(function (p) {
+      const okCat = active === 'all' || p.category === active;
+      const okTerm = !term || (p.nameAr + ' ' + p.name).toLowerCase().indexOf(term) > -1;
+      return okCat && okTerm && p.available !== false;
+    });
+    grid.innerHTML = list.map(GogoUI.card).join('');
+    GogoUI.wireCards(grid);
+    document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+  }
+  chips.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-c]'); if (!b) return;
+    chips.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('on'); });
+    b.classList.add('on'); active = b.getAttribute('data-c'); render();
+  });
+  document.getElementById('q').addEventListener('input', function (e) {
+    term = e.target.value.trim().toLowerCase(); render();
+  });
+  render();
+  document.addEventListener('cart:change', GogoUI.badge);
+  if (location.hash) {
+    const el = document.getElementById(location.hash.slice(1));
+    if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 200);
+  }
+})();
+</script>
+</body></html>

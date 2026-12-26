@@ -1,0 +1,127 @@
+/* Gogoshi store - one data layer shared by the customer site and the dashboard */
+const GogoStore = (() => {
+  const K = {
+    cart: 'gogoshi_cart_v1',
+    orders: 'gogoshi_orders_v1',
+    products: 'gogoshi_products_v1',
+    settings: 'gogoshi_settings_v1'
+  };
+  let catalog = null;
+
+  const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
+  const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+  async function load(force) {
+    if (catalog && !force) return catalog;
+    const res = await fetch('data/products.json', { cache: 'no-store' });
+    const base = await res.json();
+    const savedProducts = read(K.products, null);
+    const savedSettings = read(K.settings, null);
+    catalog = {
+      products: savedProducts || base.products,
+      categories: base.categories,
+      bundles: base.bundles,
+      settings: Object.assign({}, base.settings, savedSettings || {})
+    };
+    return catalog;
+  }
+
+  const product = (id) => (catalog ? catalog.products.find(p => p.id === id) : null);
+
+  function getCart() { return read(K.cart, { items: [], bundle: null }); }
+  function setCart(c) { write(K.cart, c); document.dispatchEvent(new CustomEvent('cart:change')); }
+  function add(id, size, qty) {
+    size = size || 'regular'; qty = qty || 1;
+    const c = getCart();
+    const line = c.items.find(i => i.id === id && i.size === size);
+    if (line) line.qty += qty; else c.items.push({ id: id, size: size, qty: qty });
+    setCart(c);
+  }
+  function setQty(id, size, qty) {
+    const c = getCart();
+    const line = c.items.find(i => i.id === id && i.size === size);
+    if (!line) return;
+    line.qty = qty;
+    c.items = c.items.filter(i => i.qty > 0);
+    setCart(c);
+  }
+  function removeLine(id, size) {
+    const c = getCart();
+    c.items = c.items.filter(i => !(i.id === id && i.size === size));
+    setCart(c);
+  }
+  function setBundle(bundleId) {
+    const c = getCart();
+    c.bundle = c.bundle === bundleId ? null : bundleId;
+    setCart(c);
+  }
+  function clearCart() { setCart({ items: [], bundle: null }); }
+
+  function totals() {
+    const c = getCart(); const s = catalog.settings;
+    let subtotal = 0, pieces = 0;
+    c.items.forEach(i => {
+      const p = product(i.id); if (!p) return;
+      const unit = i.size === 'mini' ? (p.mini || p.price) : p.price;
+      subtotal += unit * i.qty; pieces += i.qty;
+    });
+    let bundle = null;
+    if (c.bundle) {
+      bundle = catalog.bundles.find(b => b.id === c.bundle);
+      if (bundle && bundle.price) { subtotal += bundle.price; pieces += bundle.pieces; }
+    }
+    const delivery = subtotal === 0 || subtotal >= s.freeDeliveryOver ? 0 : s.deliveryFee;
+    const shortPieces = Math.max(0, s.minPieces - pieces);
+    const shortAmount = Math.max(0, s.minOrder - subtotal);
+    return { subtotal: subtotal, delivery: delivery, total: subtotal + delivery, pieces: pieces, bundle: bundle,
+             shortPieces: shortPieces, shortAmount: shortAmount,
+             canOrder: subtotal > 0 && shortPieces === 0 && shortAmount === 0 };
+  }
+
+  function getOrders() { return read(K.orders, []); }
+  function placeOrder(customer) {
+    const t = totals(); const c = getCart();
+    if (!t.canOrder) throw new Error('minimum');
+    const lines = c.items.map(i => {
+      const p = product(i.id);
+      return { id: i.id, name: p.nameAr, nameEn: p.name, size: i.size, qty: i.qty,
+               unit: i.size === 'mini' ? (p.mini || p.price) : p.price };
+    });
+    if (t.bundle) lines.push({ id: t.bundle.id, name: t.bundle.name, size: '', qty: 1, unit: t.bundle.price || 0 });
+    const orders = getOrders();
+    const no = 'GG-' + String(Date.now()).slice(-6);
+    const order = { no: no, id: 'ord-' + Date.now(), createdAt: new Date().toISOString(),
+                    customer: customer, lines: lines, subtotal: t.subtotal, delivery: t.delivery,
+                    total: t.total, pieces: t.pieces, payment: 'cod', status: 'new' };
+    orders.unshift(order); write(K.orders, orders);
+    clearCart();
+    return order;
+  }
+  function updateOrder(id, patch) {
+    const orders = getOrders().map(o => o.id === id ? Object.assign({}, o, patch) : o);
+    write(K.orders, orders);
+  }
+
+  function saveProducts(list) { write(K.products, list); catalog.products = list; }
+  function saveSettings(s) { write(K.settings, s); catalog.settings = Object.assign({}, catalog.settings, s); }
+  function resetProducts() { localStorage.removeItem(K.products); localStorage.removeItem(K.settings); catalog = null; }
+
+  function whatsappLink(order) {
+    const s = catalog.settings;
+    const lines = order.lines.map(l => '- ' + l.name + (l.size === 'mini' ? ' (ميني)' : '') + ' × ' + l.qty + ' = ' + (l.unit * l.qty) + ' ج').join('\n');
+    const msg = 'طلب جديد من موقع Gogoshi\n' +
+      'رقم الطلب: ' + order.no + '\n\n' + lines + '\n\n' +
+      'الإجمالي: ' + order.subtotal + ' ج\nالتوصيل: ' + order.delivery + ' ج\nالمطلوب: ' + order.total + ' ج\n\n' +
+      'الاسم: ' + order.customer.name + '\nالموبايل: ' + order.customer.phone + '\n' +
+      'العنوان: ' + order.customer.area + ' — ' + order.customer.address + '\n' +
+      (order.customer.notes ? 'ملاحظات: ' + order.customer.notes + '\n' : '') +
+      'الدفع: كاش عند الاستلام';
+    return 'https://wa.me/' + s.whatsapp + '?text=' + encodeURIComponent(msg);
+  }
+
+  return { load: load, product: product, getCart: getCart, setCart: setCart, add: add, setQty: setQty,
+           removeLine: removeLine, setBundle: setBundle, clearCart: clearCart, totals: totals,
+           getOrders: getOrders, placeOrder: placeOrder, updateOrder: updateOrder,
+           saveProducts: saveProducts, saveSettings: saveSettings, resetProducts: resetProducts,
+           whatsappLink: whatsappLink, keys: K };
+})();

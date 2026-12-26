@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>السلة — Gogoshi Donuts</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23e2467b'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23fff8f3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="index.html"><svg class="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#e2467b"/><circle cx="20" cy="20" r="6.5" fill="#fff8f3"/><circle cx="13" cy="12" r="1.6" fill="#fff"/><circle cx="27" cy="13" r="1.6" fill="#fff"/><circle cx="11" cy="24" r="1.6" fill="#fff"/><circle cx="28" cy="25" r="1.6" fill="#fff"/><circle cx="20" cy="29" r="1.6" fill="#fff"/></svg><span>Gogoshi<small>DONUTS · MAADI</small></span></a>
+  <nav class="nav"><a href="index.html">الرئيسية</a><a href="menu.html">المنيو</a><a href="index.html#bundles">البوكسات</a><a href="index.html#story">عننا</a></nav>
+  <div class="hdr-act"><a class="cart-btn" href="cart.html">السلة <span class="n" data-cart-count>0</span></a><button class="burger">☰</button></div>
+</div></header>
+<main class="wrap">
+  <div class="two">
+    <div>
+      <div class="en">YOUR BOX</div>
+      <h1 style="font-size:clamp(24px,3vw,34px)">السلة</h1>
+      <div class="panel" id="lines"></div>
+    </div>
+    <aside class="panel sum">
+      <h3>ملخص الطلب</h3>
+      <div class="row"><span>المجموع</span><b id="sub">0 ج</b></div>
+      <div class="row"><span>التوصيل</span><b id="del">—</b></div>
+      <div class="row"><span>عدد القطع</span><b id="pcs">0</b></div>
+      <div class="row total"><span>الإجمالي</span><b id="tot">0 ج</b></div>
+      <div class="note" id="note"></div>
+      <button class="btn btn-p" id="go" style="width:100%;justify-content:center">كمّل الطلب</button>
+      <p class="muted" style="font-size:12px;margin-top:12px">الدفع كاش عند الاستلام. الطلب بيوصلك على واتساب للتأكيد.</p>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <div><div class="logo" style="color:#fff">Gogoshi<small style="color:var(--pink-mid)">DONUTS · MAADI</small></div></div>
+  <div><div class="en">LINKS</div><p><a href="index.html">الرئيسية</a><br><a href="menu.html">المنيو</a></p></div>
+  <div><div class="en">ORDER</div><p>توصيل المعادي<br>كاش عند الاستلام</p></div>
+</div></footer>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+(async function () {
+  const cat = await GogoStore.load();
+  GogoUI.header(); GogoUI.badge();
+  function render() {
+    const c = GogoStore.getCart(), t = GogoStore.totals();
+    const box = document.getElementById('lines');
+    if (!c.items.length && !c.bundle) {
+      box.innerHTML = '<div class="empty">السلة فاضية.<br><a class="btn btn-p btn-sm" href="menu.html" style="margin-top:16px">شوف المنيو</a></div>';
+    } else {
+      box.innerHTML = c.items.map(function (i) {
+        const p = GogoStore.product(i.id);
+        const unit = i.size === 'mini' ? (p.mini || p.price) : p.price;
+        return '<div class="line">' +
+          '<img src="' + p.image + '" alt="' + p.nameAr + '">' +
+          '<div><div style="font-weight:800">' + p.nameAr + (i.size === 'mini' ? ' <span class="muted" style="font-size:12px">(ميني)</span>' : '') + '</div>' +
+          '<div class="muted" style="font-size:13px">' + unit + ' ج للقطعة</div>' +
+          '<div class="qty" style="margin-top:8px"><button data-m="' + i.id + '|' + i.size + '">−</button><span>' + i.qty + '</span><button data-p="' + i.id + '|' + i.size + '">+</button></div></div>' +
+          '<div style="text-align:end"><div class="price">' + (unit * i.qty) + ' <small>ج</small></div>' +
+          '<button class="muted" data-x="' + i.id + '|' + i.size + '" style="background:none;border:0;font-size:12px;cursor:pointer;text-decoration:underline">حذف</button></div>' +
+        '</div>';
+      }).join('') + (c.bundle ? (function () {
+        const b = cat.bundles.find(function (x) { return x.id === c.bundle; });
+        return '<div class="line"><div style="width:84px;height:84px;display:grid;place-items:center;background:var(--pink-soft);border-radius:12px"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="6" y="12" width="28" height="20" rx="3" fill="#e2467b"/><rect x="4" y="8" width="32" height="7" rx="2" fill="#c62f63"/><rect x="18" y="8" width="4" height="24" fill="#fff8f3"/></svg></div>' +
+          '<div><div style="font-weight:800">' + b.name + '</div><div class="muted" style="font-size:13px">' + b.note + '</div></div>' +
+          '<div style="text-align:end"><div class="price">' + b.price + ' <small>ج</small></div><button class="muted" data-xb="1" style="background:none;border:0;font-size:12px;cursor:pointer;text-decoration:underline">حذف</button></div></div>';
+      })() : '');
+    }
+    document.getElementById('sub').textContent = t.subtotal + ' ج';
+    document.getElementById('del').textContent = t.delivery ? t.delivery + ' ج' : 'مجاني';
+    document.getElementById('pcs').textContent = t.pieces;
+    document.getElementById('tot').textContent = t.total + ' ج';
+    const note = document.getElementById('note');
+    if (!t.subtotal) { note.textContent = 'الحد الأدنى ١٦ قطعة.'; }
+    else if (t.shortPieces > 0) { note.className = 'note warn'; note.textContent = 'ناقصك ' + t.shortPieces + ' قطعة للحد الأدنى (١٦ قطعة).'; }
+    else if (t.shortAmount > 0) { note.className = 'note warn'; note.textContent = 'الحد الأدنى للطلب ' + cat.settings.minOrder + ' ج — ناقصك ' + t.shortAmount + ' ج.'; }
+    else { note.className = 'note'; note.textContent = 'تمام — الطلب جاهز للدفع كاش عند الاستلام.'; }
+    document.getElementById('go').disabled = !t.canOrder;
+    box.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { const s = b.dataset.p.split('|'); GogoStore.setQty(s[0], s[1], GogoStore.getCart().items.find(function (i) { return i.id === s[0] && i.size === s[1]; }).qty + 1); }; });
+    box.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { const s = b.dataset.m.split('|'); GogoStore.setQty(s[0], s[1], GogoStore.getCart().items.find(function (i) { return i.id === s[0] && i.size === s[1]; }).qty - 1); }; });
+    box.querySelectorAll('[data-x]').forEach(function (b) { b.onclick = function () { const s = b.dataset.x.split('|'); GogoStore.removeLine(s[0], s[1]); }; });
+    const xb = box.querySelector('[data-xb]'); if (xb) xb.onclick = function () { GogoStore.setBundle(GogoStore.getCart().bundle); };
+  }
+  document.addEventListener('cart:change', function () { render(); GogoUI.badge(); });
+  document.getElementById('go').onclick = function () { location.href = 'checkout.html'; };
+  render();
+})();
+</script>
+</body></html>
