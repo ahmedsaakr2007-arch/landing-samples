@@ -363,7 +363,7 @@ footer .bottom{border-top:1px solid var(--footer-line);margin-top:24px;padding-t
 .cat.on .ic img{mix-blend-mode:normal;background:#fff}
 
 /* ===== mockup pass: product card ===== */
-.pcard .ph{background:var(--pink-wash);padding:0;display:block;aspect-ratio:1/1;overflow:hidden}
+.pcard .ph{background:transparent;padding:0;display:block;aspect-ratio:1/1;overflow:visible}
 .pcard .ph .blob{display:none}
 .pcard .ph .phlink{position:static;display:block;height:100%;padding:0}
 .pcard .ph .phlink img{width:100%;height:100%;object-fit:contain;padding:7%;mix-blend-mode:normal;filter:none}
