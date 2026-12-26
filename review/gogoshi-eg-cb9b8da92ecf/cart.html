@@ -2,88 +2,151 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>السلة — Gogoshi Donuts</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23e2467b'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23fff8f3'/%3E%3C/svg%3E">
+<title>سلة الطلب — Gogoshi Donuts</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ec3a6e'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23fff8f6'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<header class="hdr"><div class="wrap">
-  <a class="logo" href="index.html"><svg class="mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#e2467b"/><circle cx="20" cy="20" r="6.5" fill="#fff8f3"/><circle cx="13" cy="12" r="1.6" fill="#fff"/><circle cx="27" cy="13" r="1.6" fill="#fff"/><circle cx="11" cy="24" r="1.6" fill="#fff"/><circle cx="28" cy="25" r="1.6" fill="#fff"/><circle cx="20" cy="29" r="1.6" fill="#fff"/></svg><span>Gogoshi<small>DONUTS · MAADI</small></span></a>
-  <nav class="nav"><a href="index.html">الرئيسية</a><a href="menu.html">المنيو</a><a href="index.html#bundles">البوكسات</a><a href="index.html#story">عننا</a></nav>
-  <div class="hdr-act"><a class="cart-btn" href="cart.html">السلة <span class="n" data-cart-count>0</span></a><button class="burger">☰</button></div>
+<header class="top"><div class="wrap">
+  <a class="iconbtn" href="menu.html" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <a class="brand" href="index.html"><span class="word"><svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ec3a6e"/><circle cx="20" cy="20" r="6" fill="#fff8f6"/></svg>Gogoshi</span><span class="sub">سلة الطلب · إتمام الطلب</span></a>
+  <a class="iconbtn" href="cart.html" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M6 2l1.5 3h9L18 2"/><path d="M3.5 6h17l-1.6 10.2a2 2 0 01-2 1.8H7.1a2 2 0 01-2-1.8z"/></svg><span class="badge" data-cart-count>0</span></a>
 </div></header>
-<main class="wrap">
-  <div class="two">
-    <div>
-      <div class="en">YOUR BOX</div>
-      <h1 style="font-size:clamp(24px,3vw,34px)">السلة</h1>
-      <div class="panel" id="lines"></div>
+
+<main class="wrap page">
+  <div class="cart-head"><div><h1>سلة الطلب</h1><div class="sub" id="countLine">٠ منتجات</div></div></div>
+  <div class="progress" id="progBox">
+    <div class="row"><span id="progText">أضف ٧٠٠ ج واصل على توصيل مجاني!</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ec3a6e" stroke-width="1.8"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 18h6M4 6h3l3 9"/></svg></div>
+    <div class="bar"><i id="progBar" style="width:0%"></i></div>
+  </div>
+  <div id="lines"></div>
+
+  <div class="block">
+    <h3><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>عنوان التوصيل</h3>
+    <div class="field"><label for="name">الاسم بالكامل</label><input id="name" placeholder="اسمك" autocomplete="name"></div>
+    <div class="field"><label for="phone">رقم الموبايل</label><input id="phone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>
+    <div class="field"><label for="address">العنوان بالتفصيل</label><textarea id="address" rows="2" placeholder="الشارع، رقم العمارة، الدور، الشقة" autocomplete="street-address"></textarea></div>
+    <div class="two-up">
+      <div class="field"><label for="area">المنطقة</label><select id="area"></select></div>
+      <div class="field"><label for="landmark">علامة مميزة (اختياري)</label><input id="landmark" placeholder="مثال: جنب مسجد…"></div>
     </div>
-    <aside class="panel sum">
-      <h3>ملخص الطلب</h3>
-      <div class="row"><span>المجموع</span><b id="sub">0 ج</b></div>
-      <div class="row"><span>التوصيل</span><b id="del">—</b></div>
-      <div class="row"><span>عدد القطع</span><b id="pcs">0</b></div>
-      <div class="row total"><span>الإجمالي</span><b id="tot">0 ج</b></div>
-      <div class="note" id="note"></div>
-      <button class="btn btn-p" id="go" style="width:100%;justify-content:center">كمّل الطلب</button>
-      <p class="muted" style="font-size:12px;margin-top:12px">الدفع كاش عند الاستلام. الطلب بيوصلك على واتساب للتأكيد.</p>
-    </aside>
+  </div>
+
+  <div class="block">
+    <h3><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>طريقة الدفع</h3>
+    <div class="pay">
+      <label class="on"><input type="radio" name="pay" checked> الدفع عند الاستلام <span class="tiny muted">— كاش للسواق</span></label>
+      <label class="off"><input type="radio" name="pay" disabled> الدفع بالبطاقة <span class="tiny muted">— قريبًا</span></label>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>ملخص الطلب</h3>
+    <div class="sum-row"><span class="k">المجموع الفرعي (<span id="pcs">0</span> منتجات)</span><b id="sub">0 ج.م</b></div>
+    <div class="sum-row"><span class="k">رسوم التوصيل</span><b id="del">—</b></div>
+    <div class="sum-row total"><span>الإجمالي</span><b id="tot">0 ج.م</b></div>
+    <p class="tiny muted" style="margin-top:4px">الأسعار نهائية وشاملة كل حاجة.</p>
+    <div class="note" id="note" style="margin:12px 0"></div>
+    <button class="btn btn-w" id="submit" style="width:100%;margin-top:6px">تأكيد الطلب عبر واتساب</button>
+    <p class="tiny muted" style="text-align:center;margin-top:10px">الطلب بيوصل خلال ٣٠–٤٥ دقيقة</p>
   </div>
 </main>
-<footer><div class="wrap">
-  <div><div class="logo" style="color:#fff">Gogoshi<small style="color:var(--pink-mid)">DONUTS · MAADI</small></div></div>
-  <div><div class="en">LINKS</div><p><a href="index.html">الرئيسية</a><br><a href="menu.html">المنيو</a></p></div>
-  <div><div class="en">ORDER</div><p>توصيل المعادي<br>كاش عند الاستلام</p></div>
-</div></footer>
+
+<nav class="tabbar">
+  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>الرئيسية</a>
+  <a href="menu.html"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v5M16 4v5"/></svg>المتجر</a>
+  <a class="mid on" href="cart.html"><span class="bump"><svg viewBox="0 0 24 24"><path d="M6 2l1.5 3h9L18 2"/><path d="M3.5 6h17l-1.6 10.2a2 2 0 01-2 1.8H7.1a2 2 0 01-2-1.8z"/></svg></span></a>
+  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.35-7-9a4 4 0 017-2.65A4 4 0 0119 11c0 4.65-7 9-7 9z"/></svg>المفضلة</a>
+  <a href="admin.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>حسابي</a>
+</nav>
+
 <script src="assets/js/store.js"></script>
 <script src="assets/js/ui.js"></script>
 <script>
 (async function () {
   const cat = await GogoStore.load();
   GogoUI.header(); GogoUI.badge();
+  const sel = document.getElementById('area');
+  sel.innerHTML = '<option value="">اختار المنطقة</option>' + cat.settings.areas.map(function (a) { return '<option>' + a + '</option>'; }).join('');
+
   function render() {
-    const c = GogoStore.getCart(), t = GogoStore.totals();
+    const c = GogoStore.getCart(), t = GogoStore.totals(), s = cat.settings;
     const box = document.getElementById('lines');
     if (!c.items.length && !c.bundle) {
-      box.innerHTML = '<div class="empty">السلة فاضية.<br><a class="btn btn-p btn-sm" href="menu.html" style="margin-top:16px">شوف المنيو</a></div>';
+      box.innerHTML = '<div class="block empty">السلة فاضية<br><a class="btn btn-p btn-sm" href="menu.html" style="margin-top:14px">شوف المنيو</a></div>';
     } else {
       box.innerHTML = c.items.map(function (i) {
         const p = GogoStore.product(i.id);
         const unit = i.size === 'mini' ? (p.mini || p.price) : p.price;
-        return '<div class="line">' +
+        return '<div class="cline">' +
           '<img src="' + p.image + '" alt="' + p.nameAr + '">' +
-          '<div><div style="font-weight:800">' + p.nameAr + (i.size === 'mini' ? ' <span class="muted" style="font-size:12px">(ميني)</span>' : '') + '</div>' +
-          '<div class="muted" style="font-size:13px">' + unit + ' ج للقطعة</div>' +
-          '<div class="qty" style="margin-top:8px"><button data-m="' + i.id + '|' + i.size + '">−</button><span>' + i.qty + '</span><button data-p="' + i.id + '|' + i.size + '">+</button></div></div>' +
-          '<div style="text-align:end"><div class="price">' + (unit * i.qty) + ' <small>ج</small></div>' +
-          '<button class="muted" data-x="' + i.id + '|' + i.size + '" style="background:none;border:0;font-size:12px;cursor:pointer;text-decoration:underline">حذف</button></div>' +
+          '<div><div class="t">' + p.nameAr + (i.size === 'mini' ? ' <span class="tiny muted">(ميني)</span>' : '') + '</div>' +
+          '<div class="d">' + p.desc.slice(0, 40) + '</div>' +
+          '<div style="display:flex;align-items:center;gap:10px;margin-top:6px">' +
+            '<span class="stepper"><button data-m="' + i.id + '|' + i.size + '">−</button><span>' + i.qty + '</span><button data-p="' + i.id + '|' + i.size + '">+</button></span>' +
+            '<span class="tiny muted">' + unit + ' ج للقطعة</span>' +
+          '</div></div>' +
+          '<div class="r"><div class="price">' + (unit * i.qty) + ' <span class="cur">ج.م</span></div>' +
+          '<button class="del" data-x="' + i.id + '|' + i.size + '" aria-label="حذف"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>' +
         '</div>';
       }).join('') + (c.bundle ? (function () {
         const b = cat.bundles.find(function (x) { return x.id === c.bundle; });
-        return '<div class="line"><div style="width:84px;height:84px;display:grid;place-items:center;background:var(--pink-soft);border-radius:12px"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="6" y="12" width="28" height="20" rx="3" fill="#e2467b"/><rect x="4" y="8" width="32" height="7" rx="2" fill="#c62f63"/><rect x="18" y="8" width="4" height="24" fill="#fff8f3"/></svg></div>' +
-          '<div><div style="font-weight:800">' + b.name + '</div><div class="muted" style="font-size:13px">' + b.note + '</div></div>' +
-          '<div style="text-align:end"><div class="price">' + b.price + ' <small>ج</small></div><button class="muted" data-xb="1" style="background:none;border:0;font-size:12px;cursor:pointer;text-decoration:underline">حذف</button></div></div>';
+        return '<div class="cline"><div style="width:76px;height:76px;display:grid;place-items:center;background:var(--pink-wash);border-radius:12px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ec3a6e" stroke-width="1.7"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M8 9a2.5 2.5 0 010-5c2 0 4 5 4 5m4-5a2.5 2.5 0 010 5"/></svg></div>' +
+          '<div><div class="t">' + b.name + '</div><div class="d">' + b.note + '</div></div>' +
+          '<div class="r"><div class="price">' + b.price + ' <span class="cur">ج.م</span></div>' +
+          '<button class="del" data-xb="1" aria-label="حذف"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div></div>';
       })() : '');
+      box.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { const s2 = b.getAttribute('data-p').split('|'); const it = GogoStore.getCart().items.find(function (i) { return i.id === s2[0] && i.size === s2[1]; }); GogoStore.setQty(s2[0], s2[1], it.qty + 1); }; });
+      box.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { const s2 = b.getAttribute('data-m').split('|'); const it = GogoStore.getCart().items.find(function (i) { return i.id === s2[0] && i.size === s2[1]; }); GogoStore.setQty(s2[0], s2[1], it.qty - 1); }; });
+      box.querySelectorAll('[data-x]').forEach(function (b) { b.onclick = function () { const s2 = b.getAttribute('data-x').split('|'); GogoStore.removeLine(s2[0], s2[1]); }; });
+      const xb = box.querySelector('[data-xb]'); if (xb) xb.onclick = function () { GogoStore.setBundle(GogoStore.getCart().bundle); };
     }
-    document.getElementById('sub').textContent = t.subtotal + ' ج';
-    document.getElementById('del').textContent = t.delivery ? t.delivery + ' ج' : 'مجاني';
+    document.getElementById('countLine').textContent = t.pieces + ' منتجات';
     document.getElementById('pcs').textContent = t.pieces;
-    document.getElementById('tot').textContent = t.total + ' ج';
+    document.getElementById('sub').textContent = t.subtotal + ' ج.م';
+    document.getElementById('del').textContent = t.delivery ? t.delivery + ' ج.م' : 'مجاني';
+    document.getElementById('tot').textContent = t.total + ' ج.م';
+    const remain = Math.max(0, s.freeDeliveryOver - t.subtotal);
+    document.getElementById('progBar').style.width = Math.min(100, Math.round(t.subtotal / s.freeDeliveryOver * 100)) + '%';
+    document.getElementById('progText').textContent = remain > 0 ? 'أضف ' + remain + ' ج واصل على توصيل مجاني!' : 'مبروك — التوصيل مجاني على الطلب ده';
     const note = document.getElementById('note');
-    if (!t.subtotal) { note.textContent = 'الحد الأدنى ١٦ قطعة.'; }
-    else if (t.shortPieces > 0) { note.className = 'note warn'; note.textContent = 'ناقصك ' + t.shortPieces + ' قطعة للحد الأدنى (١٦ قطعة).'; }
-    else if (t.shortAmount > 0) { note.className = 'note warn'; note.textContent = 'الحد الأدنى للطلب ' + cat.settings.minOrder + ' ج — ناقصك ' + t.shortAmount + ' ج.'; }
-    else { note.className = 'note'; note.textContent = 'تمام — الطلب جاهز للدفع كاش عند الاستلام.'; }
-    document.getElementById('go').disabled = !t.canOrder;
-    box.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { const s = b.dataset.p.split('|'); GogoStore.setQty(s[0], s[1], GogoStore.getCart().items.find(function (i) { return i.id === s[0] && i.size === s[1]; }).qty + 1); }; });
-    box.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { const s = b.dataset.m.split('|'); GogoStore.setQty(s[0], s[1], GogoStore.getCart().items.find(function (i) { return i.id === s[0] && i.size === s[1]; }).qty - 1); }; });
-    box.querySelectorAll('[data-x]').forEach(function (b) { b.onclick = function () { const s = b.dataset.x.split('|'); GogoStore.removeLine(s[0], s[1]); }; });
-    const xb = box.querySelector('[data-xb]'); if (xb) xb.onclick = function () { GogoStore.setBundle(GogoStore.getCart().bundle); };
+    if (!t.subtotal) { note.className = 'note'; note.textContent = 'الحد الأدنى ' + s.minPieces + ' قطعة.'; }
+    else if (t.shortPieces > 0) { note.className = 'note warn'; note.textContent = 'ناقصك ' + t.shortPieces + ' قطعة للحد الأدنى (' + s.minPieces + ' قطعة).'; }
+    else if (t.shortAmount > 0) { note.className = 'note warn'; note.textContent = 'الحد الأدنى للطلب ' + s.minOrder + ' ج — ناقصك ' + t.shortAmount + ' ج.'; }
+    else { note.className = 'note'; note.textContent = 'تمام — الطلب جاهز، الدفع كاش عند الاستلام.'; }
+    const btn = document.getElementById('submit');
+    btn.disabled = !t.canOrder;
+    if (t.canOrder) {
+      btn.innerHTML = 'تأكيد الطلب عبر واتساب';
+      btn.style.background = ''; btn.style.color = ''; btn.style.border = '';
+    } else {
+      const reason = !t.subtotal ? 'اختار منتجات الأول'
+        : t.shortPieces > 0 ? 'ناقصك ' + t.shortPieces + ' قطعة للحد الأدنى'
+        : 'ناقصك ' + t.shortAmount + ' ج للحد الأدنى';
+      btn.innerHTML = reason + ' ← كمّل الطلب';
+      btn.style.background = '#fff'; btn.style.color = 'var(--pink-deep)';
+      btn.style.border = '2px solid var(--pink)'; btn.style.opacity = '1';
+      btn.disabled = false;
+    }
   }
   document.addEventListener('cart:change', function () { render(); GogoUI.badge(); });
-  document.getElementById('go').onclick = function () { location.href = 'checkout.html'; };
+  document.getElementById('submit').onclick = function (e) {
+    e.preventDefault();
+    const t = GogoStore.totals();
+    if (!t.canOrder) { location.href = 'menu.html'; return; }
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.replace(/\s/g, '');
+    const area = sel.value, address = document.getElementById('address').value.trim();
+    if (name.length < 3) { GogoUI.toast('اكتب الاسم بالكامل'); document.getElementById('name').focus(); return; }
+    if (!/^01[0-9]{9}$/.test(phone)) { GogoUI.toast('رقم الموبايل لازم ١١ رقم ويبدأ بـ 01'); document.getElementById('phone').focus(); return; }
+    if (!area) { GogoUI.toast('اختار المنطقة'); sel.focus(); return; }
+    if (address.length < 6) { GogoUI.toast('اكتب العنوان بالتفصيل'); document.getElementById('address').focus(); return; }
+    const lm = document.getElementById('landmark').value.trim();
+    const order = GogoStore.placeOrder({ name: name, phone: phone, area: area, address: address + (lm ? ' — ' + lm : ''), notes: '' });
+    window.open(GogoStore.whatsappLink(order), '_blank');
+    location.href = 'order.html?no=' + encodeURIComponent(order.no);
+  };
   render();
 })();
 </script>
