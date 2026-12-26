@@ -531,3 +531,31 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:2
 /* product photos keep their box while the picture loads */
 .pcard .ph .phlink picture{display:block;width:100%;height:100%}
 .pcard .ph .phlink img{width:100%;height:100%}
+
+/* ---- product card: a real white card on the pink page ----
+   the donut's own transparent background disappears into the card, so the
+   card edge is what separates one product from the next */
+.grid{gap:14px}
+.pcard{
+  background:#fff;
+  border:1px solid #F1E8EA;
+  border-radius:18px;
+  box-shadow:0 6px 18px rgba(46,31,26,.06);
+  overflow:hidden;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  transition:box-shadow .18s ease,transform .18s ease;
+}
+.pcard:hover,.pcard:focus-within{box-shadow:0 10px 26px rgba(46,31,26,.10);transform:translateY(-2px)}
+.pcard .ph{background:#fff;border-radius:0;padding:0;margin:0;display:block;aspect-ratio:1/1;overflow:hidden}
+.pcard .ph .phlink{display:grid;place-items:center;height:100%;padding:12% 12% 6%}
+.pcard .ph .phlink img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.pcard .phead{padding:10px 12px 0}
+.pcard .nm{font-size:14px;line-height:1.3;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .body{padding:6px 12px 12px;display:flex;flex-direction:column;flex:1;gap:0}
+.pcard .foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pcard .price{font-size:16px}
+.pcard .heart{top:10px;inset-inline-start:10px}
+.pcard .ratepill{top:10px;inset-inline-end:10px}
+@media(max-width:720px){.grid{gap:10px}.pcard{border-radius:16px}.pcard .nm{font-size:13px}.pcard .body{padding:4px 10px 10px}.pcard .price{font-size:15px}}

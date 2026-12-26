@@ -10,29 +10,68 @@ const GogoStore = (() => {
     bannersEn: 'gogoshi_banners_en_v1'
   };
   let catalog = null;
+  const CK = 'gogoshi_catalog_v3';
 
   const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
   const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
-  async function load(force) {
-    if (catalog && !force) return catalog;
-    const res = await fetch('data/products.json', { cache: 'no-store' });
-    const base = await res.json();
-    const savedProducts = read(K.products, null);
-    const savedSettings = read(K.settings, null);
-    let cloudProducts = null, cloudBanners = null;
-    if (typeof GogoCloud !== 'undefined') {
-      try { cloudProducts = await GogoCloud.products(); } catch (e) { GogoCloud.error = e; }
-      try { cloudBanners = await GogoCloud.banners(); } catch (e) { GogoCloud.error = e; }
-    }
-    catalog = {
+  /* the catalogue is cached on the device: the first visit pays for the network,
+     every page after it draws from the cache straight away and refreshes behind
+     the scenes, so a tap never waits for the server */
+  function cached() {
+    try {
+      const c = JSON.parse(localStorage.getItem(CK));
+      if (c && c.products && c.products.length && c.settings) return c;
+    } catch (e) {}
+    return null;
+  }
+
+  function merge(base, savedProducts, savedSettings, banners, bannersEn) {
+    return {
       products: savedProducts || base.products,
       categories: base.categories,
       bundles: base.bundles,
       settings: Object.assign({}, base.settings, savedSettings || {}),
-      banners: read(K.banners, null) || (cloudBanners && cloudBanners.length ? cloudBanners : (base.banners || [])),
-      bannersEn: read(K.bannersEn, {}) || {}
+      banners: read(K.banners, null) || banners || base.banners || [],
+      bannersEn: bannersEn || {}
     };
+  }
+
+  async function fresh() {
+    const res = await fetch('data/products.json', { cache: 'no-cache' });
+    const base = await res.json();
+    const savedProducts = read(K.products, null);
+    const savedSettings = read(K.settings, null);
+    let cloudBanners = null;
+    if (typeof GogoCloud !== 'undefined') {
+      try { cloudBanners = await GogoCloud.banners(); } catch (e) { GogoCloud.error = e; }
+    }
+    return merge(base, savedProducts, savedSettings, cloudBanners && cloudBanners.length ? cloudBanners : null, read(K.bannersEn, {}));
+  }
+
+  let refreshing = null;
+  function refresh() {
+    if (refreshing) return refreshing;
+    refreshing = fresh().then(function (next) {
+      const before = JSON.stringify(catalog);
+      catalog = next;
+      try { write(CK, next); } catch (e) {}
+      if (before !== JSON.stringify(next)) document.dispatchEvent(new CustomEvent('gogoshi:catalog'));
+      return next;
+    }).catch(function () { return catalog; }).then(function (v) { refreshing = null; return v; });
+    return refreshing;
+  }
+
+  async function load(force) {
+    if (catalog && !force) return catalog;
+    const hit = cached();
+    if (hit) {
+      catalog = hit;
+      refresh();                     /* background: the page is already drawn */
+      return catalog;
+    }
+    catalog = await fresh();
+    try { write(CK, catalog); } catch (e) {}
     return catalog;
   }
 
