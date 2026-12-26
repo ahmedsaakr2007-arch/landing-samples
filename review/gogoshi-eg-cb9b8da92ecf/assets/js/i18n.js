@@ -62,7 +62,7 @@ const GogoI18N = (() => {
     'دوّر على نكهة… مثال: تيراميسو، كنافة، شوكولاتة': 'Search a flavour… e.g. tiramisu, konafa, chocolate',
     'ابحث': 'Search', 'المنيو كامل': 'The full menu', 'سلة الطلب': 'Your cart',
     'تمت الإضافة للسلة': 'Added to cart', 'المنتج مش موجود': 'Product not found',
-    '٢٤ ساعة يوميًا': 'Open 24 hours daily', 'قطعة': 'pieces',
+    '٢٤ ساعة يوميًا': 'Open 24 hours daily', '٢٤ ساعة': '24 hours', 'قطعة': 'pieces',
     'ابحث عن دونتس أو نكهة...': 'Search a donut or a flavour…',
     'مفتوح ٢٤ ساعة': 'Open 24 hours', 'اقفل': 'Close', 'من المنيو': 'From the menu',
     'كل الأصناف': 'Everything on the menu',
