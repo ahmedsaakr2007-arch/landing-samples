@@ -174,6 +174,8 @@ const GogoI18N = (() => {
     return date + ' · ' + time;
   }
   function paintClock() {
+    /* the hours chip on the home page reads the same settings as the pill */
+    document.querySelectorAll('[data-hours-chip]').forEach(el => { el.textContent = hoursLabel(); });
     document.querySelectorAll('[data-shopclock]').forEach(el => {
       const open = isOpen();
       const state = lang === 'ar' ? (open ? 'مفتوح الآن' : 'مقفول الآن') : (open ? 'Open now' : 'Closed now');
