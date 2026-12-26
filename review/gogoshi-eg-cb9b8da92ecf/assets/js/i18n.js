@@ -61,7 +61,9 @@ const GogoI18N = (() => {
     'اطلب على واتساب': 'Order on WhatsApp', 'كلّمنا على واتساب': 'Message us on WhatsApp',
     'دوّر على نكهة… مثال: تيراميسو، بوبا، كنافة': 'Search a flavour… e.g. tiramisu, boba, konafa',
     'ابحث': 'Search', 'المنيو كامل': 'The full menu', 'سلة الطلب': 'Your cart',
-    'تمت الإضافة للسلة': 'Added to cart', 'المنتج مش موجود': 'Product not found'
+    'تمت الإضافة للسلة': 'Added to cart', 'المنتج مش موجود': 'Product not found',
+    '٢٤ ساعة يوميًا': 'Open 24 hours daily', 'قطعة': 'pieces',
+    'مفتوح الآن': 'Open now', 'مقفول الآن': 'Closed now'
   };
 
   const RULES = [
@@ -70,7 +72,12 @@ const GogoI18N = (() => {
     [/^ناقصك\s+(\d[\d,]*)\s*قطعة للحد الأدنى$/, (m, n) => n + ' more pieces to the minimum'],
     [/^(\d[\d,]*)\s*قطعة للحد الأدنى$/, (m, n) => n + ' pieces to the minimum'],
     [/^(\d[\d,]*)\s*ج\.م$/, (m, n) => n + ' EGP'],
-    [/^(\d[\d,]*)\s*ج للقطعة$/, (m, n) => n + ' EGP each']
+    [/^(\d[\d,]*)\s*ج للقطعة$/, (m, n) => n + ' EGP each'],
+    [/^المجموع الفرعي \($/, () => 'Subtotal ('],
+    [/^قطعة\)$/, () => 'pieces)'],
+    [/^الحد الأدنى (\d[\d,]*) قطعة\.$/, (m, n) => n + ' pieces minimum.'],
+    [/^ناقصك (\d[\d,]*) قطعة للحد الأدنى \((\d[\d,]*) قطعة\)\.$/, (m, n, p) => 'You need ' + n + ' more pieces to the minimum (' + p + ' pieces).'],
+    [/^اختار منتجات الأول ← كمّل الطلب$/, () => 'Pick some products first → Continue to checkout']
   ];
 
   let lang = 'ar';
