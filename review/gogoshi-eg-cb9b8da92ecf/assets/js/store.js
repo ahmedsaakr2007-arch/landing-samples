@@ -3,7 +3,7 @@ const GogoStore = (() => {
   const K = {
     cart: 'gogoshi_cart_v1',
     orders: 'gogoshi_orders_v1',
-    products: 'gogoshi_products_v1',
+    products: 'gogoshi_products_v2',
     settings: 'gogoshi_settings_v1',
     customer: 'gogoshi_customer_v1',
     banners: 'gogoshi_banners_v1'
@@ -25,11 +25,11 @@ const GogoStore = (() => {
       try { cloudBanners = await GogoCloud.banners(); } catch (e) { GogoCloud.error = e; }
     }
     catalog = {
-      products: cloudProducts || savedProducts || base.products,
+      products: savedProducts || base.products,
       categories: base.categories,
       bundles: base.bundles,
       settings: Object.assign({}, base.settings, savedSettings || {}),
-      banners: (cloudBanners && cloudBanners.length) ? cloudBanners : (read(K.banners, null) || base.banners || [])
+      banners: read(K.banners, null) || base.banners || []
     };
     return catalog;
   }

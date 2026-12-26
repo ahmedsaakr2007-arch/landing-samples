@@ -88,7 +88,7 @@
 
   function favView() {
     const ids = GogoUI.fav.all();
-    const list = cat.products.filter(function (p) { return ids.indexOf(p.id) > -1; });
+    const list = cat.products.filter(function (p) { return ids.indexOf(p.id) > -1 && p.available !== false; });
     if (!list.length) return '<div class="empty">لسه مضفتش حاجة للمفضلة. دوس على القلب في أي منتج.</div>';
     return '<div class="grid" id="fgrid">' + list.map(GogoUI.card).join('') + '</div>';
   }

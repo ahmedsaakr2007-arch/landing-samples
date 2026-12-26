@@ -120,9 +120,9 @@ p{margin:0 0 .8em}
 
 /* ---------- product cards ---------- */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.pcard{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;transition:.22s;position:relative}
-.pcard:hover{box-shadow:var(--sh-lg);transform:translateY(-3px)}
-.pcard .ph{position:relative;aspect-ratio:1/1;background:linear-gradient(180deg,var(--card),var(--ph-tint));display:grid;place-items:center;padding:10px}
+.pcard{background:transparent;border:0;border-radius:0;overflow:visible;display:flex;flex-direction:column;transition:.22s;position:relative}
+.pcard:hover{box-shadow:none;transform:translateY(-2px)}
+.pcard .ph{position:relative;aspect-ratio:1/1;background:transparent;display:grid;place-items:center;padding:0}
 .pcard .ph img{width:100%;height:100%;object-fit:contain}
 .heart{position:absolute;top:10px;inset-inline-start:10px;width:34px;height:34px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .heart svg{width:17px;height:17px;stroke:var(--heart-line);fill:none;stroke-width:2}
@@ -172,7 +172,7 @@ p{margin:0 0 .8em}
 .bar{height:9px;border-radius:99px;background:#fff;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--pink-2));transition:width .4s}
 .cline{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:10px}
-.cline img{width:76px;height:76px;object-fit:contain;background:var(--pink-wash);border-radius:12px}
+.cline img{width:76px;height:76px;object-fit:contain;background:transparent;border-radius:0}
 .cline .t{font-weight:800;font-size:14.5px}
 .cline .d{font-size:11.5px;color:var(--muted)}
 .cline .r{text-align:end}
@@ -291,10 +291,10 @@ footer .bottom{border-top:1px solid var(--footer-line);margin-top:24px;padding-t
 @media(max-width:900px){.two{grid-template-columns:1fr}.sum{position:static}}
 
 /* ---------- product card, mockup shape ---------- */
-.pcard .ph{aspect-ratio:1/1;background:#fff;position:relative;padding:0;display:block}
-.pcard .ph .blob{position:absolute;inset:14% 12% 12%;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--pink-soft),var(--pink-wash) 70%,#fff 100%)}
+.pcard .ph{aspect-ratio:1/1;background:transparent;position:relative;padding:0;display:block}
+.pcard .ph .blob{display:none}
 .pcard .ph .phlink{position:relative;display:grid;place-items:center;height:100%;padding:14% 12% 10%}
-.pcard .ph .phlink img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(120,60,80,.14))}
+.pcard .ph .phlink img{width:100%;height:100%;object-fit:contain;filter:none}
 .pcard .ratepill{position:absolute;top:10px;inset-inline-end:10px;background:#fff;border-radius:999px;padding:4px 9px;display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .pcard .ratepill svg{width:13px;height:13px;fill:var(--gold);stroke:none}
 .pcard .tagpill{position:absolute;bottom:10px;inset-inline-start:10px;font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--pink);color:#fff}

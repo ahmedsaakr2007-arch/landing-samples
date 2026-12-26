@@ -49,7 +49,7 @@
       <div class="hero-copy">
         <div class="kicker" id="heroKicker">LIFE IS SHORT · EAT DONUTS FIRST</div>
         <h1><span id="heroTitle">الحياة قصيرة… كل الدونات الأول</span></h1>
-        <p id="heroSub">دوناتس تتعمل كل يوم في المطبخ، ٥٠ نكهة، وتوصلك لباب البيت.</p>
+        <p id="heroSub">دوناتس تتعمل كل يوم في المطبخ، ٣٠ نكهة، وتوصلك لباب البيت.</p>
         <div class="hero-cta">
           <a class="btn btn-white" id="heroCta" href="menu.html">اطلب الآن ←</a>
           <span class="pill-white" id="heroOffer">توصيل مجاني فوق ٧٠٠ ج</span>
@@ -137,14 +137,15 @@
   dotsEl.addEventListener('click', function (e) { const b = e.target.closest('[data-dot]'); if (!b) return; go(Number(b.getAttribute('data-dot'))); start(); });
   const heroEl = document.getElementById('hero');
   heroEl.addEventListener('pointerenter', stop); heroEl.addEventListener('pointerleave', start);
-  const icons = { donuts: 'images/products/classic-glazed.jpg', desserts: 'images/products/london-chocolate-cake.jpg', oriental: 'images/products/konafa-manga-mega.jpg', bites: 'images/products/dubai-chewy-cookie.jpg', drinks: 'images/products/boba-latte.jpg', all: 'images/products/vice-city.jpg' };
+  const icons = { standard: 'images/products/menu/classic-glazed.png', premium: 'images/products/menu/cloud-cake-donut.png', special: 'images/products/menu/double-sauce.png', boxes: 'images/products/menu/share-box-16.png', all: 'images/products/menu/classic-glazed.png' };
   const cats = [{ id: 'all', name: 'الكل', icon: '🍩' }].concat(cat.categories);
   document.getElementById('cats').innerHTML = cats.map(function (c, i) {
     return '<a class="cat' + (i === 0 ? ' on' : '') + '" href="menu.html' + (c.id === 'all' ? '' : '?c=' + c.id) + '">' +
       '<span class="ic"><img src="' + (icons[c.id] || 'images/products/classic-glazed.jpg') + '" alt=""></span><span>' + c.name + '</span></a>';
   }).join('');
-  const picks = cat.products.filter(function (p) { return p.tag === 'best'; }).slice(0, 8);
+  const picks = cat.products.filter(function (p) { return p.tag === 'best' && p.available !== false; }).slice(0, 8);
   const grid = document.getElementById('bestGrid');
+  if (!picks.length) { const sec = grid.previousElementSibling; if (sec) sec.style.display = 'none'; grid.style.display = 'none'; }
   grid.innerHTML = picks.map(GogoUI.card).join('');
   GogoUI.wireCards(grid); GogoUI.wireFav(grid);
   document.addEventListener('cart:change', GogoUI.badge);

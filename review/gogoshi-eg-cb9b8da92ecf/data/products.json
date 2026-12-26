@@ -20,32 +20,417 @@
  },
  "categories": [
   {
-   "id": "donuts",
-   "name": "دوناتس",
-   "en": "Donuts"
+   "id": "standard",
+   "name": "Standard Donuts",
+   "en": "Standard Donuts"
   },
   {
-   "id": "desserts",
-   "name": "حلويات وكيك",
-   "en": "Desserts"
+   "id": "premium",
+   "name": "Premium Donuts",
+   "en": "Premium Donuts"
   },
   {
-   "id": "oriental",
-   "name": "كونافة وشرقي",
-   "en": "Konafa"
+   "id": "special",
+   "name": "Special Donuts",
+   "en": "Special Donuts"
   },
   {
-   "id": "bites",
-   "name": "كوكيز وسناكس",
-   "en": "Bites"
-  },
-  {
-   "id": "drinks",
-   "name": "مشروبات",
-   "en": "Drinks"
+   "id": "boxes",
+   "name": "Share Boxes",
+   "en": "Share Boxes"
   }
  ],
  "products": [
+  {
+   "id": "classic-glazed",
+   "name": "Classic Glazed",
+   "nameAr": "",
+   "category": "standard",
+   "price": 45,
+   "mini": 45,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/classic-glazed.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "bowtie-donut",
+   "name": "Bowtie donut",
+   "nameAr": "",
+   "category": "standard",
+   "price": 55,
+   "mini": 55,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/bowtie-donut.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "oreo-cream",
+   "name": "Oreo Cream",
+   "nameAr": "",
+   "category": "standard",
+   "price": 100,
+   "mini": 100,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/oreo-cream.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "lotus-stuffed",
+   "name": "Lotus Stuffed",
+   "nameAr": "",
+   "category": "standard",
+   "price": 85,
+   "mini": 85,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/lotus-stuffed.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "custard-stuffed",
+   "name": "Custard stuffed",
+   "nameAr": "",
+   "category": "standard",
+   "price": 80,
+   "mini": 80,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/custard-stuffed.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "cream-brule",
+   "name": "Cream Brule",
+   "nameAr": "",
+   "category": "standard",
+   "price": 85,
+   "mini": 85,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/cream-brule.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "nutella-volcano",
+   "name": "Nutella Volcano",
+   "nameAr": "",
+   "category": "standard",
+   "price": 85,
+   "mini": 85,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/nutella-volcano.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "blueberry-cheesecake",
+   "name": "Blueberry Cheesecake",
+   "nameAr": "",
+   "category": "standard",
+   "price": 85,
+   "mini": 85,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/blueberry-cheesecake.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "ferrero-chocolate",
+   "name": "Ferrero Chocolate",
+   "nameAr": "",
+   "category": "premium",
+   "price": 110,
+   "mini": 110,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/ferrero-chocolate.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "matilda-cake",
+   "name": "Matilda Cake",
+   "nameAr": "",
+   "category": "premium",
+   "price": 100,
+   "mini": 100,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/matilda-cake.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "strawberry-ball",
+   "name": "Strawberry Ball",
+   "nameAr": "",
+   "category": "premium",
+   "price": 95,
+   "mini": 95,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/strawberry-ball.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "kinder-bueno",
+   "name": "Kinder Bueno",
+   "nameAr": "",
+   "category": "premium",
+   "price": 90,
+   "mini": 90,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/kinder-bueno.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "dubai-chocolate",
+   "name": "Dubai Chocolate",
+   "nameAr": "",
+   "category": "premium",
+   "price": 95,
+   "mini": 95,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/dubai-chocolate.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "time-to-mango",
+   "name": "Time to mango",
+   "nameAr": "",
+   "category": "premium",
+   "price": 110,
+   "mini": 110,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/time-to-mango.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "tiramisu",
+   "name": "Tiramisu donut",
+   "nameAr": "",
+   "category": "premium",
+   "price": 110,
+   "mini": 110,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/tiramisu.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "flan",
+   "name": "Flan donut",
+   "nameAr": "",
+   "category": "premium",
+   "price": 105,
+   "mini": 105,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/flan.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "cloud-cake",
+   "name": "Cloud Cake donut",
+   "nameAr": "",
+   "category": "premium",
+   "price": 120,
+   "mini": 120,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/cloud-cake.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "franui",
+   "name": "Franui Raspberry donut",
+   "nameAr": "",
+   "category": "special",
+   "price": 100,
+   "mini": 100,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/franui.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "double-sauce",
+   "name": "Double Sauce",
+   "nameAr": "",
+   "category": "special",
+   "price": 100,
+   "mini": 100,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/double-sauce.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "cinnamon-roll",
+   "name": "Cinnamon Roll Donut",
+   "nameAr": "",
+   "category": "special",
+   "price": 75,
+   "mini": 75,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/cinnamon-roll.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "boba-latte",
+   "name": "Boba Latte Donut",
+   "nameAr": "",
+   "category": "special",
+   "price": 85,
+   "mini": 85,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/boba-latte.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "el-mordjene-hazelnut-cream",
+   "name": "El Mordjene Hazelnut Cream",
+   "nameAr": "",
+   "category": "special",
+   "price": 95,
+   "mini": 95,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/el-mordjene-hazelnut-cream.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "mordjene-chocolate",
+   "name": "El Mordjene Chocolate",
+   "nameAr": "",
+   "category": "special",
+   "price": 95,
+   "mini": 95,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/mordjene-chocolate.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "share-box-16",
+   "name": "Share box 16 (Minis)",
+   "nameAr": "",
+   "category": "boxes",
+   "price": 410,
+   "mini": 410,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/share-box-16.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "share-box-20",
+   "name": "Share box 20 (Minis)",
+   "nameAr": "",
+   "category": "boxes",
+   "price": 520,
+   "mini": 520,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/share-box-20.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "share-box-32",
+   "name": "Share box 32 (Minis)",
+   "nameAr": "",
+   "category": "boxes",
+   "price": 820,
+   "mini": 820,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/share-box-32.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "hazelnut-lover-bundle",
+   "name": "Hazelnut Lover Bundle",
+   "nameAr": "",
+   "category": "boxes",
+   "price": 535,
+   "mini": 535,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/hazelnut-lover-bundle.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "classic-glazed-lover",
+   "name": "Classic Glazed Lover",
+   "nameAr": "",
+   "category": "boxes",
+   "price": 220,
+   "mini": 220,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/classic-glazed-lover.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "best-seller-bundle",
+   "name": "Best seller Bundle",
+   "nameAr": "",
+   "category": "boxes",
+   "price": 590,
+   "mini": 590,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/best-seller-bundle.png",
+   "available": true,
+   "confidence": "menu"
+  },
+  {
+   "id": "happy-birthday-card",
+   "name": "Happy birthday Card",
+   "nameAr": "",
+   "category": "boxes",
+   "price": 20,
+   "mini": 20,
+   "desc": "",
+   "tag": "",
+   "image": "images/products/menu/happy-birthday-card.png",
+   "available": true,
+   "confidence": "menu"
+  },
   {
    "id": "cotton-candy",
    "name": "Cotton Candy",
@@ -56,8 +441,9 @@
    "desc": "دونات مغطّى بالكريمة البيضاء مع حلوى القطن فوقه",
    "tag": "new",
    "image": "images/products/cotton-candy.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "strawberry-crunch",
@@ -69,8 +455,9 @@
    "desc": "دونات بكريمة الفراولة وطبقة كرانش مقرمشة",
    "tag": "best",
    "image": "images/products/strawberry-crunch.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "corn-donut",
@@ -82,8 +469,9 @@
    "desc": "دونات بكريمة الذرة والفشار المقرمش",
    "tag": "new",
    "image": "images/products/corn-donut.jpg",
-   "available": true,
-   "confidence": "medium"
+   "available": false,
+   "confidence": "medium",
+   "hidden": true
   },
   {
    "id": "honeycomb",
@@ -95,8 +483,9 @@
    "desc": "دونات بالعسل وقطع الهاني كومب المقرمشة",
    "tag": "",
    "image": "images/products/honeycomb.jpg",
-   "available": true,
-   "confidence": "medium"
+   "available": false,
+   "confidence": "medium",
+   "hidden": true
   },
   {
    "id": "vice-city",
@@ -108,47 +497,9 @@
    "desc": "دونات بجليد أزرق ووردي على طابع ميامي",
    "tag": "best",
    "image": "images/products/vice-city.jpg",
-   "available": true,
-   "confidence": "high"
-  },
-  {
-   "id": "franui",
-   "name": "Franui",
-   "nameAr": "فرانوي",
-   "category": "donuts",
-   "price": 75,
-   "mini": 55,
-   "desc": "دونات بالشوكولاتة الداكنة وتوت الفرامبواز",
-   "tag": "",
-   "image": "images/products/franui.jpg",
-   "available": true,
-   "confidence": "high"
-  },
-  {
-   "id": "cloud-cake",
-   "name": "Cloud Cake",
-   "nameAr": "كلاود كيك",
-   "category": "donuts",
-   "price": 70,
-   "mini": 50,
-   "desc": "دونات بطبقة كريمة خفيفة زي السحاب",
-   "tag": "best",
-   "image": "images/products/cloud-cake.jpg",
-   "available": true,
-   "confidence": "high"
-  },
-  {
-   "id": "tiramisu",
-   "name": "Tiramisu",
-   "nameAr": "تيراميسو",
-   "category": "donuts",
-   "price": 70,
-   "mini": 50,
-   "desc": "دونات بكريمة التيراميسو والكاكاو",
-   "tag": "best",
-   "image": "images/products/tiramisu.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "om-ali",
@@ -160,21 +511,9 @@
    "desc": "أم علي بالمكسرات والقشطة",
    "tag": "",
    "image": "images/products/om-ali.jpg",
-   "available": true,
-   "confidence": "high"
-  },
-  {
-   "id": "flan",
-   "name": "Flan",
-   "nameAr": "فلان",
-   "category": "desserts",
-   "price": 70,
-   "mini": 50,
-   "desc": "فلان بالكراميل على طريقة جوجوشي",
-   "tag": "",
-   "image": "images/products/flan.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "cuppa-cuppa-cake",
@@ -186,8 +525,9 @@
    "desc": "دونات بطعم كيك الأناناس المقلوب",
    "tag": "",
    "image": "images/products/cuppa-cuppa-cake.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "strawberry-milkshake",
@@ -199,8 +539,9 @@
    "desc": "ميلك شيك فراولة بالكريمة",
    "tag": "best",
    "image": "images/products/strawberry-milkshake.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "mango",
@@ -212,21 +553,9 @@
    "desc": "طبقات مانجو وكريمة",
    "tag": "",
    "image": "images/products/mango.jpg",
-   "available": true,
-   "confidence": "medium"
-  },
-  {
-   "id": "classic-glazed",
-   "name": "Classic Glazed",
-   "nameAr": "كلاسيك جليزد",
-   "category": "donuts",
-   "price": 45,
-   "mini": 35,
-   "desc": "الدونات الكلاسيكي بالجليد اللامع",
-   "tag": "best",
-   "image": "images/products/classic-glazed.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "medium",
+   "hidden": true
   },
   {
    "id": "dot-cake",
@@ -238,8 +567,9 @@
    "desc": "كيك بالكريمة والنقط الملوّنة",
    "tag": "",
    "image": "images/products/dot-cake.jpg",
-   "available": true,
-   "confidence": "medium"
+   "available": false,
+   "confidence": "medium",
+   "hidden": true
   },
   {
    "id": "london-chocolate-cake",
@@ -251,21 +581,9 @@
    "desc": "كيك شوكولاتة بطبقات جاناتش",
    "tag": "",
    "image": "images/products/london-chocolate-cake.jpg",
-   "available": true,
-   "confidence": "high"
-  },
-  {
-   "id": "cinnamon-roll",
-   "name": "Cinnamon Roll",
-   "nameAr": "سينامون رول",
-   "category": "donuts",
-   "price": 55,
-   "mini": 40,
-   "desc": "رول بالقرفة والسكر",
-   "tag": "",
-   "image": "images/products/cinnamon-roll.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "strawberry-heaven",
@@ -277,8 +595,9 @@
    "desc": "دونات بكريمة الفراولة الطازة",
    "tag": "",
    "image": "images/products/strawberry-heaven.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "chocolate-heaven",
@@ -290,8 +609,9 @@
    "desc": "دونات شوكولاتة غرقانة",
    "tag": "",
    "image": "images/products/chocolate-heaven.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "japanese-cream-sandwich",
@@ -303,8 +623,9 @@
    "desc": "دونات محشي كريمة على الطريقة اليابانية",
    "tag": "",
    "image": "images/products/japanese-cream-sandwich.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "japanese-cheesecake",
@@ -316,8 +637,9 @@
    "desc": "دونات بطعم التشيز كيك الياباني الهش",
    "tag": "",
    "image": "images/products/japanese-cheesecake.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "maritozzi",
@@ -329,8 +651,9 @@
    "desc": "دونات كريمة إيطالي محشي كريمة مخفوقة",
    "tag": "",
    "image": "images/products/maritozzi.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "bread-donuts",
@@ -342,8 +665,9 @@
    "desc": "دونات طري بالسكر البودر",
    "tag": "",
    "image": "images/products/bread-donuts.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "dubai-chewy-cookie",
@@ -355,8 +679,9 @@
    "desc": "كوكي مطاطي بالشوكولاتة",
    "tag": "best",
    "image": "images/products/dubai-chewy-cookie.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "sweet-potato-fritters",
@@ -368,8 +693,9 @@
    "desc": "قطع بطاطا مقلية مقرمشة بالسكر",
    "tag": "",
    "image": "images/products/sweet-potato-fritters.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "hal-al-hatab",
@@ -381,8 +707,9 @@
    "desc": "حلا شرقي بالسميد والمكسرات",
    "tag": "",
    "image": "images/products/hal-al-hatab.jpg",
-   "available": true,
-   "confidence": "low"
+   "available": false,
+   "confidence": "low",
+   "hidden": true
   },
   {
    "id": "brownie-pudding",
@@ -394,8 +721,9 @@
    "desc": "براوني ساخن بصوص الشوكولاتة",
    "tag": "",
    "image": "images/products/brownie-pudding.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "raspberry",
@@ -407,8 +735,9 @@
    "desc": "دونات بالتوت الأحمر والسكر البودر",
    "tag": "",
    "image": "images/products/raspberry.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "pistachio-oreo",
@@ -420,8 +749,9 @@
    "desc": "دونات بكريمة الفستق وقطع الأوريو",
    "tag": "best",
    "image": "images/products/pistachio-oreo.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "strawberry-milk",
@@ -433,8 +763,9 @@
    "desc": "لبن فراولة طازة",
    "tag": "",
    "image": "images/products/strawberry-milk.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "blueberry-fritter",
@@ -446,8 +777,9 @@
    "desc": "فريتر بالتوت الأزرق",
    "tag": "",
    "image": "images/products/blueberry-fritter.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "grilled-donuts",
@@ -459,8 +791,9 @@
    "desc": "دونات مشوي على الجريل",
    "tag": "",
    "image": "images/products/grilled-donuts.jpg",
-   "available": true,
-   "confidence": "medium"
+   "available": false,
+   "confidence": "medium",
+   "hidden": true
   },
   {
    "id": "saudi-national-day",
@@ -472,8 +805,9 @@
    "desc": "دونات أخضر بمناسبة اليوم الوطني",
    "tag": "",
    "image": "images/products/saudi-national-day.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "raspberry-chocolate",
@@ -485,21 +819,9 @@
    "desc": "دونات شوكولاتة وتوت أحمر",
    "tag": "",
    "image": "images/products/raspberry-chocolate.jpg",
-   "available": true,
-   "confidence": "medium"
-  },
-  {
-   "id": "mordjene-chocolate",
-   "name": "Mordjene Chocolate",
-   "nameAr": "مورجين شوكليت",
-   "category": "donuts",
-   "price": 90,
-   "mini": 70,
-   "desc": "دونات بشوكولاتة موردجين بالفستق",
-   "tag": "new",
-   "image": "images/products/mordjene-chocolate.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "medium",
+   "hidden": true
   },
   {
    "id": "ulker-chocolate-cake",
@@ -511,21 +833,9 @@
    "desc": "دونات بكيك أولكر بالشوكولاتة",
    "tag": "",
    "image": "images/products/ulker-chocolate-cake.jpg",
-   "available": true,
-   "confidence": "high"
-  },
-  {
-   "id": "boba-latte",
-   "name": "Boba Latte",
-   "nameAr": "بوبا لاتي",
-   "category": "drinks",
-   "price": 90,
-   "mini": 70,
-   "desc": "لاتي بوبا باللبن والتابيوكا",
-   "tag": "best",
-   "image": "images/products/boba-latte.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "tacos-donuts",
@@ -537,8 +847,9 @@
    "desc": "دونات محشي بشكل تاكوس",
    "tag": "",
    "image": "images/products/tacos-donuts.jpg",
-   "available": true,
-   "confidence": "low"
+   "available": false,
+   "confidence": "low",
+   "hidden": true
   },
   {
    "id": "elmorgan",
@@ -550,8 +861,9 @@
    "desc": "طبق حلويات مشكّل",
    "tag": "",
    "image": "images/products/elmorgan.jpg",
-   "available": true,
-   "confidence": "low"
+   "available": false,
+   "confidence": "low",
+   "hidden": true
   },
   {
    "id": "waffle",
@@ -563,8 +875,9 @@
    "desc": "وافل بلجيكي مقرمش",
    "tag": "",
    "image": "images/products/waffle.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "labubu",
@@ -576,8 +889,9 @@
    "desc": "دونات على شكل لابوبو محشي كريمة — صندوق مفاجأة",
    "tag": "new",
    "image": "images/products/labubu.jpg",
-   "available": true,
-   "confidence": "medium"
+   "available": false,
+   "confidence": "medium",
+   "hidden": true
   },
   {
    "id": "pancake",
@@ -589,8 +903,9 @@
    "desc": "بان كيك طري بالصوص",
    "tag": "",
    "image": "images/products/pancake.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "banana-caramel-cookie",
@@ -602,8 +917,9 @@
    "desc": "كوكي بالموز والكراميل",
    "tag": "",
    "image": "images/products/banana-caramel-cookie.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "choco-crunch-tray",
@@ -615,8 +931,9 @@
    "desc": "تراي شوكولاتة بالكرانش — يكفي 4 أفراد",
    "tag": "",
    "image": "images/products/choco-crunch-tray.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "el-kahk",
@@ -628,8 +945,9 @@
    "desc": "كحك بالسكر البودر",
    "tag": "",
    "image": "images/products/el-kahk.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "banana-pudding",
@@ -641,8 +959,9 @@
    "desc": "بودينج الموز بالبسكوت",
    "tag": "",
    "image": "images/products/banana-pudding.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "konafa-manga-mega",
@@ -654,8 +973,9 @@
    "desc": "كنافة بالمانجا والكريمة",
    "tag": "best",
    "image": "images/products/konafa-manga-mega.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "donut-sandwich",
@@ -667,8 +987,9 @@
    "desc": "دونات محشي آيس كريم",
    "tag": "new",
    "image": "images/products/donut-sandwich.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "strawberry-konafa-pistachio",
@@ -680,8 +1001,9 @@
    "desc": "كنافة بالفراولة والفستق",
    "tag": "",
    "image": "images/products/strawberry-konafa-pistachio.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   },
   {
    "id": "popcorn",
@@ -693,8 +1015,9 @@
    "desc": "بوب كورن طازة",
    "tag": "",
    "image": "images/products/popcorn.jpg",
-   "available": true,
-   "confidence": "high"
+   "available": false,
+   "confidence": "high",
+   "hidden": true
   }
  ],
  "bundles": [
@@ -754,7 +1077,7 @@
    "sort": 1,
    "kicker": "LIFE IS SHORT · EAT DONUTS FIRST",
    "title_ar": "الحياة قصيرة…",
-   "sub_ar": "كل الدونات الأول — ٥٠ نكهة تتعمل كل يوم في المطبخ.",
+   "sub_ar": "كل الدونات الأول — ٣٠ نكهة تتعمل كل يوم في المطبخ.",
    "image": "images/hero-group-wide.png",
    "product_id": "",
    "cta_label": "اطلب الآن",
@@ -770,19 +1093,19 @@
    "image": "",
    "product_id": "",
    "cta_label": "شوف البوكسات",
-   "cta_href": "menu.html?c=bundles",
+   "cta_href": "menu.html?c=boxes",
    "active": true
   },
   {
    "id": "b-straw",
    "sort": 3,
    "kicker": "الأكثر مبيعًا",
-   "title_ar": "سترابيري كرانش",
+   "title_ar": "Strawberry Ball",
    "sub_ar": "فراولة طازة وكريمة على دونات طري.",
    "image": "",
-   "product_id": "strawberry-crunch",
+   "product_id": "strawberry-ball",
    "cta_label": "اطلبها",
-   "cta_href": "menu.html#strawberry-crunch",
+   "cta_href": "menu.html#strawberry-ball",
    "active": true
   },
   {
