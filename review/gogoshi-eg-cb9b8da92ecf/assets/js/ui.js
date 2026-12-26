@@ -78,6 +78,62 @@ const GogoUI = (() => {
     }, { passive: true });
   }
 
+
+  /* quick view: the donut, name, price, short description and add-to-cart without leaving the menu */
+  function quickView(p) {
+    if (!p) return;
+    let back = document.querySelector('.qv-back'), box = document.querySelector('.qv');
+    if (!back) {
+      back = document.createElement('div'); back.className = 'qv-back';
+      box = document.createElement('div'); box.className = 'qv';
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+      document.body.appendChild(back); document.body.appendChild(box);
+      back.addEventListener('click', closeQuickView);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeQuickView(); });
+    }
+    const L = (window.GogoI18N && GogoI18N.lang()) || 'ar';
+    const addLabel = L === 'en' ? 'Add to cart' : 'أضف للسلة';
+    const fullLabel = L === 'en' ? 'Open the full page' : 'افتح صفحة المنتج';
+    box.innerHTML = '<button class="qv-close" aria-label="close">×</button>' +
+      '<div class="qv-img"><img src="' + p.image + '" alt="' + p.name + '"></div>' +
+      '<h3>' + p.name + '</h3>' +
+      '<div class="qv-price">' + p.price + ' <span class="cur">ج.م</span></div>' +
+      '<div class="qv-desc">' + (p.desc || '') + '</div>' +
+      '<div class="qv-row"><button class="addbtn" data-qv-add="' + p.id + '">' + addLabel + '</button></div>' +
+      '<a class="qv-link" href="product.html?id=' + p.id + '">' + fullLabel + ' →</a>';
+    box.querySelector('.qv-close').onclick = closeQuickView;
+    box.querySelector('[data-qv-add]').onclick = function () {
+      add(p.id, 'std', 1);
+      if (window.GogoMotion && GogoMotion.pop) GogoMotion.pop(box.querySelector('.qv-img img'));
+      closeQuickView();
+    };
+    requestAnimationFrame(function () { back.classList.add('on'); box.classList.add('on'); });
+    document.body.style.overflow = 'hidden';
+  }
+  function closeQuickView() {
+    const back = document.querySelector('.qv-back'), box = document.querySelector('.qv');
+    if (back) back.classList.remove('on');
+    if (box) box.classList.remove('on');
+    document.body.style.overflow = '';
+    setTimeout(function () { const b = document.querySelector('.qv-back'), q = document.querySelector('.qv'); if (b && !b.classList.contains('on')) { b.remove(); q && q.remove(); } }, 300);
+  }
+
+  function wireQuickView(root) {
+    (root || document).querySelectorAll('.pcard').forEach(function (card) {
+      const link = card.querySelector('.phlink');
+      if (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          try { quickView(GogoStore.product(card.getAttribute('data-id'))); } catch (err) { location.href = link.getAttribute('href'); }
+        });
+      }
+      card.addEventListener('dblclick', function () {
+        const id = card.getAttribute('data-id');
+        if (id) location.href = 'product.html?id=' + id;
+      });
+    });
+  }
+
   function card(p) {
     const fav = (window.GogoFav && GogoFav.has(p.id)) ? ' on' : '';
     const old = p.oldPrice ? '<span class="old">' + p.oldPrice + ' ج.م</span>' : '';
@@ -142,6 +198,6 @@ const GogoUI = (() => {
     });
   }
 
-  return { badge: badge, toast: toast, header: header, chrome: chrome, card: card,
+  return { badge: badge, toast: toast, header: header, chrome: chrome, card: card, quickView: quickView, closeQuickView: closeQuickView, wireQuickView: wireQuickView,
            wireCards: wireCards, wireFav: wireFav, fav: GogoFav };
 })();

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl" style="background:#fff8f6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gogoshi Donuts</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23e2467b'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23fff8f3'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/extras.css">
+<script>try{var _l=localStorage.getItem("gogoshi_lang_v1")||"ar";document.documentElement.lang=_l;document.documentElement.dir=_l==="en"?"ltr":"rtl";}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="iconbtn" href="menu.html" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <a class="brand" href="index.html"><span class="word"><svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ec3a6e"/><circle cx="20" cy="20" r="6" fill="#fff8f6"/></svg>Gogoshi</span><span class="sub">DONUTS · المنيو</span></a>
+  <a class="iconbtn" href="cart.html" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M6 2l1.5 3h9L18 2"/><path d="M3.5 6h17l-1.6 10.2a2 2 0 01-2 1.8H7.1a2 2 0 01-2-1.8z"/></svg><span class="badge" data-cart-count>0</span></a>
+</div></header>
+<div class="clockbar"><div class="wrap" data-shopclock></div></div>
+
+<main class="wrap">
+  <div class="pdp" id="pdp">
+    <div class="pdp-media" id="media">
+      <img id="pimg" src="" alt="">
+      <span class="pdp-hint">اضغط للتكبير</span>
+    </div>
+    <div class="pdp-info">
+      <h1 id="pname">…</h1>
+      <div class="pdp-price"><span id="pprice">0</span> <span class="cur">ج.م</span></div>
+      <p class="pdp-desc" id="pdesc"></p>
+      <div class="pdp-actions">
+        <button class="btn-lg" id="padd">أضف للسلة</button>
+        <a class="btn-lg btn-ghost" href="menu.html" style="text-decoration:none;display:inline-flex;align-items:center">رجوع للمنيو</a>
+      </div>
+      <div id="reviews"></div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <div><div class="logo" style="color:#fff">Gogoshi<small style="color:var(--pink-mid)">DONUTS · MAADI</small></div></div>
+</div></footer>
+
+<script src="assets/js/cloud.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script>
+(async function () {
+  GogoUI.header(); GogoUI.chrome('menu');
+  const id = new URLSearchParams(location.search).get('id');
+  const cat = await GogoStore.load();
+  const p = cat.products.find(function (x) { return x.id === id; });
+  const L = function () { return (window.GogoI18N && GogoI18N.lang()) || 'ar'; };
+  if (!p) { document.getElementById('pname').textContent = L() === 'en' ? 'Product not found' : 'المنتج مش موجود'; return; }
+  document.title = p.name + ' — Gogoshi Donuts';
+  const img = document.getElementById('pimg');
+  img.src = p.image; img.alt = p.name;
+  document.getElementById('pname').textContent = p.name;
+  document.getElementById('pprice').textContent = p.price;
+  document.getElementById('pdesc').textContent = p.desc || '';
+  document.getElementById('padd').onclick = function () {
+    GogoStore.add(p.id, 'std', 1);
+    if (window.GogoMotion && GogoMotion.pop) GogoMotion.pop(img);
+    GogoUI.toast(L() === 'en' ? 'Added to cart' : 'تمت الإضافة للسلة', true);
+  };
+  document.addEventListener('gogoshi:lang', function () {
+    document.getElementById('padd').textContent = L() === 'en' ? 'Add to cart' : 'أضف للسلة';
+  });
+  if (L() === 'en') document.getElementById('padd').textContent = 'Add to cart';
+
+  /* image zoom: hover to magnify on a mouse, tap to toggle on a phone */
+  const media = document.getElementById('media');
+  function zoomAt(x, y) {
+    const r = media.getBoundingClientRect();
+    const px = ((x - r.left) / r.width) * 100, py = ((y - r.top) / r.height) * 100;
+    img.style.transformOrigin = px + '% ' + py + '%';
+    img.style.transform = 'scale(2.1)';
+  }
+  media.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'mouse') { media.classList.add('zoomed'); zoomAt(e.clientX, e.clientY); }
+  });
+  media.addEventListener('pointerleave', function () {
+    if (!media.classList.contains('locked')) { media.classList.remove('zoomed'); img.style.transform = 'none'; }
+  });
+  media.addEventListener('click', function (e) {
+    if (e.pointerType === 'mouse') return;
+    if (media.classList.contains('locked')) { media.classList.remove('locked', 'zoomed'); img.style.transform = 'none'; }
+    else { media.classList.add('locked', 'zoomed'); zoomAt(e.clientX, e.clientY); }
+  });
+})();
+</script>
+</body></html>

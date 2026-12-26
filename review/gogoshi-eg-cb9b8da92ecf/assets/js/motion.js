@@ -104,7 +104,67 @@ const GogoMotion = (() => {
     setTimeout(markAll, 1500);
   }
 
-  return { init: init, scan: function () {} };
+
+  /* pop: a quick scale burst on the element that just acted (add-to-cart, quick view) */
+  function pop(el) {
+    if (!el || reduce()) return;
+    el.style.transition = 'transform .18s cubic-bezier(.2,.9,.3,1.4)';
+    el.style.transform = 'scale(1.08)';
+    setTimeout(function () { el.style.transform = 'none'; }, 190);
+  }
+
+  /* reveal on scroll, staggered, for anything marked data-rv */
+  function reveal() {
+    if (reduce()) { markAll(); return; }
+    const els = [].slice.call(document.querySelectorAll('[data-rv]'));
+    if (!els.length) return;
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        const el = e.target, idx = Number(el.getAttribute('data-rv') || 0);
+        el.style.transitionDelay = Math.min(idx * 60, 300) + 'ms';
+        el.classList.add('in');
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  /* hero photo drifts a little as you scroll: the page feels alive without moving the text */
+  function parallax() {
+    if (reduce()) return;
+    const hero = document.querySelector('.hero-photo');
+    if (!hero) return;
+    let raf = null;
+    window.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        const y = Math.min(window.scrollY, 420);
+        hero.style.transform = 'translateY(' + (y * 0.08) + 'px) scale(' + (1 + y / 6000) + ')';
+        raf = null;
+      });
+    }, { passive: true });
+  }
+
+  /* staggered entrance for the product grid */
+  function stagger() {
+    if (reduce()) return;
+    const cards = [].slice.call(document.querySelectorAll('.pcard'));
+    cards.forEach(function (c, i) {
+      c.style.animationDelay = Math.min(i * 35, 320) + 'ms';
+      c.classList.add('in');
+    });
+  }
+
+  function init() {
+    ready = true;
+    reveal(); parallax(); stagger();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  document.addEventListener('gogoshi:render', function () { stagger(); reveal(); });
+
+  return { pop: pop, reveal: reveal, stagger: stagger, init: init, scan: function () {} };
 })();
 window.GogoMotion = GogoMotion;
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', GogoMotion.init);
