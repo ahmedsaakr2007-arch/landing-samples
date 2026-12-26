@@ -1,4 +1,7 @@
-/* motion layer for the customer site. Everything here is off when the phone asks for reduced motion. */
+/* motion layer for the customer site.
+   Rules: navigation never animates and nothing on screen disappears or flashes.
+   Motion is only used for content that is still below the fold, and it is off
+   entirely when the phone asks for reduced motion. */
 const GogoMotion = (() => {
   const reduce = function () {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,7 +12,14 @@ const GogoMotion = (() => {
     document.querySelectorAll('[data-rv]').forEach(function (el) { el.classList.add('in'); });
   }
 
+  function inView(el) {
+    const r = el.getBoundingClientRect();
+    return r.top < (window.innerHeight || 800) && r.bottom > 0;
+  }
+
+  /* fly: the donut hops from the card to the cart button when something is added */
   function fly(btn) {
+    if (reduce()) return;
     const card = btn.closest('.pcard');
     const img = card && card.querySelector('.ph img');
     const target = document.querySelector('.tabbar .bump') || document.querySelector('[data-cart-count]');
@@ -61,6 +71,18 @@ const GogoMotion = (() => {
     }).observe(tot, { childList: true, characterData: true, subtree: true });
   }
 
+  /* anything already on screen is shown at once, with no transition at all;
+     only what is still below the fold gets the short reveal */
+  function scan(io) {
+    const sel = '.pcard:not([data-rv]), .sect-head:not([data-rv]), .cat:not([data-rv]), .panel:not([data-rv]), .promo:not([data-rv]), .menu-sec:not([data-rv]), .cat-inline:not([data-rv])';
+    document.querySelectorAll(sel).forEach(function (el) {
+      el.setAttribute('data-rv', '');
+      if (inView(el) || !io) { el.classList.add('in'); return; }
+      el.style.setProperty('--rv-delay', '0ms');
+      io.observe(el);
+    });
+  }
+
   function init() {
     if (ready) return; ready = true;
     if (reduce()) { document.documentElement.classList.add('no-motion'); markAll(); return; }
@@ -81,18 +103,10 @@ const GogoMotion = (() => {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }) : null;
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.04 }) : null;
 
-    function scan() {
-      const sel = '.pcard:not([data-rv]), .sect-head:not([data-rv]), .cat:not([data-rv]), .panel:not([data-rv]), .hero-copy:not([data-rv]), .promo:not([data-rv])';
-      document.querySelectorAll(sel).forEach(function (el, i) {
-        el.setAttribute('data-rv', '');
-        el.style.setProperty('--rv-delay', (Math.min(i, 7) * 45) + 'ms');
-        if (io) io.observe(el); else el.classList.add('in');
-      });
-    }
-    scan();
-    new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+    scan(io);
+    new MutationObserver(function () { scan(io); }).observe(document.body, { childList: true, subtree: true });
 
     document.addEventListener('click', function (e) {
       const btn = e.target.closest ? e.target.closest('[data-add]') : null;
@@ -101,11 +115,9 @@ const GogoMotion = (() => {
     document.addEventListener('cart:change', pulse);
     watchTotals();
     // safety: never leave content invisible if the observer never fires
-    setTimeout(markAll, 1500);
+    setTimeout(markAll, 1200);
   }
 
-
-  /* pop: a quick scale burst on the element that just acted (add-to-cart, quick view) */
   function pop(el) {
     if (!el || reduce()) return;
     el.style.transition = 'transform .18s cubic-bezier(.2,.9,.3,1.4)';
@@ -113,59 +125,9 @@ const GogoMotion = (() => {
     setTimeout(function () { el.style.transform = 'none'; }, 190);
   }
 
-  /* reveal on scroll, staggered, for anything marked data-rv */
-  function reveal() {
-    if (reduce()) { markAll(); return; }
-    const els = [].slice.call(document.querySelectorAll('[data-rv]'));
-    if (!els.length) return;
-    const io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        const el = e.target, idx = Number(el.getAttribute('data-rv') || 0);
-        el.style.transitionDelay = Math.min(idx * 60, 300) + 'ms';
-        el.classList.add('in');
-        io.unobserve(el);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-    els.forEach(function (el) { io.observe(el); });
-  }
-
-  /* hero photo drifts a little as you scroll: the page feels alive without moving the text */
-  function parallax() {
-    if (reduce()) return;
-    const hero = document.querySelector('.hero-photo');
-    if (!hero) return;
-    let raf = null;
-    window.addEventListener('scroll', function () {
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        const y = Math.min(window.scrollY, 420);
-        hero.style.transform = 'translateY(' + (y * 0.08) + 'px) scale(' + (1 + y / 6000) + ')';
-        raf = null;
-      });
-    }, { passive: true });
-  }
-
-  /* staggered entrance for the product grid */
-  function stagger() {
-    if (reduce()) return;
-    const cards = [].slice.call(document.querySelectorAll('.pcard'));
-    cards.forEach(function (c, i) {
-      c.style.animationDelay = Math.min(i * 35, 320) + 'ms';
-      c.classList.add('in');
-    });
-  }
-
-  function init() {
-    ready = true;
-    reveal(); parallax(); stagger();
-  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-  document.addEventListener('gogoshi:render', function () { stagger(); reveal(); });
 
-  return { pop: pop, reveal: reveal, stagger: stagger, init: init, scan: function () {} };
+  return { pop: pop, init: init, reveal: function () { markAll(); }, stagger: function () { markAll(); } };
 })();
 window.GogoMotion = GogoMotion;
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', GogoMotion.init);
-else GogoMotion.init();

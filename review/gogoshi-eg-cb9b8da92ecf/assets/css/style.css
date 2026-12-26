@@ -42,8 +42,7 @@ p{margin:0 0 .8em}
   .dtop .left{min-width:0}
 }
 /* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:70;background:linear-gradient(180deg,var(--top-a),var(--bg) 70%,var(--bg));backdrop-filter:blur(8px);transition:transform .3s;border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(214,120,140,.06)}
-.top.hide{transform:translateY(-102%)}
+.top{position:sticky;top:0;z-index:70;background:linear-gradient(180deg,var(--top-a),var(--bg) 70%,var(--bg));backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(214,120,140,.06)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:76px}
 .brand{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 auto}
 .brand .word{font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--pink-deep);display:flex;align-items:center;gap:8px}
@@ -463,3 +462,64 @@ html,body{background-color:#fff8f6}
 }
 @keyframes badgePulse{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
 html.no-motion [data-rv]{opacity:1;transform:none}
+
+/* ============================================================
+   round 2: focus, tap highlight, image separation, inline categories
+   ============================================================ */
+
+/* 1. no blue/white/green browser ring and no grey tap flash.
+      keyboard users get one pink ring, shaped to the element */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent}
+:focus{outline:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--pink);outline-offset:3px;border-radius:inherit;
+}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:2px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--pink)}
+
+/* 2. every product photo sits on the page with its own soft ground shadow:
+      no frame, no panel, no pink wash behind it */
+.pcard .ph .phlink{position:relative}
+.pcard .ph .phlink::after{
+  content:"";position:absolute;left:20%;right:20%;bottom:5%;height:9%;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(140,88,96,.26),rgba(140,88,96,0) 72%);
+  filter:blur(3px);z-index:0;pointer-events:none;
+}
+.pcard .ph .phlink img{position:relative;z-index:1;
+  filter:drop-shadow(0 9px 8px rgba(146,92,98,.16)) drop-shadow(0 2px 3px rgba(146,92,98,.10));}
+.cat .ic img{filter:drop-shadow(0 6px 6px rgba(146,92,98,.16));mix-blend-mode:normal}
+.qv .qv-img{position:relative}
+.qv .qv-img::after{
+  content:"";position:absolute;left:18%;right:18%;bottom:2%;height:8%;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(140,88,96,.22),rgba(140,88,96,0) 72%);
+  filter:blur(3px);pointer-events:none;
+}
+.qv .qv-img img{position:relative;z-index:1;
+  filter:drop-shadow(0 12px 10px rgba(146,92,98,.18)) drop-shadow(0 3px 4px rgba(146,92,98,.10));}
+.pdp .pdp-media{position:relative}
+.pdp .pdp-media::after{
+  content:"";position:absolute;left:20%;right:20%;bottom:4%;height:7%;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(140,88,96,.22),rgba(140,88,96,0) 72%);
+  filter:blur(4px);pointer-events:none;
+}
+.pdp .pdp-media img{position:relative;z-index:1;
+  filter:drop-shadow(0 14px 12px rgba(146,92,98,.18)) drop-shadow(0 3px 5px rgba(146,92,98,.10));}
+.cline img,.line img{
+  filter:drop-shadow(0 6px 6px rgba(146,92,98,.18));
+}
+
+/* 3. the menu reads as four titled sections, not a filter row */
+.menu-sec{margin:26px 0 10px}
+.menu-sec-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.menu-sec-h h2{font-size:18px;position:relative;padding-bottom:7px}
+.menu-sec-h h2:after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:42px;height:3px;border-radius:99px;background:var(--pink)}
+.menu-sec-n{font-size:11.5px;font-weight:800;color:var(--pink-deep);background:var(--pink-soft);border-radius:999px;padding:2px 9px}
+
+/* 4. a category tile opens its items right here on the home page */
+.cat{cursor:pointer;font-family:inherit;border:1px solid var(--line);background:#fff}
+.cat:active{transform:none}
+.cat-inline{margin-top:20px;scroll-margin-top:96px}
+.cat-inline[hidden]{display:none}
+.linkbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:12.5px;font-weight:800;color:var(--pink-deep);font-family:inherit}
+.linkbtn:active{transform:scale(.97)}

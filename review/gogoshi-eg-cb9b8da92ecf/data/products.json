@@ -15,9 +15,11 @@
    "دار السلام",
    "مدينة نصر"
   ],
-  "hours": "يوميًا ١٢ ظهرًا — ٢ صباحًا",
   "adminPass": "gogoshi",
-  "instagram": "gogoshi.eg"
+  "instagram": "gogoshi.eg",
+  "hoursAlwaysOpen": true,
+  "hoursOpen": "00:00",
+  "hoursClose": "24:00"
  },
  "categories": [
   {
@@ -531,20 +533,6 @@
    "hidden": true
   },
   {
-   "id": "strawberry-milkshake",
-   "name": "Strawberry Milkshake",
-   "nameAr": "ميلك شيك فراولة",
-   "category": "drinks",
-   "price": 85,
-   "mini": 65,
-   "desc": "ميلك شيك فراولة بالكريمة",
-   "tag": "best",
-   "image": "images/products/strawberry-milkshake.jpg",
-   "available": false,
-   "confidence": "high",
-   "hidden": true
-  },
-  {
    "id": "mango",
    "name": "Mango",
    "nameAr": "مانجو",
@@ -750,20 +738,6 @@
    "desc": "دونات بكريمة الفستق وقطع الأوريو",
    "tag": "best",
    "image": "images/products/pistachio-oreo.jpg",
-   "available": false,
-   "confidence": "high",
-   "hidden": true
-  },
-  {
-   "id": "strawberry-milk",
-   "name": "Strawberry Milk",
-   "nameAr": "ستروبيري ميلك",
-   "category": "drinks",
-   "price": 70,
-   "mini": 50,
-   "desc": "لبن فراولة طازة",
-   "tag": "",
-   "image": "images/products/strawberry-milk.jpg",
    "available": false,
    "confidence": "high",
    "hidden": true

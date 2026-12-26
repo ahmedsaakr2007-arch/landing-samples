@@ -59,10 +59,13 @@ const GogoI18N = (() => {
     'المنيو · DONUTS': 'MENU · DONUTS', 'لوحة التحكم · DONUTS': 'DASHBOARD · DONUTS',
     'أضف للسلة': 'Add to cart', 'رجوع للمنيو': 'Back to the menu', 'اضغط للتكبير': 'Tap to zoom',
     'اطلب على واتساب': 'Order on WhatsApp', 'كلّمنا على واتساب': 'Message us on WhatsApp',
-    'دوّر على نكهة… مثال: تيراميسو، بوبا، كنافة': 'Search a flavour… e.g. tiramisu, boba, konafa',
+    'دوّر على نكهة… مثال: تيراميسو، كنافة، شوكولاتة': 'Search a flavour… e.g. tiramisu, konafa, chocolate',
     'ابحث': 'Search', 'المنيو كامل': 'The full menu', 'سلة الطلب': 'Your cart',
     'تمت الإضافة للسلة': 'Added to cart', 'المنتج مش موجود': 'Product not found',
     '٢٤ ساعة يوميًا': 'Open 24 hours daily', 'قطعة': 'pieces',
+    'ابحث عن دونتس أو نكهة...': 'Search a donut or a flavour…',
+    'مفتوح ٢٤ ساعة': 'Open 24 hours', 'اقفل': 'Close', 'من المنيو': 'From the menu',
+    'كل الأصناف': 'Everything on the menu',
     'مفتوح الآن': 'Open now', 'مقفول الآن': 'Closed now'
   };
 
@@ -137,8 +140,20 @@ const GogoI18N = (() => {
   function toggleLang() { setLang(lang === 'ar' ? 'en' : 'ar'); }
 
 
-  /* the only place the shop hours live - PLACEHOLDER until the shop confirms them */
-  const HOURS = { open: '00:00', close: '24:00', tz: 'Africa/Cairo', alwaysOpen: true, placeholder: false };
+  /* shop hours: one source, set from the dashboard settings and read by the header pill */
+  const HOURS = { open: '00:00', close: '24:00', tz: 'Africa/Cairo', alwaysOpen: true };
+  function setHours(h) {
+    if (!h) return;
+    if (typeof h.open === 'string' && h.open) HOURS.open = h.open;
+    if (typeof h.close === 'string' && h.close) HOURS.close = h.close;
+    if (typeof h.alwaysOpen === 'boolean') HOURS.alwaysOpen = h.alwaysOpen;
+    if (HOURS.close === HOURS.open) HOURS.alwaysOpen = true;
+    paintClock();
+  }
+  function hoursLabel() {
+    if (HOURS.alwaysOpen) return lang === 'ar' ? '٢٤ ساعة' : '24 hours';
+    return HOURS.open + ' – ' + (HOURS.close === '24:00' ? '24:00' : HOURS.close);
+  }
 
   function nowInShop() {
     const p = new Intl.DateTimeFormat('en-GB', { timeZone: HOURS.tz, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
@@ -160,7 +175,7 @@ const GogoI18N = (() => {
     document.querySelectorAll('[data-shopclock]').forEach(el => {
       const open = isOpen();
       const state = lang === 'ar' ? (open ? 'مفتوح الآن' : 'مقفول الآن') : (open ? 'Open now' : 'Closed now');
-      const hours = HOURS.alwaysOpen ? (lang === 'ar' ? '٢٤ ساعة' : '24 hours') : HOURS.open + '–' + HOURS.close;
+      const hours = hoursLabel();
       el.innerHTML = '<span class="clk-date">' + clockText() + '</span>' +
         '<span class="clk-state ' + (open ? 'open' : 'closed') + '">' + state + '</span>' +
         '<span class="clk-hours">' + hours + '</span>';
@@ -192,6 +207,6 @@ const GogoI18N = (() => {
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
-  return { mount: mount, setLang: setLang, toggleLang: toggleLang, lang: () => lang, apply: apply, isOpen: isOpen, HOURS: HOURS, clockText: clockText, paintClock: paintClock };
+  return { mount: mount, setLang: setLang, toggleLang: toggleLang, lang: () => lang, apply: apply, isOpen: isOpen, HOURS: HOURS, setHours: setHours, hoursLabel: hoursLabel, clockText: clockText, paintClock: paintClock };
 })();
 document.addEventListener('DOMContentLoaded', function () { GogoI18N.mount(); });

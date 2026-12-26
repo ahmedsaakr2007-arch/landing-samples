@@ -42,8 +42,7 @@
   </div>
 
   <div class="searchrow">
-    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="ابحث عن دونتس، نكهة، أو مشروب..." aria-label="بحث"></div>
-    <a class="filt" href="menu.html" aria-label="المنيو"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg></a>
+    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="ابحث عن دونتس أو نكهة..." aria-label="بحث"></div>
   </div>
 
   <section class="hero" id="hero">
@@ -64,6 +63,11 @@
 
   <div class="sect-head"><h2>التصنيفات</h2><a href="menu.html">عرض الكل ‹</a></div>
   <div class="cats" id="cats"></div>
+
+  <section class="cat-inline" id="catInline" hidden>
+    <div class="sect-head"><h2 id="catTitle"></h2><button class="linkbtn" id="catClose" type="button">اقفل</button></div>
+    <div class="grid" id="catGrid"></div>
+  </section>
 
   <div class="sect-head"><h2>الأكثر مبيعًا</h2><a href="menu.html">عرض الكل ‹</a></div>
   <div class="grid" id="bestGrid"></div>
@@ -96,7 +100,11 @@
 (async function () {
   const cat = await GogoStore.load();
   GogoUI.header(); GogoUI.chrome('home');
-  document.getElementById('hours').textContent = cat.settings.hours || '';
+  if (window.GogoI18N && GogoI18N.setHours) GogoI18N.setHours({ open: cat.settings.hoursOpen, close: cat.settings.hoursClose, alwaysOpen: cat.settings.hoursAlwaysOpen });
+  const hoursChip = document.getElementById('hours');
+  function paintHours() { hoursChip.textContent = (window.GogoI18N && GogoI18N.hoursLabel) ? GogoI18N.hoursLabel() : '٢٤ ساعة'; }
+  paintHours();
+  document.addEventListener('gogoshi:lang', paintHours);
   document.getElementById('heroOffer').textContent = 'توصيل مجاني فوق ' + cat.settings.freeDeliveryOver + ' ج';
   // hero slider: one slide per banner row, auto-advance, dots are real buttons
   const slides = (cat.banners || []).filter(function (b) { return b.active !== false; });
@@ -141,12 +149,36 @@
   dotsEl.addEventListener('click', function (e) { const b = e.target.closest('[data-dot]'); if (!b) return; go(Number(b.getAttribute('data-dot'))); start(); });
   const heroEl = document.getElementById('hero');
   heroEl.addEventListener('pointerenter', stop); heroEl.addEventListener('pointerleave', start);
-  const icons = { standard: 'images/products/menu/classic-glazed.png', premium: 'images/products/menu/cloud-cake-donut.png', special: 'images/products/menu/double-sauce.png', boxes: 'images/products/menu/share-box-16.png', all: 'images/products/menu/classic-glazed.png' };
-  const cats = [{ id: 'all', name: 'الكل', icon: '🍩' }].concat(cat.categories);
-  document.getElementById('cats').innerHTML = cats.map(function (c, i) {
-    return '<a class="cat' + (i === 0 ? ' on' : '') + '" href="menu.html' + (c.id === 'all' ? '' : '?c=' + c.id) + '">' +
-      '<span class="ic"><img src="' + (icons[c.id] || 'images/products/classic-glazed.jpg') + '" alt=""></span><span>' + c.name + '</span></a>';
+  const icons = { standard: 'images/products/menu/classic-glazed.png', premium: 'images/products/menu/cloud-cake.png', special: 'images/products/menu/double-sauce.png', boxes: 'images/products/menu/share-box-16.png', all: 'images/products/menu/classic-glazed.png' };
+  const cats = [{ id: 'all', name: 'الكل' }].concat(cat.categories);
+  const catsEl = document.getElementById('cats');
+  const inline = document.getElementById('catInline');
+  const inlineGrid = document.getElementById('catGrid');
+  const inlineTitle = document.getElementById('catTitle');
+  catsEl.innerHTML = cats.map(function (c) {
+    return '<button type="button" class="cat" data-cat="' + c.id + '"><span class="ic"><img src="' + (icons[c.id] || 'images/products/menu/classic-glazed.png') + '" alt=""></span><span>' + c.name + '</span></button>';
   }).join('');
+  function showCat(id) {
+    const list = cat.products.filter(function (p) { return p.available !== false && (id === 'all' || p.category === id); });
+    const row = cats.filter(function (c) { return c.id === id; })[0];
+    inlineTitle.textContent = id === 'all' ? 'كل الأصناف' : (row ? row.name : '');
+    inlineGrid.innerHTML = list.map(GogoUI.card).join('');
+    GogoUI.wireCards(inlineGrid); GogoUI.wireFav(inlineGrid); GogoUI.wireQuickView(inlineGrid);
+    inline.hidden = false;
+    catsEl.querySelectorAll('.cat').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-cat') === id); });
+    if (window.GogoI18N) GogoI18N.apply(inline);
+  }
+  catsEl.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-cat]'); if (!b) return;
+    const id = b.getAttribute('data-cat');
+    if (b.classList.contains('on')) { b.classList.remove('on'); inline.hidden = true; inlineGrid.innerHTML = ''; return; }
+    showCat(id);
+    inline.scrollIntoView({ block: 'start' });
+  });
+  document.getElementById('catClose').addEventListener('click', function () {
+    inline.hidden = true; inlineGrid.innerHTML = '';
+    catsEl.querySelectorAll('.cat').forEach(function (b) { b.classList.remove('on'); });
+  });
   const picks = cat.products.filter(function (p) { return p.tag === 'best' && p.available !== false; }).slice(0, 8);
   const grid = document.getElementById('bestGrid');
   if (!picks.length) { const sec = grid.previousElementSibling; if (sec) sec.style.display = 'none'; grid.style.display = 'none'; }

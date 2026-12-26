@@ -12,7 +12,7 @@
 .clk-state::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 .clk-state.open{color:#0f8a4a;background:rgba(15,138,74,.12)}
 .clk-state.closed{color:#b3261e;background:rgba(179,38,30,.12)}
-.clk-hours{opacity:.7;font-weight:600;cursor:help;text-decoration:underline dotted}
+.clk-hours{opacity:.75;font-weight:700}
 
 /* ===== quick view ===== */
 .qv-back{position:fixed;inset:0;background:rgba(30,10,20,.45);backdrop-filter:blur(3px);z-index:400;opacity:0;transition:opacity .22s ease}
@@ -44,11 +44,7 @@
 .pdp .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 
 /* ===== motion pass ===== */
-[data-rv]{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.3,1)}
-[data-rv].in{opacity:1;transform:none}
 .pcard{will-change:transform}
-.pcard.in{animation:cardIn .5s cubic-bezier(.2,.8,.3,1) both}
-@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 .hero-photo{will-change:transform}
 @media(prefers-reduced-motion:reduce){
   [data-rv]{opacity:1!important;transform:none!important;transition:none!important}

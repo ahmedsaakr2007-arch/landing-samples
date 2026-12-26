@@ -37,12 +37,7 @@ const GogoUI = (() => {
 
   function header() {
     const hdr = document.querySelector('.top'); if (!hdr) return;
-    let last = window.scrollY;
-    window.addEventListener('scroll', function () {
-      const y = window.scrollY;
-      if (y > 60 && y > last) hdr.classList.add('hide'); else hdr.classList.remove('hide');
-      last = y;
-    }, { passive: true });
+    hdr.classList.remove('hide');
     const b = document.querySelector('.burger'), nav = document.querySelector('.nav');
     if (b && nav) b.addEventListener('click', function () { nav.classList.toggle('open'); });
     const here = location.pathname.split('/').pop() || 'index.html';

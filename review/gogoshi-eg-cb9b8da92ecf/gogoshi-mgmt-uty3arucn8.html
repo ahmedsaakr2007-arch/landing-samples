@@ -423,8 +423,15 @@
       '<div class="field"><label>توصيل مجاني بعد (ج)</label><input id="s-free" type="number" value="' + s.freeDeliveryOver + '"></div>' +
       '<div class="field"><label>كلمة سر جديدة للوحة</label><input id="s-pass" type="password" autocomplete="new-password" placeholder="سيبها فاضية لو مش عايز تغيّرها"></div></div>' +
       '<div class="field"><label>مناطق التوصيل (كل منطقة في سطر)</label><textarea id="s-areas" rows="4">' + s.areas.join('\n') + '</textarea></div>' +
-      '<div class="field"><label>مواعيد العمل</label><input id="s-hours" value="' + (s.hours || '') + '"></div>' +
+      '<div class="field"><label>مواعيد العمل</label>' +
+      '<label class="tiny" style="display:flex;align-items:center;gap:7px;font-weight:800;margin:2px 0 8px"><input type="checkbox" id="s-24"' + (s.hoursAlwaysOpen !== false ? ' checked' : '') + ' style="width:18px;height:18px"> مفتوح ٢٤ ساعة (يقفل السويتش لو حبيت تحدد ميعاد)</label>' +
+      '<div class="two-up"><div class="field"><label>يفتح الساعة</label><input id="s-open" type="time" value="' + (s.hoursOpen || '00:00') + '"></div>' +
+      '<div class="field"><label>يقفل الساعة</label><input id="s-close" type="time" value="' + (s.hoursClose === '24:00' ? '23:59' : (s.hoursClose || '23:59')) + '"></div></div>' +
+      '<div class="hint" style="margin-top:-4px">البادج في الهيدر بيقرأ من هنا على طول: لو ٢٤ ساعة مفتوحة بيقول «مفتوح الآن» و«٢٤ ساعة»، ولو حددت ميعاد بيحسب مفتوح/مقفول على الساعة.</div></div>' +
       '<button class="btn btn-p btn-sm" id="s-save">حفظ الإعدادات</button></div>';
+    const c24 = document.getElementById('s-24');
+    function sync24() { const off = c24.checked; ['s-open','s-close'].forEach(function (id) { const el = document.getElementById(id); el.disabled = off; el.style.opacity = off ? '.5' : '1'; }); }
+    c24.addEventListener('change', sync24); sync24();
     document.getElementById('s-save').onclick = async function () {
       const np = document.getElementById('s-pass').value.trim();
       const cur = pass();
@@ -436,7 +443,7 @@
           document.getElementById('s-pass').value = '';
         } catch (e) { GogoUI.toast('مش قادر يغيّر كلمة السر — ' + e.message); return; }
       }
-      GogoStore.saveSettings({ whatsapp: document.getElementById('s-wa').value.trim(), deliveryFee: Number(document.getElementById('s-fee').value), minPieces: Number(document.getElementById('s-pcs').value), minOrder: Number(document.getElementById('s-min').value), freeDeliveryOver: Number(document.getElementById('s-free').value), hours: document.getElementById('s-hours').value, areas: document.getElementById('s-areas').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) });
+      GogoStore.saveSettings({ whatsapp: document.getElementById('s-wa').value.trim(), deliveryFee: Number(document.getElementById('s-fee').value), minPieces: Number(document.getElementById('s-pcs').value), minOrder: Number(document.getElementById('s-min').value), freeDeliveryOver: Number(document.getElementById('s-free').value), hoursAlwaysOpen: document.getElementById('s-24').checked, hoursOpen: document.getElementById('s-open').value || '00:00', hoursClose: document.getElementById('s-24').checked ? '24:00' : (document.getElementById('s-close').value || '23:59'), areas: document.getElementById('s-areas').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean) });
       GogoUI.toast(np && np !== cur ? 'اتغيّرت كلمة السر واتحفظت الإعدادات' : 'اتحفظت الإعدادات', true);
     };
   }

@@ -86,8 +86,14 @@
       '<div class="field"><label for="p-address">العنوان</label><textarea id="p-address" rows="2">' + esc(c.address) + '</textarea></div>' +
       '<button class="btn btn-p btn-sm" id="p-save">حفظ البيانات</button> ' +
       '<button class="btn btn-o btn-sm" id="p-clear">مسح البيانات</button></div>' +
-      '<div class="panel" style="margin-top:12px"><h3>محتاج مساعدة؟</h3><div class="hint">' + esc(cat.settings.hours || '') + '</div>' +
+      '<div class="panel" style="margin-top:12px"><h3>محتاج مساعدة؟</h3><div class="hint">' + esc(shopHours()) + '</div>' +
       '<a class="btn btn-o btn-sm" href="https://wa.me/' + cat.settings.whatsapp + '" target="_blank" rel="noopener" style="margin-top:10px">كلّمنا على واتساب</a></div>';
+  }
+
+  function shopHours() {
+    const s = cat.settings;
+    if (s.hoursAlwaysOpen !== false) return 'مفتوح ٢٤ ساعة — كل يوم';
+    return 'من ' + (s.hoursOpen || '') + ' لـ ' + (s.hoursClose || '');
   }
 
   function favView() {
