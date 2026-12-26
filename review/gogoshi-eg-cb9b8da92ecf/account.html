@@ -39,10 +39,11 @@
   const cat = await GogoStore.load();
   GogoUI.header(); GogoUI.chrome('account');
   const av = document.getElementById('av');
-  const STATUS = { new: 'جديد', preparing: 'قيد التحضير', delivered: 'مكتمل', cancelled: 'ملغي', canceled: 'ملغي' };
+  const T = function (ar, en) { return GogoI18N.t(ar, en); };
+  const STATUS = { new: T('جديد', 'New'), preparing: T('قيد التحضير', 'Preparing'), delivered: T('مكتمل', 'Completed'), cancelled: T('ملغي', 'Cancelled'), canceled: T('ملغي', 'Cancelled') };
   const CLS = { new: 'new', preparing: 'wait', delivered: 'ok', cancelled: 'bad', canceled: 'bad' };
   const money = function (n) { return Number(n || 0).toLocaleString('en-US'); };
-  const fdate = function (iso) { const d = new Date(iso); return d.toLocaleDateString('ar-EG', { day: '2-digit', month: 'short', year: 'numeric' }); };
+  const fdate = function (iso) { const d = new Date(iso); return d.toLocaleDateString(GogoI18N.lang() === 'en' ? 'en-GB' : 'ar-EG', { day: '2-digit', month: 'short', year: 'numeric' }); };
   const esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
   let tab = (location.hash === '#fav') ? 'fav' : 'orders';
 
@@ -63,7 +64,7 @@
           '<b dir="ltr" style="display:inline-block">#' + esc(o.no) + '</b>' +
           '<span class="pill ' + (CLS[o.status] || 'wait') + '" data-status-for="' + esc(o.no) + '">' + (STATUS[o.status] || o.status) + '</span>' +
         '</div>' +
-        '<div class="tiny muted" style="margin-top:4px">' + fdate(o.createdAt) + ' · ' + (o.pieces || 0) + ' قطعة</div>' +
+        '<div class="tiny muted" style="margin-top:4px">' + fdate(o.createdAt) + ' · ' + (o.pieces || 0) + ' ' + T('قطعة', 'pieces') + '</div>' +
         '<div class="tiny" style="margin-top:10px">' + o.lines.map(function (l) { return esc(GogoStore.lineName(l)) + ' ×' + l.qty; }).join('<br>') + '</div>' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap">' +
           '<b>' + money(o.total) + ' ج.م</b>' +
@@ -83,7 +84,7 @@
       '<div class="field"><label for="p-area">المنطقة</label><select id="p-area">' + cat.settings.areas.map(function (a) {
         return '<option' + (a === c.area ? ' selected' : '') + '>' + esc(a) + '</option>';
       }).join('') + '</select></div>' +
-      '<div class="field"><label for="p-address">العنوان</label><textarea id="p-address" rows="2">' + esc(c.address) + '</textarea></div>' +
+      '<div class="field"><label for="p-address">العنوان</label><textarea data-i18n-skip id="p-address" rows="2">' + esc(c.address) + '</textarea></div>' +
       '<button class="btn btn-p btn-sm" id="p-save">حفظ البيانات</button> ' +
       '<button class="btn btn-o btn-sm" id="p-clear">مسح البيانات</button></div>' +
       '<div class="panel" style="margin-top:12px"><h3>محتاج مساعدة؟</h3><div class="hint">' + esc(shopHours()) + '</div>' +
@@ -92,8 +93,8 @@
 
   function shopHours() {
     const s = cat.settings;
-    if (s.hoursAlwaysOpen !== false) return 'مفتوح ٢٤ ساعة — كل يوم';
-    return 'من ' + (s.hoursOpen || '') + ' لـ ' + (s.hoursClose || '');
+    if (s.hoursAlwaysOpen !== false) return T('مفتوح ٢٤ ساعة — كل يوم', 'Open 24 hours — every day');
+    return T('من ', 'From ') + (s.hoursOpen || '') + T(' لـ ', ' to ') + (s.hoursClose || '');
   }
 
   function favView() {
@@ -121,12 +122,12 @@
       document.getElementById('p-save').onclick = function () {
         const c = { name: document.getElementById('p-name').value.trim(), phone: document.getElementById('p-phone').value.trim(),
                     area: document.getElementById('p-area').value, address: document.getElementById('p-address').value.trim() };
-        if (c.name.length < 3 || c.phone.length < 8) { GogoUI.toast('اكتب الاسم والموبايل'); return; }
-        GogoStore.saveCustomer(c); GogoUI.toast('اتحفظت بياناتك', true);
+        if (c.name.length < 3 || c.phone.length < 8) { GogoUI.toast(T('اكتب الاسم والموبايل', 'Enter your name and mobile')); return; }
+        GogoStore.saveCustomer(c); GogoUI.toast(T('اتحفظت بياناتك', 'Your details are saved'), true);
       };
       document.getElementById('p-clear').onclick = function () {
-        if (!confirm('نمسح البيانات المحفوظة؟')) return;
-        localStorage.removeItem(GogoStore.keys.customer); draw(); GogoUI.toast('اتمسحت البيانات');
+        if (!confirm(T('نمسح البيانات المحفوظة؟', 'Clear the saved details?'))) return;
+        localStorage.removeItem(GogoStore.keys.customer); draw(); GogoUI.toast(T('اتمسحت البيانات', 'Details cleared'));
       };
     }
     if (tab === 'fav') {
@@ -157,6 +158,7 @@
     setTab(b.getAttribute('data-at'));
   });
   document.addEventListener('cart:change', GogoUI.badge);
+  document.addEventListener('gogoshi:lang', function () { draw(); });
   setTab(tab);
 })();
 </script>

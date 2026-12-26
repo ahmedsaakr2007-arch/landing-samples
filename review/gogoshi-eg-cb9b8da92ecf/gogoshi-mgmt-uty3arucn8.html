@@ -79,6 +79,9 @@
     .ptable td:nth-child(4)::before{content:"سعر عادي";display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px}
     .ptable td:nth-child(5)::before{content:"سعر ميني";display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px}
     .ptable td:nth-child(6)::before{content:"متاح";display:block;font-size:10.5px;color:var(--muted);margin-bottom:4px}
+    html[lang="en"] .ptable td:nth-child(4)::before{content:"Regular price"}
+    html[lang="en"] .ptable td:nth-child(5)::before{content:"Mini price"}
+    html[lang="en"] .ptable td:nth-child(6)::before{content:"Available"}
     .ptable td:nth-child(6){justify-self:center}
     .ptable td:nth-child(2) input{width:100%;font-size:13.5px;padding:8px 10px;font-weight:700}
     .ptable td input[type=number]{width:100%!important;font-size:13px;padding:8px 4px;text-align:center}
@@ -141,9 +144,11 @@
   const cat = await GogoStore.load();
   const gate = document.getElementById('gate'), app = document.getElementById('app');
   const KEY = 'gogoshi_admin_ok';
-  const STATUS = { new: 'جديد', preparing: 'قيد التحضير', delivered: 'مكتمل', cancelled: 'ملغي', canceled: 'ملغي' };
+  const T = function (ar, en) { return GogoI18N.t(ar, en); };
+  const STATUS = { new: T('جديد', 'New'), preparing: T('قيد التحضير', 'Preparing'), delivered: T('مكتمل', 'Completed'), cancelled: T('ملغي', 'Cancelled'), canceled: T('ملغي', 'Cancelled') };
   const money = function (n) { return Number(n || 0).toLocaleString('en-US'); };
-  const fdate = function (iso) { const d = new Date(iso); return d.toLocaleDateString('ar-EG', { day: '2-digit', month: 'short' }) + ' · ' + d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }); };
+  const loc = function () { return GogoI18N.lang() === 'en' ? 'en-GB' : 'ar-EG'; };
+  const fdate = function (iso) { const d = new Date(iso); return d.toLocaleDateString(loc(), { day: '2-digit', month: 'short' }) + ' · ' + d.toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit' }); };
 
   function openApp() { gate.style.display = 'none'; app.style.display = 'grid'; document.getElementById('promoFree').textContent = cat.settings.freeDeliveryOver; pullOrders().then(function(rows){ CLOUD_ORDERS = rows; show('overview'); }); }
   document.getElementById('enter').onclick = async function () {
@@ -177,6 +182,7 @@
   document.querySelectorAll('.side nav a').forEach(function (a) { a.addEventListener('click', function () { closeSide(); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSide(); });
   document.getElementById('addBtn').onclick = function () { show('products'); };
+  document.addEventListener('gogoshi:lang', function () { if (app.style.display !== 'none') show(currentView); });
 
   function setSide(name) { document.querySelectorAll('.side nav a[data-tab]').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-tab') === name); }); }
   let CLOUD_ORDERS = null;
@@ -190,7 +196,9 @@
         pieces: r.pieces, payment: r.payment, status: r.status }));
     } catch (e) { GogoCloud.error = e; return null; }
   }
+  let currentView = 'overview';
   function show(name) {
+    currentView = name;
     setSide(name);
     const v = document.getElementById('view');
     if (name === 'overview') return overview(v);
@@ -229,7 +237,7 @@
     const pts = series.map(function (val, i) { return { x: 20 + i * (760 / 6), y: 170 - (val / max) * 130, val: val }; });
     const line = pts.map(function (p) { return p.x + ',' + p.y; }).join(' ');
     const area = '20,175 ' + line + ' 780,175';
-    const dayNames = days.map(function (d) { return d.toLocaleDateString('ar-EG', { weekday: 'long' }); });
+    const dayNames = days.map(function (d) { return d.toLocaleDateString(loc(), { weekday: 'long' }); });
     v.innerHTML =
       '<div class="kpis">' + kpi('إجمالي المبيعات', money(s.revenue) + ' ج.م', 'مبيعات النهاردة', 'bag') +
       kpi('عدد الطلبات', s.all.length, 'طلب من أول ما فتحنا', 'box') +
@@ -259,7 +267,7 @@
           '<td class="tiny">' + o.lines.map(function (l) { var pr = (cat && cat.products ? cat.products : []).find(function (x) { return x.id === l.id; }); return (pr && pr.name ? pr.name : (l.nameEn || l.name)) + ' ×' + l.qty; }).join('<br>') + '</td>' +
           '<td class="tiny">' + fdate(o.createdAt) + '</td><td><b>' + money(o.total) + ' ج.م</b></td>' +
           '<td>' + (GogoStore.payLabel ? GogoStore.payLabel(o.payment) : (o.payment || 'كاش')) + (o.paymentRef ? '<div class="tiny" dir="ltr">' + o.paymentRef + '</div>' : '') +
-            (o.gift ? '<div class="tiny" style="color:var(--pink-deep)">🎁 ' + (o.gift.from || '') + ' → ' + (o.gift.to || '') + (o.gift.message ? '<br>' + o.gift.message : '') + '</div>' : '') + '</td>' +
+            (o.gift ? '<div class="tiny" style="color:var(--pink-deep)">' + T('هدية', 'Gift') + ': ' + (o.gift.from || '') + ' → ' + (o.gift.to || '') + (o.gift.message ? '<br>' + o.gift.message : '') + '</div>' : '') + '</td>' +
           '<td><span class="pill ' + cls + '">' + (STATUS[o.status] || o.status) + '</span></td>' +
           '<td><div class="row-actions"><a href="' + GogoStore.whatsappLink(o) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-13.4 7.9L3 21l1.2-4.5A9 9 0 1121 12z"/></svg></a>' +
           '<button data-next="' + o.id + '"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></button></div></td></tr>';

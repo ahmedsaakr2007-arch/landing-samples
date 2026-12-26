@@ -136,8 +136,12 @@ const GogoStore = (() => {
   function saveSettings(s) { write(K.settings, s); catalog.settings = Object.assign({}, catalog.settings, s); }
   function resetProducts() { localStorage.removeItem(K.products); localStorage.removeItem(K.settings); catalog = null; }
 
-  const PAY_LABELS = { cod: 'كاش عند الاستلام', instapay: 'إنستاباي', vodafone: 'فودافون كاش' };
-  function payLabel(id) { return PAY_LABELS[id] || PAY_LABELS.cod; }
+  const PAY_LABELS = { cod: { ar: 'كاش عند الاستلام', en: 'Cash on delivery' },
+                       instapay: { ar: 'إنستاباي', en: 'InstaPay' },
+                       vodafone: { ar: 'فودافون كاش', en: 'Vodafone Cash' } };
+  const uiLang = () => ((typeof GogoI18N !== 'undefined' && GogoI18N) ? GogoI18N.lang() : 'ar');
+  function payLabel(id) { const m = PAY_LABELS[id] || PAY_LABELS.cod; return m[uiLang()] || m.ar; }
+  function payLabelAr(id) { const m = PAY_LABELS[id] || PAY_LABELS.cod; return m.ar; }
 
   function lineName(l) {
     const p = product(l.id);
@@ -152,7 +156,7 @@ const GogoStore = (() => {
       'الاسم: ' + order.customer.name + '\nالموبايل: ' + order.customer.phone + '\n' +
       'العنوان: ' + order.customer.area + ' — ' + order.customer.address + '\n' +
       (order.customer.notes ? 'ملاحظات: ' + order.customer.notes + '\n' : '') +
-      'الدفع: ' + payLabel(order.payment) + (order.paymentRef ? ' — رقم العملية: ' + order.paymentRef : '') +
+      'الدفع: ' + payLabelAr(order.payment) + (order.paymentRef ? ' — رقم العملية: ' + order.paymentRef : '') +
       (order.gift ? '\n\nهدية 🎁\nمن: ' + order.gift.from + '\nإلى: ' + order.gift.to + (order.gift.message ? '\nرسالة الكارت: ' + order.gift.message : '') : '');
     return 'https://wa.me/' + s.whatsapp + '?text=' + encodeURIComponent(msg);
   }
@@ -163,5 +167,5 @@ const GogoStore = (() => {
            placeOrder: placeOrder, updateOrder: updateOrder,
            saveBannersLocal: saveBannersLocal, saveBannersEn: saveBannersEn,
            saveProducts: saveProducts, saveSettings: saveSettings, resetProducts: resetProducts,
-           whatsappLink: whatsappLink, lineName: lineName, payLabel: payLabel, keys: K };
+           whatsappLink: whatsappLink, lineName: lineName, payLabel: payLabel, payLabelAr: payLabelAr, keys: K };
 })();

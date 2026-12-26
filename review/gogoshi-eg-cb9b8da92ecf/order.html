@@ -33,6 +33,7 @@
   const card = document.getElementById('card');
   if (!order) { card.innerHTML = '<div class="empty">مفيش طلب بالرقم ده.<br><a class="btn btn-p btn-sm" href="menu.html" style="margin-top:14px">شوف المنيو</a></div>'; return; }
   const wa = GogoStore.whatsappLink(order);
+  function paint() {
   card.innerHTML =
     '<div style="text-align:center;padding:6px 0 18px">' +
       '<div style="width:64px;height:64px;border-radius:50%;background:var(--pink-soft);display:grid;place-items:center;margin:0 auto 12px">' +
@@ -49,18 +50,21 @@
     '</div>' +
     '<div class="block" style="padding:14px;margin-bottom:14px">' +
       '<div class="tiny muted">التوصيل إلى</div>' +
-      '<div style="font-weight:800">' + order.customer.name + ' · ' + order.customer.phone + '</div>' +
-      '<div class="tiny">' + order.customer.area + '، ' + order.customer.address + '</div>' +
+      '<div data-i18n-skip style="font-weight:800">' + order.customer.name + ' · ' + order.customer.phone + '</div>' +
+      '<div data-i18n-skip class="tiny" dir="auto">' + order.customer.area + '، ' + order.customer.address + '</div>' +
       '<div class="chip-soft" style="margin-top:8px">' + GogoStore.payLabel(order.payment) + (order.paymentRef ? ' · رقم العملية ' + order.paymentRef : '') + '</div>' +
     '</div>' +
     (order.gift ? ('<div class="block" style="padding:14px;margin-bottom:14px">' +
       '<div class="tiny muted">هدية 🎁</div>' +
-      '<div style="font-weight:800">من ' + order.gift.from + ' إلى ' + order.gift.to + '</div>' +
-      (order.gift.message ? '<div class="tiny" style="margin-top:4px">' + order.gift.message + '</div>' : '') +
+      '<div data-i18n-skip style="font-weight:800">من ' + order.gift.from + ' إلى ' + order.gift.to + '</div>' +
+      (order.gift.message ? '<div data-i18n-skip class="tiny" style="margin-top:4px">' + order.gift.message + '</div>' : '') +
     '</div>') : '') +
     '<a class="btn btn-w" style="width:100%" href="' + wa + '" target="_blank" rel="noopener">ابعت الطلب على واتساب المحل</a>' +
     '<p class="tiny muted" style="text-align:center;margin-top:10px">الطلب بيتبقى مؤكد بعد ما المحل يرد على واتساب.</p>' +
     '<div style="display:flex;gap:10px;margin-top:6px"><a class="btn btn-o btn-sm" href="menu.html">اطلب تاني</a><a class="btn btn-o btn-sm" href="index.html">الرئيسية</a></div>';
+  }
+  paint();
+  document.addEventListener('gogoshi:lang', paint);
 })();
 </script>
 </body></html>
