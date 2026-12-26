@@ -131,7 +131,7 @@ const GogoI18N = (() => {
 
 
   /* the only place the shop hours live - PLACEHOLDER until the shop confirms them */
-  const HOURS = { open: '12:00', close: '02:00', tz: 'Africa/Cairo', placeholder: true };
+  const HOURS = { open: '00:00', close: '24:00', tz: 'Africa/Cairo', alwaysOpen: true, placeholder: false };
 
   function nowInShop() {
     const p = new Intl.DateTimeFormat('en-GB', { timeZone: HOURS.tz, hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
@@ -139,6 +139,7 @@ const GogoI18N = (() => {
   }
   function mins(s) { const a = s.split(':').map(Number); return a[0] * 60 + a[1]; }
   function isOpen() {
+    if (HOURS.alwaysOpen) return true;
     const t = nowInShop(), o = mins(HOURS.open), c = mins(HOURS.close);
     return o <= c ? (t >= o && t < c) : (t >= o || t < c);
   }
@@ -152,11 +153,10 @@ const GogoI18N = (() => {
     document.querySelectorAll('[data-shopclock]').forEach(el => {
       const open = isOpen();
       const state = lang === 'ar' ? (open ? 'مفتوح الآن' : 'مقفول الآن') : (open ? 'Open now' : 'Closed now');
-      const hours = HOURS.placeholder ? (lang === 'ar' ? 'المواعيد مؤقتة' : 'hours TBC') : HOURS.open + '–' + HOURS.close;
-      const tip = lang === 'ar' ? 'مواعيد العمل مؤقتة لحد ما المحل يأكدها' : 'Opening hours are a placeholder until the shop confirms them';
+      const hours = HOURS.alwaysOpen ? (lang === 'ar' ? '٢٤ ساعة' : '24 hours') : HOURS.open + '–' + HOURS.close;
       el.innerHTML = '<span class="clk-date">' + clockText() + '</span>' +
         '<span class="clk-state ' + (open ? 'open' : 'closed') + '">' + state + '</span>' +
-        '<span class="clk-hours" title="' + tip + '">' + hours + '</span>';
+        '<span class="clk-hours">' + hours + '</span>';
     });
   }
 
