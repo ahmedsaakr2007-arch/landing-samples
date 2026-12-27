@@ -331,7 +331,7 @@ const I18N = (function () {
     [/^مقاس\s*:?\s*(\d+)$/, 'Size $1'],
     [/^(\d+)\s*منتج$/, '$1 products'],
     [/^(\d+)\s*منتجات$/, '$1 products'],
-    [/^منها\s+(\d+)\s+من غير سعر$/, '$1 of them without a price'],
+    [/^منها\s+(\d+)\s+من غير سعر$/, '$1 without a price'],
     [/^سلة التسوق \((\d+)\s*منتجات?\)$/, 'Cart ($1 items)'],
     [/^عدد\s+(\d+)$/, 'Qty $1'],
     [/^المنتجات \((\d+)\)$/, 'Products ($1)'],
@@ -357,8 +357,6 @@ const I18N = (function () {
     [/^هنكلمك على\s*(.*)$/, "We'll call you on $1"],
     [/^المتاح:\s*(.*?)\.\s*الألوان:\s*(.*)\.$/, 'Available: $1. Colours: $2.'],
     [/^نافد:\s*(.*)$/, 'Sold out: $1'],
-    [/^([\d,.]+)\s*ج\.م$/, '$1 EGP'],
-    [/^([\d,.]+)\s*جنيه$/, '$1 EGP'],
     [/^مقاس:\s*(.*)$/, 'Size: $1'],
     [/^لون:\s*(.*)$/, 'Colour: $1']
   ];
@@ -386,6 +384,7 @@ const I18N = (function () {
 
   function tr(s) {
     if (typeof s !== 'string' || !s) return s;
+    if (/^\.\.\./.test(s)) s = s.replace(/^\.\.\./, '') + '...';
     const key = s.trim();
     if (!key) return s;
     if (Object.prototype.hasOwnProperty.call(DICT, key)) {
