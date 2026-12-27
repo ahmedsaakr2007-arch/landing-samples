@@ -166,8 +166,27 @@ const LS = (function () {
     write();
   }
 
+  /* ---------- المفضلة: بتتخزن على نفس الجهاز ---------- */
+  const FAV_KEY = 'ladiesShop.favs.v1';
+  function favs() {
+    try { const v = JSON.parse(localStorage.getItem(FAV_KEY)); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function saveFavs(list) {
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('ls:fav'));
+  }
+
   return {
     KEY, CATEGORIES, ALL_SIZES, COLOURS, MISSING_ITEMS: MISSING,
+    favs,
+    isFav(id) { return favs().indexOf(id) >= 0; },
+    toggleFav(id) {
+      const list = favs();
+      const i = list.indexOf(id);
+      if (i >= 0) list.splice(i, 1); else list.unshift(id);
+      saveFavs(list);
+      return i < 0;
+    },
     get products() { return read().products; },
     get orders() { return read().orders; },
     get settings() { return read().settings; },

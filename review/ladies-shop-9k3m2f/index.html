@@ -24,6 +24,25 @@
   <div class="drawer-foot" id="drawerFoot"></div>
 </aside>
 
+<div class="sheet-backdrop" id="filterBackdrop"></div>
+<aside class="sheet" id="filterSheet" aria-label="فلتر">
+  <div class="sheet-head">
+    <h3>فلتر</h3>
+    <button class="icon-btn" id="filterClose" type="button" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="filterBody"></div>
+</aside>
+
+<div class="modal-backdrop" id="qvBackdrop"></div>
+<div class="modal" id="quickView" role="dialog" aria-modal="true" aria-label="نظرة سريعة">
+  <button class="modal-close" id="qvClose" type="button" aria-label="إغلاق">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div id="qvBody"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="i18n.js"></script>

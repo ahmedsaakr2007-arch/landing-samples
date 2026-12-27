@@ -82,12 +82,13 @@
     const sizes = p.sizes ? p.sizes.concat(p.sizesOff || []).sort((a, b) => a - b) : [];
     const off = p.sizesOff || [];
     const flag = p.badge || '';
+    const fav = LS.isFav(p.id);
     return '<article class="card reveal">' +
       '<a class="card-media" href="#/p/' + esc(p.id) + '">' +
-        '<span class="heart">' + ICO.heart + '</span>' +
         (flag ? '<span class="flag' + (flag === 'الأكثر مبيعًا' ? ' rose' : (flag === 'حسب الطلب' ? ' light' : '')) + '">' + esc(flag) + '</span>' : '') +
         '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="' + (eager-- > 0 ? 'eager' : 'lazy') + '">' +
       '</a>' +
+      '<button class="heart' + (fav ? ' on' : '') + '" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="أضيفي للمفضلة">' + ICO.heart + '</button>' +
       '<div class="card-body">' +
         '<a href="#/p/' + esc(p.id) + '"><h3 class="card-name">' + esc(p.name) + '</h3></a>' +
         '<div class="card-colours">' + p.colours.map(c => '<i style="background:' + esc(c.hex) + '" title="' + esc(c.name) + '"></i>').join('') + '</div>' +
@@ -97,7 +98,7 @@
           ? '<div class="card-sizes">' + sizes.map(s => '<span class="' + (off.indexOf(s) >= 0 ? 'off' : '') + '">' + s + '</span>').join('') + '</div>'
           : '<div class="card-sizes"><span>مقاس واحد</span></div>') +
       '</div>' +
-      '<a class="card-add" href="#/p/' + esc(p.id) + '" aria-label="أضيفي">+</a>' +
+      '<button class="card-add" type="button" data-qv="' + esc(p.id) + '" aria-label="نظرة سريعة">+</button>' +
     '</article>';
   }
 
@@ -117,7 +118,7 @@
       (opts.search === false ? '' :
       '<div class="search-row">' +
         '<div class="search-field">' + ICO.search + '<input id="topSearch" type="search" placeholder="ابحثي عن شنطة، هيلز، سنيكرز..." value="' + esc(opts.q || '') + '">' + ICO.mic + '</div>' +
-        '<button class="filter-btn" aria-label="فلتر">' + ICO.filter + '</button>' +
+        '<button class="filter-btn" type="button" data-open-filter aria-label="فلتر">' + ICO.filter + '</button>' +
       '</div>') +
     '</div></div>';
   }
@@ -127,7 +128,7 @@
       { k: 'home', label: 'الرئيسية', ico: ICO.home, href: '#/' },
       { k: 'shop', label: 'التصنيفات', ico: ICO.grid, href: '#/shop' },
       { k: 'cart', label: 'السلة', ico: ICO.cart, href: '#/cart', badge: true },
-      { k: 'fav', label: 'المفضلة', ico: ICO.heart, href: '#/shop' },
+      { k: 'fav', label: 'المفضلة', ico: ICO.heart, href: '#/fav' },
       { k: 'me', label: 'حسابي', ico: ICO.user, href: '#/shop' }
     ];
     return '<nav class="tabs"><ul>' + items.map(i =>
@@ -192,7 +193,8 @@
   }
 
   /* ---------------- shop ---------------- */
-  const state = { cat: '', q: '', size: '', sort: 'new' };
+  const state = { cat: '', q: '', size: '', colour: '', sort: 'new' };
+  let reopenSheet = false;
 
   function shopHtml(slug) {
     state.cat = slug || '';
@@ -212,7 +214,7 @@
           '<div><h2>' + esc(title) + '</h2><span class="count" id="countLbl"></span></div>' +
           '<div class="chip-btns">' +
             '<button class="chip-btn" id="sortBtn">' + ICO.sort + '<span>الأحدث</span></button>' +
-            '<button class="chip-btn">' + ICO.filter + 'فلتر</button>' +
+            '<button class="chip-btn" type="button" data-open-filter>' + ICO.filter + 'فلتر</button>' +
           '</div>' +
         '</div>' +
         '<div class="size-guide"><span class="label">' + ICO.ruler + 'اختاري المقاس:</span><span class="link">دليل المقاسات</span></div>' +
@@ -230,6 +232,7 @@
     if (state.cat) items = items.filter(p => p.cat === state.cat);
     if (state.q) items = items.filter(p => (p.name + ' ' + LS.catName(p.cat)).indexOf(state.q.trim()) >= 0);
     if (state.size) items = items.filter(p => p.sizes && p.sizes.indexOf(Number(state.size)) >= 0);
+    if (state.colour) items = items.filter(p => (p.colours || []).some(c => c.name === state.colour));
     if (state.sort === 'price-asc') items = items.slice().sort((a, b) => (a.sale || a.price || 1e9) - (b.sale || b.price || 1e9));
     if (state.sort === 'price-desc') items = items.slice().sort((a, b) => (b.sale || b.price || -1) - (a.sale || a.price || -1));
     const lbl = document.getElementById('countLbl');
@@ -271,9 +274,23 @@
       '<div class="shell" style="padding-bottom:24px">' +
         '<div class="crumbs"><a href="#/">الرئيسية</a>/<a href="#/c/' + p.cat + '">' + esc(LS.catName(p.cat)) + '</a>/<span>' + esc(p.name) + '</span></div>' +
         '<div class="pdp">' +
-          '<div class="pdp-media reveal"><img src="' + esc(p.image) + '" alt="' + esc(p.name) + '"></div>' +
+          '<div>' +
+            '<div class="pdp-media viewer reveal" id="viewer">' +
+              '<div class="viewer-stage" id="viewerStage">' +
+                '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" id="viewerImg" draggable="false">' +
+              '</div>' +
+              '<div class="viewer-tools">' +
+                '<button type="button" data-zoom="out" aria-label="تصغير">−</button>' +
+                '<span class="vzoom" id="vZoom">100%</span>' +
+                '<button type="button" data-zoom="in" aria-label="تكبير">+</button>' +
+                '<button type="button" data-zoom="reset" aria-label="إرجاع">↺</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="viewer-note">اسحبي الصورة لتدويرها · كبّري بـ + أو دوسة مزدوجة — صورة واحدة لكل موديل دلوقتي، وأول ما توصل زوايا تانية هتتضاف.</div>' +
+          '</div>' +
           '<div class="reveal">' +
-            '<h1>' + esc(p.name) + '</h1>' +
+            '<div class="pdp-head"><h1>' + esc(p.name) + '</h1>' +
+              '<button class="pdp-fav' + (LS.isFav(p.id) ? ' on' : '') + '" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + (LS.isFav(p.id) ? 'true' : 'false') + '" aria-label="أضيفي للمفضلة">' + ICO.heart + '</button></div>' +
             '<div class="card-review" style="margin-top:4px"><span class="star">☆</span> لسه مفيش تقييمات</div>' +
             '<div class="price-row">' + priceHtml(p) + '</div>' +
             '<p style="font-size:12px;color:var(--muted);margin-top:6px">' + esc(p.desc || '') + '</p>' +
@@ -306,6 +323,7 @@
   function bindProduct(id) {
     const p = LS.product(id);
     if (!p) return;
+    bindViewer();
     let colour = p.colours[0].name;
     let size = (p.sizes || []).find(s => (p.sizesOff || []).indexOf(s) < 0) || '';
     document.querySelectorAll('#colourPicker .opt-colour').forEach(b => b.addEventListener('click', () => {
@@ -330,6 +348,226 @@
       toast('اتضاف للسلة ✓');
       openDrawer();
     };
+  }
+
+  /* ---------------- product viewer ----------------
+     صورة واحدة لكل موديل: الشopperة تقدر تلف الصورة بإيديها وتقرّب عليها.
+     مش موديل 3D — أول ما توصل صور بزوايا تانية تتحول لعرض دوراني. */
+  function bindViewer() {
+    const stage = document.getElementById('viewerStage');
+    const img = document.getElementById('viewerImg');
+    if (!stage || !img) return;
+    let scale = 1, rot = 0, tx = 0, ty = 0;
+    const clamp = v => Math.min(4, Math.max(1, v));
+    const zoomLbl = document.getElementById('vZoom');
+    function apply() {
+      img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) rotate(' + rot + 'deg) scale(' + scale + ')';
+      if (zoomLbl) zoomLbl.textContent = Math.round(scale * 100) + '%';
+    }
+    function reset() { scale = 1; rot = 0; tx = 0; ty = 0; apply(); }
+    const pts = new Map();
+    let last = null, pinch = null;
+    stage.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: scale };
+        last = null;
+      } else {
+        last = { x: e.clientX, y: e.clientY };
+      }
+      stage.classList.add('dragging');
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2 && pinch) {
+        const [a, b] = [...pts.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        scale = clamp(pinch.s * (d / pinch.d));
+        apply();
+        return;
+      }
+      if (!last) return;
+      const dx = e.clientX - last.x;
+      const dy = e.clientY - last.y;
+      last = { x: e.clientX, y: e.clientY };
+      if (scale > 1.02) { tx += dx; ty += dy; } else { rot += dx * 0.55; }
+      apply();
+    });
+    function up(e) {
+      pts.delete(e.pointerId);
+      if (pts.size < 2) pinch = null;
+      if (pts.size === 0) { last = null; stage.classList.remove('dragging'); }
+      else { const [a] = [...pts.values()]; last = { x: a.x, y: a.y }; }
+    }
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointercancel', up);
+    stage.addEventListener('wheel', e => {
+      e.preventDefault();
+      scale = clamp(scale * (e.deltaY < 0 ? 1.12 : 0.9));
+      if (scale <= 1.02) { tx = 0; ty = 0; }
+      apply();
+    }, { passive: false });
+    stage.addEventListener('dblclick', () => {
+      if (scale > 1.02) { reset(); } else { scale = 2.2; apply(); }
+    });
+    document.querySelectorAll('[data-zoom]').forEach(b => {
+      b.onclick = () => {
+        const a = b.dataset.zoom;
+        if (a === 'in') scale = clamp(scale + 0.4);
+        else if (a === 'out') scale = clamp(scale - 0.4);
+        else { reset(); return; }
+        if (scale <= 1.02) { tx = 0; ty = 0; }
+        apply();
+      };
+    });
+    apply();
+  }
+
+  /* ---------------- favourites ---------------- */
+  function paintFav(id, on) {
+    document.querySelectorAll('[data-fav="' + id + '"]').forEach(b => {
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function favPageHtml() {
+    const items = LS.favs().map(id => LS.product(id)).filter(p => p && p.visible !== false);
+    return topBar({ search: false }) +
+      '<div class="shell" style="padding-bottom:24px">' +
+        '<div class="fav-head"><h2>المفضلة</h2><span class="count">' + items.length + ' منتج</span></div>' +
+        (items.length
+          ? '<div class="grid">' + items.map(cardHtml).join('') + '</div>'
+          : '<div class="empty"><h3>المفضلة فاضية</h3><p>دوسي على القلب في أي منتج وهتلاقيه هنا.</p>' +
+            '<p style="margin-top:14px"><a class="btn rose" href="#/shop">اتفرجي على المنتجات</a></p></div>') +
+      '</div>' + tabs('fav');
+  }
+
+  /* ---------------- filter sheet ---------------- */
+  const filterSheet = document.getElementById('filterSheet');
+  const filterBackdrop = document.getElementById('filterBackdrop');
+  function openFilter() {
+    buildFilter();
+    filterSheet.classList.add('on');
+    filterBackdrop.classList.add('on');
+    document.body.classList.add('no-scroll');
+  }
+  function closeFilter() {
+    filterSheet.classList.remove('on');
+    filterBackdrop.classList.remove('on');
+    document.body.classList.remove('no-scroll');
+  }
+  function syncFilters() {
+    const grid = document.getElementById('grid');
+    if (grid) {
+      document.querySelectorAll('#sizeRow [data-size]').forEach(x => x.classList.toggle('on', String(state.size) === x.dataset.size));
+      renderGrid();
+    }
+  }
+  function buildFilter() {
+    const body = document.getElementById('filterBody');
+    if (!body) return;
+    const colours = [];
+    LS.visible().forEach(p => (p.colours || []).forEach(c => { if (!colours.some(x => x.name === c.name)) colours.push(c); }));
+    body.innerHTML =
+      '<div class="fgroup"><div class="flbl">القسم</div><div class="fchips">' +
+        '<button class="fchip' + (!state.cat ? ' on' : '') + '" type="button" data-fcat="">الكل</button>' +
+        LS.CATEGORIES.map(c => '<button class="fchip' + (state.cat === c.slug ? ' on' : '') + '" type="button" data-fcat="' + c.slug + '">' + esc(c.name) + '</button>').join('') +
+      '</div></div>' +
+      '<div class="fgroup"><div class="flbl">المقاس</div><div class="fchips">' +
+        LS.ALL_SIZES.map(s => '<button class="fchip' + (String(state.size) === String(s) ? ' on' : '') + '" type="button" data-fsize="' + s + '">' + s + '</button>').join('') +
+      '</div></div>' +
+      '<div class="fgroup"><div class="flbl">اللون</div><div class="fchips">' +
+        colours.map(c => '<button class="fchip' + (state.colour === c.name ? ' on' : '') + '" type="button" data-fcolour="' + esc(c.name) + '"><i style="background:' + esc(c.hex) + '"></i>' + esc(c.name) + '</button>').join('') +
+      '</div></div>' +
+      '<div class="sheet-foot"><button class="btn ghost" type="button" id="fClear">مسح الفلتر</button>' +
+        '<button class="btn rose" type="button" id="fApply">عرض النتائج</button></div>';
+    body.querySelectorAll('[data-fcat]').forEach(b => b.onclick = () => {
+      const next = b.dataset.fcat;
+      if (state.cat !== next) {
+        state.cat = next;
+        reopenSheet = true;
+        const target = next ? '#/c/' + next : '#/shop';
+        if (location.hash !== target) { location.hash = target; } else { route(); }
+        return;
+      }
+      buildFilter();
+    });
+    body.querySelectorAll('[data-fsize]').forEach(b => b.onclick = () => {
+      state.size = String(state.size) === b.dataset.fsize ? '' : b.dataset.fsize;
+      syncFilters(); buildFilter();
+    });
+    body.querySelectorAll('[data-fcolour]').forEach(b => b.onclick = () => {
+      state.colour = state.colour === b.dataset.fcolour ? '' : b.dataset.fcolour;
+      syncFilters(); buildFilter();
+    });
+    const clear = document.getElementById('fClear');
+    if (clear) clear.onclick = () => {
+      state.size = ''; state.colour = '';
+      if (state.cat) { state.cat = ''; reopenSheet = true; location.hash = '#/shop'; }
+      syncFilters(); buildFilter();
+    };
+    const applyBtn = document.getElementById('fApply');
+    if (applyBtn) applyBtn.onclick = () => { closeFilter(); syncFilters(); };
+    if (I18N.isEn()) I18N.translateDom(body);
+  }
+
+  /* ---------------- quick view ---------------- */
+  const qvEl = document.getElementById('quickView');
+  const qvBackdrop = document.getElementById('qvBackdrop');
+  let qvState = null;
+  function openQuickView(id) {
+    const p = LS.product(id);
+    if (!p || !qvEl) return;
+    const sizes = p.sizes || [];
+    const off = p.sizesOff || [];
+    qvState = { id: p.id, colour: p.colours[0].name, size: sizes.find(s => off.indexOf(s) < 0) || '', qty: 1 };
+    const body = document.getElementById('qvBody');
+    body.innerHTML = '<div class="qv">' +
+        '<img class="qv-img" src="' + esc(p.image) + '" alt="' + esc(p.name) + '">' +
+        '<div class="qv-in">' +
+          '<h3>' + esc(p.name) + '</h3>' +
+          '<div class="qv-price' + (p.price || p.sale ? '' : ' ask') + '">' + priceHtml(p) + '</div>' +
+          '<div><div class="lbl">اللون</div><div class="fchips" id="qvColours">' + p.colours.map((c, i) =>
+            '<button class="fchip' + (i === 0 ? ' on' : '') + '" type="button" data-qc="' + esc(c.name) + '"><i style="background:' + esc(c.hex) + '"></i>' + esc(c.name) + '</button>').join('') + '</div></div>' +
+          (sizes.length
+            ? '<div><div class="lbl">المقاس</div><div class="fchips" id="qvSizes">' + sizes.map(s =>
+                '<button class="fchip' + (String(qvState.size) === String(s) ? ' on' : '') + '" type="button" data-qs="' + s + '"' + (off.indexOf(s) >= 0 ? ' disabled' : '') + '>' + s + '</button>').join('') + '</div></div>'
+            : '<div class="lbl">مقاس واحد</div>') +
+          '<button class="btn rose block" type="button" id="qvAdd">أضيفي للسلة</button>' +
+          '<a class="qv-link" href="#/p/' + esc(p.id) + '">شوفي التفاصيل كاملة</a>' +
+        '</div>' +
+      '</div>';
+    body.querySelectorAll('[data-qc]').forEach(b => b.onclick = () => {
+      qvState.colour = b.dataset.qc;
+      body.querySelectorAll('[data-qc]').forEach(x => x.classList.toggle('on', x === b));
+    });
+    body.querySelectorAll('[data-qs]').forEach(b => b.onclick = () => {
+      qvState.size = Number(b.dataset.qs);
+      body.querySelectorAll('[data-qs]').forEach(x => x.classList.toggle('on', x === b));
+    });
+    const add = document.getElementById('qvAdd');
+    if (add) add.onclick = () => {
+      addToCart(qvState.id, qvState.size, qvState.colour, 1);
+      toast('اتضاف للسلة ✓');
+      closeQuickView();
+      openDrawer();
+    };
+    if (I18N.isEn()) I18N.translateDom(body);
+    qvEl.classList.add('on');
+    qvBackdrop.classList.add('on');
+    document.body.classList.add('no-scroll');
+  }
+  function closeQuickView() {
+    if (!qvEl) return;
+    qvEl.classList.remove('on');
+    qvBackdrop.classList.remove('on');
+    document.body.classList.remove('no-scroll');
+    qvState = null;
   }
 
   /* ---------------- cart drawer ---------------- */
@@ -571,6 +809,7 @@
     const head = parts[0];
     eager = 8;
     closeDrawer();
+    closeFilter(); closeQuickView();
     if (head === 'dashboard') { location.href = 'dashboard.html'; return; }
     if (!head) { app.innerHTML = homeHtml(); }
     else if (head === 'shop' || head === 'c') { app.innerHTML = shopHtml(head === 'c' ? parts[1] : ''); bindShop(); }
@@ -578,11 +817,13 @@
     else if (head === 'cart') { app.innerHTML = cartPageHtml(); bindCartPage(); }
     else if (head === 'checkout') { app.innerHTML = checkoutHtml(); bindCheckout(); }
     else if (head === 'done') { app.innerHTML = doneHtml(parts[1]); bindDone(); }
+    else if (head === 'fav') { app.innerHTML = favPageHtml(); }
     else { app.innerHTML = homeHtml(); }
     if (I18N.isEn()) I18N.translateDom(app);
     renderBadges();
     observe();
     startCountdown();
+    if (reopenSheet) { reopenSheet = false; openFilter(); }
     if (head === 'shop' || head === 'c' || head === 'p') window.scrollTo(0, 0);
   }
 
@@ -594,6 +835,20 @@
   document.addEventListener('click', e => {
     const t = e.target.closest && e.target.closest('#langToggle');
     if (t) { e.preventDefault(); I18N.toggle(); return; }
+    const favBtn = e.target.closest && e.target.closest('[data-fav]');
+    if (favBtn) {
+      e.preventDefault(); e.stopPropagation();
+      const id = favBtn.dataset.fav;
+      const on = LS.toggleFav(id);
+      paintFav(id, on);
+      toast(on ? 'اتضاف للمفضلة ♥' : 'اتشال من المفضلة');
+      if (location.hash.indexOf('#/fav') === 0) route();
+      return;
+    }
+    const qvBtn = e.target.closest && e.target.closest('[data-qv]');
+    if (qvBtn) { e.preventDefault(); openQuickView(qvBtn.dataset.qv); return; }
+    const openF = e.target.closest && e.target.closest('[data-open-filter]');
+    if (openF) { e.preventDefault(); openFilter(); return; }
     const a = e.target.closest && e.target.closest('a[href^="#/"]');
     if (!a) return;
     e.preventDefault();
@@ -611,7 +866,16 @@
   if (I18N.isEn()) I18N.translateDom(document.body);
   document.getElementById('drawerClose').onclick = closeDrawer;
   backdrop.onclick = closeDrawer;
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+  const fClose = document.getElementById('filterClose');
+  if (fClose) fClose.onclick = closeFilter;
+  if (filterBackdrop) filterBackdrop.onclick = closeFilter;
+  const qvCloseBtn = document.getElementById('qvClose');
+  if (qvCloseBtn) qvCloseBtn.onclick = closeQuickView;
+  if (qvBackdrop) qvBackdrop.onclick = closeQuickView;
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    closeDrawer(); closeFilter(); closeQuickView();
+  });
   document.addEventListener('ls:change', () => { if (location.hash.indexOf('#/p/') === 0) route(); });
 
   route();

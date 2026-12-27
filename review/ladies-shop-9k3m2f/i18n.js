@@ -323,7 +323,27 @@ const I18N = (function () {
     'ملاحظات': 'Notes',
     'الدفع: عند الاستلام': 'Payment: cash on delivery',
     'منها': 'of which',
-    'من غير سعر': 'without a price'
+    'من غير سعر': 'without a price',
+
+    /* ---- product viewer ---- */
+    'اسحبي الصورة لتدويرها · كبّري بـ + أو دوسة مزدوجة — صورة واحدة لكل موديل دلوقتي، وأول ما توصل زوايا تانية هتتضاف.': 'Drag the photo to turn it, tap + or double-tap to zoom. One photo per style for now — more angles go in here as soon as they arrive.',
+    'تصغير': 'Zoom out',
+    'تكبير': 'Zoom in',
+    'إرجاع': 'Reset',
+
+    /* ---- favourites ---- */
+    'نظرة سريعة': 'Quick look',
+    'أضيفي للمفضلة': 'Add to wishlist',
+    'اتضاف للمفضلة ♥': 'Added to your wishlist ♥',
+    'اتشال من المفضلة': 'Removed from your wishlist',
+    'المفضلة فاضية': 'Your wishlist is empty',
+    'دوسي على القلب في أي منتج وهتلاقيه هنا.': 'Tap the heart on any product and it shows up here.',
+    'شوفي التفاصيل كاملة': 'See the full details',
+
+    /* ---- filters ---- */
+    'القسم': 'Category',
+    'مسح الفلتر': 'Clear filters',
+    'عرض النتائج': 'Show results'
   };
 
   const RULES = [
