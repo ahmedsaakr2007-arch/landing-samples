@@ -347,6 +347,7 @@ const I18N = (function () {
   };
 
   const RULES = [
+    [/^1\s*منتج$/, '1 product'],
     [/^مقاس\s+(\d+)$/, 'Size $1'],
     [/^مقاس\s*:?\s*(\d+)$/, 'Size $1'],
     [/^(\d+)\s*منتج$/, '$1 products'],

@@ -110,6 +110,7 @@
         '<div class="loc">' + ICO.pin + '<div><span>التوصيل إلى</span><strong>' + esc(LS.settings.city) + '</strong></div></div>' +
         '<a class="wordmark" href="#/"><span class="en">Ladies Shop</span><span class="ar">ليدي شوب</span><span class="tag">أناقة تليق بيك</span></a>' +
         '<div class="top-actions">' +
+          '<a class="icon-btn" href="#/fav" aria-label="المفضلة">' + ICO.heart + '</a>' +
           '<button class="icon-btn" data-open-cart aria-label="السلة">' + ICO.cart + '<span class="badge-dot" data-cart-badge hidden>0</span></button>' +
           '<button class="icon-btn" aria-label="إشعارات">' + ICO.bell + '</button>' +
           '<button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">' + I18N.label() + '</button>' +

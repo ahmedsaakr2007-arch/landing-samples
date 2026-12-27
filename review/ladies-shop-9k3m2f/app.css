@@ -67,6 +67,7 @@ ul{margin:0;padding:0;list-style:none}
 .top{position:sticky;top:0;z-index:50;background:var(--page)}
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 6px}
 .top-actions{display:flex;align-items:center;gap:6px}
+.top-actions a.icon-btn{text-decoration:none}
 .icon-btn{
   width:42px;height:42px;border-radius:50%;display:grid;place-items:center;position:relative;
   background:var(--paper);border:1px solid var(--line);transition:.2s;
