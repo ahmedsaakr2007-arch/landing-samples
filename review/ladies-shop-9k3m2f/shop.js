@@ -40,7 +40,7 @@
   };
 
   function toast(msg) {
-    toastEl.textContent = msg;
+    toastEl.textContent = I18N.isEn() ? I18N.tr(msg) : msg;
     toastEl.classList.add('on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2400);
