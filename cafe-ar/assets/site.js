@@ -89,7 +89,7 @@
     if (foot) foot.hidden = false;
     body.innerHTML = cart.map(function (i) {
       return '<div class="line-item" data-line="' + i.id + '">' +
-        '<div class="line-thumb">' + (i.img ? '<img src="' + root + 'img/' + i.img + '" alt="" width="74" height="74" loading="lazy">' : '') + '</div>' +
+        '<div class="line-thumb">' + (i.img ? '<img src="' + root + 'img/' + i.img + '" alt="' + i.name + '" width="74" height="74" loading="lazy">' : '') + '</div>' +
         '<div class="line-main">' +
           '<div class="line-top"><span class="line-name">' + i.name + '</span><span class="line-price">' + money(i.price * i.qty) + '</span></div>' +
           '<div class="line-meta">' + money(i.price) + ' للواحد</div>' +
