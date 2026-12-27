@@ -92,7 +92,7 @@
       '<div class="card-body">' +
         '<a href="#/p/' + esc(p.id) + '"><h3 class="card-name">' + esc(p.name) + '</h3></a>' +
         '<div class="card-colours">' + p.colours.map(c => '<i style="background:' + esc(c.hex) + '" title="' + esc(c.name) + '"></i>').join('') + '</div>' +
-        '<div class="card-review"><span class="star">☆</span> لسه مفيش تقييمات</div>' +
+        (p.rating ? '<div class="card-review"><span class="star">★</span> ' + esc(p.rating) + (p.reviews ? ' (' + esc(p.reviews) + ')' : '') + '</div>' : '') +
         '<div class="card-foot"><button class="card-add" type="button" data-qv="' + esc(p.id) + '" aria-label="نظرة سريعة">+</button>' +
           '<div class="card-price">' + priceHtml(p) + '</div></div>' +
         (sizes.length

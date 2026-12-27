@@ -103,7 +103,7 @@ const LS = (function () {
     },
     {
       id: 'p-set', name: 'طقم متناسق — حذاء وشنطة', cat: 'sets',
-      price: null, sale: null, colours: c('gold', 'beige', 'black'), sizes: [37, 38, 39, 40, 41], sizesOff: [],
+      price: null, sale: null, colours: c('gold', 'beige', 'black'), sizes: null, sizesOff: [],
       image: 'assets/p-set.jpg', badge: 'حسب الطلب', visible: true,
       desc: 'بنظبّطلك حذاء وشنطة بنفس اللون — قولي اللون والمقاس وإحنا نجهّزه.'
     }
@@ -148,6 +148,11 @@ const LS = (function () {
       parsed.orders = parsed.orders || [];
       parsed.missing = parsed.missing || {};
       if (typeof parsed.seq !== 'number') parsed.seq = 1000 + parsed.orders.length;
+      /* المقاسات للحيلز والسنيكرز والسليبرز بس. الشنط والأطقم مقاس واحد دايمًا،
+         حتى لو البيانات القديمة المحفوظة على الجهاز فيها مقاسات. */
+      parsed.products.forEach(p => {
+        if (p && (p.cat === 'bags' || p.cat === 'sets')) { p.sizes = null; p.sizesOff = []; }
+      });
       cache = parsed;
       return cache;
     } catch (e) {
