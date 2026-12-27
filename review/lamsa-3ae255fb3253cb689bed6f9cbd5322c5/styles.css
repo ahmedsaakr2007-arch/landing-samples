@@ -512,7 +512,7 @@ html.sheet-open, html.sheet-open body{overflow:hidden}
 /* Tap targets: every control a finger presses is at least 44px tall.
    Inline text links inside a card title or a paragraph are text, not controls,
    and are left at their line height (the same exemption as chart ticks). */
-.card-quick, .filter-open, .logo, .head-link, .head-bag, .skip {
+.card-quick, .filter-open, .logo, .head-link, .head-bag, .skip, .btn-ghost {
   min-height: 44px;
 }
 .logo, .head-link, .head-bag, .skip {
