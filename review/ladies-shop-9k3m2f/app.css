@@ -499,9 +499,9 @@ html[dir="ltr"] .wordmark .tag{white-space:nowrap}
 .card-add{position:static;width:26px;height:26px;font-size:15px;flex:0 0 auto}
 .card-price .now{font-size:13px}
 .card-price .was{font-size:10px}
-.card-sizes{gap:3px;align-items:center}
-.card-sizes span.lbl{font-size:9px;color:var(--muted);font-weight:600;border:0;padding:0;background:none}
-.card-sizes span{font-size:9px;padding:1px 4px}
+.card-sizes{gap:2px;align-items:center;min-width:0}
+.card-sizes span.lbl{font-size:8px;color:var(--muted);font-weight:600;border:0;padding:0;background:none;letter-spacing:-.2px}
+.card-sizes span{font-size:8.5px;padding:0 3px;line-height:13px}
 .card-add{width:26px;height:26px;font-size:15px}
 
 .size-guide{margin-bottom:10px}

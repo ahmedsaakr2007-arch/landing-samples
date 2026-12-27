@@ -162,22 +162,30 @@
       '<div class="img"><img src="assets/hero.jpg" alt="عروض Ladies Shop"></div>' +
       '<div class="copy">' +
         '<span class="pill">✦ تشكيلة جديدة وصلت</span>' +
-        '<h2>عروض <em>الصيف</em><br><span>على الشنط والهيلز</span></h2>' +
+        '<h2>شنط وهيلز<br><span>تكمل <em>شياكتك</em></span></h2>' +
         '<p class="sub">اختاري ستايلك من ألوان تفرحك — موديلات جديدة نزلت المحل.</p>' +
         '<a class="btn sm dark" href="#/shop">تسوقي الآن ←</a>' +
       '</div>' +
-    '</section><div class="dots-nav"><i class="on"></i><i></i><i></i></div>';
+    '</section>';
   }
 
+  /* شريط أسود: مكان العرض الحقيقي لما يبقى فيه عرض. دلوقتي فيه بيانات المحل الحقيقية بس. */
   function countdownBar() {
-    return '<a class="countdown reveal" href="#/shop">' +
-      '<span class="lead"><strong>⚡ عرض النهاردة</strong><span>لفترة محدودة</span></span>' +
-      '<span class="timer">' +
-        '<span class="tcol"><b id="cd-h">00</b><i>ساعة</i></span>' +
-        '<span class="tcol"><b id="cd-m">00</b><i>دقيقة</i></span>' +
-        '<span class="tcol"><b id="cd-s">00</b><i>ثانية</i></span>' +
-      '</span>' +
-      '<span class="go">‹ شوفي العروض</span>' +
+    const offer = LS.settings.offer;
+    if (offer && offer.endsAt) {
+      return '<a class="countdown reveal" href="#/shop">' +
+        '<span class="lead"><strong>⚡ ' + esc(offer.title || 'عرض') + '</strong><span>' + esc(offer.note || 'لفترة محدودة') + '</span></span>' +
+        '<span class="timer">' +
+          '<span class="tcol"><b id="cd-h">00</b><i>ساعة</i></span>' +
+          '<span class="tcol"><b id="cd-m">00</b><i>دقيقة</i></span>' +
+          '<span class="tcol"><b id="cd-s">00</b><i>ثانية</i></span>' +
+        '</span>' +
+        '<span class="go">‹ شوفي العروض</span>' +
+      '</a>';
+    }
+    return '<a class="countdown reveal" href="tel:' + esc(LS.settings.orderPhone) + '">' +
+      '<span class="lead"><strong>المحل في مدينة 6 أكتوبر</strong><span>للاستفسار عن أي موديل</span></span>' +
+      '<span class="go">' + esc(LS.settings.orderPhone.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1 $2 $4')) + '</span>' +
     '</a>';
   }
 
@@ -215,11 +223,12 @@
             '<button class="chip-btn" type="button" data-open-filter>' + ICO.filter + 'فلتر</button>' +
           '</div>' +
         '</div>' +
+        (slug === 'bags' || slug === 'sets' ? '' :
         '<div class="size-guide"><span class="label">' + ICO.ruler + 'اختاري المقاس:</span></div>' +
         '<div class="size-row" id="sizeRow">' +
           LS.ALL_SIZES.map(s => '<button class="size-pill" data-size="' + s + '">' + s + '</button>').join('') +
         '</div>' +
-        '<div class="size-guide" style="margin-top:8px"><button class="link" type="button" data-size-guide>دليل المقاسات</button></div>' +
+        '<div class="size-guide" style="margin-top:8px"><button class="link" type="button" data-size-guide>دليل المقاسات</button></div>') +
         '<div class="grid" id="grid" style="margin-top:12px"></div>' +
       '</div>' + tabs('shop');
   }
@@ -290,7 +299,7 @@
           '<div class="reveal">' +
             '<div class="pdp-head"><h1>' + esc(p.name) + '</h1>' +
               '<button class="pdp-fav' + (LS.isFav(p.id) ? ' on' : '') + '" type="button" data-fav="' + esc(p.id) + '" aria-pressed="' + (LS.isFav(p.id) ? 'true' : 'false') + '" aria-label="أضيفي للمفضلة">' + ICO.heart + '</button></div>' +
-            '<div class="card-review" style="margin-top:4px"><span class="star">☆</span> لسه مفيش تقييمات</div>' +
+            (p.rating ? '<div class="card-review" style="margin-top:4px"><span class="star">★</span> ' + esc(p.rating) + (p.reviews ? ' (' + esc(p.reviews) + ')' : '') + '</div>' : '') +
             '<div class="price-row">' + priceHtml(p) + '</div>' +
             '<p style="font-size:12px;color:var(--muted);margin-top:6px">' + esc(p.desc || '') + '</p>' +
             '<div class="opt-block"><div class="lbl">اللون <span id="lblColour">' + esc(p.colours[0].name) + '</span></div>' +
