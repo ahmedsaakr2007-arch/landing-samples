@@ -587,7 +587,10 @@
   }
 
   window.addEventListener('hashchange', route);
-  document.addEventListener('ls:lang', () => { route(); });
+  document.addEventListener('ls:lang', () => {
+    if (I18N.isEn()) I18N.translateDom(document.body);
+    route();
+  });
   document.addEventListener('click', e => {
     const t = e.target.closest && e.target.closest('#langToggle');
     if (t) { e.preventDefault(); I18N.toggle(); return; }
