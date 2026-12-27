@@ -1,7 +1,7 @@
 /* Gogoshi service worker: the shell and the pictures are cached on the device,
    so the second page a visitor opens comes out of the cache instead of the network.
    Bump VERSION in the same commit as any change to the files below. */
-const VERSION = 'gogoshi-20261227y';
+const VERSION = 'gogoshi-20261227ag';
 const SHELL = [
   './index.html',
   './menu.html',
@@ -9,7 +9,7 @@ const SHELL = [
   './cart.html',
   './order.html',
   './account.html',
-  './checkout.html',
+  './favourites.html',
   './assets/css/style.css',
   './assets/css/extras.css',
   './assets/js/cloud.js',
@@ -73,14 +73,19 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== location.origin) return;
   if (isAdmin(url)) return;
 
+  /* a redirected response can never be stored with cache.put, and a rejected
+     respondWith turns a normal navigation into ERR_FAILED in the browser, so
+     redirects are never cached and every failure falls back to the network */
   e.respondWith(caches.open(VERSION).then(function (cache) {
     return cache.match(req, { ignoreSearch: true }).then(function (hit) {
       const net = fetch(req).then(function (res) {
-        if (res && res.ok) cache.put(req, res.clone());
+        if (res && res.ok && !res.redirected && res.type === 'basic') {
+          cache.put(req, res.clone()).catch(function () {});
+        }
         return res;
       }).catch(function () { return hit; });
       if (hit) { e.waitUntil(net); return hit; }
       return net;
     });
-  }));
+  }).catch(function () { return fetch(req); }));
 });

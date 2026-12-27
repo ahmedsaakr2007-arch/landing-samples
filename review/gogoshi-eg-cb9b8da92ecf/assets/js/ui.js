@@ -11,7 +11,7 @@ const GogoUI = (() => {
     { id: 'home', href: 'index.html', label: 'الرئيسية', icon: ICON.home },
     { id: 'menu', href: 'menu.html', label: 'المتجر', icon: ICON.menu },
     { id: 'cart', href: 'cart.html', mid: true },
-    { id: 'fav', href: 'account.html#fav', label: 'المفضلة', icon: ICON.fav },
+    { id: 'fav', href: 'favourites.html', label: 'المفضلة', icon: ICON.fav },
     { id: 'account', href: 'account.html', label: 'حسابي', icon: ICON.user }
   ];
 
@@ -93,12 +93,12 @@ const GogoUI = (() => {
       '<div class="qv-img"><img src="' + p.image + '" alt="' + p.name + '"></div>' +
       '<h3>' + p.name + '</h3>' +
       '<div class="qv-price">' + p.price + ' <span class="cur">ج.م</span></div>' +
-      '<div class="qv-desc">' + (p.desc || '') + '</div>' +
+      '<div class="qv-desc">' + ((typeof GogoI18N !== 'undefined' && GogoI18N.lang() === 'en' ? (p.descEn || p.desc) : p.desc) || '') + '</div>' +
       '<div class="qv-row"><button class="addbtn" data-qv-add="' + p.id + '">' + addLabel + '</button></div>' +
       '<a class="qv-link" href="product.html?id=' + p.id + '">' + fullLabel + ' →</a>';
     box.querySelector('.qv-close').onclick = closeQuickView;
     box.querySelector('[data-qv-add]').onclick = function () {
-      add(p.id, 'std', 1);
+      add(p.id, 'regular', 1);
       if (window.GogoMotion && GogoMotion.pop) GogoMotion.pop(box.querySelector('.qv-img img'));
       closeQuickView();
     };
@@ -201,6 +201,7 @@ const GogoUI = (() => {
         const on = GogoFav.toggle(b.getAttribute('data-fav'));
         b.classList.toggle('on', on);
         toast(on ? 'اتضاف للمفضلة' : 'اتشال من المفضلة');
+        document.dispatchEvent(new CustomEvent('gogoshi:fav', { detail: { id: b.getAttribute('data-fav'), on: on } }));
       });
     });
   }

@@ -20,7 +20,15 @@
     "freeDeliveryEnabled": true,
     "freeDeliveryLine": "توصيل مجاني فوق ٧٠٠ ج",
     "instapayNumber": "",
-    "vodafoneNumber": ""
+    "vodafoneNumber": "",
+    "areasEn": [
+      "Zahraa El Maadi",
+      "Maadi",
+      "Hadayek El Maadi",
+      "El Maadi El Adima",
+      "Dar El Salam",
+      "Nasr City"
+    ]
   },
   "categories": [
     {
@@ -62,7 +70,8 @@
       "available": true,
       "confidence": "menu",
       "w": 314,
-      "h": 302
+      "h": 302,
+      "descEn": "A classic donut finished with a glossy sugar glaze."
     },
     {
       "id": "bowtie-donut",
@@ -77,7 +86,8 @@
       "available": true,
       "confidence": "menu",
       "w": 389,
-      "h": 302
+      "h": 302,
+      "descEn": "A bowtie-shaped donut rolled in sugar."
     },
     {
       "id": "oreo-cream",
@@ -92,7 +102,8 @@
       "available": true,
       "confidence": "menu",
       "w": 346,
-      "h": 335
+      "h": 335,
+      "descEn": "A donut filled with Oreo cream."
     },
     {
       "id": "lotus-stuffed",
@@ -107,7 +118,8 @@
       "available": true,
       "confidence": "menu",
       "w": 345,
-      "h": 335
+      "h": 335,
+      "descEn": "A donut filled with Lotus cream."
     },
     {
       "id": "custard-stuffed",
@@ -122,7 +134,8 @@
       "available": true,
       "confidence": "menu",
       "w": 352,
-      "h": 288
+      "h": 288,
+      "descEn": "A donut filled with custard."
     },
     {
       "id": "cream-brule",
@@ -137,7 +150,8 @@
       "available": true,
       "confidence": "menu",
       "w": 376,
-      "h": 256
+      "h": 256,
+      "descEn": "A donut with crème brûlée flavour."
     },
     {
       "id": "nutella-volcano",
@@ -152,7 +166,8 @@
       "available": true,
       "confidence": "menu",
       "w": 324,
-      "h": 324
+      "h": 324,
+      "descEn": "A donut with Nutella."
     },
     {
       "id": "blueberry-cheesecake",
@@ -167,7 +182,8 @@
       "available": true,
       "confidence": "menu",
       "w": 313,
-      "h": 324
+      "h": 324,
+      "descEn": "A donut with blueberry cheesecake flavour."
     },
     {
       "id": "ferrero-chocolate",
@@ -182,7 +198,8 @@
       "available": true,
       "confidence": "menu",
       "w": 324,
-      "h": 313
+      "h": 313,
+      "descEn": "A donut with Ferrero chocolate flavour."
     },
     {
       "id": "matilda-cake",
@@ -197,7 +214,8 @@
       "available": true,
       "confidence": "menu",
       "w": 346,
-      "h": 324
+      "h": 324,
+      "descEn": "A slice of Matilda cake with chocolate."
     },
     {
       "id": "strawberry-ball",
@@ -212,7 +230,8 @@
       "available": true,
       "confidence": "menu",
       "w": 356,
-      "h": 302
+      "h": 302,
+      "descEn": "A ball-shaped donut with strawberry flavour."
     },
     {
       "id": "kinder-bueno",
@@ -227,7 +246,8 @@
       "available": true,
       "confidence": "menu",
       "w": 346,
-      "h": 281
+      "h": 281,
+      "descEn": "A donut with Kinder Bueno flavour."
     },
     {
       "id": "dubai-chocolate",
@@ -242,7 +262,8 @@
       "available": true,
       "confidence": "menu",
       "w": 360,
-      "h": 340
+      "h": 340,
+      "descEn": "A donut with Dubai chocolate flavour."
     },
     {
       "id": "time-to-mango",
@@ -257,7 +278,8 @@
       "available": true,
       "confidence": "menu",
       "w": 352,
-      "h": 332
+      "h": 332,
+      "descEn": "A donut with mango flavour."
     },
     {
       "id": "tiramisu",
@@ -272,7 +294,8 @@
       "available": true,
       "confidence": "menu",
       "w": 378,
-      "h": 389
+      "h": 389,
+      "descEn": "A donut with tiramisu flavour."
     },
     {
       "id": "flan",
@@ -287,7 +310,8 @@
       "available": true,
       "confidence": "menu",
       "w": 335,
-      "h": 291
+      "h": 291,
+      "descEn": "A donut with flan flavour."
     },
     {
       "id": "cloud-cake",
@@ -302,7 +326,8 @@
       "available": true,
       "confidence": "menu",
       "w": 410,
-      "h": 345
+      "h": 345,
+      "descEn": "A light, airy cake donut."
     },
     {
       "id": "franui",
@@ -317,7 +342,8 @@
       "available": true,
       "confidence": "menu",
       "w": 335,
-      "h": 302
+      "h": 302,
+      "descEn": "A donut with Franui raspberry flavour."
     },
     {
       "id": "double-sauce",
@@ -332,7 +358,8 @@
       "available": true,
       "confidence": "menu",
       "w": 335,
-      "h": 302
+      "h": 302,
+      "descEn": "A donut with a double sauce."
     },
     {
       "id": "cinnamon-roll",
@@ -347,7 +374,8 @@
       "available": true,
       "confidence": "menu",
       "w": 314,
-      "h": 313
+      "h": 313,
+      "descEn": "A cinnamon roll shaped donut with cinnamon."
     },
     {
       "id": "boba-latte",
@@ -362,7 +390,8 @@
       "available": true,
       "confidence": "menu",
       "w": 335,
-      "h": 313
+      "h": 313,
+      "descEn": "A donut with boba milk tea flavour."
     },
     {
       "id": "el-mordjene-hazelnut-cream",
@@ -377,7 +406,8 @@
       "available": true,
       "confidence": "menu",
       "w": 312,
-      "h": 288
+      "h": 288,
+      "descEn": "A donut with El Mordjene hazelnut cream."
     },
     {
       "id": "mordjene-chocolate",
@@ -392,7 +422,8 @@
       "available": true,
       "confidence": "menu",
       "w": 308,
-      "h": 312
+      "h": 312,
+      "descEn": "A donut with El Mordjene chocolate."
     },
     {
       "id": "share-box-16",
@@ -407,7 +438,8 @@
       "available": true,
       "confidence": "menu",
       "w": 335,
-      "h": 302
+      "h": 302,
+      "descEn": "A box of 16 assorted mini donuts."
     },
     {
       "id": "share-box-20",
@@ -422,7 +454,8 @@
       "available": true,
       "confidence": "menu",
       "w": 346,
-      "h": 302
+      "h": 302,
+      "descEn": "A box of 20 assorted mini donuts."
     },
     {
       "id": "share-box-32",
@@ -437,7 +470,8 @@
       "available": true,
       "confidence": "menu",
       "w": 346,
-      "h": 303
+      "h": 303,
+      "descEn": "A box of 32 assorted mini donuts."
     },
     {
       "id": "hazelnut-lover-bundle",
@@ -452,7 +486,8 @@
       "available": true,
       "confidence": "menu",
       "w": 360,
-      "h": 464
+      "h": 464,
+      "descEn": "A bundle for hazelnut lovers."
     },
     {
       "id": "classic-glazed-lover",
@@ -467,7 +502,8 @@
       "available": true,
       "confidence": "menu",
       "w": 420,
-      "h": 325
+      "h": 325,
+      "descEn": "6 Classic Glazed donuts."
     },
     {
       "id": "best-seller-bundle",
@@ -482,7 +518,8 @@
       "available": true,
       "confidence": "menu",
       "w": 420,
-      "h": 333
+      "h": 333,
+      "descEn": "Our best seller bundle — 6 pieces."
     },
     {
       "id": "happy-birthday-card",
@@ -497,7 +534,8 @@
       "available": true,
       "confidence": "menu",
       "w": 420,
-      "h": 292
+      "h": 292,
+      "descEn": "A happy birthday card."
     },
     {
       "id": "cotton-candy",
