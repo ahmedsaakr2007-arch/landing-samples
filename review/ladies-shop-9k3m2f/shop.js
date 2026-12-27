@@ -694,6 +694,7 @@
     if (!items.length) {
       body.innerHTML = '<div class="empty"><h3>السلة فاضية</h3><p>اختاري موديل من الأقسام.</p></div>';
       foot.innerHTML = '<a class="btn rose block" href="#/shop">اتفرجي على المنتجات</a>';
+      if (I18N.isEn()) I18N.translateDom(drawer);
       return;
     }
     body.innerHTML = '<div class="panel" style="margin:0">' + items.map(i => lineHtml(i)).join('') + '</div>';
@@ -701,6 +702,7 @@
     foot.innerHTML = '<div class="sum" style="margin:0"><div class="r"><span>عدد القطع</span><span>' + cartCount() + '</span></div>' +
       '<div class="r total"><span>الإجمالي</span><span><b>' + (total ? money(total) : 'عند الطلب') + '</b></span></div></div>' +
       '<a class="btn rose block" href="#/checkout">إتمام الطلب</a>';
+    if (I18N.isEn()) I18N.translateDom(drawer);
   }
 
   document.addEventListener('click', e => {
