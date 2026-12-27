@@ -48,10 +48,10 @@ const LS = (function () {
       desc: 'كعب رفيع بلون ذهبي لامع، مناسب للأفراح والمناسبات.'
     },
     {
-      id: 'p-heel-gold-2', name: 'هيلز ذهبي لامع', cat: 'heels',
-      price: null, sale: null, colours: c('gold', 'beige'), sizes: [37, 38, 39], sizesOff: [40, 41],
+      id: 'p-heel-gold-2', name: 'هيلز بيج لامع', cat: 'heels',
+      price: null, sale: null, colours: c('beige'), sizes: [37, 38, 39], sizesOff: [40, 41],
       image: 'assets/p-heel-gold-2.jpg', badge: '', visible: true,
-      desc: 'موديل بكعب عالي ولمعة خفيفة، متوفر بدرجتين قريبين من بعض.'
+      desc: 'كعب عالي بلمعة خفيفة ولون بيج هادي، مناسب للخروجات.'
     },
     {
       id: 'p-bag-blue', name: 'شنطة توت أزرق', cat: 'bags',
@@ -66,10 +66,10 @@ const LS = (function () {
       desc: 'شنطة قش بسير جلدي وحرف في النص — موديل الصيف.'
     },
     {
-      id: 'p-slide-brown', name: 'سلايد بني', cat: 'slippers',
-      price: null, sale: null, colours: c('brown'), sizes: [37, 38, 39, 40, 41], sizesOff: [],
+      id: 'p-slide-brown', name: 'سلايد بني وأسود', cat: 'slippers',
+      price: null, sale: null, colours: c('brown', 'black'), sizes: [37, 38, 39, 40], sizesOff: [41],
       image: 'assets/p-slide-brown.jpg', badge: '', visible: true,
-      desc: 'سلايد بني ناعم بنعل مرن، مناسب لكل يوم.'
+      desc: 'سلايد بشريطة عريضة بني وأسود، نعل مرن ومريح لكل يوم.'
     },
     {
       id: 'p-slide-black', name: 'سلايد أسود', cat: 'slippers',
