@@ -72,7 +72,7 @@
 
   /* ---------------- price + card ---------------- */
   function priceHtml(p) {
-    if (p.sale && p.price) return '<span class="now">' + money(p.sale) + '</span><span class="was">' + money(p.price) + '</span>';
+    if (p.sale && p.price) return '<span class="was">' + money(p.price) + '</span><span class="now">' + money(p.sale) + '</span>';
     if (p.price) return '<span class="now">' + money(p.price) + '</span>';
     return '<span class="now ask">السعر عند الطلب</span>';
   }
@@ -93,12 +93,12 @@
         '<a href="#/p/' + esc(p.id) + '"><h3 class="card-name">' + esc(p.name) + '</h3></a>' +
         '<div class="card-colours">' + p.colours.map(c => '<i style="background:' + esc(c.hex) + '" title="' + esc(c.name) + '"></i>').join('') + '</div>' +
         '<div class="card-review"><span class="star">☆</span> لسه مفيش تقييمات</div>' +
-        '<div class="card-price">' + priceHtml(p) + '</div>' +
+        '<div class="card-foot"><button class="card-add" type="button" data-qv="' + esc(p.id) + '" aria-label="نظرة سريعة">+</button>' +
+          '<div class="card-price">' + priceHtml(p) + '</div></div>' +
         (sizes.length
-          ? '<div class="card-sizes">' + sizes.map(s => '<span class="' + (off.indexOf(s) >= 0 ? 'off' : '') + '">' + s + '</span>').join('') + '</div>'
-          : '<div class="card-sizes"><span>مقاس واحد</span></div>') +
+          ? '<div class="card-sizes"><span class="lbl">مقاسات:</span>' + sizes.map(s => '<span class="' + (off.indexOf(s) >= 0 ? 'off' : '') + '">' + s + '</span>').join('') + '</div>'
+          : '<div class="card-sizes"><span class="lbl">مقاس واحد</span></div>') +
       '</div>' +
-      '<button class="card-add" type="button" data-qv="' + esc(p.id) + '" aria-label="نظرة سريعة">+</button>' +
     '</article>';
   }
 
@@ -162,9 +162,9 @@
       '<div class="img"><img src="assets/hero.jpg" alt="عروض Ladies Shop"></div>' +
       '<div class="copy">' +
         '<span class="pill">✦ تشكيلة جديدة وصلت</span>' +
-        '<h2>عروض <em>الصيف</em><br>على الشنط والهيلز</h2>' +
+        '<h2>عروض <em>الصيف</em><br>على الشنط<br>والهيلز</h2>' +
         '<p class="sub">اختاري ستايلك من ألوان تفرحك — موديلات جديدة نزلت المحل.</p>' +
-        '<a class="btn rose sm" href="#/shop" style="align-self:flex-start">تسوقي الآن ←</a>' +
+        '<a class="btn sm dark" href="#/shop">تسوقي الآن ←</a>' +
       '</div>' +
     '</section><div class="dots-nav"><i class="on"></i><i></i><i></i></div>';
   }
@@ -172,8 +172,12 @@
   function countdownBar() {
     return '<a class="countdown reveal" href="#/shop">' +
       '<span class="lead"><strong>⚡ عرض النهاردة</strong><span>لفترة محدودة</span></span>' +
-      '<span class="timer"><b id="cd-h">00</b><i>ساعة</i><b id="cd-m">00</b><i>دقيقة</i><b id="cd-s">00</b><i>ثانية</i></span>' +
-      '<span class="go">شوفي العروض ←</span>' +
+      '<span class="timer">' +
+        '<span class="tcol"><b id="cd-h">00</b><i>ساعة</i></span>' +
+        '<span class="tcol"><b id="cd-m">00</b><i>دقيقة</i></span>' +
+        '<span class="tcol"><b id="cd-s">00</b><i>ثانية</i></span>' +
+      '</span>' +
+      '<span class="go">‹ شوفي العروض</span>' +
     '</a>';
   }
 
@@ -184,10 +188,10 @@
         '<div class="stack">' +
           heroCard() +
           trustRow() +
-          '<div class="sec-head"><h2>تسوقي حسب</h2><a class="more" href="#/shop">عرض الكل ←</a></div>' +
+          '<div class="sec-head"><h2>تسوقي حسب</h2><a class="more" href="#/shop">‹ عرض الكل</a></div>' +
           circles('') +
           countdownBar() +
-          '<div class="sec-head"><h2>وصل حديثاً</h2><a class="more" href="#/shop">عرض الكل ←</a></div>' +
+          '<div class="sec-head"><h2>وصل حديثاً</h2><a class="more" href="#/shop">‹ عرض الكل</a></div>' +
           '<div class="grid">' + items.map(cardHtml).join('') + '</div>' +
         '</div>' +
       '</div>' + tabs('home');
@@ -203,14 +207,7 @@
     const title = cat ? cat.name : 'المنتجات';
     return topBar({ q: state.q }) +
       '<div class="shell" style="padding-bottom:24px">' +
-        '<section class="hero-card reveal" style="min-height:170px;background:linear-gradient(100deg,#fdeef2,#fff 70%)">' +
-          '<div class="copy">' +
-            '<span class="pill">عروض</span>' +
-            '<h2 style="font-size:22px">خصومات<br><em style="font-size:1.15em">على تشكيلة مختارة</em></h2>' +
-            '<a class="btn sm" href="#/shop" style="align-self:flex-start;background:#17171a">تسوقي الآن ←</a>' +
-          '</div>' +
-        '</section>' +
-        '<div style="margin-top:14px">' + circles(slug) + '</div>' +
+        '<div style="margin-top:6px">' + circles(slug) + '</div>' +
         '<div class="filter-row">' +
           '<div><h2>' + esc(title) + '</h2><span class="count" id="countLbl"></span></div>' +
           '<div class="chip-btns">' +
@@ -218,10 +215,11 @@
             '<button class="chip-btn" type="button" data-open-filter>' + ICO.filter + 'فلتر</button>' +
           '</div>' +
         '</div>' +
-        '<div class="size-guide"><span class="label">' + ICO.ruler + 'اختاري المقاس:</span><button class="link" type="button" data-size-guide>دليل المقاسات</button></div>' +
+        '<div class="size-guide"><span class="label">' + ICO.ruler + 'اختاري المقاس:</span></div>' +
         '<div class="size-row" id="sizeRow">' +
           LS.ALL_SIZES.map(s => '<button class="size-pill" data-size="' + s + '">' + s + '</button>').join('') +
         '</div>' +
+        '<div class="size-guide" style="margin-top:8px"><button class="link" type="button" data-size-guide>دليل المقاسات</button></div>' +
         '<div class="grid" id="grid" style="margin-top:12px"></div>' +
       '</div>' + tabs('shop');
   }

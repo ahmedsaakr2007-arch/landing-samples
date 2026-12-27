@@ -358,6 +358,9 @@ const I18N = (function () {
     'افتحي دليل المقاسات': 'Open the size guide',
 
     /* ---- notifications ---- */
+    '‹ عرض الكل': '‹ View all',
+    '‹ شوفي العروض': '‹ See offers',
+    'مقاسات:': 'Sizes:',
     'مفيش إشعارات لسه': 'No notifications yet',
     'لما تعملي طلب أو يتغير سعر حاجة في المفضلة، هتلاقيها هنا.': 'When you place an order, or a wishlist item changes price, it shows up here.'
   };
