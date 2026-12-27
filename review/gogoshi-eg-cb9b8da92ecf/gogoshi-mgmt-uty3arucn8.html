@@ -816,7 +816,7 @@ html.no-motion .hero{--drift:0px!important}
   </main>
 </div>
 
-<script src="assets/js/cloud.js?v=20261227p"></script>
+<script src="assets/js/cloud.js?v=20261227q"></script>
 <script src="assets/js/store.js?v=20261227m"></script>
 <script src="assets/js/ui.js?v=20261227m"></script>
 <script src="assets/js/i18n.js?v=20261227m"></script>
@@ -832,7 +832,18 @@ html.no-motion .hero{--drift:0px!important}
   const loc = function () { return GogoI18N.lang() === 'en' ? 'en-GB' : 'ar-EG'; };
   const fdate = function (iso) { const d = new Date(iso); return d.toLocaleDateString(loc(), { day: '2-digit', month: 'short' }) + ' · ' + d.toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit' }); };
 
-  function openApp() { gate.style.display = 'none'; app.style.display = 'grid'; document.getElementById('promoFree').textContent = cat.settings.freeDeliveryOver; pullOrders().then(function(rows){ CLOUD_ORDERS = rows; show('overview'); }); }
+  let idleTimer = null;
+  function signOutIdle() {
+    sessionStorage.removeItem(KEY); sessionStorage.removeItem('gogoshi_pass');
+    app.style.display = 'none'; gate.style.display = 'block';
+    document.getElementById('pass').value = '';
+    document.getElementById('gerr').textContent = T('قفلنا الجلسة بعد ١٥ دقيقة من غير استخدام. ادخل تاني.', 'Signed out after 15 minutes without activity. Sign in again.');
+  }
+  function armIdle() { clearTimeout(idleTimer); idleTimer = setTimeout(signOutIdle, 15 * 60 * 1000); }
+  ['click','keydown','pointerdown','touchstart'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (app && app.style.display !== 'none') armIdle(); }, true);
+  });
+  function openApp() { gate.style.display = 'none'; app.style.display = 'grid'; armIdle(); document.getElementById('promoFree').textContent = cat.settings.freeDeliveryOver; pullOrders().then(function(rows){ CLOUD_ORDERS = rows; show('overview'); }); }
   document.getElementById('enter').onclick = async function () {
     const v = document.getElementById('pass').value;
     const err = document.getElementById('gerr');
