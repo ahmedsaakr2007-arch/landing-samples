@@ -194,7 +194,7 @@ const I18N = (function () {
     'سليبرز ذهبي': 'Gold slippers',
     'سلايد بني وأسود': 'Brown and black slides',
     'سلايد بني': 'Brown slide',
-    'سنيكرز أبيض': 'White sneakers',
+    'سنيكرز وردي وأبيض': 'Pink and white sneakers',
     'سنيكرز أبيض بمنصة': 'White platform sneakers',
     'طقم متناسق — حذاء وشنطة': 'Matching set — shoe and bag',
 
@@ -208,7 +208,7 @@ const I18N = (function () {
     'سليبرز صيفي بسيور ذهبية، خفيف على الرجل.': 'Summer slippers with gold straps, light on the foot.',
     'سلايد بشريطة عريضة، متوفر بلونين.': 'Slide with a wide strap, available in two colours.',
     'سلايد بني ناعم بنعل مرن، مناسب لكل يوم.': 'Soft brown slide with a flexible sole, made for every day.',
-    'سنيكرز أبيض بنعل عالي شوية، مريح للمشي الطويل.': 'White sneaker with a slightly high sole, comfortable for long walks.',
+    'سنيكرز وردي وأبيض بنعل عالي شوية، مريح للمشي الطويل.': 'Pink and white sneaker with a slightly high sole, comfortable for long walks.',
     'سنيكرز بمنصة عالية وتفاصيل بسيطة، أبيض سادة.': 'High platform sneaker with simple details, plain white.',
     'بنظبّطلك حذاء وشنطة بنفس اللون — قولي اللون والمقاس وإحنا نجهّزه.': "We'll match a shoe and a bag in the same colour — tell us the colour and size and we'll prepare it.",
 

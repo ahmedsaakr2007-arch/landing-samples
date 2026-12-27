@@ -78,10 +78,10 @@ const LS = (function () {
       desc: 'سلايد أسود بشريطة عريضة ونعل مريح.'
     },
     {
-      id: 'p-sneaker-white', name: 'سنيكرز أبيض', cat: 'sneakers',
+      id: 'p-sneaker-white', name: 'سنيكرز وردي وأبيض', cat: 'sneakers',
       price: null, sale: null, colours: c('white', 'pink'), sizes: [37, 38, 39, 40, 41], sizesOff: [],
       image: 'assets/p-sneaker-white.jpg', badge: 'جديد', visible: true,
-      desc: 'سنيكرز أبيض بنعل عالي شوية، مريح للمشي الطويل.'
+      desc: 'سنيكرز وردي وأبيض بنعل عالي شوية، مريح للمشي الطويل.'
     },
   ];
 
