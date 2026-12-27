@@ -92,7 +92,7 @@ const GogoUI = (() => {
     box.innerHTML = '<button class="qv-close" aria-label="close">×</button>' +
       '<div class="qv-img"><img src="' + p.image + '" alt="' + p.name + '"></div>' +
       '<h3>' + p.name + '</h3>' +
-      '<div class="qv-price">' + p.price + ' <span class="cur">ج.م</span></div>' +
+      '<div class="qv-price" data-ascii>' + p.price + ' <span class="cur">ج.م</span></div>' +
       '<div class="qv-desc">' + ((typeof GogoI18N !== 'undefined' && GogoI18N.lang() === 'en' ? (p.descEn || p.desc) : p.desc) || '') + '</div>' +
       '<div class="qv-row"><button class="addbtn" data-qv-add="' + p.id + '">' + addLabel + '</button></div>' +
       '<a class="qv-link" href="product.html?id=' + p.id + '">' + fullLabel + ' →</a>';
@@ -155,7 +155,7 @@ const GogoUI = (() => {
       '<div class="body">' +
         rating +
         '<div class="foot">' +
-          '<div class="price">' + old + '<span data-price>' + p.price + '</span><span class="cur">\u2009ج.م</span></div>' +
+          '<div class="price" data-ascii>' + old + '<span data-price>' + p.price + '</span><span class="cur">\u2009ج.م</span></div>' +
           '<button class="plus" data-add="' + p.id + '" aria-label="أضف للسلة"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>' +
         '</div>' +
       '</div></article>';

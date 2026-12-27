@@ -693,7 +693,7 @@ html.no-motion .hero{--drift:0px!important}
 
 </style>
 <script>try{var _l=localStorage.getItem("gogoshi_lang_v1")||"ar";document.documentElement.lang=_l;document.documentElement.dir=_l==="en"?"ltr":"rtl";}catch(e){}</script>
-<script src="assets/js/boot.js?v=20261227aj" defer></script>
+<script src="assets/js/boot.js?v=20261227ak" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -714,11 +714,11 @@ html.no-motion .hero{--drift:0px!important}
   <div id="av"></div>
 </main>
 
-<script src="assets/js/cloud.js?v=20261227aj"></script>
-<script src="assets/js/store.js?v=20261227aj"></script>
-<script src="assets/js/ui.js?v=20261227aj"></script>
-<script src="assets/js/motion.js?v=20261227aj"></script>
-<script src="assets/js/i18n.js?v=20261227aj"></script>
+<script src="assets/js/cloud.js?v=20261227ak"></script>
+<script src="assets/js/store.js?v=20261227ak"></script>
+<script src="assets/js/ui.js?v=20261227ak"></script>
+<script src="assets/js/motion.js?v=20261227ak"></script>
+<script src="assets/js/i18n.js?v=20261227ak"></script>
 <script>
 (async function () {
   const cat = await GogoStore.load();
@@ -752,7 +752,7 @@ html.no-motion .hero{--drift:0px!important}
         '<div class="tiny muted" style="margin-top:4px">' + fdate(o.createdAt) + ' · ' + (o.pieces || 0) + ' ' + T('قطعة', 'pieces') + '</div>' +
         '<div class="tiny" style="margin-top:10px">' + o.lines.map(function (l) { return esc(GogoStore.lineName(l)) + ' ×' + l.qty; }).join('<br>') + '</div>' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap">' +
-          '<b>' + money(o.total) + ' ج.م</b>' +
+          '<b data-ascii>' + money(o.total) + ' ج.م</b>' +
           '<span style="display:flex;gap:8px;flex-wrap:wrap">' +
             '<button class="btn btn-o btn-sm" data-again="' + esc(o.no) + '">اطلب تاني</button>' +
             '<a class="btn btn-p btn-sm" href="' + GogoStore.whatsappLink(o) + '" target="_blank" rel="noopener">واتساب</a>' +
