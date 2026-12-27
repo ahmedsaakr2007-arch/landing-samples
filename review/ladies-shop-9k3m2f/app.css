@@ -92,6 +92,11 @@ ul{margin:0;padding:0;list-style:none}
 .search-field input{border:0;outline:0;background:none;width:100%;font-size:13.5px}
 .search-field input::placeholder{color:#b3b3ba}
 .search-field svg{width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:1.8;flex:0 0 auto}
+.mic-btn{border:0;background:none;padding:4px;margin:0;cursor:pointer;display:grid;place-items:center;flex:0 0 auto;border-radius:50%}
+.mic-btn svg{stroke:var(--muted)}
+.mic-btn.on svg{stroke:var(--rose);animation:micPulse 1s ease-in-out infinite}
+@keyframes micPulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.mic-btn.on svg{animation:none}}
 
 /* ---------- hero offer panel ---------- */
 .hero-card{position:relative;border-radius:var(--r-lg);overflow:hidden;background:#fff;border:1px solid var(--line);min-height:230px;display:flex;align-items:stretch}

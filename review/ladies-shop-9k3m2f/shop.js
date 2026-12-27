@@ -83,6 +83,13 @@
   }
 
   /* ---------------- price + card ---------------- */
+  function priceOf(p) {
+    if (!p) return null;
+    const v = (p.sale !== null && p.sale !== undefined && p.sale !== '') ? p.sale : p.price;
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(v);
+    return isNaN(n) ? null : n;
+  }
   function priceHtml(p) {
     if (p.sale && p.price) return '<span class="was">' + money(p.price) + '</span><span class="now">' + money(p.sale) + '</span>';
     if (p.price) return '<span class="now">' + money(p.price) + '</span>';
@@ -130,7 +137,7 @@
       '</div>' +
       (opts.search === false ? '' :
       '<div class="search-row">' +
-        '<div class="search-field">' + ICO.search + '<input id="topSearch" type="search" placeholder="ابحثي عن شنطة، هيلز، سنيكرز..." value="' + esc(opts.q || '') + '">' + ICO.mic + '</div>' +
+        '<div class="search-field">' + ICO.search + '<input id="topSearch" type="search" placeholder="ابحثي عن شنطة، هيلز، سنيكرز..." value="' + esc(opts.q || '') + '">' + '<button class="mic-btn" type="button" id="micBtn" aria-label="ابحثي بصوتك" hidden>' + ICO.mic + '</button>' + '</div>' +
         '<button class="filter-btn" type="button" data-open-filter aria-label="فلتر">' + ICO.filter + '</button>' +
       '</div>') +
     '</div></div>';
@@ -249,15 +256,56 @@
     let items = LS.visible();
     if (state.cat) items = items.filter(p => p.cat === state.cat);
     if (state.q) items = items.filter(p => (p.name + ' ' + LS.catName(p.cat)).indexOf(state.q.trim()) >= 0);
-    if (state.size) items = items.filter(p => p.sizes && p.sizes.indexOf(Number(state.size)) >= 0);
+    if (state.size) items = items.filter(p => !p.sizes || p.sizes.indexOf(Number(state.size)) >= 0);
     if (state.colour) items = items.filter(p => (p.colours || []).some(c => c.name === state.colour));
-    if (state.sort === 'price-asc') items = items.slice().sort((a, b) => (a.sale || a.price || 1e9) - (b.sale || b.price || 1e9));
-    if (state.sort === 'price-desc') items = items.slice().sort((a, b) => (b.sale || b.price || -1) - (a.sale || a.price || -1));
+    if (state.sort !== 'new') {
+      /* السعر رقم مش نص، واللي من غير سعر يفضل آخر القائمة في الاتجاهين */
+      const dir = state.sort === 'price-asc' ? 1 : -1;
+      items = items.slice().sort((a, b) => {
+        const pa = priceOf(a), pb = priceOf(b);
+        if (pa === null && pb === null) return 0;
+        if (pa === null) return 1;
+        if (pb === null) return -1;
+        return (pa - pb) * dir;
+      });
+    }
     const lbl = document.getElementById('countLbl');
     if (lbl) lbl.textContent = items.length + ' منتج';
     grid.innerHTML = items.length ? items.map(cardHtml).join('')
       : '<div class="empty" style="grid-column:1/-1"><h3>مفيش نتايج هنا</h3><p>جرّبي قسم تاني أو شيلية فلتر المقاس.</p></div>';
     observe();
+  }
+
+  /* الميكروفون: بيظهر بس لو المتصفح بيدعم التعرف على الكلام، وبيبحث بالكلام فعلًا */
+  let recog = null;
+  function wireMic() {
+    const btn = document.getElementById('micBtn');
+    if (!btn) return;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { btn.hidden = true; return; }
+    btn.hidden = false;
+    if (btn.dataset.wired) return;
+    btn.dataset.wired = '1';
+    btn.addEventListener('click', () => {
+      if (recog) { try { recog.stop(); } catch (e) {} recog = null; btn.classList.remove('on'); return; }
+      recog = new SR();
+      recog.lang = I18N.isEn() ? 'en-US' : 'ar-EG';
+      recog.interimResults = false;
+      recog.maxAlternatives = 1;
+      btn.classList.add('on');
+      recog.onresult = e => {
+        const said = (e.results[0][0].transcript || '').trim();
+        if (!said) return;
+        state.q = said;
+        const inp = document.getElementById('topSearch');
+        if (inp) inp.value = said;
+        if (location.hash.indexOf('#/shop') === 0 || location.hash.indexOf('#/c/') === 0) renderGrid();
+        else location.hash = '#/shop';
+      };
+      recog.onerror = () => { btn.classList.remove('on'); toast('مش قادر أسمع دلوقتي — اكتبي البحث'); recog = null; };
+      recog.onend = () => { btn.classList.remove('on'); recog = null; };
+      try { recog.start(); } catch (e) { btn.classList.remove('on'); recog = null; }
+    });
   }
 
   function bindShop() {
@@ -272,9 +320,14 @@
       });
     });
     const sortBtn = document.getElementById('sortBtn');
+    if (sortBtn) {
+      const lbl = state.sort === 'new' ? 'الأحدث' : (state.sort === 'price-asc' ? 'السعر ↑' : 'السعر ↓');
+      const span = sortBtn.querySelector('span');
+      if (span) span.textContent = I18N.isEn() ? I18N.tr(lbl) : lbl;
+    }
     if (sortBtn) sortBtn.addEventListener('click', () => {
       state.sort = state.sort === 'new' ? 'price-asc' : (state.sort === 'price-asc' ? 'price-desc' : 'new');
-      sortBtn.querySelector('span').textContent = state.sort === 'new' ? 'الأحدث' : (state.sort === 'price-asc' ? 'السعر ↑' : 'السعر ↓');
+      sortBtn.querySelector('span').textContent = I18N.tr(state.sort === 'new' ? 'الأحدث' : (state.sort === 'price-asc' ? 'السعر ↑' : 'السعر ↓'));
       renderGrid();
     });
     renderGrid();
@@ -304,7 +357,7 @@
                 '<button type="button" data-zoom="reset" aria-label="إرجاع">↺</button>' +
               '</div>' +
             '</div>' +
-            '<div class="viewer-note">اسحبي الصورة لتدويرها · كبّري بـ + أو دوسة مزدوجة — صورة واحدة لكل موديل دلوقتي، وأول ما توصل زوايا تانية هتتضاف.</div>' +
+            '<div class="viewer-note">اسحبي الصورة لتدويرها · كبّري بـ + أو دوسة مزدوجة</div>' +
           '</div>' +
           '<div class="reveal">' +
             '<div class="pdp-head"><h1>' + esc(p.name) + '</h1>' +
@@ -821,7 +874,7 @@
     return '<div class="sum">' +
       '<div class="r"><span>المجموع الفرعي</span><span>' + (total ? money(total) : 'عند الطلب') + '</span></div>' +
       '<div class="r"><span>الشحن</span><span>بيتأكد على الرسالة</span></div>' +
-      '<div class="r"><span>الخصم</span><span>' + (cartSavings() ? money(cartSavings()) : '—') + '</span></div>' +
+      (cartSavings() ? '<div class="r"><span>خصم المنتجات</span><span>' + money(cartSavings()) + '</span></div>' : '') +
       '<div class="r total"><span>الإجمالي</span><span><b>' + (total ? money(total) : 'عند الطلب') + '</b><small>بيتأكد مع صاحبة المتجر</small></span></div>' +
     '</div>';
   }
@@ -960,7 +1013,12 @@
     else if (head === 'done') { app.innerHTML = doneHtml(parts[1]); bindDone(); }
     else if (head === 'fav') { app.innerHTML = favPageHtml(); }
     else { app.innerHTML = homeHtml(); }
-    if (I18N.isEn()) I18N.translateDom(app);
+    if (I18N.isEn()) {
+      I18N.translateDom(app);
+      if (drawer) I18N.translateDom(drawer);
+      if (filterSheet) I18N.translateDom(filterSheet);
+    }
+    wireMic();
     renderBadges();
     paintNotifBadge();
     observe();
