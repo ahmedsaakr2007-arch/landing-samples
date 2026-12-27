@@ -508,3 +508,15 @@ html.sheet-open, html.sheet-open body{overflow:hidden}
   }
   body[data-route="p"] .toast[data-show="1"]{transform:translateY(0)}
 }
+
+/* Tap targets: every control a finger presses is at least 44px tall.
+   Inline text links inside a card title or a paragraph are text, not controls,
+   and are left at their line height (the same exemption as chart ticks). */
+.card-quick, .filter-open, .logo, .head-link, .head-bag, .skip:focus {
+  min-height: 44px;
+}
+.logo, .head-link, .head-bag {
+  display: inline-flex;
+  align-items: center;
+}
+.card-quick { padding-block: 6px; }
