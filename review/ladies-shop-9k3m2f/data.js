@@ -40,7 +40,7 @@ const LS = (function () {
   const SEED_PRODUCTS = [
     {
       id: 'p-heel-black-bow', name: 'هيلز أسود بكعب فيونكة', cat: 'heels',
-      price: null, sale: null, colours: c('black'), sizes: [37, 38, 39, 40], sizesOff: [41],
+      price: null, sale: null, colours: c('black'), sizes: [37, 38, 39, 40], sizesOff: [],
       image: 'assets/p-heel-black-bow.jpg', badge: 'جديد', visible: true,
       desc: 'كعب متوسط بمقدمة مدببة وفيونكة على الجنب. أسود سادة يلبس مع أي حاجة.'
     },
@@ -52,7 +52,7 @@ const LS = (function () {
     },
     {
       id: 'p-heel-gold-2', name: 'هيلز بيج لامع', cat: 'heels',
-      price: null, sale: null, colours: c('beige'), sizes: [37, 38, 39], sizesOff: [40, 41],
+      price: null, sale: null, colours: c('beige'), sizes: [37, 38, 39], sizesOff: [],
       image: 'assets/p-heel-gold-2.jpg', badge: '', visible: true,
       desc: 'كعب عالي بلمعة خفيفة ولون بيج هادي، مناسب للخروجات.'
     },
@@ -70,13 +70,13 @@ const LS = (function () {
     },
     {
       id: 'p-slide-brown', name: 'سلايد بني وأسود', cat: 'slippers',
-      price: null, sale: null, colours: c('brown', 'black'), sizes: [37, 38, 39, 40], sizesOff: [41],
+      price: null, sale: null, colours: c('brown', 'black'), sizes: [37, 38, 39, 40], sizesOff: [],
       image: 'assets/p-slide-brown.jpg', badge: '', visible: true,
       desc: 'سلايد بشريطة عريضة بني وأسود، نعل مرن ومريح لكل يوم.'
     },
     {
       id: 'p-slide-black', name: 'سلايد أسود', cat: 'slippers',
-      price: null, sale: null, colours: c('black'), sizes: [37, 38, 39, 40], sizesOff: [41],
+      price: null, sale: null, colours: c('black'), sizes: [37, 38, 39, 40], sizesOff: [],
       image: 'assets/p-slide-black.jpg', badge: '', visible: true,
       desc: 'سلايد أسود بشريطة عريضة ونعل مريح.'
     },

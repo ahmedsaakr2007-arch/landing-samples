@@ -91,8 +91,8 @@
 
   let eager = 8;
   function cardHtml(p, i) {
-    const sizes = p.sizes ? p.sizes.concat(p.sizesOff || []).sort((a, b) => a - b) : [];
-    const off = p.sizesOff || [];
+    const sizes = p.sizes ? p.sizes.slice().sort((a, b) => a - b) : [];
+    const off = []; /* مفيش حالة نفاد على الديمو */
     const flag = p.badge || '';
     const fav = LS.isFav(p.id);
     return '<article class="card reveal">' +
@@ -285,7 +285,7 @@
     const p = LS.product(id);
     if (!p) return topBar({ search: false }) + '<div class="shell"><div class="empty"><h3>المنتج مش موجود</h3><p><a href="#/shop">ارجعي للمنتجات</a></p></div></div>' + tabs('shop');
     const sizes = p.sizes || [];
-    const off = p.sizesOff || [];
+    const off = []; /* مفيش حالة نفاد على الديمو */
     const first = sizes.find(s => off.indexOf(s) < 0) || '';
     const related = LS.visible().filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
     return topBar({ search: false }) +
@@ -316,7 +316,7 @@
               '<div class="opt-colours" id="colourPicker">' + p.colours.map((c, i) =>
                 '<button class="opt-colour' + (i === 0 ? ' on' : '') + '" data-colour="' + esc(c.name) + '"><i style="background:' + esc(c.hex) + '"></i>' + esc(c.name) + '</button>').join('') + '</div></div>' +
             (sizes.length ?
-            '<div class="opt-block"><div class="lbl">المقاس <span>' + (off.length ? 'نافد: ' + off.join('، ') : 'كل المقاسات متاحة') + '</span></div>' +
+            '<div class="opt-block"><div class="lbl">المقاس</div>' +
               '<div class="opt-sizes" id="sizePicker">' + sizes.map(s =>
                 '<button class="opt-size' + (String(first) === String(s) ? ' on' : '') + '" data-size="' + s + '"' + (off.indexOf(s) >= 0 ? ' disabled' : '') + '>' + s + '</button>').join('') + '</div></div>'
             : '<div class="opt-block"><div class="lbl">المقاس <span>مقاس واحد</span></div></div>') +
@@ -328,7 +328,7 @@
               (LS.settings.whatsapp.enabled ? '<a class="btn green block" href="' + waUrl('مرحبا، عايزة أستفسر عن ' + p.name) + '" target="_blank" rel="noopener">' + ICO.wa + ' اسألي على واتساب</a>' : '') +
             '</div>' +
             '<div class="facts">' +
-              '<details open><summary>المقاسات والألوان</summary><p>' + (sizes.length ? '<span>المتاح: </span>' + sizes.filter(s => off.indexOf(s) < 0).join('، ') + '<span>. </span>' : '<span>مقاس واحد. </span>') + '<span>الألوان: </span>' + p.colours.map(c => '<span>' + esc(c.name) + '</span>').join('<span>، </span>') + '<span>.</span></p></details>' +
+              '<details open><summary>المقاسات والألوان</summary><p>' + (sizes.length ? '<span>المقاسات: </span>' + sizes.join('، ') + '<span>. </span>' : '<span>مقاس واحد. </span>') + '<span>الألوان: </span>' + p.colours.map(c => '<span>' + esc(c.name) + '</span>').join('<span>، </span>') + '<span>.</span></p></details>' +
               '<details><summary>التوصيل والدفع</summary><p>الدفع عند الاستلام. رسوم التوصيل ومدة الوصول بتتأكد على الرسالة قبل الشحن.</p></details>' +
               '<details><summary>مش عارفة مقاسك؟</summary><p>ابعتيلي رسالة على فيسبوك وقوليلي مقاسك المعتاد وإحنا نساعدك.</p><button class="link-line" type="button" data-size-guide>افتحي دليل المقاسات</button></details>' +
             '</div>' +
@@ -343,7 +343,7 @@
     if (!p) return;
     bindViewer();
     let colour = p.colours[0].name;
-    let size = (p.sizes || []).find(s => (p.sizesOff || []).indexOf(s) < 0) || '';
+    let size = (p.sizes || [])[0] || '';
     document.querySelectorAll('#colourPicker .opt-colour').forEach(b => b.addEventListener('click', () => {
       colour = b.dataset.colour;
       document.querySelectorAll('#colourPicker .opt-colour').forEach(x => x.classList.toggle('on', x === b));
@@ -633,7 +633,7 @@
     const p = LS.product(id);
     if (!p || !qvEl) return;
     const sizes = p.sizes || [];
-    const off = p.sizesOff || [];
+    const off = []; /* مفيش حالة نفاد على الديمو */
     qvState = { id: p.id, colour: p.colours[0].name, size: sizes.find(s => off.indexOf(s) < 0) || '', qty: 1 };
     const body = document.getElementById('qvBody');
     body.innerHTML = '<div class="qv">' +

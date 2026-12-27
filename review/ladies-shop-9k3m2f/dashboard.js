@@ -156,7 +156,7 @@
         '<div class="field full"><label>المقاسات المتوفرة</label>' +
           '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px" id="sizeEditor">' + states.map(x =>
             '<span class="sz ' + (x.state === 'off' ? 'off' : (x.state === 'none' ? 'none' : '')) + '" data-size="' + x.s + '" data-state="' + x.state + '">' + x.s + '</span>').join('') + '</div>' +
-          '<label style="font-size:10px;color:var(--muted);display:flex;align-items:center;gap:6px"><input type="checkbox" id="hasSizes"' + (hasSizes ? ' checked' : '') + '> المنتج ليه مقاسات (37 – 41) — اضغطي على المقاس تحوّليه نافد</label>' +
+          '<label style="font-size:10px;color:var(--muted);display:flex;align-items:center;gap:6px"><input type="checkbox" id="hasSizes"' + (hasSizes ? ' checked' : '') + '> المنتج ليه مقاسات (37 – 41) — اضغطي على المقاس تضيفيه أو تشيليه</label>' +
         '</div>' +
         '<div class="field full"><label>الألوان</label><div id="colourList" style="display:flex;gap:5px;flex-wrap:wrap"></div>' +
           '<div class="colour-add"><input type="text" id="newColourName" placeholder="اسم اللون"><input type="color" id="newColourHex" value="#141414"><button type="button" class="mini" id="addColour">+ ضيفي لون</button></div></div>' +
@@ -227,7 +227,7 @@
       LS.saveProduct({
         id: draft.id, name, cat: document.getElementById('fCat').value,
         price: isNaN(price) ? null : price, sale: isNaN(sale) ? null : sale,
-        colours: draft.colours, sizes: useSizes ? on : null, sizesOff: useSizes ? off : [],
+        colours: draft.colours, sizes: useSizes ? on : null, sizesOff: [],
         image: draftImage, badge: document.getElementById('fBadge').value,
         visible: document.getElementById('fVisible').value === '1',
         desc: document.getElementById('fDesc').value.trim()
@@ -264,15 +264,15 @@
   function products() {
     titleEl.textContent = 'المنتجات';
     subEl.textContent = 'عدّلي الأسعار والمقاسات والألوان أو خفي منتج';
-    view.innerHTML = '<div class="panel"><div class="panel-head"><div><h2>كل المنتجات (' + LS.products.length + ')</h2><div class="sub">اضغطي على أي مقاس لتغيير حالته: متاح ↔ نافد</div></div>' +
+    view.innerHTML = '<div class="panel"><div class="panel-head"><div><h2>كل المنتجات (' + LS.products.length + ')</h2><div class="sub">اضغطي على أي مقاس لإضافته أو إزالته من مقاسات الموديل</div></div>' +
       '<button class="mini rose" data-go="add">+ إضافة منتج</button></div>' +
       (LS.products.length ? '<table><thead><tr><th>المنتج</th><th>السعر</th><th>المقاسات</th><th>الألوان</th><th>إجراءات</th></tr></thead><tbody>' +
         LS.products.map(p => {
-          const sizes = (p.sizes || []).concat(p.sizesOff || []).sort((a, b) => a - b);
+          const sizes = (p.sizes || []).slice().sort((a, b) => a - b);
           return '<tr><td><div class="prod-cell"><img class="thumb" src="' + esc(p.image) + '" alt=""><div><div class="nm">' + esc(p.name) + '</div>' +
             '<div class="sub2">' + esc(LS.catName(p.cat)) + (p.visible === false ? ' · مخفي' : '') + '</div></div></div></td>' +
             '<td>' + (p.price ? money(p.price) : '<span style="color:var(--muted)">من غير سعر</span>') + '</td>' +
-            '<td>' + (sizes.length ? '<div class="sizes-mini">' + sizes.map(s => '<span class="sz ' + ((p.sizesOff || []).indexOf(s) >= 0 ? 'off' : '') + '" data-toggle="' + esc(p.id) + '" data-size="' + s + '">' + s + '</span>').join('') + '</div>' : '<span style="color:var(--muted);font-size:10px">مقاس واحد</span>') + '</td>' +
+            '<td>' + (sizes.length ? '<div class="sizes-mini">' + sizes.map(s => '<span class="sz">' + s + '</span>').join('') + '</div>' : '<span style="color:var(--muted);font-size:10px">مقاس واحد</span>') + '</td>' +
             '<td><div style="display:flex;gap:3px">' + p.colours.map(c => '<i style="width:12px;height:12px;border-radius:50%;background:' + esc(c.hex) + ';border:1px solid rgba(0,0,0,.1)"></i>').join('') + '</div></td>' +
             '<td style="white-space:nowrap"><button class="mini" data-edit="' + esc(p.id) + '">تعديل</button> ' +
             '<button class="mini" data-vis="' + esc(p.id) + '">' + (p.visible === false ? 'إظهار' : 'إخفاء') + '</button> ' +
@@ -422,9 +422,10 @@
     const sz = e.target.closest('[data-toggle]');
     if (sz) {
       const p = LS.product(sz.dataset.toggle); const s = Number(sz.dataset.size);
-      p.sizesOff = p.sizesOff || [];
-      if (p.sizesOff.indexOf(s) >= 0) { p.sizesOff = p.sizesOff.filter(x => x !== s); p.sizes = (p.sizes || []).concat(s).sort((a, b) => a - b); }
-      else { p.sizesOff.push(s); p.sizes = (p.sizes || []).filter(x => x !== s); }
+      p.sizes = (p.sizes || []).slice();
+      if (p.sizes.indexOf(s) >= 0) p.sizes = p.sizes.filter(x => x !== s);
+      else p.sizes = p.sizes.concat(s).sort((a, b) => a - b);
+      p.sizesOff = [];
       LS.saveProduct(p); products(); toast('اتحدث المقاس');
     }
   });
