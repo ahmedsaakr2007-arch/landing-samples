@@ -693,7 +693,7 @@ html.no-motion .hero{--drift:0px!important}
 
 </style>
 <script>try{var _l=localStorage.getItem("gogoshi_lang_v1")||"ar";document.documentElement.lang=_l;document.documentElement.dir=_l==="en"?"ltr":"rtl";}catch(e){}</script>
-<script src="assets/js/boot.js?v=20261227ap" defer></script>
+<script src="assets/js/boot.js?v=20261227aq" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -714,11 +714,11 @@ html.no-motion .hero{--drift:0px!important}
   <div id="av"></div>
 </main>
 
-<script src="assets/js/cloud.js?v=20261227ap"></script>
-<script src="assets/js/store.js?v=20261227ap"></script>
-<script src="assets/js/ui.js?v=20261227ap"></script>
-<script src="assets/js/motion.js?v=20261227ap"></script>
-<script src="assets/js/i18n.js?v=20261227ap"></script>
+<script src="assets/js/cloud.js?v=20261227aq"></script>
+<script src="assets/js/store.js?v=20261227aq"></script>
+<script src="assets/js/ui.js?v=20261227aq"></script>
+<script src="assets/js/motion.js?v=20261227aq"></script>
+<script src="assets/js/i18n.js?v=20261227aq"></script>
 <script>
 (async function () {
   const cat = await GogoStore.load();
@@ -746,7 +746,7 @@ html.no-motion .hero{--drift:0px!important}
     return mine.map(function (o) {
       return '<div class="panel" style="margin-bottom:12px">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">' +
-          '<b dir="ltr" style="display:inline-block">#' + esc(o.no) + '</b>' +
+          '<b dir="ltr" data-ascii style="display:inline-block">#' + esc(o.no) + '</b>' +
           '<span class="pill ' + (CLS[o.status] || 'wait') + '" data-status-for="' + esc(o.no) + '">' + (STATUS[o.status] || o.status) + '</span>' +
         '</div>' +
         '<div class="tiny muted" style="margin-top:4px">' + fdate(o.createdAt) + ' · ' + (o.pieces || 0) + ' ' + T('قطعة', 'pieces') + '</div>' +
