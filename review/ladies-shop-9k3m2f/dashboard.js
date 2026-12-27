@@ -297,7 +297,7 @@
       (LS.orders.length ? '<table><thead><tr><th>الطلب</th><th>العميل</th><th>التفاصيل</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>' +
         LS.orders.map(o => '<tr><td><b>' + esc(o.id) + '</b><div style="font-size:9px;color:var(--muted)">' + new Date(o.date).toLocaleString(I18N.isEn() ? 'en-GB' : 'ar-EG-u-nu-latn', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div></td>' +
           '<td>' + esc(o.customer.name) + '<div style="font-size:9px;color:var(--muted)">' + esc(o.customer.phone) + '</div><div style="font-size:9px;color:var(--muted)">' + esc(o.customer.city) + '</div></td>' +
-          '<td style="font-size:10px">' + o.items.map(i => esc(i.name) + ' <span style="color:var(--muted)">· ' + (i.size ? 'مقاس ' + esc(i.size) : 'مقاس واحد') + ' · ' + esc(i.colour) + ' ×' + i.qty + '</span>').join('<br>') + '</td>' +
+          '<td style="font-size:10px">' + o.items.map(i => esc(i.name) + ' <span style="color:var(--muted)">· ' + (i.size ? 'مقاس ' + esc(i.size) : 'مقاس واحد') + ' · ' + esc(i.colour) + ' ×' + i.qty + '</span>').join('<br>') + '<div style="font-size:9px;color:var(--muted);margin-top:3px">الدفع: ' + esc(LS.payLabel(o.payment)) + '</div></td>' +
           '<td>' + (o.total ? money(o.total) : '<span style="color:var(--muted)">عند الطلب</span>') + '</td>' +
           '<td><select class="mini" data-status="' + esc(o.id) + '">' + Object.keys(STATUS).map(k => '<option value="' + k + '"' + (o.status === k ? ' selected' : '') + '>' + STATUS[k] + '</option>').join('') + '</select></td></tr>').join('') +
         '</tbody></table>' : '<div class="empty">لسه مفيش طلبات.</div>') +

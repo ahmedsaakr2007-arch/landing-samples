@@ -62,12 +62,24 @@
   function addToCart(id, size, colour, qty) {
     const items = cart();
     const hit = items.find(i => i.id === id && i.size === size && i.colour === colour);
-    if (hit) hit.qty = Math.min(9, hit.qty + qty); else items.push({ id, size, colour, qty });
+    if (hit) hit.qty = Math.min(99, hit.qty + qty); else items.push({ id, size, colour, qty });
     saveCart(items);
   }
   function renderBadges() {
     const n = cartCount();
     document.querySelectorAll('[data-cart-badge]').forEach(el => { el.textContent = n; el.hidden = n === 0; });
+  }
+
+  /* بعد الإضافة: العميلة تفضل في صفحتها، والتأكيد يبان في توست + عدّاد السلة */
+  function addedFeedback() {
+    renderBadges();
+    document.querySelectorAll('[data-cart-badge]').forEach(el => {
+      el.classList.remove('pulse');
+      void el.offsetWidth;
+      el.classList.add('pulse');
+      setTimeout(() => el.classList.remove('pulse'), 700);
+    });
+    toast('اتضاف للسلة ✓ · السلة فيها ' + cartCount());
   }
 
   /* ---------------- price + card ---------------- */
@@ -316,7 +328,7 @@
               (LS.settings.whatsapp.enabled ? '<a class="btn green block" href="' + waUrl('مرحبا، عايزة أستفسر عن ' + p.name) + '" target="_blank" rel="noopener">' + ICO.wa + ' اسألي على واتساب</a>' : '') +
             '</div>' +
             '<div class="facts">' +
-              '<details open><summary>المقاسات والألوان</summary><p>' + (sizes.length ? 'المتاح: ' + sizes.filter(s => off.indexOf(s) < 0).join('، ') + '. ' : 'مقاس واحد. ') + 'الألوان: ' + p.colours.map(c => c.name).join('، ') + '.</p></details>' +
+              '<details open><summary>المقاسات والألوان</summary><p>' + (sizes.length ? '<span>المتاح: </span>' + sizes.filter(s => off.indexOf(s) < 0).join('، ') + '<span>. </span>' : '<span>مقاس واحد. </span>') + '<span>الألوان: </span>' + p.colours.map(c => '<span>' + esc(c.name) + '</span>').join('<span>، </span>') + '<span>.</span></p></details>' +
               '<details><summary>التوصيل والدفع</summary><p>الدفع عند الاستلام. رسوم التوصيل ومدة الوصول بتتأكد على الرسالة قبل الشحن.</p></details>' +
               '<details><summary>مش عارفة مقاسك؟</summary><p>ابعتيلي رسالة على فيسبوك وقوليلي مقاسك المعتاد وإحنا نساعدك.</p><button class="link-line" type="button" data-size-guide>افتحي دليل المقاسات</button></details>' +
             '</div>' +
@@ -344,15 +356,14 @@
     const box = document.getElementById('qtyBox');
     if (box) {
       const inp = box.querySelector('input');
-      box.querySelector('[data-act="inc"]').onclick = () => { inp.value = Math.min(9, +inp.value + 1); };
+      box.querySelector('[data-act="inc"]').onclick = () => { inp.value = Math.min(99, +inp.value + 1); };
       box.querySelector('[data-act="dec"]').onclick = () => { inp.value = Math.max(1, +inp.value - 1); };
     }
     const add = document.getElementById('addBtn');
     if (add) add.onclick = () => {
       const q = box ? +box.querySelector('input').value : 1;
       addToCart(p.id, size, colour, q);
-      toast('اتضاف للسلة ✓');
-      openDrawer();
+      addedFeedback();
     };
   }
 
@@ -552,6 +563,7 @@
     filterSheet.classList.add('on');
     filterBackdrop.classList.add('on');
     document.body.classList.add('no-scroll');
+    if (I18N.isEn()) I18N.translateDom(filterSheet);
   }
   function closeFilter() {
     filterSheet.classList.remove('on');
@@ -650,9 +662,8 @@
     const add = document.getElementById('qvAdd');
     if (add) add.onclick = () => {
       addToCart(qvState.id, qvState.size, qvState.colour, 1);
-      toast('اتضاف للسلة ✓');
       closeQuickView();
-      openDrawer();
+      addedFeedback();
     };
     if (I18N.isEn()) I18N.translateDom(body);
     qvEl.classList.add('on');
@@ -670,7 +681,7 @@
   /* ---------------- cart drawer ---------------- */
   const drawer = document.getElementById('drawer');
   const backdrop = document.getElementById('drawerBackdrop');
-  function openDrawer() { drawer.classList.add('on'); backdrop.classList.add('on'); document.body.classList.add('no-scroll'); renderDrawer(); }
+  function openDrawer() { drawer.classList.add('on'); backdrop.classList.add('on'); document.body.classList.add('no-scroll'); renderDrawer(); if (I18N.isEn()) I18N.translateDom(drawer); }
   function closeDrawer() { drawer.classList.remove('on'); backdrop.classList.remove('on'); document.body.classList.remove('no-scroll'); }
 
   function lineHtml(item, compact) {
@@ -713,6 +724,16 @@
   document.addEventListener('click', e => {
     const open = e.target.closest('[data-open-cart]');
     if (open) { e.preventDefault(); openDrawer(); return; }
+    const pay = e.target.closest('.pay[data-pay]');
+    if (pay) {
+      payMethod = pay.dataset.pay;
+      document.querySelectorAll('.pay[data-pay]').forEach(b => {
+        const on = b === pay;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      return;
+    }
     const step = e.target.closest('.stepper [data-act]');
     if (step) {
       const host = step.closest('.stepper');
@@ -720,7 +741,7 @@
       const items = cart();
       const it = items.find(i => i.id === id && String(i.size || '') === size && i.colour === colour);
       if (!it) return;
-      if (step.dataset.act === 'inc') it.qty = Math.min(9, it.qty + 1);
+      if (step.dataset.act === 'inc') it.qty = Math.min(99, it.qty + 1);
       if (step.dataset.act === 'dec') it.qty = Math.max(1, it.qty - 1);
       saveCart(items); renderDrawer(); if (location.hash.indexOf('#/cart') === 0) route();
       return;
@@ -770,10 +791,20 @@
     '</div>';
   }
 
+  /* طرق الدفع: كاش عند الاستلام، فودافون كاش، إنستا باي.
+     الديمو مش بيسحب فلوس — رقم/حساب التحويل بيتبعت على الرسالة بعد التأكيد، ومفيش رقم مخترع هنا. */
+  let payMethod = 'cod';
+  const PAY_METHODS = [
+    { k: 'cod', ico: '💵', t: 'الدفع عند الاستلام', s: 'ادفعي كاش عند استلام طلبك' },
+    { k: 'vodafone', ico: '📱', t: 'فودافون كاش', s: 'هيوصلك رقم التحويل على الرسالة بعد تأكيد الطلب' },
+    { k: 'instapay', ico: '🏦', t: 'إنستا باي', s: 'هيوصلك حساب التحويل على الرسالة بعد تأكيد الطلب' }
+  ];
+  function payLabel(k) { const m = PAY_METHODS.find(x => x.k === k); return m ? m.t : PAY_METHODS[0].t; }
+
   function paymentBlock() {
     return '<div class="panel"><div class="panel-head"><h2>طريقة الدفع</h2><span style="font-size:15px">💳</span></div>' +
-      '<div class="pay on"><span class="radio"></span><span class="ico">💵</span><span class="txt"><strong>الدفع عند الاستلام</strong><small>ادفعي كاش عند استلام طلبك</small></span></div>' +
-      '<div class="pay off"><span class="radio"></span><span class="txt"><strong>بطاقة بنكية</strong><small>لسه مش متاح — الدفع عند الاستلام بس</small></span></div>' +
+      PAY_METHODS.map(m => '<button type="button" class="pay' + (payMethod === m.k ? ' on' : '') + '" data-pay="' + m.k + '" aria-pressed="' + (payMethod === m.k ? 'true' : 'false') + '"><span class="radio"></span><span class="ico">' + m.ico + '</span><span class="txt"><strong>' + m.t + '</strong><small>' + m.s + '</small></span></button>').join('') +
+      '<div class="pay off"><span class="radio"></span><span class="txt"><strong>بطاقة بنكية</strong><small>قريبًا</small></span></div>' +
     '</div>';
   }
 
@@ -844,7 +875,7 @@
       let order = null;
       try {
         order = LS.addOrder({
-          items, total: items.reduce((s, i) => s + i.unit * i.qty, 0),
+          items, total: items.reduce((s, i) => s + i.unit * i.qty, 0), payment: payMethod,
           customer: { name, phone, city: (city || '') + (area ? ' - ' + area : ''), address, notes }
         });
       } catch (err) {
@@ -858,6 +889,7 @@
         return;
       }
       saveCart([]);
+      payMethod = 'cod';
       location.hash = '#/done/' + order.id;
     });
   }
@@ -873,6 +905,8 @@
           '<div class="tick">' + ICO.check + '</div>' +
           '<h1>وصلنا طلبك</h1>' +
           '<div class="no">رقم الطلب <b>' + esc(order.id) + '</b></div>' +
+          '<div class="no" style="margin-top:6px">الدفع: <b>' + esc(payLabel(order.payment)) + '</b></div>' +
+          (order.payment && order.payment !== 'cod' ? '<p style="font-size:11px;color:var(--muted);margin-top:6px">هيوصلك رقم/حساب التحويل على نفس الرقم اللي كتبتيه.</p>' : '') +
           '<p style="font-size:12px;color:var(--muted);margin-top:8px">هنكلمك على ' + esc(order.customer.phone) + ' تأكد المقاس والسعر والتوصيل.</p>' +
         '</div>' +
         '<div class="panel">' + order.items.map(i =>

@@ -17,6 +17,9 @@ const LS = (function () {
 
   const ALL_SIZES = [37, 38, 39, 40, 41];
 
+  /* أسماء طرق الدفع — نفس مفاتيح شاشة الدفع */
+  const PAY_LABELS = { cod: 'الدفع عند الاستلام', vodafone: 'فودافون كاش', instapay: 'إنستا باي' };
+
   const COLOURS = {
     black:  { name: 'أسود',  hex: '#141414' },
     gold:   { name: 'ذهبي',  hex: '#c9a227' },
@@ -246,6 +249,7 @@ const LS = (function () {
       return order;
     },
     order(id) { return read().orders.find(o => o.id === id); },
+    payLabel(k) { return PAY_LABELS[k] || PAY_LABELS.cod; },
     setOrderStatus(id, status) {
       const db = read();
       const o = db.orders.find(x => x.id === id);
@@ -261,7 +265,7 @@ const LS = (function () {
       });
       lines.push('', 'الاسم: ' + order.customer.name, 'الموبايل: ' + order.customer.phone, 'العنوان: ' + order.customer.address + '، ' + order.customer.city);
       if (order.customer.notes) lines.push('ملاحظات: ' + order.customer.notes);
-      lines.push('', 'الدفع: عند الاستلام');
+      lines.push('', 'الدفع: ' + (PAY_LABELS[order.payment] || PAY_LABELS.cod));
       return lines.join('\n');
     }
   };
