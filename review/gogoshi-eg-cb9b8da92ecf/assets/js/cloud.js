@@ -46,7 +46,16 @@ const GogoCloud = (() => {
   const saveBanners = (pass, rows) => rpc('admin_save_banners', { pass, rows });
   const publicOrders = nos => rpc('public_orders', { nos });
 
-  const adminOrders = pass => rpc('admin_orders', { pass });
+  const adminOrders = async pass => {
+    let r;
+    try { r = await rpc('admin_orders_v2', { pass }); }
+    catch (e) { r = await rpc('admin_orders', { pass }); }
+    if (Array.isArray(r)) return r;                       /* older shape: rows */
+    if (r && r.ok) return r.rows || [];                    /* new shape: {ok,rows} */
+    const err = new Error((r && r.error) || 'unauthorized');
+    err.code = (r && r.error) || 'unauthorized';
+    throw err;
+  };
   const setStatus = (pass, no, status) => rpc('set_order_status', { pass, order_no: no, new_status: status });
   const saveProducts = (pass, rows) => rpc('admin_save_products', { pass, rows });
   const setAdminPass = (pass, newPass) => rpc('set_admin_pass', { pass, new_pass: newPass });
