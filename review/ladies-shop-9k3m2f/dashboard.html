@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم — Ladies Shop</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="app.css">
+<style>
+  body{background:var(--soft);}
+  .dash{display:grid;grid-template-columns:260px 1fr;min-height:100vh;direction:rtl}
+  .side{background:#fff;border-inline-start:1px solid var(--line);padding:24px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+  .side .wordmark{align-items:flex-start;margin-bottom:8px}
+  .side .tag{font-size:11.5px;color:var(--muted);margin-bottom:18px}
+  .side nav{display:flex;flex-direction:column;gap:2px}
+  .side nav button{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink-soft);text-align:start;transition:.2s}
+  .side nav button:hover{background:var(--soft)}
+  .side nav button.active{background:var(--ink);color:#fff}
+  .side nav button .pill{margin-inline-start:auto;font-size:11px;background:var(--soft-2);color:var(--ink);border-radius:100px;padding:1px 8px;font-weight:700}
+  .side nav button.active .pill{background:rgba(255,255,255,.2);color:#fff}
+  .side .foot{margin-top:auto;display:grid;gap:8px;font-size:12.5px;color:var(--muted)}
+  .main{padding:clamp(18px,3vw,36px);max-width:1180px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+  .topbar h1{font-size:clamp(21px,2.4vw,28px)}
+  .topbar p{font-size:13px;color:var(--muted);margin-top:4px}
+  .review-tag{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:100px;padding:6px 14px;font-size:12px;font-weight:700}
+  .review-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:#c9a227}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .stat span{font-size:12.5px;color:var(--muted);display:block}
+  .stat strong{font-size:26px;font-weight:800;display:block;margin-top:6px;line-height:1.1}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,24px);margin-bottom:18px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .panel-head h2{font-size:17px}
+  .panel-head p{font-size:12.5px;color:var(--muted);margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:start;font-size:12px;color:var(--muted);font-weight:700;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  .thumb{width:46px;height:58px;border-radius:8px;object-fit:cover;background:var(--soft-2)}
+  .prod-cell{display:flex;gap:10px;align-items:center}
+  .prod-cell .nm{font-weight:700;font-size:13.5px;line-height:1.3}
+  .prod-cell .sub{font-size:11.5px;color:var(--muted)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;background:var(--soft-2);color:var(--ink-soft)}
+  .tag.new{background:#eef4ff;color:#1f4fd8}
+  .tag.preparing{background:#fff6e5;color:#8a5b00}
+  .tag.shipped{background:#eef1f4;color:#33414f}
+  .tag.delivered{background:#eaf6ee;color:#1d6b38}
+  .tag.cancelled{background:#fdeceb;color:#a3271f}
+  .tag.off{background:#fdeceb;color:#a3271f}
+  .mini{font-size:12px;padding:7px 12px;border-radius:100px;border:1px solid var(--line-strong);font-weight:700;transition:.2s}
+  .mini:hover{border-color:var(--ink)}
+  .mini.danger:hover{border-color:#b3261e;color:#b3261e}
+  .sizes-mini{display:flex;gap:4px;flex-wrap:wrap}
+  .sz{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;border:1px solid var(--line-strong);cursor:pointer;user-select:none;transition:.15s}
+  .sz.off{color:#b9b4ad;border-color:var(--line);text-decoration:line-through;background:#faf9f8}
+  .sz:hover{border-color:var(--ink)}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-grid .full{grid-column:1/-1}
+  .drop{border:1.5px dashed var(--line-strong);border-radius:12px;padding:22px;text-align:center;color:var(--muted);font-size:13px;cursor:pointer;transition:.2s;background:#fcfbfa}
+  .drop:hover{border-color:var(--ink);color:var(--ink)}
+  .drop img{max-height:150px;border-radius:8px;margin:0 auto 10px}
+  .colour-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:100px;font-size:12.5px;font-weight:600}
+  .colour-row .dot{width:16px;height:16px}
+  .colour-row button{color:var(--muted);font-size:15px;line-height:1}
+  .colour-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .colour-add{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  .colour-add input[type=text]{border:1px solid var(--line-strong);border-radius:8px;padding:9px 12px;font-size:13px;width:130px}
+  .colour-add input[type=color]{width:40px;height:38px;border:1px solid var(--line-strong);border-radius:8px;padding:2px;background:#fff}
+  .check{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;padding:11px 14px;border:1px solid var(--line-strong);border-radius:10px;cursor:pointer;background:#fff}
+  .check input{width:17px;height:17px;accent-color:#111}
+  .check.on{border-color:var(--ink)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .todo-list{display:grid;gap:10px}
+  .todo{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:.2s}
+  .todo:hover{border-color:var(--line-strong)}
+  .todo.done{background:#faf9f8;border-style:dashed}
+  .todo.done .t{text-decoration:line-through;color:var(--muted)}
+  .todo .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line-strong);display:grid;place-items:center;flex:0 0 auto;margin-top:2px}
+  .todo.done .box{background:var(--ink);border-color:var(--ink);color:#fff}
+  .todo .box svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.6;display:none}
+  .todo.done .box svg{display:block}
+  .todo .t{font-size:13.5px;font-weight:700}
+  .todo .n{font-size:12px;color:var(--muted);margin-top:3px}
+  .toast{position:fixed;bottom:24px;inset-inline-start:50%;transform:translate(-50%,120%);background:var(--ink);color:#fff;padding:13px 24px;border-radius:100px;font-size:14px;font-weight:600;z-index:120;transition:transform .45s var(--ease);white-space:nowrap}
+  .toast.show{transform:translate(-50%,0)}
+  .muted{color:var(--muted)}
+  .empty-row{text-align:center;color:var(--muted);padding:40px 10px;font-size:13.5px}
+  @media (max-width:980px){
+    .dash{grid-template-columns:1fr}
+    .side{position:static;height:auto;border-inline-start:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
+    .side nav{flex-direction:row;flex-wrap:wrap}
+    .side .foot{display:none}
+    .stats{grid-template-columns:1fr 1fr}
+    .form-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="dash">
+  <aside class="side">
+    <div class="wordmark sm"><span class="en">Ladies Shop</span><span class="ar">ليدي شوب</span></div>
+    <div class="tag">لوحة تحكم المتجر</div>
+    <nav id="dashNav">
+      <button data-view="overview" class="active">نظرة عامة</button>
+      <button data-view="products">المنتجات <span class="pill" id="pillProducts">0</span></button>
+      <button data-view="add">إضافة منتج</button>
+      <button data-view="orders">الطلبات <span class="pill" id="pillOrders">0</span></button>
+      <button data-view="offers">العروض</button>
+      <button data-view="missing">البيانات الناقصة</button>
+    </nav>
+    <div class="foot">
+      <a class="link-arrow" href="index.html" target="_blank">افتحي المتجر <span class="arw">←</span></a>
+      <button class="mini" id="exportBtn">تنزيل نسخة من البيانات</button>
+      <button class="mini danger" id="resetBtn">رجوع للبيانات الأصلية</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="viewTitle">نظرة عامة</h1>
+        <p id="viewSub">ملخص المتجر والطلبات</p>
+      </div>
+      <span class="review-tag">نسخة مراجعة — البيانات بتتحفظ على الجهاز</span>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="data.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
