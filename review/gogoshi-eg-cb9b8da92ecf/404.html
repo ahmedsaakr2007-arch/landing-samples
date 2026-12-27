@@ -17,6 +17,11 @@
   a.alt{background:#fff;color:var(--pink);border:1px solid #f3c7d3}
   .dot{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--pink);
        display:grid;place-items:center}
+
+/* card price: one clear step up so two round digits never read as zeros */
+.pcard .price{font-size:19px}
+.pcard .price .cur{font-size:12.5px}
+@media(max-width:720px){.pcard .price{font-size:18px}}
 </style>
 </head>
 <body>

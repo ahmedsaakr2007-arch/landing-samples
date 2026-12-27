@@ -155,7 +155,7 @@ const GogoUI = (() => {
       '<div class="body">' +
         rating +
         '<div class="foot">' +
-          '<div class="price">' + old + '<span data-price>' + p.price + '</span><span class="cur">ج.م</span></div>' +
+          '<div class="price">' + old + '<span data-price>' + p.price + '</span><span class="cur">\u2009ج.م</span></div>' +
           '<button class="plus" data-add="' + p.id + '" aria-label="أضف للسلة"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>' +
         '</div>' +
       '</div></article>';

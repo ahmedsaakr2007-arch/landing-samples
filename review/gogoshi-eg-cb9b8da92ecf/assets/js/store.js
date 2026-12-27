@@ -26,7 +26,7 @@ const GogoStore = (() => {
     return null;
   }
 
-  function merge(base, savedProducts, savedSettings, cloudRows, bannersEn) {
+  function merge(base, savedProducts, savedSettings, cloudRows, bannersEn, cloudProducts) {
     const rows = cloudRows || [];
     const siteRow = rows.filter(function (r) { return r.id === 'site-settings'; })[0] || null;
     const slides = rows.filter(function (r) { return r.id !== 'site-settings'; });
@@ -47,8 +47,57 @@ const GogoStore = (() => {
         } catch (e) {}
       }
     }
+    /* the shop reads its products from the same table the dashboard writes:
+       a price, an availability switch or a description changed in the
+       dashboard shows here on the next load. Anything the database does not
+       carry (the English description, the search aliases, the photo when the
+       row has none) stays as the catalogue file has it, and if the database
+       cannot be reached at all the file is used untouched. */
+    function withCloud(rows) {
+      const baseProducts = base.products || [];
+      if (!rows || !rows.length) return baseProducts;
+      const byId = {};
+      rows.forEach(function (r) { if (r && r.id) byId[r.id] = r; });
+      const catIds = (base.categories || []).map(function (c) { return c.id; });
+      const known = {};
+      const out = baseProducts.map(function (p) {
+        const c = byId[p.id];
+        if (!c) return p;
+        known[p.id] = 1;
+        return Object.assign({}, p, {
+          name: c.name || p.name,
+          price: (c.price == null ? p.price : c.price),
+          mini: (c.mini == null ? p.mini : c.mini),
+          oldPrice: c.oldPrice || p.oldPrice,
+          available: (c.available === undefined || c.available === null ? p.available : !!c.available),
+          desc: c.desc || p.desc,
+          image: (function (cand) {
+            /* a database row may only point at this product's own shop photo;
+               anything else (a stock file, another product's picture) is ignored */
+            const own = 'images/products/menu/' + p.id;
+            return (cand && cand.indexOf(own) === 0 && /\.(png|webp|jpg|jpeg)$/i.test(cand)) ? cand : p.image;
+          })(c.image),
+          tag: c.tag || p.tag,
+          category: (c.category && catIds.indexOf(c.category) > -1) ? c.category : p.category
+        });
+      });
+      rows.forEach(function (c) {
+        if (!c || !c.id || known[c.id]) return;
+        if (c.available === false) return;
+        if (!c.name && !c.nameAr) return;
+        if (!(c.category && catIds.indexOf(c.category) > -1)) return;
+        out.push({
+          id: c.id, name: c.name || c.nameAr, nameAr: c.nameAr || '',
+          category: c.category, price: (c.price == null ? 0 : c.price),
+          mini: (c.mini == null ? c.price : c.mini), oldPrice: c.oldPrice || null,
+          desc: c.desc || '', image: c.image || 'images/products/menu/classic-glazed.png',
+          tag: c.tag || '', available: true
+        });
+      });
+      return out;
+    }
     return {
-      products: savedProducts || base.products,
+      products: (cloudProducts && cloudProducts.length) ? withCloud(cloudProducts) : (savedProducts || base.products),
       categories: base.categories,
       bundles: base.bundles,
       settings: settings,
@@ -74,11 +123,12 @@ const GogoStore = (() => {
     const base = await res.json();
     const savedProducts = read(K.products, null);
     const savedSettings = read(K.settings, null);
-    let cloudBanners = null;
+    let cloudBanners = null, cloudProducts = null;
     if (typeof GogoCloud !== 'undefined') {
       try { cloudBanners = await GogoCloud.banners(); } catch (e) { GogoCloud.error = e; }
+      try { cloudProducts = await GogoCloud.products(); } catch (e) { GogoCloud.error = e; }
     }
-    return merge(base, savedProducts, savedSettings, cloudBanners && cloudBanners.length ? cloudBanners : null, read(K.bannersEn, {}));
+    return merge(base, savedProducts, savedSettings, cloudBanners && cloudBanners.length ? cloudBanners : null, read(K.bannersEn, {}), cloudProducts);
   }
 
   let refreshing = null;
@@ -237,7 +287,7 @@ const GogoStore = (() => {
     return 'https://wa.me/' + s.whatsapp + '?text=' + encodeURIComponent(msg);
   }
 
-  return { load: load, product: product, getCart: getCart, setCart: setCart, add: add, setQty: setQty,
+  return { load: load, catalog: function () { return catalog; }, product: product, getCart: getCart, setCart: setCart, add: add, setQty: setQty,
            removeLine: removeLine, setBundle: setBundle, clearCart: clearCart, totals: totals,
            getOrders: getOrders, getCustomer: getCustomer, saveCustomer: saveCustomer,
            placeOrder: placeOrder, updateOrder: updateOrder,
