@@ -373,8 +373,9 @@
   }
 
   const langBtn = document.getElementById('langToggle');
-  if (langBtn) langBtn.onclick = () => { I18N.toggle(); langBtn.textContent = I18N.label(); go(currentView()); };
+  if (langBtn) langBtn.onclick = () => { I18N.toggle(); langBtn.textContent = I18N.label(); document.title = I18N.isEn() ? 'Dashboard — Ladies Shop' : 'لوحة التحكم — Ladies Shop'; go(currentView()); };
   I18N.applyRoot();
+  document.title = I18N.isEn() ? 'Dashboard — Ladies Shop' : 'لوحة التحكم — Ladies Shop';
 
   function currentView() {
     const on = document.querySelector('#dashNav button.on');
