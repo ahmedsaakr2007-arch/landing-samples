@@ -514,3 +514,50 @@ html[dir="ltr"] .wordmark .tag{white-space:nowrap}
 .card-add{width:26px;height:26px;font-size:15px}
 
 .size-guide{margin-bottom:10px}
+
+/* ---------- أهداف اللمس والقص: 44px على الأقل، والشارة ماتتقصش ---------- */
+.card .flag{width:auto;height:auto;overflow:visible;white-space:nowrap;line-height:1.5}
+.icon-btn{min-width:44px;min-height:44px}
+.lang-btn{min-width:44px;min-height:44px;display:inline-grid;place-items:center}
+.mic-btn{min-width:44px;min-height:44px}
+.search-field input{height:44px}
+.card .heart{width:44px;height:44px}
+.card-add{width:44px;height:44px}
+.size-pill{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.chip-btn{min-height:44px}
+.opt-size,.opt-colour{min-height:44px;min-width:44px}
+.modal-close,.drawer-head .icon-btn,.sheet .icon-btn{min-width:44px;min-height:44px}
+.tabs a,.tabs button{min-height:44px}
+.link-line,.more{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:420px){body{overflow-x:hidden}}
+
+/* ---------- 320–360px: الهيدر والتابس مايفرضوش عرض أكبر من الشاشة ---------- */
+.tabs ul{grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs a{min-width:0}
+@media (max-width:400px){
+  .top-row{gap:6px}
+  .top-row .loc{display:none}
+  .wordmark .tag{display:none}
+  .wordmark .en{font-size:19px}
+  .top-actions{gap:4px}
+  .tabs a{font-size:8.5px}
+}
+@media (max-width:340px){
+  .wordmark .en{font-size:17px}
+  .wordmark .ar{font-size:8px;letter-spacing:.2em}
+}
+@media (max-width:400px){
+  .top-actions [data-open-notifs]{display:none}
+  .wordmark .en{font-size:18px}
+  .shell{padding-inline:12px}
+}
+/* أهداف لمس 44px: الكمية، المفضلة، المسار، الأزرار النصية */
+.qty button{min-width:44px;min-height:44px}
+.qty input{min-height:44px;width:44px}
+.pdp-fav{width:44px;height:44px}
+.crumbs a{min-height:44px;display:inline-flex;align-items:center;padding-inline:2px}
+.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+#qtyBox button{min-width:44px;min-height:44px}
+.link{min-height:44px;display:inline-flex;align-items:center}
+
+[hidden]{display:none!important}

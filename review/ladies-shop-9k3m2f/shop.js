@@ -258,7 +258,14 @@
     if (state.q) items = items.filter(p => (p.name + ' ' + LS.catName(p.cat)).indexOf(state.q.trim()) >= 0);
     if (state.size) items = items.filter(p => !p.sizes || p.sizes.indexOf(Number(state.size)) >= 0);
     if (state.colour) items = items.filter(p => (p.colours || []).some(c => c.name === state.colour));
-    if (state.sort !== 'new') {
+    /* مفيش ترتيب بالسعر لما مفيش أسعار: الزرار بيختفي بدل ما يبقى زرار بيعمل حاجة ولا حاجة */
+    const anyPriced = LS.visible().some(p => priceOf(p) !== null);
+    const sortEl = document.getElementById('sortBtn');
+    if (sortEl) {
+      sortEl.hidden = !anyPriced;
+      if (!anyPriced && state.sort !== 'new') state.sort = 'new';
+    }
+    if (state.sort !== 'new' && anyPriced) {
       /* السعر رقم مش نص، واللي من غير سعر يفضل آخر القائمة في الاتجاهين */
       const dir = state.sort === 'price-asc' ? 1 : -1;
       items = items.slice().sort((a, b) => {
@@ -308,9 +315,21 @@
     });
   }
 
+  /* البحث شغال من أي صفحة: لو مش في المتجر بنوديه على المتجر بالنتايج */
+  function wireSearch() {
+    const s = document.getElementById('topSearch');
+    if (!s || s.dataset.wired) return;
+    s.dataset.wired = '1';
+    s.addEventListener('input', e => {
+      state.q = e.target.value;
+      if (location.hash.indexOf('#/shop') === 0 || location.hash.indexOf('#/c/') === 0) renderGrid();
+      else if (state.q.trim()) location.hash = '#/shop';
+    });
+  }
+
   function bindShop() {
     const s = document.getElementById('topSearch');
-    if (s) s.addEventListener('input', e => { state.q = e.target.value; renderGrid(); });
+    if (s && !s.dataset.wired) s.addEventListener('input', e => { state.q = e.target.value; renderGrid(); });
     document.querySelectorAll('#sizeRow [data-size]').forEach(b => {
       b.classList.toggle('on', String(state.size) === b.dataset.size);
       b.addEventListener('click', () => {
@@ -1013,6 +1032,7 @@
     else if (head === 'done') { app.innerHTML = doneHtml(parts[1]); bindDone(); }
     else if (head === 'fav') { app.innerHTML = favPageHtml(); }
     else { app.innerHTML = homeHtml(); }
+    wireSearch();
     if (I18N.isEn()) {
       I18N.translateDom(app);
       if (drawer) I18N.translateDom(drawer);
