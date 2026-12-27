@@ -363,6 +363,9 @@ const I18N = (function () {
   };
 
   const RULES = [
+    [/^هنكلمك على (.*) تأكد المقاس والسعر والتوصيل\.$/, "We'll call you on $1 to confirm size, price and delivery."],
+    [/^مقاس\s+(\d+)\s*·\s*(.*?)\s*·\s*عدد\s+(\d+)$/, 'Size $1 · $2 · qty $3'],
+    [/^مقاس واحد\s*·\s*(.*?)\s*·\s*عدد\s+(\d+)$/, 'One size · $1 · qty $2'],
     [/^طلب رقم (LS-\d+)$/, 'Order $1'],
     [/^السعر اتغير على (.*)$/, 'Price changed on $1'],
     [/^1\s*قطعة$/, '1 item'],
