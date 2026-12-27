@@ -207,7 +207,8 @@ const GogoStore = (() => {
     /* no minimum order: an order only needs something in the cart.
        free delivery is a switch in the dashboard, not a hard-coded rule */
     const freeOn = s.freeDeliveryEnabled !== false;
-    const delivery = (subtotal === 0 || !freeOn || subtotal >= s.freeDeliveryOver) ? 0 : s.deliveryFee;
+    /* the fee is charged unless the shop has switched free delivery on and the order is above its threshold */
+    const delivery = (subtotal === 0) ? 0 : ((freeOn && subtotal >= s.freeDeliveryOver) ? 0 : s.deliveryFee);
     return { subtotal: subtotal, delivery: delivery, total: subtotal + delivery, pieces: pieces, bundle: bundle,
              freeOn: freeOn, canOrder: subtotal > 0 };
   }

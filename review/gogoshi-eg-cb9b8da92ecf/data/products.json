@@ -17,7 +17,7 @@
     "hoursAlwaysOpen": true,
     "hoursOpen": "00:00",
     "hoursClose": "24:00",
-    "freeDeliveryEnabled": true,
+    "freeDeliveryEnabled": false,
     "freeDeliveryLine": "توصيل مجاني فوق 700 ج",
     "instapayNumber": "",
     "vodafoneNumber": "",
