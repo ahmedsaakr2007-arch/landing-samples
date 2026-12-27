@@ -162,7 +162,7 @@
       '<div class="img"><img src="assets/hero.jpg" alt="عروض Ladies Shop"></div>' +
       '<div class="copy">' +
         '<span class="pill">✦ تشكيلة جديدة وصلت</span>' +
-        '<h2>عروض <em>الصيف</em><br>على الشنط<br>والهيلز</h2>' +
+        '<h2>عروض <em>الصيف</em><br><span>على الشنط والهيلز</span></h2>' +
         '<p class="sub">اختاري ستايلك من ألوان تفرحك — موديلات جديدة نزلت المحل.</p>' +
         '<a class="btn sm dark" href="#/shop">تسوقي الآن ←</a>' +
       '</div>' +

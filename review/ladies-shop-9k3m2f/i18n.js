@@ -358,6 +358,7 @@ const I18N = (function () {
     'افتحي دليل المقاسات': 'Open the size guide',
 
     /* ---- notifications ---- */
+    'على الشنط والهيلز': 'on bags and heels',
     '‹ عرض الكل': '‹ View all',
     '‹ شوفي العروض': '‹ See offers',
     'مقاسات:': 'Sizes:',
