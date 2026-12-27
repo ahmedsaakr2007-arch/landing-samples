@@ -42,7 +42,7 @@ const LS = (function () {
       desc: 'كعب متوسط بمقدمة مدببة وفيونكة على الجنب. أسود سادة يلبس مع أي حاجة.'
     },
     {
-      id: 'p-heel-gold', name: 'هيلز ذهبي بكعب رفيع', cat: 'heels',
+      id: 'p-heel-gold', name: 'هيلز ذهبي بكعب عالي', cat: 'heels',
       price: null, sale: null, colours: c('gold'), sizes: [37, 38, 39, 40, 41], sizesOff: [],
       image: 'assets/p-heel-gold.jpg', badge: '', visible: true,
       desc: 'كعب رفيع بلون ذهبي لامع، مناسب للأفراح والمناسبات.'
@@ -66,28 +66,16 @@ const LS = (function () {
       desc: 'شنطة قش بسير جلدي وحرف في النص — موديل الصيف.'
     },
     {
-      id: 'p-bag-brown', name: 'شنطة كتف بني', cat: 'bags',
-      price: null, sale: null, colours: c('brown', 'beige'), sizes: null, sizesOff: [],
-      image: 'assets/p-bag-brown.jpg', badge: '', visible: true,
-      desc: 'شنطة كتف بحجم متوسط، جلد مطفّي وحمالة قابلة للتعديل.'
-    },
-    {
-      id: 'p-slipper-gold', name: 'سليبرز ذهبي', cat: 'slippers',
-      price: null, sale: null, colours: c('gold'), sizes: [37, 38, 39, 40, 41], sizesOff: [],
-      image: 'assets/p-slipper-gold.jpg', badge: '', visible: true,
-      desc: 'سليبرز صيفي بسيور ذهبية، خفيف على الرجل.'
-    },
-    {
-      id: 'p-slide-brown-black', name: 'سلايد بني وأسود', cat: 'slippers',
-      price: null, sale: null, colours: c('brown', 'black'), sizes: [37, 38, 39, 40], sizesOff: [41],
-      image: 'assets/p-slide-brown-black.jpg', badge: '', visible: true,
-      desc: 'سلايد بشريطة عريضة، متوفر بلونين.'
-    },
-    {
       id: 'p-slide-brown', name: 'سلايد بني', cat: 'slippers',
       price: null, sale: null, colours: c('brown'), sizes: [37, 38, 39, 40, 41], sizesOff: [],
       image: 'assets/p-slide-brown.jpg', badge: '', visible: true,
       desc: 'سلايد بني ناعم بنعل مرن، مناسب لكل يوم.'
+    },
+    {
+      id: 'p-slide-black', name: 'سلايد أسود', cat: 'slippers',
+      price: null, sale: null, colours: c('black'), sizes: [37, 38, 39, 40], sizesOff: [41],
+      image: 'assets/p-slide-black.jpg', badge: '', visible: true,
+      desc: 'سلايد أسود بشريطة عريضة ونعل مريح.'
     },
     {
       id: 'p-sneaker-white', name: 'سنيكرز أبيض', cat: 'sneakers',
@@ -95,18 +83,6 @@ const LS = (function () {
       image: 'assets/p-sneaker-white.jpg', badge: 'جديد', visible: true,
       desc: 'سنيكرز أبيض بنعل عالي شوية، مريح للمشي الطويل.'
     },
-    {
-      id: 'p-sneaker-chunky', name: 'سنيكرز أبيض بمنصة', cat: 'sneakers',
-      price: null, sale: null, colours: c('white'), sizes: [37, 38, 39, 40], sizesOff: [41],
-      image: 'assets/p-sneaker-chunky.jpg', badge: '', visible: true,
-      desc: 'سنيكرز بمنصة عالية وتفاصيل بسيطة، أبيض سادة.'
-    },
-    {
-      id: 'p-set', name: 'طقم متناسق — حذاء وشنطة', cat: 'sets',
-      price: null, sale: null, colours: c('gold', 'beige', 'black'), sizes: null, sizesOff: [],
-      image: 'assets/p-set.jpg', badge: 'حسب الطلب', visible: true,
-      desc: 'بنظبّطلك حذاء وشنطة بنفس اللون — قولي اللون والمقاس وإحنا نجهّزه.'
-    }
   ];
 
   const SEED_SETTINGS = {

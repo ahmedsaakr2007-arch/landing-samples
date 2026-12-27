@@ -146,7 +146,8 @@
   }
 
   function circles(activeSlug) {
-    const list = LS.CATEGORIES.map(c => ({ slug: c.slug, name: c.name })).concat([{ slug: 'all', name: 'الكل' }]).reverse();
+    const vis = LS.visible();
+    const list = LS.CATEGORIES.filter(c => vis.some(p => p.cat === c.slug)).map(c => ({ slug: c.slug, name: c.name })).concat([{ slug: 'all', name: 'الكل' }]).reverse();
     return '<div class="circles">' + list.map(c => {
       const on = (activeSlug === c.slug) || (c.slug === 'all' && !activeSlug);
       if (c.slug === 'all') return '<a class="circle' + (on ? ' on' : '') + '" href="#/shop"><span class="ring dark">' + ICO.grid + '</span><span>الكل</span></a>';
@@ -185,7 +186,7 @@
     }
     return '<a class="countdown reveal" href="tel:' + esc(LS.settings.orderPhone) + '">' +
       '<span class="lead"><strong>المحل في مدينة 6 أكتوبر</strong><span>للاستفسار عن أي موديل</span></span>' +
-      '<span class="go">' + esc(LS.settings.orderPhone.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1 $2 $4')) + '</span>' +
+      '<span class="go" dir="ltr">' + esc(LS.settings.orderPhone) + '</span>' +
     '</a>';
   }
 
@@ -575,7 +576,7 @@
     body.innerHTML =
       '<div class="fgroup"><div class="flbl">القسم</div><div class="fchips">' +
         '<button class="fchip' + (!state.cat ? ' on' : '') + '" type="button" data-fcat="">الكل</button>' +
-        LS.CATEGORIES.map(c => '<button class="fchip' + (state.cat === c.slug ? ' on' : '') + '" type="button" data-fcat="' + c.slug + '">' + esc(c.name) + '</button>').join('') +
+        LS.CATEGORIES.filter(c => LS.visible().some(p => p.cat === c.slug)).map(c => '<button class="fchip' + (state.cat === c.slug ? ' on' : '') + '" type="button" data-fcat="' + c.slug + '">' + esc(c.name) + '</button>').join('') +
       '</div></div>' +
       '<div class="fgroup"><div class="flbl">المقاس</div><div class="fchips">' +
         LS.ALL_SIZES.map(s => '<button class="fchip' + (String(state.size) === String(s) ? ' on' : '') + '" type="button" data-fsize="' + s + '">' + s + '</button>').join('') +
