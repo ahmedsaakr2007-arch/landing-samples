@@ -52,7 +52,7 @@
     {
       "id": "classic-glazed",
       "name": "Classic Glazed",
-      "nameAr": "",
+      "nameAr": "كلاسيك جلازد سكر عادي",
       "category": "standard",
       "price": 45,
       "mini": 45,
@@ -67,7 +67,7 @@
     {
       "id": "bowtie-donut",
       "name": "Bowtie donut",
-      "nameAr": "",
+      "nameAr": "فيونكة فيونكه",
       "category": "standard",
       "price": 55,
       "mini": 55,
@@ -82,7 +82,7 @@
     {
       "id": "oreo-cream",
       "name": "Oreo Cream",
-      "nameAr": "",
+      "nameAr": "اوريو أوريو كريمة",
       "category": "standard",
       "price": 100,
       "mini": 100,
@@ -97,7 +97,7 @@
     {
       "id": "lotus-stuffed",
       "name": "Lotus Stuffed",
-      "nameAr": "",
+      "nameAr": "لوتس",
       "category": "standard",
       "price": 85,
       "mini": 85,
@@ -112,7 +112,7 @@
     {
       "id": "custard-stuffed",
       "name": "Custard stuffed",
-      "nameAr": "",
+      "nameAr": "كاسترد",
       "category": "standard",
       "price": 80,
       "mini": 80,
@@ -127,7 +127,7 @@
     {
       "id": "cream-brule",
       "name": "Cream Brule",
-      "nameAr": "",
+      "nameAr": "كريم بروليه برولي كراميل",
       "category": "standard",
       "price": 85,
       "mini": 85,
@@ -142,7 +142,7 @@
     {
       "id": "nutella-volcano",
       "name": "Nutella Volcano",
-      "nameAr": "",
+      "nameAr": "نوتيلا",
       "category": "standard",
       "price": 85,
       "mini": 85,
@@ -157,7 +157,7 @@
     {
       "id": "blueberry-cheesecake",
       "name": "Blueberry Cheesecake",
-      "nameAr": "",
+      "nameAr": "بلوبيري تشيز كيك توت أزرق",
       "category": "standard",
       "price": 85,
       "mini": 85,
@@ -172,7 +172,7 @@
     {
       "id": "ferrero-chocolate",
       "name": "Ferrero Chocolate",
-      "nameAr": "",
+      "nameAr": "فيريرو شوكولاتة",
       "category": "premium",
       "price": 110,
       "mini": 110,
@@ -187,7 +187,7 @@
     {
       "id": "matilda-cake",
       "name": "Matilda Cake",
-      "nameAr": "",
+      "nameAr": "ماتيلدا كيك",
       "category": "premium",
       "price": 100,
       "mini": 100,
@@ -202,7 +202,7 @@
     {
       "id": "strawberry-ball",
       "name": "Strawberry Ball",
-      "nameAr": "",
+      "nameAr": "فراولة",
       "category": "premium",
       "price": 95,
       "mini": 95,
@@ -217,7 +217,7 @@
     {
       "id": "kinder-bueno",
       "name": "Kinder Bueno",
-      "nameAr": "",
+      "nameAr": "كيندر بوينو",
       "category": "premium",
       "price": 90,
       "mini": 90,
@@ -232,7 +232,7 @@
     {
       "id": "dubai-chocolate",
       "name": "Dubai Chocolate",
-      "nameAr": "",
+      "nameAr": "دبي شوكولاتة",
       "category": "premium",
       "price": 95,
       "mini": 95,
@@ -247,7 +247,7 @@
     {
       "id": "time-to-mango",
       "name": "Time to mango",
-      "nameAr": "",
+      "nameAr": "مانجو مانجا",
       "category": "premium",
       "price": 110,
       "mini": 110,
@@ -262,7 +262,7 @@
     {
       "id": "tiramisu",
       "name": "Tiramisu donut",
-      "nameAr": "",
+      "nameAr": "تيراميسو",
       "category": "premium",
       "price": 110,
       "mini": 110,
@@ -277,7 +277,7 @@
     {
       "id": "flan",
       "name": "Flan donut",
-      "nameAr": "",
+      "nameAr": "فلان",
       "category": "premium",
       "price": 105,
       "mini": 105,
@@ -292,7 +292,7 @@
     {
       "id": "cloud-cake",
       "name": "Cloud Cake donut",
-      "nameAr": "",
+      "nameAr": "كلاود كيك",
       "category": "premium",
       "price": 120,
       "mini": 120,
@@ -307,7 +307,7 @@
     {
       "id": "franui",
       "name": "Franui Raspberry donut",
-      "nameAr": "",
+      "nameAr": "فراولة فرانوي",
       "category": "special",
       "price": 100,
       "mini": 100,
@@ -322,7 +322,7 @@
     {
       "id": "double-sauce",
       "name": "Double Sauce",
-      "nameAr": "",
+      "nameAr": "صوص مزدوج",
       "category": "special",
       "price": 100,
       "mini": 100,
@@ -337,7 +337,7 @@
     {
       "id": "cinnamon-roll",
       "name": "Cinnamon Roll Donut",
-      "nameAr": "",
+      "nameAr": "سينامون رول قرفة",
       "category": "special",
       "price": 75,
       "mini": 75,
@@ -352,7 +352,7 @@
     {
       "id": "boba-latte",
       "name": "Boba Latte Donut",
-      "nameAr": "",
+      "nameAr": "بوبا لاتيه",
       "category": "special",
       "price": 85,
       "mini": 85,
@@ -367,7 +367,7 @@
     {
       "id": "el-mordjene-hazelnut-cream",
       "name": "El Mordjene Hazelnut Cream",
-      "nameAr": "",
+      "nameAr": "بندق المرجان موردجين",
       "category": "special",
       "price": 95,
       "mini": 95,
@@ -382,7 +382,7 @@
     {
       "id": "mordjene-chocolate",
       "name": "El Mordjene Chocolate",
-      "nameAr": "",
+      "nameAr": "شوكولاتة المرجان",
       "category": "special",
       "price": 95,
       "mini": 95,
@@ -397,7 +397,7 @@
     {
       "id": "share-box-16",
       "name": "Share box 16 (Minis)",
-      "nameAr": "",
+      "nameAr": "بوكس ميني",
       "category": "boxes",
       "price": 410,
       "mini": 410,
@@ -412,7 +412,7 @@
     {
       "id": "share-box-20",
       "name": "Share box 20 (Minis)",
-      "nameAr": "",
+      "nameAr": "بوكس ميني",
       "category": "boxes",
       "price": 520,
       "mini": 520,
@@ -427,7 +427,7 @@
     {
       "id": "share-box-32",
       "name": "Share box 32 (Minis)",
-      "nameAr": "",
+      "nameAr": "بوكس ميني",
       "category": "boxes",
       "price": 820,
       "mini": 820,
@@ -442,7 +442,7 @@
     {
       "id": "hazelnut-lover-bundle",
       "name": "Hazelnut Lover Bundle",
-      "nameAr": "",
+      "nameAr": "بندق باقة",
       "category": "boxes",
       "price": 535,
       "mini": 535,
@@ -457,7 +457,7 @@
     {
       "id": "classic-glazed-lover",
       "name": "Classic Glazed Lover · 6 pieces",
-      "nameAr": "",
+      "nameAr": "بوكس كلاسيك",
       "category": "boxes",
       "price": 220,
       "mini": 220,
@@ -472,7 +472,7 @@
     {
       "id": "best-seller-bundle",
       "name": "Best seller Bundle · 6 pieces",
-      "nameAr": "",
+      "nameAr": "الأكثر مبيعا باقة",
       "category": "boxes",
       "price": 590,
       "mini": 590,
@@ -487,7 +487,7 @@
     {
       "id": "happy-birthday-card",
       "name": "Happy birthday Card",
-      "nameAr": "",
+      "nameAr": "كارت عيد ميلاد",
       "category": "boxes",
       "price": 20,
       "mini": 20,

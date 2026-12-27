@@ -14,22 +14,31 @@
       'font:800 12px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:7px 12px;' +
       'letter-spacing:.1px;box-shadow:0 2px 10px rgba(0,0,0,.25)';
     el.textContent = (document.documentElement.lang || 'ar').indexOf('en') === 0 ? en : ar;
-    document.body.insertBefore(el, document.body.firstChild);
-    var h = el.offsetHeight || 34;
-    document.body.style.paddingTop = h + 'px';
-    document.documentElement.style.scrollPaddingTop = (h + 92) + 'px';
+    (document.body || document.documentElement).insertBefore(el, (document.body || document.documentElement).firstChild);
+    /* one CSS variable drives both offsets, so the header can never slide under
+       the bar: the body starts below it and every sticky header stops below it */
     var st = document.createElement('style');
-    st.textContent = '.top,.head,.hdr,header{top:' + h + 'px !important} .sum{top:' + (h + 90) + 'px}';
-    document.head.appendChild(st);
+    st.id = 'reviewBarCss';
+    st.textContent = ':root{--rbh:0px} body{padding-top:var(--rbh,0px)}' +
+      ' header,.top,.head,.hdr{top:var(--rbh,0px) !important}' +
+      ' .sum{top:calc(var(--rbh,0px) + 90px)}' +
+      ' html{scroll-padding-top:calc(var(--rbh,0px) + 92px)}';
+    (document.head || document.documentElement).appendChild(st);
+    function measure() {
+      var h = el.offsetHeight || 34;
+      document.documentElement.style.setProperty('--rbh', h + 'px');
+    }
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure).catch(function () {});
+    window.addEventListener('resize', measure);
+    window.addEventListener('orientationchange', measure);
     document.addEventListener('gogoshi:lang', function () {
       el.textContent = (document.documentElement.lang || 'ar').indexOf('en') === 0 ? en : ar;
-      document.body.style.paddingTop = (el.offsetHeight || 34) + 'px';
-      var hh = el.offsetHeight || 34;
-      document.querySelectorAll('.top,.head,.hdr,header').forEach(function (n) { n.style.top = hh + 'px'; });
+      measure();
     });
   }
+  reviewBar();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reviewBar);
-  else reviewBar();
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').then(function (reg) {

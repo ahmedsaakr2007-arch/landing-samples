@@ -43,9 +43,11 @@ const GogoI18N = (() => {
 
   function translate(core) {
     let out = MAP[core];
+    const lat = latinDigits(core);
+    if (!out && lat !== core) out = MAP[lat];
     if (!out) {
       for (let i = 0; i < RULES.length; i++) {
-        const m = core.match(RULES[i][0]);
+        const m = lat.match(RULES[i][0]);
         if (m) { out = RULES[i][1].apply(null, m); break; }
       }
     }
@@ -88,6 +90,30 @@ const GogoI18N = (() => {
     }
   }
 
+  /* one digit system per language: on Arabic pages every visible Latin digit
+     becomes Arabic-Indic, so a price, a count and a date read the same way.
+     Text inside inputs, code, or anything marked data-ascii is left alone. */
+  function arabicDigits(root) {
+    if (lang !== 'ar' || !root) return;
+    if (root.nodeType === 3) { conv(root); return; }
+    if (root.nodeType !== 1) return;
+    if (/^(SCRIPT|STYLE|NOSCRIPT|INPUT|TEXTAREA|SELECT|OPTION|CODE|PRE)$/.test(root.tagName)) return;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      const p = n.parentElement;
+      if (!p) return NodeFilter.FILTER_REJECT;
+      if (p.closest('[data-ascii],input,textarea,select,option,script,style,code,pre')) return NodeFilter.FILTER_REJECT;
+      return /[0-9]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    } });
+    const batch = []; let n;
+    while ((n = tw.nextNode())) batch.push(n);
+    batch.forEach(conv);
+  }
+  function conv(node) {
+    const v = node.nodeValue;
+    if (!v || !/[0-9]/.test(v)) return;
+    node.nodeValue = v.replace(/[0-9]/g, function (d) { return AR_DIGITS[+d]; });
+  }
+
   function walk(root) {
     if (!root) return;
     if (root.nodeType === 3) { translateNode(root); return; }
@@ -120,6 +146,7 @@ const GogoI18N = (() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     walk(root || document.body);
+    arabicDigits(root || document.body);
     translateTitle();
     document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
       b.textContent = lang === 'ar' ? 'EN' : 'AR';
@@ -218,6 +245,17 @@ const GogoI18N = (() => {
 
     let timer = null;
     window.__gogoI18nMO = new MutationObserver(function (muts) {
+      if (lang === 'ar') {
+        for (let i = 0; i < muts.length; i++) {
+          const m = muts[i];
+          if (m.type === 'childList' || m.type === 'characterData') {
+            clearTimeout(timer);
+            timer = setTimeout(function () { arabicDigits(document.body); }, 60);
+            return;
+          }
+        }
+        return;
+      }
       if (lang !== 'en') return;
       for (let i = 0; i < muts.length; i++) {
         const m = muts[i];
@@ -231,7 +269,7 @@ const GogoI18N = (() => {
     window.__gogoI18nMO.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
-  return { mount: mount, setLang: setLang, toggleLang: toggleLang, lang: () => lang, apply: apply, t: t,
+  return { mount: mount, setLang: setLang, toggleLang: toggleLang, lang: () => lang, apply: apply, t: t, arabicDigits: arabicDigits,
            catName: catName, bundleName: bundleName, bundleNote: bundleNote,
            isOpen: isOpen, HOURS: HOURS, setHours: setHours, hoursLabel: hoursLabel, clockText: clockText,
            paintClock: paintClock, setMotionOff: setMotionOff, motionOff: motionOff_ };

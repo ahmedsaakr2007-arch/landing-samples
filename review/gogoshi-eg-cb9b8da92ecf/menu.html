@@ -688,7 +688,7 @@ html.no-motion .hero{--drift:0px!important}
 
 </style>
 <script>try{var _l=localStorage.getItem("gogoshi_lang_v1")||"ar";document.documentElement.lang=_l;document.documentElement.dir=_l==="en"?"ltr":"rtl";}catch(e){}</script>
-<script src="assets/js/boot.js?v=20261227t" defer></script>
+<script src="assets/js/boot.js?v=20261227u" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -713,11 +713,11 @@ html.no-motion .hero{--drift:0px!important}
   <div><div class="en">روابط</div><p><a href="index.html">الرئيسية</a><br><a href="cart.html">السلة</a></p></div>
   <div><div class="en">الطلب</div><p>توصيل المعادي<br>كاش عند الاستلام<br>إنستاباي وفودافون كاش</p></div>
 </div></footer>
-<script src="assets/js/cloud.js?v=20261227t"></script>
-<script src="assets/js/store.js?v=20261227t"></script>
-<script src="assets/js/ui.js?v=20261227t"></script>
-<script src="assets/js/motion.js?v=20261227t"></script>
-<script src="assets/js/i18n.js?v=20261227t"></script>
+<script src="assets/js/cloud.js?v=20261227u"></script>
+<script src="assets/js/store.js?v=20261227u"></script>
+<script src="assets/js/ui.js?v=20261227u"></script>
+<script src="assets/js/motion.js?v=20261227u"></script>
+<script src="assets/js/i18n.js?v=20261227u"></script>
 <script>
 (async function () {
   const cat = await GogoStore.load();
@@ -727,10 +727,32 @@ html.no-motion .hero{--drift:0px!important}
   const wantCat = params.get('c') || '';
   let term = (params.get('q') || '').trim().toLowerCase();
   document.getElementById('q').value = params.get('q') || '';
+  /* search haystack: English name, Arabic name/aliases when present, the
+     category in both languages, the id. Arabic is folded so أ/ا, ة/ه and ى/ي
+     match, diacritics are dropped, and Arabic-Indic digits read as digits. */
+  function fold(v) {
+    return String(v == null ? '' : v).toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/[\u0660-\u0669]/g, function (ch) { return String(ch.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function (ch) { return String(ch.charCodeAt(0) - 0x06F0); })
+      .replace(/\s+/g, ' ').trim();
+  }
+  const catById = {};
+  cat.categories.forEach(function (c) { catById[c.id] = c; });
+  const hay = {};
+  cat.products.forEach(function (p) {
+    const c = catById[p.category] || {};
+    hay[p.id] = fold([p.name, p.nameAr, p.nameEn, p.keywords, p.desc,
+      c.name, c.nameAr, c.en, p.category, p.id].filter(Boolean).join(' '));
+  });
   function render() {
+    const needle = fold(term);
     const groups = cat.categories.map(function (c) {
       const list = cat.products.filter(function (p) {
-        const okTerm = !term || (p.nameAr + ' ' + p.name).toLowerCase().indexOf(term) > -1;
+        const okTerm = !needle || (hay[p.id] || '').indexOf(needle) > -1;
         return p.available !== false && p.category === c.id && okTerm;
       });
       return { id: c.id, name: GogoI18N.catName(c), list: list };
@@ -748,7 +770,7 @@ html.no-motion .hero{--drift:0px!important}
     if ((typeof GogoI18N !== "undefined" ? GogoI18N : null)) GogoI18N.apply(sectionsEl, true);
   }
   document.getElementById('q').addEventListener('input', function (e) {
-    term = e.target.value.trim().toLowerCase(); render();
+    term = e.target.value.trim(); render();
   });
   document.addEventListener('gogoshi:lang', render);
   render();
