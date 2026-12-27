@@ -112,7 +112,7 @@
         '<div class="top-actions">' +
           '<a class="icon-btn" href="#/fav" aria-label="المفضلة">' + ICO.heart + '</a>' +
           '<button class="icon-btn" data-open-cart aria-label="السلة">' + ICO.cart + '<span class="badge-dot" data-cart-badge hidden>0</span></button>' +
-          '<button class="icon-btn" aria-label="إشعارات">' + ICO.bell + '</button>' +
+          '<button class="icon-btn" type="button" data-open-notifs aria-label="إشعارات">' + ICO.bell + '<span class="badge-dot" data-notif-badge hidden>0</span></button>' +
           '<button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">' + I18N.label() + '</button>' +
         '</div>' +
       '</div>' +
@@ -218,7 +218,7 @@
             '<button class="chip-btn" type="button" data-open-filter>' + ICO.filter + 'فلتر</button>' +
           '</div>' +
         '</div>' +
-        '<div class="size-guide"><span class="label">' + ICO.ruler + 'اختاري المقاس:</span><span class="link">دليل المقاسات</span></div>' +
+        '<div class="size-guide"><span class="label">' + ICO.ruler + 'اختاري المقاس:</span><button class="link" type="button" data-size-guide>دليل المقاسات</button></div>' +
         '<div class="size-row" id="sizeRow">' +
           LS.ALL_SIZES.map(s => '<button class="size-pill" data-size="' + s + '">' + s + '</button>').join('') +
         '</div>' +
@@ -313,7 +313,7 @@
             '<div class="facts">' +
               '<details open><summary>المقاسات والألوان</summary><p>' + (sizes.length ? 'المتاح: ' + sizes.filter(s => off.indexOf(s) < 0).join('، ') + '. ' : 'مقاس واحد. ') + 'الألوان: ' + p.colours.map(c => c.name).join('، ') + '.</p></details>' +
               '<details><summary>التوصيل والدفع</summary><p>الدفع عند الاستلام. رسوم التوصيل ومدة الوصول بتتأكد على الرسالة قبل الشحن.</p></details>' +
-              '<details><summary>مش عارفة مقاسك؟</summary><p>ابعتيلي رسالة على فيسبوك وقوليلي مقاسك المعتاد وإحنا نساعدك.</p></details>' +
+              '<details><summary>مش عارفة مقاسك؟</summary><p>ابعتيلي رسالة على فيسبوك وقوليلي مقاسك المعتاد وإحنا نساعدك.</p><button class="link-line" type="button" data-size-guide>افتحي دليل المقاسات</button></details>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -426,6 +426,97 @@
       };
     });
     apply();
+  }
+
+  /* ---------------- size guide ---------------- */
+  const SIZE_CHART = [
+    { eu: 35, uk: '2.5', us: '5', cm: '22.2' },
+    { eu: 36, uk: '3.5', us: '5.5', cm: '22.9' },
+    { eu: 37, uk: '4', us: '6.5', cm: '23.5' },
+    { eu: 38, uk: '5', us: '7.5', cm: '24.1' },
+    { eu: 39, uk: '6', us: '8.5', cm: '24.8' },
+    { eu: 40, uk: '6.5', us: '9', cm: '25.4' },
+    { eu: 41, uk: '7.5', us: '9.5', cm: '26.0' },
+    { eu: 42, uk: '8', us: '10.5', cm: '26.7' }
+  ];
+  const sgEl = document.getElementById('sizeGuide');
+  const sgBackdrop = document.getElementById('sgBackdrop');
+  function openSizeGuide() {
+    if (!sgEl) return;
+    const body = document.getElementById('sgBody');
+    const inShop = LS.ALL_SIZES;
+    body.innerHTML = '<div class="sg">' +
+        '<h3>دليل المقاسات</h3>' +
+        '<p class="sg-sub">المقاسات النسائية — تحويل قياسي بين الأوروبي والبريطاني والأمريكي وطول القدم.</p>' +
+        '<table class="sg-table"><thead><tr><th>EU</th><th>UK</th><th>US</th><th>طول القدم (سم)</th></tr></thead><tbody>' +
+          SIZE_CHART.map(r => {
+            const on = inShop.indexOf(r.eu) >= 0;
+            return '<tr class="' + (on ? 'in' : 'out') + '"><td>' + r.eu + (on ? '<span class="sg-tag">متوفر</span>' : '') + '</td><td>' + r.uk + '</td><td>' + r.us + '</td><td>' + r.cm + '</td></tr>';
+          }).join('') +
+        '</tbody></table>' +
+        '<p class="sg-note">المحل بيبيع من 37 لـ 41، والمقاسات التانية في الجدول للمقارنة بس.</p>' +
+        '<div class="sg-steps"><div class="sg-h">إزاي تقيسي رجلك في البيت</div><ol>' +
+          '<li>حطي ورقة على الأرض والكعب لازق في الحيطة، والوزن على الرجل.</li>' +
+          '<li>علّمي أطول صباع، وبعدين قيسي من الكعب للعلامة بالسنتيمتر.</li>' +
+          '<li>قارني الطول بالجدول، ولو بين مقاسين خدي الأكبر — أو ابعتيلي مقاسك المعتاد وأنا أساعدك.</li>' +
+        '</ol></div>' +
+        '<p class="sg-note">الماركات بتفرق نص مقاس أحيانًا، والسنتيمتر هو الأدق.</p>' +
+      '</div>';
+    if (I18N.isEn()) I18N.translateDom(body);
+    sgEl.classList.add('on'); sgBackdrop.classList.add('on'); document.body.classList.add('no-scroll');
+  }
+  function closeSizeGuide() {
+    if (!sgEl) return;
+    sgEl.classList.remove('on'); sgBackdrop.classList.remove('on'); document.body.classList.remove('no-scroll');
+  }
+
+  /* ---------------- notifications ---------------- */
+  const NT_KEY = 'ladiesShop.priceSeen.v1';
+  const STATUS_AR = { new: 'تم الاستلام', preparing: 'قيد التجهيز', shipped: 'تم الشحن', delivered: 'تم التوصيل', cancelled: 'ملغي' };
+  const ntEl = document.getElementById('notifs');
+  const ntBackdrop = document.getElementById('ntBackdrop');
+  function seenPrices() { try { return JSON.parse(localStorage.getItem(NT_KEY)) || {}; } catch (e) { return {}; } }
+  function notifItems() {
+    const out = [];
+    LS.orders.slice(0, 6).forEach(o => out.push({ kind: 'order', id: o.id, status: o.status, qty: (o.items || []).reduce((n, i) => n + (i.qty || 1), 0) }));
+    const seen = seenPrices();
+    LS.favs().forEach(id => {
+      const p = LS.product(id);
+      if (!p) return;
+      const now = p.sale || p.price || 0;
+      const was = seen[id];
+      if (was && now && now !== was) out.push({ kind: 'price', id: id, name: p.name, was: was, now: now });
+    });
+    return out;
+  }
+  function paintNotifBadge() {
+    const n = notifItems().length;
+    document.querySelectorAll('[data-notif-badge]').forEach(el => { el.textContent = n; el.hidden = n === 0; });
+  }
+  function openNotifs() {
+    if (!ntEl) return;
+    const items = notifItems();
+    const body = document.getElementById('ntBody');
+    body.innerHTML = '<div class="nt">' +
+      '<h3>إشعارات</h3>' +
+      (items.length
+        ? '<div class="nt-list">' + items.map(it => it.kind === 'order'
+            ? '<a class="nt-row" href="#/done/' + esc(it.id) + '"><span class="nt-ico">' + ICO.bag + '</span><span class="nt-txt">' +
+                '<b>طلب رقم ' + esc(it.id) + '</b><span class="nt-s"><span>' + esc(STATUS_AR[it.status] || STATUS_AR.new) + '</span><span class="nt-dot">·</span><span>' + it.qty + ' قطعة</span></span></span></a>'
+            : '<a class="nt-row" href="#/p/' + esc(it.id) + '"><span class="nt-ico">' + ICO.heart + '</span><span class="nt-txt">' +
+                '<b>السعر اتغير على ' + esc(it.name) + '</b><span class="nt-s"><span>' + money(it.was) + '</span><span class="nt-dot">→</span><span>' + money(it.now) + '</span></span></span></a>').join('') + '</div>'
+        : '<div class="empty" style="padding:22px 6px"><h3>مفيش إشعارات لسه</h3><p>لما تعملي طلب أو يتغير سعر حاجة في المفضلة، هتلاقيها هنا.</p></div>') +
+      '</div>';
+    // snapshot current prices so a change is only flagged once
+    const snap = seenPrices();
+    LS.favs().forEach(id => { const p = LS.product(id); if (p) { const v = p.sale || p.price || 0; if (v) snap[id] = v; } });
+    try { localStorage.setItem(NT_KEY, JSON.stringify(snap)); } catch (e) {}
+    if (I18N.isEn()) I18N.translateDom(body);
+    ntEl.classList.add('on'); ntBackdrop.classList.add('on'); document.body.classList.add('no-scroll');
+  }
+  function closeNotifs() {
+    if (!ntEl) return;
+    ntEl.classList.remove('on'); ntBackdrop.classList.remove('on'); document.body.classList.remove('no-scroll');
   }
 
   /* ---------------- favourites ---------------- */
@@ -810,7 +901,7 @@
     const head = parts[0];
     eager = 8;
     closeDrawer();
-    closeFilter(); closeQuickView();
+    closeFilter(); closeQuickView(); closeSizeGuide(); closeNotifs();
     if (head === 'dashboard') { location.href = 'dashboard.html'; return; }
     if (!head) { app.innerHTML = homeHtml(); }
     else if (head === 'shop' || head === 'c') { app.innerHTML = shopHtml(head === 'c' ? parts[1] : ''); bindShop(); }
@@ -822,6 +913,7 @@
     else { app.innerHTML = homeHtml(); }
     if (I18N.isEn()) I18N.translateDom(app);
     renderBadges();
+    paintNotifBadge();
     observe();
     startCountdown();
     if (reopenSheet) { reopenSheet = false; openFilter(); }
@@ -850,6 +942,10 @@
     if (qvBtn) { e.preventDefault(); openQuickView(qvBtn.dataset.qv); return; }
     const openF = e.target.closest && e.target.closest('[data-open-filter]');
     if (openF) { e.preventDefault(); openFilter(); return; }
+    const sgBtn = e.target.closest && e.target.closest('[data-size-guide]');
+    if (sgBtn) { e.preventDefault(); openSizeGuide(); return; }
+    const ntBtn = e.target.closest && e.target.closest('[data-open-notifs]');
+    if (ntBtn) { e.preventDefault(); openNotifs(); return; }
     const a = e.target.closest && e.target.closest('a[href^="#/"]');
     if (!a) return;
     e.preventDefault();
@@ -873,9 +969,15 @@
   const qvCloseBtn = document.getElementById('qvClose');
   if (qvCloseBtn) qvCloseBtn.onclick = closeQuickView;
   if (qvBackdrop) qvBackdrop.onclick = closeQuickView;
+  const sgCloseBtn = document.getElementById('sgClose');
+  if (sgCloseBtn) sgCloseBtn.onclick = closeSizeGuide;
+  if (sgBackdrop) sgBackdrop.onclick = closeSizeGuide;
+  const ntCloseBtn = document.getElementById('ntClose');
+  if (ntCloseBtn) ntCloseBtn.onclick = closeNotifs;
+  if (ntBackdrop) ntBackdrop.onclick = closeNotifs;
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    closeDrawer(); closeFilter(); closeQuickView();
+    closeDrawer(); closeFilter(); closeQuickView(); closeSizeGuide(); closeNotifs();
   });
   document.addEventListener('ls:change', () => { if (location.hash.indexOf('#/p/') === 0) route(); });
 

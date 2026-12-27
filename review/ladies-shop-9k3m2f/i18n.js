@@ -343,10 +343,30 @@ const I18N = (function () {
     /* ---- filters ---- */
     'القسم': 'Category',
     'مسح الفلتر': 'Clear filters',
-    'عرض النتائج': 'Show results'
+    'عرض النتائج': 'Show results',
+
+    /* ---- size guide ---- */
+    'المقاسات النسائية — تحويل قياسي بين الأوروبي والبريطاني والأمريكي وطول القدم.': "Women's sizes — the standard conversion between EU, UK, US and foot length.",
+    'طول القدم (سم)': 'Foot length (cm)',
+    'متوفر': 'In stock',
+    'المحل بيبيع من 37 لـ 41، والمقاسات التانية في الجدول للمقارنة بس.': 'The shop sells 37 to 41; the other rows are in the chart for comparison only.',
+    'إزاي تقيسي رجلك في البيت': 'How to measure your foot at home',
+    'حطي ورقة على الأرض والكعب لازق في الحيطة، والوزن على الرجل.': 'Put a sheet of paper on the floor with your heel against the wall, weight on that foot.',
+    'علّمي أطول صباع، وبعدين قيسي من الكعب للعلامة بالسنتيمتر.': 'Mark your longest toe, then measure from heel to mark in centimetres.',
+    'قارني الطول بالجدول، ولو بين مقاسين خدي الأكبر — أو ابعتيلي مقاسك المعتاد وأنا أساعدك.': 'Match the length to the chart; if you are between two sizes take the bigger one, or message me your usual size and I will help.',
+    'الماركات بتفرق نص مقاس أحيانًا، والسنتيمتر هو الأدق.': 'Brands sometimes differ by half a size, so the centimetres are the most accurate.',
+    'افتحي دليل المقاسات': 'Open the size guide',
+
+    /* ---- notifications ---- */
+    'مفيش إشعارات لسه': 'No notifications yet',
+    'لما تعملي طلب أو يتغير سعر حاجة في المفضلة، هتلاقيها هنا.': 'When you place an order, or a wishlist item changes price, it shows up here.'
   };
 
   const RULES = [
+    [/^طلب رقم (LS-\d+)$/, 'Order $1'],
+    [/^السعر اتغير على (.*)$/, 'Price changed on $1'],
+    [/^1\s*قطعة$/, '1 item'],
+    [/^(\d+)\s*قطعة$/, '$1 items'],
     [/^1\s*منتج$/, '1 product'],
     [/^مقاس\s+(\d+)$/, 'Size $1'],
     [/^مقاس\s*:?\s*(\d+)$/, 'Size $1'],
