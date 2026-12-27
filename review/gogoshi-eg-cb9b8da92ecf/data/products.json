@@ -1066,9 +1066,9 @@
       "name": "بوكس ٦ قطع",
       "pieces": 6,
       "price": 260,
-      "note": "اختار ٦ نكهات من المنيو",
+      "note": "اختار ٦ أنواع دونات من المنيو",
       "nameEn": "Box of 6",
-      "noteEn": "Pick 6 flavours from the menu"
+      "noteEn": "Pick 6 donut varieties from the menu"
     },
     {
       "id": "box-12",
@@ -1131,7 +1131,7 @@
       "sort": 1,
       "kicker": "LIFE IS SHORT · EAT DONUTS FIRST",
       "title_ar": "الحياة قصيرة…",
-      "sub_ar": "كل الدونات الأول — ٣٠ نكهة تتعمل كل يوم في المطبخ.",
+      "sub_ar": "كل الدونات الأول — ٣٠ نوع دونات تتعمل كل يوم في المطبخ.",
       "image": "images/hero-group-wide.png",
       "product_id": "",
       "cta_label": "اطلب الآن",
@@ -1143,7 +1143,7 @@
       "sort": 2,
       "kicker": "عرض الأسبوع",
       "title_ar": "بوكس ١٦ قطعة",
-      "sub_ar": "اختار نكهاتك ووفّر — التوصيل مجاني فوق ٧٠٠ ج.",
+      "sub_ar": "اختار أنواعك ووفّر — التوصيل مجاني فوق ٧٠٠ ج.",
       "image": "images/products/menu/share-box-16.png",
       "product_id": "",
       "cta_label": "شوف البوكسات",
