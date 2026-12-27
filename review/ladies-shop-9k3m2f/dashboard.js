@@ -75,7 +75,7 @@
     for (let i = 6; i >= 0; i--) {
       const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
       const next = new Date(d); next.setDate(d.getDate() + 1);
-      days.push({ label: d.toLocaleDateString('ar-EG', { weekday: 'short' }), n: orders.filter(o => { const t = new Date(o.date); return t >= d && t < next; }).length });
+      days.push({ label: d.toLocaleDateString(I18N.isEn() ? 'en-GB' : 'ar-EG', { weekday: 'short' }), n: orders.filter(o => { const t = new Date(o.date); return t >= d && t < next; }).length });
     }
 
     const catParts = LS.CATEGORIES.map((c, i) => ({
@@ -113,10 +113,10 @@
       '<div class="panel" style="margin-bottom:12px"><div class="panel-head"><div><h2>أحدث الطلبات</h2><div class="sub">آخر الطلبات اللي جاية من المتجر</div></div>' +
         '<button class="mini" data-go="orders">عرض الكل ←</button></div>' +
         (recent.length ? '<table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>المنتج</th><th>التاريخ</th><th>المبلغ</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>' +
-          recent.map(o => '<tr><td><b>' + esc(o.id) + '</b><div class="sub2" style="color:var(--muted);font-size:9px">' + new Date(o.date).toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div></td>' +
+          recent.map(o => '<tr><td><b>' + esc(o.id) + '</b><div class="sub2" style="color:var(--muted);font-size:9px">' + new Date(o.date).toLocaleString(I18N.isEn() ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div></td>' +
             '<td>' + esc(o.customer.name) + '<div style="font-size:9px;color:var(--muted)">' + esc(o.customer.phone) + '</div></td>' +
             '<td>' + o.items.map(i => (i.image ? '<img class="thumb" style="width:22px;height:22px;border-radius:6px;object-fit:cover;vertical-align:middle;margin-inline-end:4px" src="' + esc(i.image) + '" alt="">' : '') + esc(i.name)).join('، ') + '</td>' +
-            '<td style="font-size:9.5px;color:var(--muted)">' + new Date(o.date).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) + '</td>' +
+            '<td style="font-size:9.5px;color:var(--muted)">' + new Date(o.date).toLocaleDateString(I18N.isEn() ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'short' }) + '</td>' +
             '<td>' + (o.total ? money(o.total) : '<span style="color:var(--muted)">عند الطلب</span>') + '</td>' +
             '<td><span class="pill ' + o.status + '">' + STATUS[o.status] + '</span></td>' +
             '<td><button class="mini" data-go="orders">•••</button></td></tr>').join('') +
@@ -287,13 +287,13 @@
     subEl.textContent = 'تابعي كل طلب من الاستلام لحد التوصيل';
     view.innerHTML = '<div class="panel"><div class="panel-head"><div><h2>كل الطلبات (' + LS.orders.length + ')</h2><div class="sub">غيّري الحالة من القائمة</div></div></div>' +
       (LS.orders.length ? '<table><thead><tr><th>الطلب</th><th>العميل</th><th>التفاصيل</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>' +
-        LS.orders.map(o => '<tr><td><b>' + esc(o.id) + '</b><div style="font-size:9px;color:var(--muted)">' + new Date(o.date).toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div></td>' +
+        LS.orders.map(o => '<tr><td><b>' + esc(o.id) + '</b><div style="font-size:9px;color:var(--muted)">' + new Date(o.date).toLocaleString(I18N.isEn() ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div></td>' +
           '<td>' + esc(o.customer.name) + '<div style="font-size:9px;color:var(--muted)">' + esc(o.customer.phone) + '</div><div style="font-size:9px;color:var(--muted)">' + esc(o.customer.city) + '</div></td>' +
           '<td style="font-size:10px">' + o.items.map(i => esc(i.name) + ' <span style="color:var(--muted)">· ' + (i.size ? 'مقاس ' + esc(i.size) : 'مقاس واحد') + ' · ' + esc(i.colour) + ' ×' + i.qty + '</span>').join('<br>') + '</td>' +
           '<td>' + (o.total ? money(o.total) : '<span style="color:var(--muted)">عند الطلب</span>') + '</td>' +
           '<td><select class="mini" data-status="' + esc(o.id) + '">' + Object.keys(STATUS).map(k => '<option value="' + k + '"' + (o.status === k ? ' selected' : '') + '>' + STATUS[k] + '</option>').join('') + '</select></td></tr>').join('') +
         '</tbody></table>' : '<div class="empty">لسه مفيش طلبات.</div>') +
-      '</div><p class="note">في نسخة المراجعة الطلبات بتتحفظ على نفس الجهاز. النسخة الحقيقية بتحتاج قاعدة بيانات.</p>';
+      '</div><p class="note">الطلبات بتتحفظ على نفس الجهاز لحد ما المتجر يشتغل بقاعدة بيانات.</p>';
     document.querySelectorAll('[data-status]').forEach(sel => sel.onchange = () => { LS.setOrderStatus(sel.dataset.status, sel.value); toast('اتحدثت الحالة ✓'); pills(); });
   }
 
@@ -361,10 +361,24 @@
   }
 
   const VIEWS = { overview, products, orders, offers, missing, add: addView };
+  function paint() {
+    if (I18N.isEn()) { I18N.translateDom(view); I18N.translateDom(document.querySelector('.side')); I18N.translateDom(document.querySelector('.topbar')); }
+  }
+
   function go(name) {
     document.querySelectorAll('#dashNav button').forEach(b => b.classList.toggle('on', b.dataset.view === name));
     (VIEWS[name] || overview)();
+    paint();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  const langBtn = document.getElementById('langToggle');
+  if (langBtn) langBtn.onclick = () => { I18N.toggle(); langBtn.textContent = I18N.label(); go(currentView()); };
+  I18N.applyRoot();
+
+  function currentView() {
+    const on = document.querySelector('#dashNav button.on');
+    return on ? on.dataset.view : 'overview';
   }
 
   document.getElementById('dashNav').onclick = e => {
@@ -381,7 +395,7 @@
       titleEl.textContent = 'تعديل منتج'; subEl.textContent = 'عدّلي البيانات واحفظي';
       document.querySelectorAll('#dashNav button').forEach(b => b.classList.remove('on'));
       view.innerHTML = '<div class="panel">' + formHtml() + '</div>';
-      bindForm();
+      bindForm(); paint();
       return;
     }
     const del = e.target.closest('[data-del]');

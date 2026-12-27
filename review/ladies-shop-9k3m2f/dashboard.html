@@ -123,6 +123,9 @@
   .chart-legend i{width:6px;height:6px;border-radius:50%;display:inline-block;margin-inline-end:4px}
   .donut-thumbs{display:flex;gap:6px;margin-top:10px}
   .donut-thumbs img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+
+  .lang-btn{border:1px solid var(--line);background:#fff;color:var(--ink);font:700 10px/1 'Cairo',sans-serif;padding:7px 9px;border-radius:9px;cursor:pointer}
+  .lang-btn:hover{border-color:var(--rose);color:var(--rose-deep)}
 </style>
 </head>
 <body>
@@ -156,6 +159,7 @@
       <div class="hello"><h1 id="viewTitle">مرحبًا 👋</h1><p id="viewSub">إليك نظرة عامة على أداء متجرك اليوم</p></div>
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-3.6-3.6"/></svg><input placeholder="ابحث عن منتج، طلب، عميل..."></label>
       <button class="btn rose sm" data-go="add">+ إضافة منتج</button>
+      <button class="lang-btn" id="langToggle" type="button">EN</button>
       <button class="icon-btn" aria-label="إشعارات"><svg viewBox="0 0 24 24"><path d="M18 15V10a6 6 0 1 0-12 0v5l-1.5 3h15L18 15z"/><path d="M10 21h4"/></svg></button>
       <span class="av" style="width:34px;height:34px;border-radius:50%;background:var(--rose-soft);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--rose-deep)">LS</span>
     </div>
@@ -163,6 +167,7 @@
   </main>
 </div>
 <div class="toast" id="toast"></div>
+<script src="i18n.js"></script>
 <script src="data.js"></script>
 <script src="dashboard.js"></script>
 </body>

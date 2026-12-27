@@ -111,6 +111,7 @@
         '<div class="top-actions">' +
           '<button class="icon-btn" data-open-cart aria-label="السلة">' + ICO.cart + '<span class="badge-dot" data-cart-badge hidden>0</span></button>' +
           '<button class="icon-btn" aria-label="إشعارات">' + ICO.bell + '</button>' +
+          '<button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">' + I18N.label() + '</button>' +
         '</div>' +
       '</div>' +
       (opts.search === false ? '' :
@@ -578,6 +579,7 @@
     else if (head === 'checkout') { app.innerHTML = checkoutHtml(); bindCheckout(); }
     else if (head === 'done') { app.innerHTML = doneHtml(parts[1]); bindDone(); }
     else { app.innerHTML = homeHtml(); }
+    if (I18N.isEn()) I18N.translateDom(app);
     renderBadges();
     observe();
     startCountdown();
@@ -585,6 +587,25 @@
   }
 
   window.addEventListener('hashchange', route);
+  document.addEventListener('ls:lang', () => { route(); });
+  document.addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('#langToggle');
+    if (t) { e.preventDefault(); I18N.toggle(); return; }
+    const a = e.target.closest && e.target.closest('a[href^="#/"]');
+    if (!a) return;
+    e.preventDefault();
+    const next = a.getAttribute('href');
+    if (location.hash === next) route();
+    else location.hash = next;
+  });
+
+  /* if the page is opened without its trailing slash, relative files would
+     resolve one folder up and nothing would load */
+  if (!/\/$/.test(location.pathname) && !/\.html$/.test(location.pathname)) {
+    location.replace(location.pathname + '/' + location.search + location.hash);
+  }
+  I18N.applyRoot();
+  if (I18N.isEn()) I18N.translateDom(document.body);
   document.getElementById('drawerClose').onclick = closeDrawer;
   backdrop.onclick = closeDrawer;
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
