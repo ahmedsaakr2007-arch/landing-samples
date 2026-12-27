@@ -18,7 +18,7 @@
     "hoursOpen": "00:00",
     "hoursClose": "24:00",
     "freeDeliveryEnabled": true,
-    "freeDeliveryLine": "توصيل مجاني فوق ٧٠٠ ج",
+    "freeDeliveryLine": "توصيل مجاني فوق 700 ج",
     "instapayNumber": "",
     "vodafoneNumber": "",
     "areasEn": [
@@ -1181,7 +1181,7 @@
       "sort": 2,
       "kicker": "عرض الأسبوع",
       "title_ar": "بوكس ١٦ قطعة",
-      "sub_ar": "اختار أنواعك ووفّر — التوصيل مجاني فوق ٧٠٠ ج.",
+      "sub_ar": "اختار أنواعك ووفّر — التوصيل مجاني فوق 700 ج.",
       "image": "images/products/menu/share-box-16.png",
       "product_id": "",
       "cta_label": "شوف البوكسات",
