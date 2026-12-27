@@ -661,6 +661,10 @@ html.no-motion .hero{--drift:0px!important}
 .qv .qv-img img{width:100%;height:100%;object-fit:contain}
 .qv h3{font-size:20px;margin-bottom:2px}
 .qv .qv-price{font-weight:800;font-size:19px;color:var(--pink-deep);margin-bottom:8px}
+.order-err{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fff1f4;border:1px solid #f5b9c8;color:#8a1330;text-align:start}
+.order-err .oe-t{font-weight:900;font-size:15px;margin-bottom:4px}
+.order-err .oe-b{font-weight:700;font-size:13px;line-height:1.65;color:#a3183a}
+.order-err a{color:#c8103f;font-weight:900;text-decoration:underline}
 .qv .qv-desc{font-size:13px;color:var(--muted);margin-bottom:14px;min-height:18px}
 .qv .qv-row{display:flex;gap:10px;align-items:center}
 .qv .qv-row .addbtn{flex:1;justify-content:center}
@@ -692,7 +696,7 @@ html.no-motion .hero{--drift:0px!important}
 
 </style>
 <script>try{var _l=localStorage.getItem("gogoshi_lang_v1")||"ar";document.documentElement.lang=_l;document.documentElement.dir=_l==="en"?"ltr":"rtl";}catch(e){}</script>
-<script src="assets/js/boot.js?v=20261227ao" defer></script>
+<script src="assets/js/boot.js?v=20261227ap" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -749,16 +753,20 @@ html.no-motion .hero{--drift:0px!important}
     <div class="sum-row total"><span>الإجمالي</span><b id="tot" data-ascii>0 ج.م</b></div>
     <div class="note" id="note" style="margin:12px 0"></div>
     <button class="btn btn-w" id="submit" style="width:100%;margin-top:6px">تأكيد الطلب عبر واتساب</button>
+    <div id="orderErr" class="order-err" hidden>
+      <div class="oe-t">طلبك ما وصلش للمحل.</div>
+      <div class="oe-b">حصلت مشكلة وإحنا بنسجّل الطلب، فالطلب ما اتسجلش. جرّب تاني بعد شوية، أو كلّمنا على <a id="oePhone" href="tel:+201080783792" data-ascii>01080783792</a> ونعملهولك إحنا.</div>
+    </div>
     <p class="tiny muted" style="text-align:center;margin-top:10px">الطلب بيوصل خلال ٣٠–٤٥ دقيقة</p>
   </div>
 </main>
 
 
-<script src="assets/js/cloud.js?v=20261227ao"></script>
-<script src="assets/js/store.js?v=20261227ao"></script>
-<script src="assets/js/ui.js?v=20261227ao"></script>
-<script src="assets/js/motion.js?v=20261227ao"></script>
-<script src="assets/js/i18n.js?v=20261227ao"></script>
+<script src="assets/js/cloud.js?v=20261227ap"></script>
+<script src="assets/js/store.js?v=20261227ap"></script>
+<script src="assets/js/ui.js?v=20261227ap"></script>
+<script src="assets/js/motion.js?v=20261227ap"></script>
+<script src="assets/js/i18n.js?v=20261227ap"></script>
 <script>
 (async function () {
   const cat = await GogoStore.load();
@@ -885,6 +893,16 @@ html.no-motion .hero{--drift:0px!important}
   }
   document.addEventListener('cart:change', function () { render(); GogoUI.badge(); });
   document.addEventListener('gogoshi:lang', function () { payBox(); refBox(); render(); });
+  function orderErr(show) {
+    const box = document.getElementById('orderErr');
+    if (!box) return;
+    box.hidden = !show;
+    if (show) {
+      const ph = (typeof GogoStore !== 'undefined' && GogoStore.catalog && GogoStore.catalog() && GogoStore.catalog().settings) ? GogoStore.catalog().settings.phone : '';
+      const a = document.getElementById('oePhone');
+      if (a && ph) { a.textContent = ph; a.href = 'tel:' + (ph.indexOf('0') === 0 ? '+20' + ph.slice(1) : ph); }
+    }
+  }
   document.getElementById('submit').onclick = async function (e) {
     e.preventDefault();
     const t = GogoStore.totals();
@@ -908,13 +926,33 @@ html.no-motion .hero{--drift:0px!important}
       if (g.from.length < 2) { GogoUI.toast('اكتب الاسم اللي جاي منه الهدية'); document.getElementById('giftFrom').focus(); return; }
       if (g.to.length < 2) { GogoUI.toast('اكتب الاسم اللي رايح له الهدية'); document.getElementById('giftTo').focus(); return; }
     }
-    const order = GogoStore.placeOrder({ name: name, phone: phone, area: area, address: address + (lm ? ' — ' + lm : ''), notes: '' }, { method: chosen, ref: ref }, g);
-    window.open(GogoStore.whatsappLink(order), '_blank');
-    const go = function () { location.href = 'order.html?no=' + encodeURIComponent(order.no); };
-    if (typeof GogoCloud !== 'undefined' && GogoCloud.addOrder) {
-      await Promise.race([GogoCloud.addOrder(order).catch(function () {}), new Promise(function (r) { setTimeout(r, 1500); })]);
+    const btn = this;
+    const label = btn.textContent;
+    let order;
+    try { order = GogoStore.buildOrder({ name: name, phone: phone, area: area, address: address + (lm ? ' — ' + lm : '') , notes: '' }, { method: chosen, ref: ref }, g); }
+    catch (err) { location.href = 'menu.html'; return; }
+    orderErr(false);
+    btn.disabled = true; btn.textContent = T('بنسجل طلبك…', 'Sending your order…');
+    try {
+      if (typeof GogoCloud === 'undefined' || !GogoCloud.addOrder) throw new Error('offline');
+      /* the page does not move until the shop's server has accepted the order */
+      const res = await Promise.race([
+        GogoCloud.addOrder(order),
+        new Promise(function (_, reject) { setTimeout(function () { reject(new Error('timeout')); }, 25000); })
+      ]);
+      if (!res || !res.ok) throw new Error((res && res.error) || 'refused');
+      order.no = res.no || order.no;
+      order.synced = true;
+      if (typeof res.total === 'number') order.serverTotal = res.total;
+      GogoStore.commitOrder(order);
+      try { window.open(GogoStore.whatsappLink(order), '_blank'); } catch (x) {}
+      location.href = 'order.html?no=' + encodeURIComponent(order.no);
+    } catch (err) {
+      /* the order did not reach the shop: keep the cart and everything typed */
+      orderErr(true);
+      btn.disabled = false; btn.textContent = label;
+      try { btn.scrollIntoView({ block: 'center' }); } catch (x) {}
     }
-    go();
   };
   payBox(); refBox(); syncGift(); render();
   document.addEventListener('cart:change', syncGift);

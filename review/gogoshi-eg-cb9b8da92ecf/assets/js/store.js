@@ -223,7 +223,9 @@ const GogoStore = (() => {
     }
     return 'GG-' + String(Date.now()).slice(-5) + Math.floor(Math.random() * 10);
   }
-  function placeOrder(customer, payment, gift) {
+  /* build an order without touching storage: nothing is saved and the cart is
+     not cleared until the shop's server has accepted it */
+  function buildOrder(customer, payment, gift) {
     const t = totals(); const c = getCart();
     if (!t.canOrder) throw new Error('minimum');
     const lines = c.items.map(i => {
@@ -232,22 +234,20 @@ const GogoStore = (() => {
                unit: i.size === 'mini' ? (p.mini || p.price) : p.price };
     });
     if (t.bundle) lines.push({ id: t.bundle.id, name: t.bundle.name, size: '', qty: 1, unit: t.bundle.price || 0 });
-    saveCustomer(customer);
-    const orders = getOrders();
-    const no = nextOrderNo(orders);
+    const no = nextOrderNo(getOrders());
     const pay = payment || {};
-    const order = { no: no, id: 'ord-' + Date.now() + '-' + Math.floor(Math.random() * 900 + 100), createdAt: new Date().toISOString(),
-                    customer: customer, lines: lines, subtotal: t.subtotal, delivery: t.delivery,
-                    total: t.total, pieces: t.pieces, payment: pay.method || 'cod', paymentRef: pay.ref || '',
-                    gift: (gift && gift.on) ? { on: true, from: gift.from || '', to: gift.to || '', message: gift.message || '' } : null,
-                    status: 'new' };
+    return { no: no, id: 'ord-' + Date.now() + '-' + Math.floor(Math.random() * 900 + 100), createdAt: new Date().toISOString(),
+             customer: customer, lines: lines, subtotal: t.subtotal, delivery: t.delivery,
+             total: t.total, pieces: t.pieces, payment: pay.method || 'cod', paymentRef: pay.ref || '',
+             gift: (gift && gift.on) ? { on: true, from: gift.from || '', to: gift.to || '', message: gift.message || '' } : null,
+             status: 'new' };
+  }
+  /* only call this once the server has accepted the order */
+  function commitOrder(order) {
+    saveCustomer(order.customer);
+    const orders = getOrders();
     orders.unshift(order); write(K.orders, orders);
     clearCart();
-    if (typeof GogoCloud !== 'undefined') {
-      GogoCloud.addOrder(order).then(function () { order.synced = true; })
-        .catch(function (e) { GogoCloud.error = e; order.synced = false; try { write(K.outbox || 'gogoshi_outbox_v1', (read('gogoshi_outbox_v1', []) || []).concat([order])); } catch (x) {} });
-    }
-    return order;
   }
   function updateOrder(id, patch) {
     const orders = getOrders().map(o => o.id === id ? Object.assign({}, o, patch) : o);
@@ -290,7 +290,7 @@ const GogoStore = (() => {
   return { load: load, catalog: function () { return catalog; }, product: product, getCart: getCart, setCart: setCart, add: add, setQty: setQty,
            removeLine: removeLine, setBundle: setBundle, clearCart: clearCart, totals: totals,
            getOrders: getOrders, getCustomer: getCustomer, saveCustomer: saveCustomer,
-           placeOrder: placeOrder, updateOrder: updateOrder,
+           buildOrder: buildOrder, commitOrder: commitOrder, updateOrder: updateOrder,
            saveBannersLocal: saveBannersLocal, saveBannersEn: saveBannersEn,
            saveProducts: saveProducts, saveSettings: saveSettings, resetProducts: resetProducts,
            whatsappLink: whatsappLink, lineName: lineName, payLabel: payLabel, payLabelAr: payLabelAr, keys: K };
