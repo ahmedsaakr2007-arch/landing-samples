@@ -19,27 +19,13 @@ const GogoCloud = (() => {
   async function addOrder(o) {
     /* the server recomputes every price and the delivery fee; the browser's
        numbers are only what the customer was shown. The order number travels
-       along so the confirmation page keeps the same one. */
-    try {
-      const res = await rpc('place_order', { items: (o.lines || []).map(function (l) {
-          return { id: l.id, size: l.size || 'regular', qty: l.qty };
-        }), customer: o.customer, payment: o.payment || 'cod', payment_ref: o.paymentRef || '', client_no: o.no });
-      if (res && res.ok) { o.serverTotal = res.total; return res; }
-      throw new Error((res && res.error) || 'order refused');
-    } catch (e) {
-      if (e && /PGRST202|does not exist/i.test(String(e.message || ''))) {
-        /* fall back only while the direct insert still exists */
-      } else { throw e; }
-    }
-    const body = { no: o.no, customer: o.customer, lines: o.lines, subtotal: o.subtotal,
-      delivery: o.delivery, total: o.total, pieces: o.pieces, payment: o.payment || 'cod',
-      status: o.status || 'new' };
-    /* keepalive: the page navigates to the confirmation straight after this,
-       and without it the request is cancelled and the order never reaches the shop */
-    const r = await fetch(URL + '/rest/v1/orders', { method: 'POST', keepalive: true,
-      headers: Object.assign({ Prefer: 'return=minimal' }, H), body: JSON.stringify(body) });
-    if (!r.ok) throw new Error('order ' + r.status + ' ' + (await r.text()).slice(0, 120));
-    return true;
+       along so the confirmation page keeps the same one. There is no direct
+       write path: place_order is the only way an order can reach the shop. */
+    const res = await rpc('place_order', { items: (o.lines || []).map(function (l) {
+        return { id: l.id, size: l.size || 'regular', qty: l.qty };
+      }), customer: o.customer, payment: o.payment || 'cod', payment_ref: o.paymentRef || '', client_no: o.no });
+    if (res && res.ok) { o.serverTotal = res.total; return res; }
+    throw new Error((res && res.error) || 'order refused');
   }
 
   async function rpc(fn, args) {
