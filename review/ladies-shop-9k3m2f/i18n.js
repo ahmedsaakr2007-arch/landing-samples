@@ -276,6 +276,7 @@ const I18N = (function () {
     'أسعار الخصم': 'Sale prices',
     'حطي سعر بعد الخصم لأي منتج': 'Set a sale price for any product',
     'سعر بعد الخصم': 'Sale price',
+    'لصق قائمة': 'Paste a list',
     'البيانات الناقصة': 'Missing data',
     'اللي محتاجينه من صاحبة المتجر قبل الإطلاق': 'What we need from the shop owner before launch',
     'قبل ما الموقع يتنشر': 'Before the site goes live',

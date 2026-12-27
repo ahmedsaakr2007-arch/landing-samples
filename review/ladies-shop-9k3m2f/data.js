@@ -5,7 +5,7 @@
    ============================================================ */
 
 const LS = (function () {
-  const KEY = 'ladiesShop.v1';
+  const KEY = 'ladiesShop.v2';
 
   const CATEGORIES = [
     { slug: 'heels',   name: 'هيلز',   desc: 'كعب رفيع ومقدمة مدببة — موديلات لكل خروجة.' },
@@ -185,6 +185,30 @@ const LS = (function () {
       const db = read();
       db.products = db.products.filter(p => p.id !== id);
       write();
+    },
+    /* دفعة واحدة: بتتكتب كلها مرة واحدة، واللي مش موجود بيتسيب زي ما هو */
+    applyBulk(changes) {
+      const db = read();
+      let n = 0;
+      (changes || []).forEach(ch => {
+        const p = db.products.find(x => x.id === ch.id);
+        if (!p) return;
+        Object.keys(ch.patch || {}).forEach(k => { p[k] = ch.patch[k]; });
+        if (p.cat === 'bags' || p.cat === 'sets') { p.sizes = null; p.sizesOff = []; }
+        n++;
+      });
+      write();
+      return n;
+    },
+    rawState() { return JSON.stringify(read()); },
+    restoreRaw(raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.products)) return false;
+        cache = parsed;
+        write();
+        return true;
+      } catch (e) { return false; }
     },
     saveSettings(patch) {
       const db = read();

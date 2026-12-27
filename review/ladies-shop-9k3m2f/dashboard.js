@@ -281,6 +281,14 @@
       '</div><p class="note">الصور الحالية لقطات من فيديوهات المحل — بتتستبدل بصور صاحبة المتجر.</p>';
   }
 
+  /* ---------- bulk paste ---------- */
+  function pasteView() {
+    titleEl.textContent = PASTE.t('title');
+    subEl.textContent = PASTE.t('sub');
+    view.innerHTML = '';
+    PASTE.render(view, { toast: toast, onChange: () => pills() });
+  }
+
   /* ---------- orders ---------- */
   function orders() {
     titleEl.textContent = 'الطلبات';
@@ -360,7 +368,7 @@
     bindForm();
   }
 
-  const VIEWS = { overview, products, orders, offers, missing, add: addView };
+  const VIEWS = { overview, products, paste: pasteView, orders, offers, missing, add: addView };
   function paint() {
     if (I18N.isEn()) { I18N.translateDom(view); I18N.translateDom(document.querySelector('.side')); I18N.translateDom(document.querySelector('.topbar')); }
   }
