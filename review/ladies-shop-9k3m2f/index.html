@@ -5,102 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ladies Shop — شياكتك تكمل من هنا</title>
 <meta name="description" content="Ladies Shop — أحذية وشنط حريمي في مدينة 6 أكتوبر. هيلز، شنط، أطقم، سنيكرز وسليبرز بمقاسات 37 لـ 41، والدفع عند الاستلام.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#faf8f8">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 
-<header class="site-header" id="header">
-  <div class="wrap header-inner">
-    <a class="wordmark" href="#/" aria-label="Ladies Shop">
-      <span class="en">Ladies Shop</span>
-      <span class="ar">ليدي شوب</span>
-    </a>
-    <nav class="nav" id="nav">
-      <a href="#/" data-nav="home">الرئيسية</a>
-      <a href="#/c/heels" data-nav="heels">هيلز</a>
-      <a href="#/c/bags" data-nav="bags">شنط</a>
-      <a href="#/c/sets" data-nav="sets">أطقم</a>
-      <a href="#/c/sneakers" data-nav="sneakers">سنيكرز</a>
-      <a href="#/c/slippers" data-nav="slippers">سليبرز</a>
-    </nav>
-    <div class="header-actions">
-      <button class="icon-btn" id="searchBtn" aria-label="بحث">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      </button>
-      <button class="icon-btn" id="cartBtn" aria-label="السلة">
-        <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-        <span class="cart-count" id="cartCount" hidden>0</span>
-      </button>
-      <button class="icon-btn menu-toggle" id="menuBtn" aria-label="القائمة">
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
-
-<div class="mobile-nav" id="mobileNav">
-  <button class="icon-btn close" id="menuClose" aria-label="إغلاق">
-    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-  </button>
-  <a href="#/">الرئيسية</a>
-  <a href="#/c/heels">هيلز</a>
-  <a href="#/c/bags">شنط</a>
-  <a href="#/c/sets">أطقم</a>
-  <a href="#/c/sneakers">سنيكرز</a>
-  <a href="#/c/slippers">سليبرز</a>
-  <a href="#/cart">السلة</a>
-</div>
+<div class="review-bar">نسخة مراجعة — الصور مؤقتة من فيديوهات المحل والأسعار بتتحدد مع صاحبة المتجر <span>·</span> مفيش بيانات تجارية منشورة</div>
 
 <main id="app"></main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="wordmark" style="align-items:flex-start">
-          <span class="en">Ladies Shop</span>
-          <span class="ar">ليدي شوب</span>
-        </div>
-        <p style="margin-top:16px;max-width:32ch">أحذية وشنط حريمي في مدينة 6 أكتوبر. هيلز، شنط، أطقم، سنيكرز وسليبرز.</p>
-      </div>
-      <div>
-        <h4>الأقسام</h4>
-        <ul id="footerCats"></ul>
-      </div>
-      <div>
-        <h4>الطلب</h4>
-        <ul>
-          <li><a id="footerFb" href="#" target="_blank" rel="noopener">الطلب على فيسبوك</a></li>
-          <li><a id="footerWa" href="#" target="_blank" rel="noopener" hidden>واتساب</a></li>
-          <li><a id="footerTel" href="tel:01050097067">01050097067</a></li>
-          <li><a href="#/cart">السلة</a></li>
-          <li>الدفع عند الاستلام</li>
-        </ul>
-      </div>
-      <div>
-        <h4>تابعينا</h4>
-        <ul>
-          <li><a id="footerIg" href="#" target="_blank" rel="noopener">إنستجرام</a></li>
-          <li><a id="footerTt" href="#" target="_blank" rel="noopener">تيك توك</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> Ladies Shop — مدينة 6 أكتوبر، مصر</span>
-      <span>الدفع عند الاستلام · الطلب حاليًا برسالة على فيسبوك</span>
-    </div>
-  </div>
-</footer>
-
-<nav class="bottom-bar" aria-label="تنقل سريع">
-  <ul>
-    <li><a href="#/" data-nav="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9z"/></svg>الرئيسية</a></li>
-    <li><a href="#/shop" data-nav="shop"><svg viewBox="0 0 24 24"><path d="M4 6h7v7H4zM13 6h7v7h-7zM4 15h7v5H4zM13 15h7v5h-7z"/></svg>الأقسام</a></li>
-    <li><a href="#/cart" data-nav="cart"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>السلة<span class="cart-count" id="cartCountMobile" hidden>0</span></a></li>
-    <li><a id="barFb" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v5h4v-5h3l1-4h-4V8z"/></svg>فيسبوك</a></li>
-  </ul>
-</nav>
 
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 <aside class="drawer" id="drawer" aria-label="السلة">
