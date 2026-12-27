@@ -113,6 +113,7 @@ ul{margin:0;padding:0;list-style:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:13px 22px;font-weight:700;font-size:14px;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:.25s var(--ease)}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--sh-2)}
 .btn.rose{background:var(--rose);border-color:var(--rose)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;flex:0 0 auto}
 .btn.rose:hover{background:var(--rose-deep);border-color:var(--rose-deep)}
 .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--line-2)}
 .btn.green{background:var(--green);border-color:var(--green)}
@@ -240,8 +241,6 @@ ul{margin:0;padding:0;list-style:none}
 .progress{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 13px;display:flex;gap:10px;align-items:center;margin-bottom:12px}
 .progress .txt{flex:1;font-size:11px;color:var(--ink-2)}
 .progress .txt b{color:var(--rose-deep)}
-.progress .track{height:5px;border-radius:99px;background:var(--rose-soft);margin-top:6px;overflow:hidden}
-.progress .track i{display:block;height:100%;width:35%;background:var(--rose);border-radius:99px}
 .progress svg{width:20px;height:20px;stroke:var(--rose);fill:none;stroke-width:1.6}
 
 .field{display:grid;gap:5px;margin-bottom:10px}

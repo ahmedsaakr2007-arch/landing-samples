@@ -408,7 +408,7 @@
         (items.length ? (
           '<div class="panel"><div class="panel-head"><h2>منتجات السلة <span class="cnt">' + items.length + '</span></h2></div>' +
             items.map(i => lineHtml(i)).join('') + '</div>' +
-          '<div class="progress">' + ICO.truck + '<div class="txt"><b>الشحن بيتحدد مع تأكيد الطلب</b><div class="track"><i style="width:35%"></i></div></div></div>' +
+          '<div class="progress">' + ICO.truck + '<div class="txt"><b>الشحن بيتحدد مع تأكيد الطلب</b><div>رسوم التوصيل ومدة الوصول بتتأكد على الرسالة قبل الشحن.</div></div></div>' +
           deliveryForm() +
           paymentBlock() +
           summaryBlock(total) +
