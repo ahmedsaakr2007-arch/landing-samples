@@ -1,7 +1,0 @@
-name = "ladies-shop"
-pages_build_output_dir = "."
-
-[[d1_databases]]
-binding = "DB"
-database_name = "ladies-shop-auth"
-database_id = "TO_BE_FILLED"
