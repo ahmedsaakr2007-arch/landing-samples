@@ -44,7 +44,7 @@ function cardHTML(p) {
   return `<article class="card${p.image ? '' : ' card-text-only'}">
     <div class="card-shot">
     <a class="card-media" href="#/p/${encodeURIComponent(p.slug)}" aria-label="${esc(p.name)}">
-      ${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+      ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.brand)} — ${esc(p.name)}" loading="lazy" onerror="this.remove()">` : ''}
       ${!p.in_stock ? '<span class="card-tag">نفدت الكمية</span>' : (p.exclusive ? '<span class="card-tag">حصرياً</span>' : (p.compare_at_cents ? '<span class="card-tag">خصم</span>' : ''))}
     </a>
     <button class="card-quick" type="button" data-quick-add="${esc(p.slug)}" aria-label="أضيفي ${esc(p.name)} إلى السلة" ${p.in_stock ? '' : 'disabled'}>أضيفي إلى السلة</button>
@@ -170,7 +170,7 @@ async function renderProduct(slug) {
     <nav class="crumbs"><a href="#/">الرئيسية</a> / <a href="#/c/${p.category}">${esc(p.category_name)}</a> / ${esc(p.name)}</nav>
   </div>
   <div class="pdp${p.image ? '' : ' pdp-text-only'}">
-    ${p.image ? `<div class="pdp-media"><img src="${esc(p.image)}" alt="" onerror="this.closest('.pdp-media').remove()"></div>` : ''}
+    ${p.image ? `<div class="pdp-media"><img src="${esc(p.image)}" alt="${esc(p.brand)} — ${esc(p.name)}" onerror="this.closest('.pdp-media').remove()"></div>` : ''}
     <div>
       <div class="brand">${esc(p.brand)}</div>
       <h1>${esc(p.name)}</h1>
@@ -244,7 +244,7 @@ async function renderBag() {
   <div class="bag">
     <section>
       ${priced.lines.map(l => `<div class="line">
-        <a href="#/p/${encodeURIComponent(l.slug)}">${l.image ? `<img src="${esc(l.image)}" alt="" onerror="this.remove()">` : ''}</a>
+        <a href="#/p/${encodeURIComponent(l.slug)}">${l.image ? `<img src="${esc(l.image)}" alt="${esc(l.name || l.title || '')}" onerror="this.remove()">` : ''}</a>
         <div><h3>${esc(l.name)}</h3><div class="meta">${esc(l.brand)} · ${esc(l.label)}</div>
           <div class="qty" data-variant="${l.variant_id}"><button data-q="-1" aria-label="أقل">−</button><span>${l.qty}</span><button data-q="1" aria-label="أكثر">+</button></div>
         </div>
