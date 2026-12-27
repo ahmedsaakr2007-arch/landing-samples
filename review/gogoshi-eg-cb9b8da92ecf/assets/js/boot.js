@@ -18,9 +18,14 @@
     var h = el.offsetHeight || 34;
     document.body.style.paddingTop = h + 'px';
     document.documentElement.style.scrollPaddingTop = (h + 92) + 'px';
+    var st = document.createElement('style');
+    st.textContent = '.top,.head,.hdr,header{top:' + h + 'px !important} .sum{top:' + (h + 90) + 'px}';
+    document.head.appendChild(st);
     document.addEventListener('gogoshi:lang', function () {
       el.textContent = (document.documentElement.lang || 'ar').indexOf('en') === 0 ? en : ar;
       document.body.style.paddingTop = (el.offsetHeight || 34) + 'px';
+      var hh = el.offsetHeight || 34;
+      document.querySelectorAll('.top,.head,.hdr,header').forEach(function (n) { n.style.top = hh + 'px'; });
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reviewBar);
