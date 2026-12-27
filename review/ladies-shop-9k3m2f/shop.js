@@ -580,9 +580,10 @@
       '<p class="order-no">رقم الطلب: <strong>' + esc(order.id) + '</strong></p>' +
       '<p style="margin-top:18px;color:var(--ink-soft)">صاحبة المتجر هتكلمك على <strong>' + esc(order.customer.phone) + '</strong> تأكد المقاس والسعر والتوصيل.</p>' +
       '<div class="panel">' +
-        order.items.map(i => '<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px">' +
-          '<span>' + esc(i.name) + ' <span style="color:var(--muted)">· ' + (i.size ? 'مقاس ' + esc(i.size) : 'مقاس واحد') + ' · ' + esc(i.colour) + ' · ' + i.qty + '</span></span>' +
-          '<span>' + (i.unit ? money(i.unit * i.qty) : 'السعر عند الطلب') + '</span></div>').join('') +
+        order.items.map(i => '<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px">' +
+          '<span><span style="font-weight:700">' + esc(i.name) + '</span><br>' +
+            '<span style="color:var(--muted);font-size:12.5px">' + (i.size ? 'مقاس ' + esc(i.size) : 'مقاس واحد') + ' &middot; ' + esc(i.colour) + ' &middot; عدد ' + i.qty + '</span></span>' +
+          '<span style="white-space:nowrap">' + (i.unit ? money(i.unit * i.qty) : 'السعر عند الطلب') + '</span></div>').join('') +
         '<div class="totals" style="margin-top:14px"><div class="grand"><span>الإجمالي</span><span>' + (order.total ? money(order.total) : 'السعر عند الطلب') + '</span></div></div>' +
       '</div>' +
       '<div class="done-actions">' +
