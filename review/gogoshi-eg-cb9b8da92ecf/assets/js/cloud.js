@@ -50,7 +50,8 @@ const GogoCloud = (() => {
   const setStatus = (pass, no, status) => rpc('set_order_status', { pass, order_no: no, new_status: status });
   const saveProducts = (pass, rows) => rpc('admin_save_products', { pass, rows });
   const setAdminPass = (pass, newPass) => rpc('set_admin_pass', { pass, new_pass: newPass });
+  const deleteOrder = (pass, no) => rpc('delete_order', { pass, order_no: no });
 
-  return { products, banners, saveBanners, publicOrders, addOrder, adminOrders, setStatus, saveProducts, setAdminPass,
+  return { products, banners, saveBanners, publicOrders, addOrder, adminOrders, setStatus, saveProducts, setAdminPass, deleteOrder,
            get error() { return lastError; }, set error(e) { lastError = e; } };
 })();
