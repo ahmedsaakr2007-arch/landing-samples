@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة التحكم — Ladies Shop</title>
 <meta name="robots" content="noindex">
+<meta name="turnstile-sitekey" content="">
 <link rel="stylesheet" href="app.css?v=21">
 <style>
   body{background:#f6f4f5;padding-bottom:0}
@@ -126,10 +127,33 @@
 
   .lang-btn{border:1px solid var(--line);background:#fff;color:var(--ink);font:700 10px/1 'Cairo',sans-serif;padding:7px 9px;border-radius:9px;cursor:pointer}
   .lang-btn:hover{border-color:var(--rose);color:var(--rose-deep)}
+
+  /* ---------- بوابة الدخول ---------- */
+  .gate{position:fixed;inset:0;background:#f6f4f5;display:grid;place-items:center;z-index:500;padding:20px}
+  .gate[hidden]{display:none}
+  .gate-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 22px;width:100%;max-width:340px;text-align:center;box-shadow:var(--sh-3)}
+  .gate-card .mk2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:22px;color:var(--ink)}
+  .gate-card h1{font-size:17px;margin:10px 0 4px}
+  .gate-card p{font-size:12px;color:var(--muted);margin-bottom:14px}
+  .gate-card input{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;text-align:center;letter-spacing:.12em;margin-bottom:10px;font-family:inherit}
+  .gate-card input:focus{outline:0;border-color:var(--rose)}
+  .gate-err{color:#c0264b;font-size:11.5px;margin-top:8px}
+  .gate-err[hidden]{display:none}
 </style>
 </head>
 <body>
-<div class="dash">
+<div class="gate" id="gate">
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <div class="mk2">Ladies Shop</div>
+    <h1>لوحة التحكم</h1>
+    <p>اكتبي كود الدخول عشان تفتحي اللوحة</p>
+    <input id="gatePass" type="password" autocomplete="current-password" placeholder="••••••••••••••••" aria-label="كود الدخول">
+    <button class="btn rose block" type="submit">دخول</button>
+    <div class="gate-err" id="gateErr" hidden></div>
+    <div id="gateCaptcha" style="margin-top:10px" hidden></div>
+  </form>
+</div>
+<div class="dash" id="appShell" hidden>
   <aside class="side">
     <div class="brand">
       <span class="mk"><svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.8"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>
@@ -153,6 +177,7 @@
       <span class="av">LS</span>
       <div><b>صاحبة المتجر</b><small>مديرة المتجر</small></div>
     </div>
+  <button id="gateOut" class="mini" style="margin-top:8px;width:100%">قفل اللوحة</button>
   </aside>
 
   <main class="main">
@@ -172,5 +197,86 @@
 <script src="data.js?v=21"></script>
 <script src="paste.js?v=21"></script>
 <script src="dashboard.js?v=21"></script>
+<script>
+/* بوابة الدخول: الكود نفسه مش هنا. الصفحة بتسأل /api/login، والفشل بيتحسب على السيرفر. */
+(function(){
+  var gate = document.getElementById('gate'), shell = document.getElementById('appShell');
+  var form = document.getElementById('gateForm'), pass = document.getElementById('gatePass');
+  var err = document.getElementById('gateErr'), btn = form.querySelector('button[type=submit]');
+  var capBox = document.getElementById('gateCaptcha');
+  var siteKey = (document.querySelector('meta[name=turnstile-sitekey]') || {}).content || '';
+  var capReady = false, widgetId = null;
+
+  function paint(ok){ gate.hidden = !!ok; shell.hidden = !ok; if (!ok) pass.focus(); }
+  function say(msg){ err.textContent = msg; err.hidden = !msg; }
+  function lockUI(on, text){ btn.disabled = !!on; btn.textContent = on ? (text || 'بيفتح...') : 'دخول'; }
+
+  function showCaptcha(){
+    if (capReady || !siteKey) return;
+    capReady = true;
+    capBox.hidden = false;
+    var sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    sc.onload = function(){
+      widgetId = window.turnstile.render(capBox, { sitekey: siteKey, theme: 'light', language: 'ar' });
+    };
+    document.head.appendChild(sc);
+  }
+
+  /* على استضافة ثابتة (نسخة المراجعة) مفيش سيرفر، فالصفحة بتفتح زي الأول.
+     على Cloudflare المسار موجود وبيرد 401، فالبوابة بتشتغل. */
+  fetch('/api/session', { credentials: 'same-origin' })
+    .then(function(r){
+      if (r.status === 404) { paint(true); return null; }
+      return r.json().then(function(d){ paint(!!d.ok); });
+    })
+    .catch(function(){ paint(true); });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    say('');
+    var code = pass.value;
+    if (!code) { say('اكتبي كود الدخول'); return; }
+    var capTok = '';
+    if (widgetId !== null && window.turnstile) capTok = window.turnstile.getResponse(widgetId) || '';
+    lockUI(true);
+    fetch('/api/login', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ passcode: code, turnstileToken: capTok })
+    }).then(function(r){
+      return r.json().then(function(d){ return { status: r.status, d: d }; });
+    }).then(function(res){
+      var d = res.d || {};
+      lockUI(false);
+      if (d.ok) { paint(true); return; }
+      pass.value = '';
+      if (d.locked) {
+        var mins = Math.ceil((d.retryAfter || 0) / 60);
+        say('محاولات كتير غلط. الحساب مقفول ' + mins + ' دقيقة، جرّبي بعدها.');
+        return;
+      }
+      if (d.needCaptcha || d.error === 'captcha') {
+        showCaptcha();
+        say(d.error === 'captcha' ? 'أكملي التحقق اللي تحت وبعدين جرّبي تاني' : 'اكتبي الكود صح + التحقق اللي تحت');
+        return;
+      }
+      if (d.error === 'wrong') {
+        if (d.needCaptcha) showCaptcha();
+        var left = (typeof d.attemptsLeft === 'number') ? d.attemptsLeft : null;
+        say('الكود مش صح' + (left !== null && left > 0 ? ' — فاضل ' + left + ' محاولة قبل القفل' : ''));
+        return;
+      }
+      say('مش قادر أتحقق دلوقتي، جرّبي تاني');
+    }).catch(function(){ lockUI(false); say('مش قادر أوصل للسيرفر، جرّبي تاني'); });
+  });
+
+  var out = document.getElementById('gateOut');
+  if (out) out.addEventListener('click', function(){
+    fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }).then(function(){ paint(false); });
+  });
+})();
+</script>
 </body>
 </html>
