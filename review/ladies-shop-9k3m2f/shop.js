@@ -170,17 +170,14 @@
     '</section>';
   }
 
-  /* شريط أسود: مكان العرض الحقيقي لما يبقى فيه عرض. دلوقتي فيه بيانات المحل الحقيقية بس. */
-  function countdownBar() {
+  /* شريط أسود تحت الأقسام: بيانات المحل الحقيقية، أو عنوان العرض الحقيقي
+     اللي صاحبة المتجر تكتبه. مفيش عداد ولا وقت وهمي. */
+  function infoBar() {
     const offer = LS.settings.offer;
-    if (offer && offer.endsAt) {
+    if (offer && (offer.title || offer.note)) {
       return '<a class="countdown reveal" href="#/shop">' +
-        '<span class="lead"><strong>⚡ ' + esc(offer.title || 'عرض') + '</strong><span>' + esc(offer.note || 'لفترة محدودة') + '</span></span>' +
-        '<span class="timer">' +
-          '<span class="tcol"><b id="cd-h">00</b><i>ساعة</i></span>' +
-          '<span class="tcol"><b id="cd-m">00</b><i>دقيقة</i></span>' +
-          '<span class="tcol"><b id="cd-s">00</b><i>ثانية</i></span>' +
-        '</span>' +
+        '<span class="lead"><strong>' + esc(offer.title || offer.note) + '</strong>' +
+        (offer.title && offer.note ? '<span>' + esc(offer.note) + '</span>' : '') + '</span>' +
         '<span class="go">‹ شوفي العروض</span>' +
       '</a>';
     }
@@ -199,7 +196,7 @@
           trustRow() +
           '<div class="sec-head"><h2>تسوقي حسب</h2><a class="more" href="#/shop">‹ عرض الكل</a></div>' +
           circles('') +
-          countdownBar() +
+          infoBar() +
           '<div class="sec-head"><h2>وصل حديثاً</h2><a class="more" href="#/shop">‹ عرض الكل</a></div>' +
           '<div class="grid">' + items.map(cardHtml).join('') + '</div>' +
         '</div>' +
@@ -780,11 +777,20 @@
     '</div>';
   }
 
+  /* الخصم = فرق السعر الحقيقي اللي المحل حاططه، مش نسبة مخترعة */
+  function cartSavings() {
+    return cart().reduce((sum, i) => {
+      const p = LS.product(i.id);
+      const was = p && p.price, now = p && (p.sale || p.price);
+      return sum + (was && now && was > now ? (was - now) * i.qty : 0);
+    }, 0);
+  }
+
   function summaryBlock(total) {
     return '<div class="sum">' +
       '<div class="r"><span>المجموع الفرعي</span><span>' + (total ? money(total) : 'عند الطلب') + '</span></div>' +
       '<div class="r"><span>الشحن</span><span>بيتأكد على الرسالة</span></div>' +
-      '<div class="r"><span>الخصم</span><span>—</span></div>' +
+      '<div class="r"><span>الخصم</span><span>' + (cartSavings() ? money(cartSavings()) : '—') + '</span></div>' +
       '<div class="r total"><span>الإجمالي</span><span><b>' + (total ? money(total) : 'عند الطلب') + '</b><small>بيتأكد مع صاحبة المتجر</small></span></div>' +
     '</div>';
   }
@@ -815,8 +821,12 @@
   function bindCheckout() {
     const form = document.getElementById('checkoutForm');
     if (!form) return;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn ? submitBtn.innerHTML : '';
+    let saving = false;
     form.addEventListener('submit', e => {
       e.preventDefault();
+      if (saving) return;
       const v = id => (document.getElementById(id).value || '').trim();
       const name = v('cName'), phone = v('cPhone'), city = v('cCity'), area = v('cArea'), address = v('cAddress'), notes = v('cNotes');
       let ok = true;
@@ -829,10 +839,24 @@
         const p = LS.product(i.id);
         return { id: i.id, name: p ? p.name : i.id, size: i.size || '', colour: i.colour, qty: i.qty, unit: (p && (p.sale || p.price)) || 0, image: p ? p.image : '' };
       });
-      const order = LS.addOrder({
-        items, total: items.reduce((s, i) => s + i.unit * i.qty, 0),
-        customer: { name, phone, city: (city || '') + (area ? ' - ' + area : ''), address, notes }
-      });
+      saving = true;
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = 'بيتسجل...'; }
+      let order = null;
+      try {
+        order = LS.addOrder({
+          items, total: items.reduce((s, i) => s + i.unit * i.qty, 0),
+          customer: { name, phone, city: (city || '') + (area ? ' - ' + area : ''), address, notes }
+        });
+      } catch (err) {
+        order = null;
+      }
+      if (!order) {
+        /* الحفظ فشل: السلة بتفضل زي ما هي والعميلة تقدر تحاول تاني */
+        saving = false;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = submitLabel; }
+        toast('مش قادر أسجل الطلب دلوقتي — السلة زي ما هي، جرّبي تاني');
+        return;
+      }
       saveCart([]);
       location.hash = '#/done/' + order.id;
     });
@@ -877,25 +901,6 @@
     };
   }
 
-  /* ---------------- countdown ---------------- */
-  let cdTimer = null;
-  function startCountdown() {
-    clearInterval(cdTimer);
-    const tick = () => {
-      const now = new Date();
-      const end = new Date(now); end.setHours(24, 0, 0, 0);
-      let d = Math.max(0, Math.floor((end - now) / 1000));
-      const h = String(Math.floor(d / 3600)).padStart(2, '0');
-      const m = String(Math.floor((d % 3600) / 60)).padStart(2, '0');
-      const s = String(d % 60).padStart(2, '0');
-      const H = document.getElementById('cd-h'), M = document.getElementById('cd-m'), S = document.getElementById('cd-s');
-      if (!H) { clearInterval(cdTimer); return; }
-      H.textContent = h; M.textContent = m; S.textContent = s;
-    };
-    tick();
-    cdTimer = setInterval(tick, 1000);
-  }
-
   /* ---------------- motion ---------------- */
   let io = null;
   function observe() {
@@ -925,7 +930,7 @@
     renderBadges();
     paintNotifBadge();
     observe();
-    startCountdown();
+    
     if (reopenSheet) { reopenSheet = false; openFilter(); }
     if (head === 'shop' || head === 'c' || head === 'p') window.scrollTo(0, 0);
   }

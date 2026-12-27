@@ -94,8 +94,8 @@ const LS = (function () {
     tiktok: 'ladies.shop21',
     orderPhone: '01050097067',
     whatsapp: { enabled: false, number: '201050097067' },
-    offersBar: 'عروض Ladies Shop مستمرة مبتتنهيش',
-    offersNote: 'موديلات جديدة كل أسبوع — تابعينا على فيسبوك وإنستجرام.'
+    offersBar: '',
+    offersNote: '',
   };
 
   const MISSING = [
@@ -138,8 +138,10 @@ const LS = (function () {
   }
 
   function write() {
-    try { localStorage.setItem(KEY, JSON.stringify(cache)); } catch (e) {}
+    let ok = true;
+    try { localStorage.setItem(KEY, JSON.stringify(cache)); } catch (e) { ok = false; }
     document.dispatchEvent(new CustomEvent('ls:change'));
+    return ok;
   }
 
   function reset() {
@@ -220,6 +222,8 @@ const LS = (function () {
       db.missing[id] = !db.missing[id];
       write();
     },
+    /* الطلب بياخد رقمه من المتجر نفسه، وبنتأكد إنه اتخزن فعلًا
+       قبل ما السلة تتفرغ — لو التخزين فشل بنرمي خطأ والسلة بتفضل زي ما هي. */
     addOrder(order) {
       const db = read();
       db.seq = (db.seq || 1000) + 1;
@@ -227,7 +231,18 @@ const LS = (function () {
       order.date = new Date().toISOString();
       order.status = 'new';
       db.orders.unshift(order);
-      write();
+      const wrote = write();
+      let stored = false;
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+        stored = !!(raw && Array.isArray(raw.orders) && raw.orders.some(o => o && o.id === order.id));
+      } catch (e) { stored = false; }
+      if (!wrote || !stored) {
+        /* رجعنا الحاجة زي ما كانت: مفيش طلب وهمي في الذاكرة */
+        db.orders = db.orders.filter(o => o.id !== order.id);
+        db.seq = db.seq - 1;
+        throw new Error('order-not-saved');
+      }
       return order;
     },
     order(id) { return read().orders.find(o => o.id === id); },

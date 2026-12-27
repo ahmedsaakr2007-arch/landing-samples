@@ -75,7 +75,7 @@
     for (let i = 6; i >= 0; i--) {
       const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
       const next = new Date(d); next.setDate(d.getDate() + 1);
-      days.push({ label: d.toLocaleDateString(I18N.isEn() ? 'en-GB' : 'ar-EG', { weekday: 'short' }), n: orders.filter(o => { const t = new Date(o.date); return t >= d && t < next; }).length });
+      days.push({ label: d.toLocaleDateString(I18N.isEn() ? 'en-GB' : 'ar-EG-u-nu-latn', { weekday: 'short' }), n: orders.filter(o => { const t = new Date(o.date); return t >= d && t < next; }).length });
     }
 
     const catParts = LS.CATEGORIES.map((c, i) => ({
@@ -113,10 +113,10 @@
       '<div class="panel" style="margin-bottom:12px"><div class="panel-head"><div><h2>أحدث الطلبات</h2><div class="sub">آخر الطلبات اللي جاية من المتجر</div></div>' +
         '<button class="mini" data-go="orders">عرض الكل ←</button></div>' +
         (recent.length ? '<table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>المنتج</th><th>التاريخ</th><th>المبلغ</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>' +
-          recent.map(o => '<tr><td><b>' + esc(o.id) + '</b><div class="sub2" style="color:var(--muted);font-size:9px">' + new Date(o.date).toLocaleString(I18N.isEn() ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div></td>' +
+          recent.map(o => '<tr><td><b>' + esc(o.id) + '</b><div class="sub2" style="color:var(--muted);font-size:9px">' + new Date(o.date).toLocaleString(I18N.isEn() ? 'en-GB' : 'ar-EG-u-nu-latn', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div></td>' +
             '<td>' + esc(o.customer.name) + '<div style="font-size:9px;color:var(--muted)">' + esc(o.customer.phone) + '</div></td>' +
             '<td>' + o.items.map(i => (i.image ? '<img class="thumb" style="width:22px;height:22px;border-radius:6px;object-fit:cover;vertical-align:middle;margin-inline-end:4px" src="' + esc(i.image) + '" alt="">' : '') + esc(i.name)).join('، ') + '</td>' +
-            '<td style="font-size:9.5px;color:var(--muted)">' + new Date(o.date).toLocaleDateString(I18N.isEn() ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'short' }) + '</td>' +
+            '<td style="font-size:9.5px;color:var(--muted)">' + new Date(o.date).toLocaleDateString(I18N.isEn() ? 'en-GB' : 'ar-EG-u-nu-latn', { day: 'numeric', month: 'short' }) + '</td>' +
             '<td>' + (o.total ? money(o.total) : '<span style="color:var(--muted)">عند الطلب</span>') + '</td>' +
             '<td><span class="pill ' + o.status + '">' + STATUS[o.status] + '</span></td>' +
             '<td><button class="mini" data-go="orders">•••</button></td></tr>').join('') +
@@ -295,7 +295,7 @@
     subEl.textContent = 'تابعي كل طلب من الاستلام لحد التوصيل';
     view.innerHTML = '<div class="panel"><div class="panel-head"><div><h2>كل الطلبات (' + LS.orders.length + ')</h2><div class="sub">غيّري الحالة من القائمة</div></div></div>' +
       (LS.orders.length ? '<table><thead><tr><th>الطلب</th><th>العميل</th><th>التفاصيل</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>' +
-        LS.orders.map(o => '<tr><td><b>' + esc(o.id) + '</b><div style="font-size:9px;color:var(--muted)">' + new Date(o.date).toLocaleString(I18N.isEn() ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div></td>' +
+        LS.orders.map(o => '<tr><td><b>' + esc(o.id) + '</b><div style="font-size:9px;color:var(--muted)">' + new Date(o.date).toLocaleString(I18N.isEn() ? 'en-GB' : 'ar-EG-u-nu-latn', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div></td>' +
           '<td>' + esc(o.customer.name) + '<div style="font-size:9px;color:var(--muted)">' + esc(o.customer.phone) + '</div><div style="font-size:9px;color:var(--muted)">' + esc(o.customer.city) + '</div></td>' +
           '<td style="font-size:10px">' + o.items.map(i => esc(i.name) + ' <span style="color:var(--muted)">· ' + (i.size ? 'مقاس ' + esc(i.size) : 'مقاس واحد') + ' · ' + esc(i.colour) + ' ×' + i.qty + '</span>').join('<br>') + '</td>' +
           '<td>' + (o.total ? money(o.total) : '<span style="color:var(--muted)">عند الطلب</span>') + '</td>' +
