@@ -1,0 +1,104 @@
+{
+  "settings": {
+    "whatsapp": "",
+    "phone": "",
+    "currency": "OMR",
+    "deliveryFee": 0,
+    "freeDeliveryOver": 0,
+    "areas": [
+      "الخوير",
+      "الحيل",
+      "العذيبة",
+      "القرم",
+      "السيب"
+    ],
+    "instagram": "3sdonuts",
+    "hoursAlwaysOpen": true,
+    "hoursOpen": "00:00",
+    "hoursClose": "24:00",
+    "freeDeliveryEnabled": false,
+    "freeDeliveryLine": "",
+    "instapayNumber": "",
+    "vodafoneNumber": "",
+    "areasEn": [
+      "Al Khuwair",
+      "Al Hail",
+      "Azaiba",
+      "Qurum",
+      "Seeb"
+    ]
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "name": "Donuts",
+      "nameAr": "دونتس"
+    },
+    {
+      "id": "drinks",
+      "name": "Coffee",
+      "nameAr": "قهوة"
+    },
+    {
+      "id": "boxes",
+      "name": "Boxes",
+      "nameAr": "بوكسات"
+    }
+  ],
+  "products": [
+    {
+      "id": "fresh-donuts",
+      "name": "Fresh donuts",
+      "nameAr": "دونت طازجة",
+      "category": "standard",
+      "price": 0,
+      "mini": 0,
+      "desc": "تُعمل كل يوم في المطبخ، وتتغطى بالجلاز والصوصات.",
+      "descEn": "",
+      "tag": "",
+      "image": "images/products/slot.jpg",
+      "available": true
+    },
+    {
+      "id": "weekly-flavour",
+      "name": "Flavour of the week",
+      "nameAr": "نكهة الأسبوع",
+      "category": "standard",
+      "price": 0,
+      "mini": 0,
+      "desc": "نكهة محدودة بتنزل كل أسبوع وتتقفل بكمية.",
+      "descEn": "",
+      "tag": "",
+      "image": "images/products/slot.jpg",
+      "available": true
+    },
+    {
+      "id": "specialty-coffee",
+      "name": "Specialty coffee",
+      "nameAr": "قهوة مختصة",
+      "category": "drinks",
+      "price": 0,
+      "mini": 0,
+      "desc": "قهوة مختصة بتتقدم مع الدونتس في كل الفروع.",
+      "descEn": "",
+      "tag": "",
+      "image": "images/products/slot.jpg",
+      "available": true
+    },
+    {
+      "id": "catering-box",
+      "name": "Catering box",
+      "nameAr": "بوكس كيترنج",
+      "category": "boxes",
+      "price": 0,
+      "mini": 0,
+      "desc": "بوكس للمناسبات والشركات، بالحجز قبل الوقت.",
+      "descEn": "",
+      "tag": "",
+      "image": "images/products/slot.jpg",
+      "available": true
+    }
+  ],
+  "bundles": [],
+  "banners": {}
+}

@@ -1,0 +1,47 @@
+/* ============================================================
+   Gogoshi — single place for colour AND the section treatments
+   that depend on it. Change a token here and the banner, the
+   strips, the tiles, the shadows and the footer all re-tune
+   with it. Layout lives in style.css and does not move.
+   Palette: the mockup's own pink system.
+   ============================================================ */
+:root{
+  /* brand — 3RD Street is a black-and-white mark, so the system is ink on paper */
+  --pink:#111111;          /* primary action */
+  --pink-2:#2b2b2b;        /* lighter step, gradient end */
+  --pink-deep:#000000;     /* pressed / text on tint */
+  --pink-soft:#f1f1f1;     /* tint fill */
+  --pink-wash:#fafafa;     /* faintest wash */
+  --pink-line:#e6e6e6;     /* hairline on tint */
+
+  /* the hero banner is its own three-stop ramp */
+  --hero-a:#0b0b0b;
+  --hero-b:#1c1c1c;
+  --hero-c:#2f2f2f;
+
+  /* surfaces */
+  --bg:#ffffff;
+  --card:#ffffff;
+  --cream:#f6f6f6;
+  --top-a:#ffffff;
+  --ph-tint:#f4f4f4;
+
+  /* text */
+  --ink:#111111;
+  --ink-2:#3d3d3d;
+  --muted:#8c8c8c;
+  --line:#e8e8e8;
+
+  /* neutral shadows */
+  --sh-tint:rgba(0,0,0,.06);
+  --sh-tint-2:rgba(0,0,0,.12);
+  --brand-glow:rgba(0,0,0,.28);
+  --heart-line:#d8d8d8;
+  --danger:#b3261e;
+
+  /* footer */
+  --footer-bg:#0d0d0d;
+  --footer-line:#262626;
+  --footer-ink:#ededed;
+  --footer-muted:#9a9a9a;
+
