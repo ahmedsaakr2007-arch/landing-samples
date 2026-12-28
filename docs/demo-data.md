@@ -51,6 +51,25 @@ the instance is running, so it says both which data it has and how old it is.
 Rebuild every pack in the same pass: a set of packs stamped with different days
 is a set of demos showing different weeks.
 
+## Publishing a pack is only half the refresh
+
+An app downloads its pack once, when its instance starts, and keeps that copy for
+the instance's lifetime. Publishing a new pack does not reach a demo that is
+already running: the probe keeps answering the old date until that instance is
+replaced, which happens on its own schedule and not on ours. So a refresh has two
+halves, publishing the pack and waiting for the instances to pick it up, and only
+the first is automatic. A rebuilt pack can sit there for days behind a probe that
+still reads the old date; that is a delay, not a failed publish. Check the file
+itself before believing the probe, and treat an app that is still on the old date
+a day later as an instance something is keeping warm.
+
+## Run the script, never the seed file
+
+ExamHall's and ParcelWay's `data/seed.py` have no `__main__` block. Running the
+file does nothing at all and exits successfully, which looks exactly like a seed
+that worked. `scripts/make_pack.py` calls each app's `seed()` function directly for
+that reason, and it is the only supported way to build a pack.
+
 ## Rules that came out of the walks
 
 - A proof value never sits where a buyer can see it: the date belongs in the
