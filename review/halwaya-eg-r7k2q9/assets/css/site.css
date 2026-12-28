@@ -326,3 +326,4 @@ html{overflow-x:hidden}
 .hero__body h2{font-size:30px;margin-block:6px 10px}
 .search input{min-height:44px}
 .catbar a,.catbar button{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:899px){.ftr__grid a{min-height:44px;display:inline-flex;align-items:center}}
