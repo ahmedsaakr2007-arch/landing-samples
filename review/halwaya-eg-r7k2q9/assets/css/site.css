@@ -309,3 +309,18 @@ html{overflow-x:hidden}
 .toolbar,.toolbar>*{min-width:0}
 .chips{max-width:100%}
 .select{min-width:0;max-width:100%}
+
+/* ---- design pass, 28 Dec 2026: type floor 14px, 44px tap targets, search fit ---- */
+.logo small,.locbtn span,.count,.eyebrow,.tabbar a,.pill,.card__badge,.card__stock,.sec__all,.crumb,.ftr h3,.ftr__bottom,.notice,.areas small{font-size:14px}
+.locbtn b,.tool,.langlbl,.catbar a,.cat__b small,.card__meta,.card__price s,.card__add,.select,.select select,.pdp__note,.picker__item small,.line__meta,.line__rm,.bmap__note{font-size:14px}
+.count{min-width:20px;height:20px;line-height:20px}
+.pill,.card__add,.select select{min-height:44px}
+.sec__all{display:inline-flex;align-items:center;min-height:44px}
+.search button{width:44px;height:44px}
+.search{min-height:44px}
+.tabbar a{min-height:44px}
+.card__add{min-height:44px}
+.hdr__in .search{flex:1 1 140px;min-width:0}
+.hdr__in .search input{width:auto;flex:1 1 0;min-width:0}
+@media(max-width:430px){.card__add{padding:0 10px;font-size:14px;min-height:44px}.card__price{font-size:14px}}
+.hero__body h2{font-size:30px;margin-block:6px 10px}
