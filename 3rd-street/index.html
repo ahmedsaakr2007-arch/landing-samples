@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="image" href="images/hero-group-wide.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="images/products/slot.jpg" type="image/webp" fetchpriority="high">
 <style>
 /* ============================================================
    3RD Street — single place for colour AND the section treatments
@@ -451,8 +451,8 @@ footer .bottom{border-top:1px solid var(--footer-line);margin-top:24px;padding-t
 .hero-in{grid-template-columns:1fr 1fr;padding:34px 34px 30px;min-height:300px;gap:16px}
 .hero-art{display:none}
 .hero-bg{display:none}
-.hero-photo{position:absolute;top:0;bottom:0;left:0;width:64%;background:url(../../images/hero-group-wide.png) left center/cover no-repeat;z-index:0}
-@media (max-width:720px){.hero-photo{background-image:url(../../images/hero-group.png);background-position:left center;width:58%}
+.hero-photo{position:absolute;top:0;bottom:0;left:0;width:64%;background:url(../../images/products/slot.jpg) left center/cover no-repeat;z-index:0}
+@media (max-width:720px){.hero-photo{background-image:url(../../images/products/slot.jpg);background-position:left center;width:58%}
   .hero::before{-webkit-mask-image:linear-gradient(90deg,transparent 40%,rgba(0,0,0,.5) 54%,#000 68%);mask-image:linear-gradient(90deg,transparent 40%,rgba(0,0,0,.5) 54%,#000 68%)}}
 .hero-photo::after{content:none}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,var(--hero-a) 0%,var(--hero-b) 52%,var(--hero-c) 100%);-webkit-mask-image:linear-gradient(90deg,transparent 34%,rgba(0,0,0,.55) 45%,#000 56%);mask-image:linear-gradient(90deg,transparent 34%,rgba(0,0,0,.55) 45%,#000 56%)}
@@ -885,7 +885,7 @@ html.no-motion .hero{--drift:0px!important}
     const cta = document.getElementById('heroCta');
     cta.textContent = (e.cta || b.cta_label || 'اطلب الآن') + ' ←';
     cta.href = b.cta_href || 'menu.html';
-    const src = b.image || (prod && prod.image) || 'images/hero-group-wide.png';
+    const src = b.image || (prod && prod.image) || 'images/products/slot.jpg';
     const webp = src.replace(/\.png$/i, '.webp');
     const iw = (prod && prod.w) ? prod.w : 900, ih = (prod && prod.h) ? prod.h : 334;
     const first = i === 0;
