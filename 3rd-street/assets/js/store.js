@@ -1,16 +1,16 @@
 /* 3RD Street store - one data layer shared by the customer site and the dashboard */
 const GogoStore = (() => {
   const K = {
-    cart: '3rdstreet_cart_v1',
+    cart: '3rdstreet_cart_v2',
     orders: '3rdstreet_orders_v1',
-    products: '3rdstreet_products_v2',
-    settings: '3rdstreet_settings_v1',
+    products: '3rdstreet_products_v5',
+    settings: '3rdstreet_settings_v2',
     customer: '3rdstreet_customer_v1',
-    banners: '3rdstreet_banners_v1',
-    bannersEn: '3rdstreet_banners_en_v1'
+    banners: '3rdstreet_banners_v2',
+    bannersEn: '3rdstreet_banners_en_v2'
   };
   let catalog = null;
-  const CK = '3rdstreet_catalog_v3';
+  const CK = '3rdstreet_catalog_v5';
 
   const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
   const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
