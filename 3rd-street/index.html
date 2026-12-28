@@ -932,19 +932,19 @@ html.no-motion .hero{--drift:0px!important}
     const next = dx < 0 ? (si + 1) % slides.length : (si - 1 + slides.length) % slides.length;
     byHand(next);
   }, { passive: true });
-  const icons = { standard: 'images/products/menu/classic-glazed.png', premium: 'images/products/menu/cloud-cake.png', special: 'images/products/menu/double-sauce.png', boxes: 'images/products/menu/share-box-16.png', all: 'images/products/menu/classic-glazed.png' };
+  const icons = { standard: 'images/products/slot.jpg', premium: 'images/products/slot.jpg', special: 'images/products/slot.jpg', boxes: 'images/products/slot.jpg', all: 'images/products/slot.jpg' };
   const cats = [{ id: 'all', name: 'الكل' }].concat(cat.categories);
   const catsEl = document.getElementById('cats');
   const inline = document.getElementById('catInline');
   const inlineGrid = document.getElementById('catGrid');
   const inlineTitle = document.getElementById('catTitle');
   catsEl.innerHTML = cats.map(function (c) {
-    return '<button type="button" class="cat" data-cat="' + c.id + '"><span class="ic"><img src="' + (icons[c.id] || 'images/products/menu/classic-glazed.png') + '" alt=""></span><span>' + (c.id === 'all' ? GogoI18N.t('الكل', 'All') : GogoI18N.catName(c)) + '</span></button>';
+    return '<button type="button" class="cat" data-cat="' + c.id + '"><span class="ic"><img src="' + (icons[c.id] || 'images/products/slot.jpg') + '" alt=""></span><span>' + (c.id === 'all' ? GogoI18N.t('الكل', 'All') : GogoI18N.catName(c)) + '</span></button>';
   }).join('');
   let openCat = null;
   document.addEventListener('3rdstreet:lang', function () {
     catsEl.innerHTML = cats.map(function (c) {
-      return '<button type="button" class="cat' + (openCat === c.id ? ' on' : '') + '" data-cat="' + c.id + '"><span class="ic"><img src="' + (icons[c.id] || 'images/products/menu/classic-glazed.png') + '" alt=""></span><span>' + (c.id === 'all' ? GogoI18N.t('الكل', 'All') : GogoI18N.catName(c)) + '</span></button>';
+      return '<button type="button" class="cat' + (openCat === c.id ? ' on' : '') + '" data-cat="' + c.id + '"><span class="ic"><img src="' + (icons[c.id] || 'images/products/slot.jpg') + '" alt=""></span><span>' + (c.id === 'all' ? GogoI18N.t('الكل', 'All') : GogoI18N.catName(c)) + '</span></button>';
     }).join('');
     if (openCat) showCat(openCat);
   });

@@ -1,11 +1,12 @@
 /* 3RD Street cloud layer - Supabase (free project). Falls back to local data if unreachable. */
 const GogoCloud = (() => {
-  const URL = 'https://npxhxytloekzzlacahto.supabase.co';
-  const KEY = 'sb_publishable_s13kT6dyUvVI33SIDKsHaQ_fIo2GTBN';
+  const URL = '';
+  const KEY = '';
   const H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
   let lastError = null;
 
   async function products() {
+    if (!URL) throw new Error('cloud off');
     const r = await fetch(URL + '/rest/v1/products?select=*&order=sort.asc', { headers: H, cache: 'no-store' });
     if (!r.ok) throw new Error('products ' + r.status);
     const rows = await r.json();
@@ -36,6 +37,7 @@ const GogoCloud = (() => {
   }
 
   async function banners() {
+    if (!URL) throw new Error('cloud off');
     const r = await fetch(URL + '/rest/v1/banners?select=*&order=sort.asc', { headers: H, cache: 'no-store' });
     if (!r.ok) throw new Error('banners ' + r.status);
     const rows = await r.json();
