@@ -23,7 +23,14 @@ shipped in its own repo, it downloads its pack:
 
 ## Refreshing the data
 
-1. Regenerate `demo-data/<app>.db`.
+1. Regenerate `demo-data/<app>.db` with the script, never by hand:
+
+       python3 scripts/make_pack.py platewise ../demo/13-meal-planner
+
+   It runs the app's own `data/seed.py`, stamps the `demo_pack` row with the day
+   the pack was built and writes the file here. Stamping is part of the script
+   because the row is not something the seed knows about: the first hand-built
+   pack that got regenerated lost it and the app started answering `{"pack": null}`.
 2. Commit it here. One commit, one Pages publish.
 
 No app is rebuilt. The next instance each app starts downloads the new pack.
