@@ -48,7 +48,7 @@
  "products": [
   {
    "id": "fresh-donuts",
-   "name": "Fresh donuts",
+   "name": "دونت طازجة",
    "nameAr": "دونت طازجة",
    "category": "standard",
    "price": 0,
@@ -57,11 +57,12 @@
    "descEn": "",
    "tag": "best",
    "image": "images/products/slot.jpg",
-   "available": true
+   "available": true,
+   "nameEn": "Fresh donut"
   },
   {
    "id": "weekly-flavour",
-   "name": "Flavour of the week",
+   "name": "نكهة الأسبوع",
    "nameAr": "نكهة الأسبوع",
    "category": "standard",
    "price": 0,
@@ -70,11 +71,12 @@
    "descEn": "",
    "tag": "",
    "image": "images/products/slot.jpg",
-   "available": true
+   "available": true,
+   "nameEn": "Flavour of the week"
   },
   {
    "id": "specialty-coffee",
-   "name": "Specialty coffee",
+   "name": "قهوة مختصة",
    "nameAr": "قهوة مختصة",
    "category": "drinks",
    "price": 0,
@@ -83,11 +85,12 @@
    "descEn": "",
    "tag": "best",
    "image": "images/products/slot.jpg",
-   "available": true
+   "available": true,
+   "nameEn": "Specialty coffee"
   },
   {
    "id": "catering-box",
-   "name": "Catering box",
+   "name": "بوكس كيترنج",
    "nameAr": "بوكس كيترنج",
    "category": "boxes",
    "price": 0,
@@ -96,7 +99,8 @@
    "descEn": "",
    "tag": "",
    "image": "images/products/slot.jpg",
-   "available": true
+   "available": true,
+   "nameEn": "Catering box"
   }
  ],
  "bundles": [],
