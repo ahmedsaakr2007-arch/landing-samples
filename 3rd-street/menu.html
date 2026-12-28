@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" style="background:#fff8f6">
+<html lang="ar" dir="rtl" style="background:#ffffff">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,24 +18,24 @@
    ============================================================ */
 :root{
   /* brand */
-  --pink:#ec3a6e;          /* primary action */
-  --pink-2:#f8608c;        /* lighter step, gradient end */
-  --pink-deep:#d32759;     /* pressed / text on tint */
-  --pink-soft:#ffe6ec;     /* tint fill */
-  --pink-wash:#fff2f5;     /* faintest wash */
-  --pink-line:#ffd6e0;     /* hairline on tint */
+  --pink:#111111;          /* primary action */
+  --pink-2:#2b2b2b;        /* lighter step, gradient end */
+  --pink-deep:#000000;     /* pressed / text on tint */
+  --pink-soft:#f1f1f1;     /* tint fill */
+  --pink-wash:#fafafa;     /* faintest wash */
+  --pink-line:#e6e6e6;     /* hairline on tint */
 
   /* the hero banner is its own three-stop ramp, not a single colour */
-  --hero-a:#f5356b;
-  --hero-b:#fb5f86;
-  --hero-c:#ff87a5;
+  --hero-a:#0b0b0b;
+  --hero-b:#1c1c1c;
+  --hero-c:#2f2f2f;
 
   /* surfaces */
-  --bg:#fff8f6;
+  --bg:#ffffff;
   --card:#fff;
   --cream:#fdf1ec;
-  --top-a:#fff6f3;
-  --ph-tint:#fff7f9;
+  --top-a:#ffffff;
+  --ph-tint:#f7f7f7;
 
   /* text */
   --ink:#2e1f1a;
@@ -44,9 +44,9 @@
   --line:#f3e2dd;
 
   /* tinted shadows — the pink system glows, it does not grey */
-  --sh-tint:rgba(214,120,140,.12);
-  --sh-tint-2:rgba(214,120,140,.20);
-  --brand-glow:rgba(236,58,110,.35);
+  --sh-tint:rgba(0,0,0,.12);
+  --sh-tint-2:rgba(0,0,0,.20);
+  --brand-glow:rgba(17,17,17,.35);
   --heart-line:#e0b6c1;
   --danger:#d0556f;
 
@@ -105,7 +105,7 @@ p{margin:0 0 .8em}
   .dtop .left{min-width:0}
 }
 /* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:70;background:linear-gradient(180deg,var(--top-a),var(--bg) 70%,var(--bg));backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(214,120,140,.06)}
+.top{position:sticky;top:0;z-index:70;background:linear-gradient(180deg,var(--top-a),var(--bg) 70%,var(--bg));backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.06)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:76px}
 .brand{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 auto}
 .brand .word{font-weight:800;font-size:26px;letter-spacing:-.02em;color:var(--pink-deep);display:flex;align-items:center;gap:8px}
@@ -219,7 +219,7 @@ p{margin:0 0 .8em}
   .tabbar a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .tabbar a.on{color:var(--pink)}
   .tabbar .mid{flex:0 0 62px}
-  .tabbar .mid .bump{width:56px;height:56px;border-radius:50%;background:var(--pink);display:grid;place-items:center;margin-top:-26px;box-shadow:0 8px 20px rgba(236,58,110,.4)}
+  .tabbar .mid .bump{width:56px;height:56px;border-radius:50%;background:var(--pink);display:grid;place-items:center;margin-top:-26px;box-shadow:0 8px 20px rgba(17,17,17,.4)}
   .tabbar .mid .bump svg{stroke:#fff;width:26px;height:26px}
   body{padding-bottom:74px}
 }
@@ -378,7 +378,7 @@ footer .bottom{border-top:1px solid var(--footer-line);margin-top:24px;padding-t
 .pcard .ratepill{top:12px;inset-inline-end:12px;z-index:3}
 .pcard .tagpill{bottom:8px;inset-inline-start:12px;z-index:3}
 .pcard .ph .phlink img{mix-blend-mode:multiply}
-.pcard .ph .blob{background:radial-gradient(circle at 50% 42%,#ffe1e9 0%,#fff0f4 62%,#fff 100%)}
+.pcard .ph .blob{background:radial-gradient(circle at 50% 42%,#ededed 0%,#f7f7f7 62%,#fff 100%)}
 .pcard .ph .blob{inset:10% 6% 4%}
 .pcard .ph .phlink{padding:16% 14% 8%}
 
@@ -490,8 +490,8 @@ footer .bottom{border-top:1px solid var(--footer-line);margin-top:24px;padding-t
 .hero-copy{transition:opacity .18s ease}
 
 /* navigation: paint the brand background instantly, no cross-fade between documents */
-html{background:#fff8f6}
-html,body{background-color:#fff8f6}
+html{background:#ffffff}
+html,body{background-color:#ffffff}
 
 /* hero slide subtitle: fits inside the banner on phones, never cut mid-line */
 @media(max-width:720px){
@@ -702,7 +702,7 @@ html.no-motion .hero{--drift:0px!important}
 <body>
 <header class="top"><div class="wrap">
   <a class="iconbtn" href="index.html#promo" aria-label="العروض"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 003.4 0"/></svg></a>
-  <a class="brand" href="index.html"><span class="word"><svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ec3a6e"/><circle cx="20" cy="20" r="6" fill="#fff8f6"/></svg>3RD Street</span><span class="sub">DONUTS · MUSCAT</span></a>
+  <a class="brand" href="index.html"><span class="word"><svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#111111"/><circle cx="20" cy="20" r="6" fill="#ffffff"/></svg>3RD Street</span><span class="sub">DONUTS · MUSCAT</span></a>
   <a class="iconbtn" href="cart.html" aria-label="السلة"><svg viewBox="0 0 24 24"><path d="M6 2l1.5 3h9L18 2"/><path d="M3.5 6h17l-1.6 10.2a2 2 0 01-2 1.8H7.1a2 2 0 01-2-1.8z"/></svg><span class="badge" data-cart-count>0</span></a>
 </div></header>
 <div class="clockbar"><div class="wrap" data-shopclock></div></div>
@@ -805,4 +805,6 @@ html.no-motion .hero{--drift:0px!important}
   }
 })();
 </script>
+
+<div id="sample-chip" style="position:fixed;inset-inline:auto;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;background:#111;color:#fff;font-weight:700;font-size:12px;padding:9px 16px;border-radius:999px;opacity:.92;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap;direction:rtl">نموذج تصميم · مش الموقع الرسمي</div>
 </body></html>
