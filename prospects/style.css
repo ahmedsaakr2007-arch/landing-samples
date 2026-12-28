@@ -69,3 +69,7 @@ footer p{margin:0;font-size:12px;line-height:1.9;color:var(--muted);max-width:70
   letter-spacing:-.4px;padding-bottom:10px;border-bottom:1px solid var(--line);
 }
 .sec:first-of-type{margin-top:0}
+
+.badge.warn{color:#8a1f1f;background:#fdeceb;border-color:#f3c6c2}
+.defect{margin:0 0 14px;font-size:12.5px;line-height:1.9;color:#7a3b36;background:#fdf5f4;border:1px solid #f3d9d5;border-radius:10px;padding:9px 11px}
+.defect b{color:#8a1f1f}
