@@ -10,7 +10,7 @@ const GogoStore = (() => {
     bannersEn: '3rdstreet_banners_en_v2'
   };
   let catalog = null;
-  const CK = '3rdstreet_catalog_v5';
+  const CK = '3rdstreet_catalog_v6';
 
   const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } };
   const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -97,7 +97,7 @@ const GogoStore = (() => {
       return out;
     }
     return {
-      products: (cloudProducts && cloudProducts.length) ? withCloud(cloudProducts) : (savedProducts || base.products),
+      products: (cloudProducts && cloudProducts.length) ? withCloud(cloudProducts) : ((savedProducts && savedProducts.length) ? savedProducts : base.products),
       categories: base.categories,
       bundles: base.bundles,
       settings: settings,
