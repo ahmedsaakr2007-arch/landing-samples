@@ -56,7 +56,6 @@ def main() -> int:
     ap.add_argument("app", choices=sorted(APPS))
     ap.add_argument("repo", nargs="?", help="path to the app's repo (default: ../demo/<repo>)")
     ap.add_argument("--when", default=date.today().strftime("%-d %b %Y"), help='stamp text, default today as "28 Dec 2026"')
-    ap.add_argument("--keep", action="store_true", help="leave the seed's own database in the repo")
     args = ap.parse_args()
 
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -64,23 +63,20 @@ def main() -> int:
     if not os.path.isdir(os.path.join(repo, "data")):
         raise SystemExit(f"{repo} does not look like an app repo")
 
-    before = {}
-    for name in os.listdir(repo):
-        if name.endswith(".db"):
-            before[name] = os.path.getmtime(os.path.join(repo, name))
+    scratch = tempfile.mkdtemp(prefix=f"pack-{args.app}-")
+    target = os.path.join(scratch, f"{args.app}.db")
+    env = dict(os.environ, PYTHONPATH=repo + os.pathsep + os.environ.get("PYTHONPATH", ""))
 
+    # Call the app's own seed function rather than running seed.py as a script: a
+    # few apps' seed.py has no __main__ block, and running it would quietly do
+    # nothing at all.
+    runner = "import sys, os; sys.path.insert(0, os.getcwd()); from data.seed import seed; seed(sys.argv[1])"
     print(f"seeding {args.app} from {repo}")
-    subprocess.run([sys.executable, os.path.join("data", "seed.py")], cwd=repo, check=True)
+    subprocess.run([sys.executable, "-c", runner, target], cwd=repo, check=True, env=env)
+    if not os.path.exists(target):
+        raise SystemExit("the app's seed() wrote no database at the path it was given")
 
-    produced = None
-    for name in os.listdir(repo):
-        if not name.endswith(".db"):
-            continue
-        path = os.path.join(repo, name)
-        if name not in before or os.path.getmtime(path) > before[name]:
-            produced = path
-    if produced is None:
-        raise SystemExit("the seed did not leave a new .db in the repo; teach this script where it writes")
+    produced = target
 
     out = os.path.join(here, "demo-data", f"{args.app}.db")
     with tempfile.TemporaryDirectory() as tmp:
@@ -89,11 +85,7 @@ def main() -> int:
         _stamp(staged, args.when)
         shutil.copy2(staged, out)
 
-    if not args.keep:
-        if os.path.basename(produced) in before:
-            print(f"note: the seed also rewrote {produced}; the repo's own copy is now reseeded")
-        else:
-            os.remove(produced)  # only existed because we ran the seed
+    shutil.rmtree(scratch, ignore_errors=True)
 
     size = os.path.getsize(out)
     con = sqlite3.connect(out)

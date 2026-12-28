@@ -38,6 +38,19 @@ No app is rebuilt. The next instance each app starts downloads the new pack.
 The old path (nine app deployments per refresh) is retired. It was nine builds for a
 data change, and it collided with the one-build budget. Do not bring it back.
 
+## What a pack date means
+
+A pack has a build date and nothing inside it rebases at load. An app that seeds
+from its pack shows the dates the pack was built with, so such a demo is exactly
+as old as its pack: two days after the build it is showing a two-day-old week,
+and a month later it is showing a month-old one. That is why the refresh exists,
+and it is the first thing to check when a demo looks stale but nothing was
+deployed. `curl https://<app>.vercel.app/api/__pack` answers with the build day
+the instance is running, so it says both which data it has and how old it is.
+
+Rebuild every pack in the same pass: a set of packs stamped with different days
+is a set of demos showing different weeks.
+
 ## Rules that came out of the walks
 
 - A proof value never sits where a buyer can see it: the date belongs in the
