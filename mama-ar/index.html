@@ -132,15 +132,15 @@
       if (r.top < vh * 0.94 && r.bottom > 0) el.classList.add('in');
     }
   };
-  const top = document.getElementById('top');
+  const topbar = document.getElementById('top');
   let last = 0, ticking = false;
   const onScroll = () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
       const y = scrollY;
-      top.classList.toggle('hide', y > 120 && y > last);
-      top.classList.toggle('solid', y > 40);
+      topbar.classList.toggle('hide', y > 120 && y > last);
+      topbar.classList.toggle('solid', y > 40);
       last = y;
       show();
       ticking = false;
