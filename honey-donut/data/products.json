@@ -1,0 +1,114 @@
+{
+ "settings": {
+  "whatsapp": "201141799599",
+  "phone": "201141799599",
+  "currency": "EGP",
+  "deliveryFee": 15,
+  "freeDeliveryOver": 300,
+  "areas": [
+   "مدينة نصر",
+   "القاهرة"
+  ],
+  "instagram": "honeydonut",
+  "hoursAlwaysOpen": false,
+  "hoursOpen": "10:00",
+  "hoursClose": "23:00",
+  "freeDeliveryEnabled": true,
+  "freeDeliveryLine": "توصيل مجاني فوق ٣٠٠ ج.م",
+  "instapayNumber": "",
+  "vodafoneNumber": "",
+  "areasEn": [
+   "Nasr City",
+   "Cairo"
+  ]
+ },
+ "categories": [
+  {
+   "id": "standard",
+   "name": "Donuts",
+   "nameAr": "دونتس",
+   "photo_item": "honey-glazed"
+  },
+  {
+   "id": "boxes",
+   "name": "Boxes",
+   "nameAr": "بوكسات",
+   "photo_item": "honey-box"
+  },
+  {
+   "id": "drinks",
+   "name": "Coffee",
+   "nameAr": "قهوة",
+   "photo_item": "honey-coffee"
+  }
+ ],
+ "products": [
+  {
+   "id": "honey-glazed",
+   "name": "دونت عسل",
+   "nameAr": "دونت عسل",
+   "nameEn": "Honey glazed",
+   "category": "standard",
+   "price": 45,
+   "mini": 45,
+   "image": "images/products/menu/honey-glazed.png",
+   "tag": "best",
+   "desc": "دونت مجلّز بالعسل الطبيعي.",
+   "available": true
+  },
+  {
+   "id": "honey-choco",
+   "name": "دونت شوكولاتة",
+   "nameAr": "دونت شوكولاتة",
+   "nameEn": "Chocolate",
+   "category": "standard",
+   "price": 55,
+   "mini": 55,
+   "image": "images/products/menu/honey-choco.png",
+   "tag": "best",
+   "desc": "شوكولاتة داكنة على دونت طازج.",
+   "available": true
+  },
+  {
+   "id": "honey-sprinkle",
+   "name": "دونت سبرينكل",
+   "nameAr": "دونت سبرينكل",
+   "nameEn": "Sprinkles",
+   "category": "standard",
+   "price": 50,
+   "mini": 50,
+   "image": "images/products/menu/honey-sprinkle.png",
+   "tag": "",
+   "desc": "سبرينكل ملوّن على ت glaze شوكولاتة.",
+   "available": true
+  },
+  {
+   "id": "honey-box",
+   "name": "بوكس ٩ حبات",
+   "nameAr": "بوكس ٩ حبات",
+   "nameEn": "Box of 9",
+   "category": "boxes",
+   "price": 320,
+   "mini": 320,
+   "image": "images/products/menu/honey-box.png",
+   "tag": "best",
+   "desc": "تسع حبات ميني، اختار النكهات.",
+   "available": true
+  },
+  {
+   "id": "honey-coffee",
+   "name": "قهوة",
+   "nameAr": "قهوة",
+   "nameEn": "Coffee",
+   "category": "drinks",
+   "price": 60,
+   "mini": 60,
+   "image": "images/products/menu/honey-coffee.png",
+   "tag": "",
+   "desc": "إسبريسو وحليب مبخّر.",
+   "available": true
+  }
+ ],
+ "bundles": [],
+ "banners": []
+}

@@ -1,0 +1,52 @@
+/* ============================================================
+   Honey Donut — single place for colour AND the section treatments
+   that depend on it. Change a token here and the banner, the
+   strips, the tiles, the shadows and the footer all re-tune
+   with it. Layout lives in style.css and does not move.
+   Palette: the mockup's own pink system.
+   ============================================================ */
+:root{
+  /* brand */
+  --pink:#d97a00;          /* primary action */
+  --pink-2:#f2a007;        /* lighter step, gradient end */
+  --pink-deep:#8a4b00;     /* pressed / text on tint */
+  --pink-soft:#fff3e0;     /* tint fill */
+  --pink-wash:#fffaf2;     /* faintest wash */
+  --pink-line:#ffe3b8;     /* hairline on tint */
+
+  /* the hero banner is its own three-stop ramp, not a single colour */
+  --hero-a:#b35c00;
+  --hero-b:#e08c00;
+  --hero-c:#f5b040;
+
+  /* surfaces */
+  --bg:#fffdf8;
+  --card:#fff;
+  --cream:#fdf1ec;
+  --top-a:#fffdf8;
+  --ph-tint:#fffaf0;
+
+  /* text */
+  --ink:#2e1f1a;
+  --ink-2:#5c4640;
+  --muted:#9c8a84;
+  --line:#f3e2dd;
+
+  /* tinted shadows — the pink system glows, it does not grey */
+  --sh-tint:rgba(160,100,20,.12);
+  --sh-tint-2:rgba(160,100,20,.20);
+  --brand-glow:rgba(217,122,0,.35);
+  --heart-line:#e0b6c1;
+  --danger:#d0556f;
+
+  /* footer */
+  --footer-bg:#2b1d18;
+  --footer-line:#46322b;
+  --footer-ink:#e9d8d0;
+  --footer-muted:#a58d84;
+
+  /* fixed meaning — never theme these */
+  --green:#22c55e;
+  --wa:#25d366;
+  --gold:#f5b301;
+}
