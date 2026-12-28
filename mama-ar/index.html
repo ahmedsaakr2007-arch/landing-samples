@@ -123,19 +123,33 @@
 </a>
 
 <script>
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }, { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
+  const revs = [...document.querySelectorAll('.reveal')];
+  const show = () => {
+    const vh = innerHeight;
+    for (const el of revs) {
+      if (el.classList.contains('in')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.94 && r.bottom > 0) el.classList.add('in');
+    }
+  };
   const top = document.getElementById('top');
-  let last = 0;
-  addEventListener('scroll', () => {
-    const y = scrollY;
-    top.classList.toggle('hide', y > 120 && y > last);
-    top.classList.toggle('solid', y > 40);
-    last = y;
-  }, { passive: true });
+  let last = 0, ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrollY;
+      top.classList.toggle('hide', y > 120 && y > last);
+      top.classList.toggle('solid', y > 40);
+      last = y;
+      show();
+      ticking = false;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  addEventListener('load', show);
+  show();
 </script>
 </body>
 </html>
