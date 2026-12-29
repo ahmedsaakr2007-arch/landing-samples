@@ -695,7 +695,7 @@ html.no-motion .hero{--drift:0px!important}
 <script src="assets/js/boot.js?v=20261229z2" defer></script>
 
 <style id="demo-hero">
-.hero{position:relative;margin:0 calc(50% - 50vw)!important;width:100vw;border-radius:0!important;min-height:clamp(430px,64vh,660px);display:grid;align-items:center;background-image:linear-gradient(180deg,rgba(0,0,0,.40),rgba(0,0,0,.58)),url(images/hero.png);background-size:cover;background-position:center}
+.hero{position:relative;margin:0 calc(50% - 50vw)!important;width:auto;border-radius:0!important;min-height:clamp(430px,64vh,660px);display:grid;align-items:center;background-image:linear-gradient(180deg,rgba(0,0,0,.40),rgba(0,0,0,.58)),url(images/hero.png);background-size:cover;background-position:center}
 .hero-photo{display:none!important}
 .hero-in{display:block!important;width:100%;max-width:1120px;margin:0 auto;padding:60px 26px!important}
 .hero-copy{max-width:740px;margin:0 auto;text-align:center;color:#fff}
@@ -705,7 +705,8 @@ html.no-motion .hero{--drift:0px!important}
 .kicker{color:rgba(255,255,255,.9)!important}
 .hero-cta{justify-content:center}
 .dots{display:none!important}
-.greet,.searchrow,.cats{display:none!important}
+html,body{overflow-x:hidden}
+.greet,.searchrow,.cats,.clockbar{display:none!important}
 .sect-head:has(+ .cats){display:none!important}
 #sample-chip{display:none!important}
 footer .demo-note{opacity:.75;font-size:12px;margin-top:10px}
