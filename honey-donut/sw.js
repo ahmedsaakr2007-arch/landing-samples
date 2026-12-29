@@ -1,7 +1,7 @@
 /* Honey Donut service worker: the shell and the pictures are cached on the device,
    so the second page a visitor opens comes out of the cache instead of the network.
    Bump VERSION in the same commit as any change to the files below. */
-const VERSION = 'honeydonut-v9-hero-full';
+const VERSION = 'honeydonut-v8';
 const SHELL = [
   './index.html',
   './menu.html',

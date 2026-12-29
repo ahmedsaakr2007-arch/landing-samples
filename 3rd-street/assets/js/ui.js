@@ -143,7 +143,7 @@ const GogoUI = (() => {
 
   function card(p, eager) {
     const fav = (window.GogoFav && GogoFav.has(p.id)) ? ' on' : '';
-    const old = p.oldPrice ? '<span class="old">' + p.oldPrice + ' ر.ع</span>' : '';
+    const old = p.oldPrice ? '<span class="old">' + p.oldPrice + ' ' + CURSYM() + '</span>' : '';
     const rating = p.rating ? '<div class="rating"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5 4.7 1.3 6.8L12 17.8 5.9 20.6 7.2 13.8 2.2 9.1l6.9-.8z"/></svg><span>' + p.rating + '</span>' + (p.reviews ? '<i>(' + p.reviews + ')</i>' : '') + '</div>' : '';
     return '<article class="pcard" id="' + p.id + '" data-id="' + p.id + '">' +
       '<div class="phead"><div class="nm">' + ((typeof GogoI18N !== "undefined" && GogoI18N.lang() === 'en') ? (p.nameEn || p.name) : (p.nameAr || p.name)) + '</div></div>' +
