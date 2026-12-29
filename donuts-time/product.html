@@ -705,15 +705,21 @@ html.no-motion .hero{--drift:0px!important}
 <script src="assets/js/boot.js?v=20261229z2" defer></script>
 
 <style id="demo-hero">
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero-a) 0%,var(--hero-b) 58%,var(--hero-c) 100%)!important;border-radius:26px;min-height:0!important}
+.hero{position:relative;margin:0 calc(50% - 50vw)!important;width:100vw;border-radius:0!important;min-height:clamp(430px,64vh,660px);display:grid;align-items:center;background-image:linear-gradient(180deg,rgba(0,0,0,.40),rgba(0,0,0,.58)),url(images/hero.png);background-size:cover;background-position:center}
 .hero-photo{display:none!important}
-.hero-in{display:block!important;position:relative;z-index:2;padding:58px 40px!important;max-width:900px;margin:0 auto}
-.hero-copy{max-width:760px;margin:0 auto;text-align:center}
-.hero h1{font-size:clamp(30px,3.8vw,50px);line-height:1.18;margin:12px 0 12px}
-.hero p{margin:0 auto 24px;max-width:560px}
+.hero-in{display:block!important;width:100%;max-width:1120px;margin:0 auto;padding:60px 26px!important}
+.hero-copy{max-width:740px;margin:0 auto;text-align:center;color:#fff}
+.hero-brand{font-weight:800;font-size:clamp(15px,1.6vw,19px);letter-spacing:.01em;margin-bottom:12px;opacity:.95}
+.hero h1{font-size:clamp(32px,4.6vw,58px);line-height:1.13;margin:10px 0 14px;color:#fff}
+.hero p{margin:0 auto 24px;max-width:560px;color:rgba(255,255,255,.93)}
+.kicker{color:rgba(255,255,255,.9)!important}
 .hero-cta{justify-content:center}
 .dots{display:none!important}
-@media(max-width:640px){.hero-in{padding:36px 20px!important}}
+.greet,.searchrow,.cats{display:none!important}
+.sect-head:has(+ .cats){display:none!important}
+#sample-chip{display:none!important}
+footer .demo-note{opacity:.75;font-size:12px;margin-top:10px}
+@media(max-width:640px){.hero-in{padding:42px 18px!important}}
 </style>
 </head>
 <body>
@@ -750,7 +756,8 @@ html.no-motion .hero{--drift:0px!important}
   <div><div class="logo" style="color:#fff">Donuts Time <small style="color:var(--pink-mid)">DONUTS · DUBAI</small></div><p style="margin-top:14px">اطلب على واتساب <a href="https://ig.me/m/donutstime.ae" style="color:#fff;font-weight:700"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block">01080783792</span></a> · <a href="https://instagram.com/donutstime.eg" target="_blank" rel="noopener" style="color:#fff;font-weight:700"><span dir="ltr" style="unicode-bidi:isolate;display:inline-block">@donutstime.eg</span></a></p></div>
   <div><div class="en">روابط</div><p><a href="index.html">الرئيسية</a><br><a href="cart.html">السلة</a></p></div>
   <div><div class="en">الطلب</div><p>توصيل دبي<br>كاش عند الاستلام<br>إنستاباي وفودافون كاش</p></div>
-</div></footer>
+</div><div class="demo-note">نموذج تصميم · مش الموقع الرسمي</div>
+</footer>
 
 <script src="assets/js/cloud.js?v=20261229z2"></script>
 <script src="assets/js/store.js?v=20261229z2"></script>
@@ -822,6 +829,4 @@ html.no-motion .hero{--drift:0px!important}
   });
 })();
 </script>
-
-<div id="sample-chip" style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;background:#111;color:#fff;font-weight:700;font-size:12px;padding:9px 16px;border-radius:999px;opacity:.92;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap;direction:rtl">نموذج تصميم · مش الموقع الرسمي</div>
 </body></html>
