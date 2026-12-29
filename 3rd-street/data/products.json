@@ -1,113 +1,152 @@
 {
- "settings": {
-  "whatsapp": "",
-  "phone": "",
-  "currency": "OMR",
-  "deliveryFee": 0,
-  "freeDeliveryOver": 0,
-  "areas": [
-   "مسقط"
+  "settings": {
+    "whatsapp": "",
+    "phone": "",
+    "currency": "OMR",
+    "deliveryFee": 0,
+    "freeDeliveryOver": 0,
+    "areas": [
+      "مسقط"
+    ],
+    "instagram": "3sdonuts",
+    "hoursAlwaysOpen": true,
+    "hoursOpen": "00:00",
+    "hoursClose": "24:00",
+    "freeDeliveryEnabled": false,
+    "freeDeliveryLine": "",
+    "instapayNumber": "",
+    "vodafoneNumber": "",
+    "areasEn": [
+      "Al Khuwair",
+      "Al Hail",
+      "Azaiba",
+      "Qurum",
+      "Seeb"
+    ]
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "name": "Donuts",
+      "nameAr": "دونتس"
+    },
+    {
+      "id": "drinks",
+      "name": "Coffee",
+      "nameAr": "قهوة"
+    },
+    {
+      "id": "boxes",
+      "name": "Boxes",
+      "nameAr": "بوكسات"
+    }
   ],
-  "instagram": "3sdonuts",
-  "hoursAlwaysOpen": true,
-  "hoursOpen": "00:00",
-  "hoursClose": "24:00",
-  "freeDeliveryEnabled": false,
-  "freeDeliveryLine": "",
-  "instapayNumber": "",
-  "vodafoneNumber": "",
-  "areasEn": [
-   "Al Khuwair",
-   "Al Hail",
-   "Azaiba",
-   "Qurum",
-   "Seeb"
-  ]
- },
- "categories": [
-  {
-   "id": "standard",
-   "name": "Donuts",
-   "nameAr": "دونتس"
-  },
-  {
-   "id": "drinks",
-   "name": "Coffee",
-   "nameAr": "قهوة"
-  },
-  {
-   "id": "boxes",
-   "name": "Boxes",
-   "nameAr": "بوكسات"
-  }
- ],
- "products": [
-  {
-   "id": "fresh-donuts",
-   "name": "دونت كلاسيك",
-   "nameAr": "دونت كلاسيك",
-   "nameEn": "Classic glazed",
-   "category": "standard",
-   "price": 1.2,
-   "mini": 1.2,
-   "image": "images/products/menu/fresh-donuts.png",
-   "tag": "best",
-   "desc": "دونت طازجة مجلّزة، تتعمل كل يوم في المطبخ.",
-   "available": true
-  },
-  {
-   "id": "chocolate-donut",
-   "name": "دونت شوكولاتة",
-   "nameAr": "دونت شوكولاتة",
-   "nameEn": "Chocolate glazed",
-   "category": "standard",
-   "price": 1.4,
-   "mini": 1.4,
-   "image": "images/products/menu/chocolate-donut.png",
-   "tag": "best",
-   "desc": "شوكولاتة داكنة على دونت طازج.",
-   "available": true
-  },
-  {
-   "id": "sprinkle-stack",
-   "name": "دونت سبرينكل",
-   "nameAr": "دونت سبرينكل",
-   "nameEn": "Sprinkles",
-   "category": "standard",
-   "price": 1.5,
-   "mini": 1.5,
-   "image": "images/products/menu/sprinkle-stack.png",
-   "tag": "",
-   "desc": "ثلاث حبات بشوكولاتة وسبرينكل.",
-   "available": true
-  },
-  {
-   "id": "specialty-coffee",
-   "name": "قهوة مختصة",
-   "nameAr": "قهوة مختصة",
-   "nameEn": "Specialty coffee",
-   "category": "drinks",
-   "price": 1.8,
-   "mini": 1.8,
-   "image": "images/products/menu/coffee.png",
-   "tag": "best",
-   "desc": "إسبريسو وحليب مبخّر، حبوب مختصة.",
-   "available": true
-  },
-  {
-   "id": "mini-box",
-   "name": "بوكس ميني ٩ حبات",
-   "nameAr": "بوكس ميني ٩ حبات",
-   "nameEn": "Mini box of 9",
-   "category": "boxes",
-   "price": 4.5,
-   "mini": 4.5,
-   "image": "images/products/menu/mini-box.png",
-   "tag": "",
-   "desc": "تسع حبات ميني، اختار النكهات.",
-   "available": true
-  }
- ],
- "bundles": [],
- "banners": []
+  "products": [
+    {
+      "id": "fresh-donuts",
+      "name": "دونت كلاسيك",
+      "nameAr": "دونت كلاسيك",
+      "nameEn": "Classic glazed",
+      "category": "standard",
+      "price": 1.2,
+      "mini": 1.2,
+      "image": "images/products/menu/fresh-donuts.png",
+      "tag": "best",
+      "desc": "دونت طازجة مجلّزة، تتعمل كل يوم في المطبخ.",
+      "available": true
+    },
+    {
+      "id": "chocolate-donut",
+      "name": "دونت شوكولاتة",
+      "nameAr": "دونت شوكولاتة",
+      "nameEn": "Chocolate glazed",
+      "category": "standard",
+      "price": 1.4,
+      "mini": 1.4,
+      "image": "images/products/menu/chocolate-donut.png",
+      "tag": "best",
+      "desc": "شوكولاتة داكنة على دونت طازج.",
+      "available": true
+    },
+    {
+      "id": "sprinkle-stack",
+      "name": "دونت سبرينكل",
+      "nameAr": "دونت سبرينكل",
+      "nameEn": "Sprinkles",
+      "category": "standard",
+      "price": 1.5,
+      "mini": 1.5,
+      "image": "images/products/menu/sprinkle-stack.png",
+      "tag": "",
+      "desc": "ثلاث حبات بشوكولاتة وسبرينكل.",
+      "available": true
+    },
+    {
+      "id": "specialty-coffee",
+      "name": "قهوة مختصة",
+      "nameAr": "قهوة مختصة",
+      "nameEn": "Specialty coffee",
+      "category": "drinks",
+      "price": 1.8,
+      "mini": 1.8,
+      "image": "images/products/menu/coffee.png",
+      "tag": "best",
+      "desc": "إسبريسو وحليب مبخّر، حبوب مختصة.",
+      "available": true
+    },
+    {
+      "id": "mini-box",
+      "name": "بوكس ميني ٩ حبات",
+      "nameAr": "بوكس ميني ٩ حبات",
+      "nameEn": "Mini box of 9",
+      "category": "boxes",
+      "price": 4.5,
+      "mini": 4.5,
+      "image": "images/products/menu/mini-box.png",
+      "tag": "",
+      "desc": "تسع حبات ميني، اختار النكهات.",
+      "available": true
+    },
+    {
+      "id": "strawberry-donut",
+      "name": "دونت فراولة",
+      "nameAr": "دونت فراولة",
+      "nameEn": "Strawberry glazed",
+      "category": "standard",
+      "price": 1.3,
+      "mini": 1.3,
+      "image": "images/products/menu/strawberry-donut.png",
+      "tag": "",
+      "desc": "جليزية فراولة وردية على دونت طازج.",
+      "available": true
+    },
+    {
+      "id": "iced-latte",
+      "name": "آيس لاتيه",
+      "nameAr": "آيس لاتيه",
+      "nameEn": "Iced latte",
+      "category": "drinks",
+      "price": 2.0,
+      "mini": 2.0,
+      "image": "images/products/menu/iced-latte.png",
+      "tag": "",
+      "desc": "إسبريسو مثلج مع حليب وثلج.",
+      "available": true
+    },
+    {
+      "id": "latte",
+      "name": "لاتيه",
+      "nameAr": "لاتيه",
+      "nameEn": "Latte",
+      "category": "drinks",
+      "price": 1.6,
+      "mini": 1.6,
+      "image": "images/products/menu/latte.png",
+      "tag": "",
+      "desc": "إسبريسو مع حليب مبخّر.",
+      "available": true
+    }
+  ],
+  "bundles": [],
+  "banners": []
 }
