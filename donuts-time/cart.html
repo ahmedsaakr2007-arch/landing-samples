@@ -696,7 +696,7 @@ html.no-motion .hero{--drift:0px!important}
 
 </style>
 <script>try{var _l=localStorage.getItem("donutstime_lang_v1")||"ar";document.documentElement.lang=_l;document.documentElement.dir=_l==="en"?"ltr":"rtl";}catch(e){}</script>
-<script src="assets/js/boot.js?v=20261229z1" defer></script>
+<script src="assets/js/boot.js?v=20261229z2" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -748,9 +748,9 @@ html.no-motion .hero{--drift:0px!important}
 
   <div class="block">
     <h3><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>ملخص الطلب</h3>
-    <div class="sum-row"><span class="k">المجموع الفرعي (<span id="pcs">0</span> قطعة)</span><b id="sub" data-ascii>0 ج.م</b></div>
+    <div class="sum-row"><span class="k">المجموع الفرعي (<span id="pcs">0</span> قطعة)</span><b id="sub" data-ascii>0 د.إ</b></div>
     <div class="sum-row"><span class="k">رسوم التوصيل</span><b id="del" data-ascii>—</b></div>
-    <div class="sum-row total"><span>الإجمالي</span><b id="tot" data-ascii>0 ج.م</b></div>
+    <div class="sum-row total"><span>الإجمالي</span><b id="tot" data-ascii>0 د.إ</b></div>
     <div class="note" id="note" style="margin:12px 0"></div>
     <button class="btn btn-w" id="submit" style="width:100%;margin-top:6px">تأكيد الطلب عبر واتساب</button>
     <div id="orderErr" class="order-err" hidden>
@@ -762,11 +762,11 @@ html.no-motion .hero{--drift:0px!important}
 </main>
 
 
-<script src="assets/js/cloud.js?v=20261229z1"></script>
-<script src="assets/js/store.js?v=20261229z1"></script>
-<script src="assets/js/ui.js?v=20261229z1"></script>
-<script src="assets/js/motion.js?v=20261229z1"></script>
-<script src="assets/js/i18n.js?v=20261229z1"></script>
+<script src="assets/js/cloud.js?v=20261229z2"></script>
+<script src="assets/js/store.js?v=20261229z2"></script>
+<script src="assets/js/ui.js?v=20261229z2"></script>
+<script src="assets/js/motion.js?v=20261229z2"></script>
+<script src="assets/js/i18n.js?v=20261229z2"></script>
 <script>
 (async function () {
   const cat = await GogoStore.load();
@@ -846,16 +846,16 @@ html.no-motion .hero{--drift:0px!important}
           '<div class="d">' + String(((typeof GogoI18N !== 'undefined' && GogoI18N.lang() === 'en') ? (p.descEn || p.desc) : p.desc) || '').slice(0, 40) + '</div>' +
           '<div style="display:flex;align-items:center;gap:10px;margin-top:6px">' +
             '<span class="stepper"><button data-m="' + i.id + '|' + i.size + '">−</button><span>' + i.qty + '</span><button data-p="' + i.id + '|' + i.size + '">+</button></span>' +
-            '<span class="tiny muted" data-ascii>' + unit + ' ' + T('ج للقطعة', 'EGP each') + '</span>' +
+            '<span class="tiny muted" data-ascii>' + unit + ' ' + T('ج للقطعة', 'AED each') + '</span>' +
           '</div></div>' +
-          '<div class="r"><div class="price" data-ascii>' + (unit * i.qty) + ' <span class="cur">' + T('ج.م', 'EGP') + '</span></div>' +
+          '<div class="r"><div class="price" data-ascii>' + (unit * i.qty) + ' <span class="cur">' + T('د.إ', 'AED') + '</span></div>' +
           '<button class="del" data-x="' + i.id + '|' + i.size + '" aria-label="حذف"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>' +
         '</div>';
       }).join('') + (c.bundle ? (function () {
         const b = cat.bundles.find(function (x) { return x.id === c.bundle; });
         return '<div class="cline"><div style="width:76px;height:76px;display:grid;place-items:center;background:var(--pink-wash);border-radius:12px;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0f7c8a" stroke-width="1.7"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M8 9a2.5 2.5 0 010-5c2 0 4 5 4 5m4-5a2.5 2.5 0 010 5"/></svg></div>' +
           '<div><div class="t">' + GogoI18N.bundleName(b) + '</div><div class="d">' + GogoI18N.bundleNote(b) + '</div></div>' +
-          '<div class="r"><div class="price" data-ascii>' + b.price + ' <span class="cur">' + T('ج.م', 'EGP') + '</span></div>' +
+          '<div class="r"><div class="price" data-ascii>' + b.price + ' <span class="cur">' + T('د.إ', 'AED') + '</span></div>' +
           '<button class="del" data-xb="1" aria-label="حذف"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div></div>';
       })() : '');
       box.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { const s2 = b.getAttribute('data-p').split('|'); const it = GogoStore.getCart().items.find(function (i) { return i.id === s2[0] && i.size === s2[1]; }); GogoStore.setQty(s2[0], s2[1], it.qty + 1); }; });
@@ -865,15 +865,15 @@ html.no-motion .hero{--drift:0px!important}
     }
     document.getElementById('countLine').textContent = t.pieces + ' ' + T('قطعة في الطلب', 'items in the order');
     document.getElementById('pcs').textContent = t.pieces;
-    document.getElementById('sub').textContent = t.subtotal + ' ' + T('ج.م', 'EGP');
-    document.getElementById('del').textContent = t.delivery ? t.delivery + ' ' + T('ج.م', 'EGP') : T('مجاني', 'Free');
-    document.getElementById('tot').textContent = t.total + ' ' + T('ج.م', 'EGP');
+    document.getElementById('sub').textContent = t.subtotal + ' ' + T('د.إ', 'AED');
+    document.getElementById('del').textContent = t.delivery ? t.delivery + ' ' + T('د.إ', 'AED') : T('مجاني', 'Free');
+    document.getElementById('tot').textContent = t.total + ' ' + T('د.إ', 'AED');
     const progBox = document.getElementById('progBox');
     if (t.freeOn && (t.pieces > 0 || (GogoStore.getCart().bundle))) {
       progBox.style.display = '';
       const remain = Math.max(0, s.freeDeliveryOver - t.subtotal);
       document.getElementById('progBar').style.width = Math.min(100, Math.round(t.subtotal / s.freeDeliveryOver * 100)) + '%';
-      document.getElementById('progText').textContent = remain > 0 ? T('أضف ', 'Add ') + remain + T(' ج واصل على توصيل مجاني!', ' EGP more for free delivery!') : T('مبروك — التوصيل مجاني على الطلب ده', 'Free delivery on this order');
+      document.getElementById('progText').textContent = remain > 0 ? T('أضف ', 'Add ') + remain + T(' ج واصل على توصيل مجاني!', ' AED more for free delivery!') : T('مبروك — التوصيل مجاني على الطلب ده', 'Free delivery on this order');
     } else { progBox.style.display = 'none'; }
     const note = document.getElementById('note');
     if (!t.subtotal) { note.className = 'note'; note.textContent = T('اختار حاجة من المنيو الأول.', 'Pick something from the menu first.'); }

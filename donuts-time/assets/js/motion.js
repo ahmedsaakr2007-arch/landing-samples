@@ -57,7 +57,7 @@ const GogoMotion = (() => {
     function step(t) {
       const k = Math.min(1, (t - t0) / dur);
       const v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
-      el.textContent = v.toLocaleString('en-US') + (el.hasAttribute('data-money') ? '\u2009ج.م' : '');
+      el.textContent = v.toLocaleString('en-US') + (el.hasAttribute('data-money') ? '\u2009د.إ' : '');
       if (k < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
