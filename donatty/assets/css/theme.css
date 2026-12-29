@@ -1,0 +1,52 @@
+/* ============================================================
+   Donatty — single place for colour AND the section treatments
+   that depend on it. Change a token here and the banner, the
+   strips, the tiles, the shadows and the footer all re-tune
+   with it. Layout lives in style.css and does not move.
+   Palette: the mockup's own pink system.
+   ============================================================ */
+:root{
+  /* brand */
+  --pink:#b26a00;          /* primary action */
+  --pink-2:#b26a00;        /* lighter step, gradient end */
+  --pink-deep:#b26a00;     /* pressed / text on tint */
+  --pink-soft:#f8e6c9;     /* tint fill */
+  --pink-wash:#fdf3e6;     /* faintest wash */
+  --pink-line:#f8e6c9;     /* hairline on tint */
+
+  /* the hero banner is its own three-stop ramp, not a single colour */
+  --hero-a:#b26a00;
+  --hero-b:#b26a00;
+  --hero-c:#b26a00;
+
+  /* surfaces */
+  --bg:#ffffff;
+  --card:#fff;
+  --cream:#fdf1ec;
+  --top-a:#ffffff;
+  --ph-tint:#ffffff;
+
+  /* text */
+  --ink:#2e1f1a;
+  --ink-2:#5c4640;
+  --muted:#9c8a84;
+  --line:#f3e2dd;
+
+  /* tinted shadows — the pink system glows, it does not grey */
+  --sh-tint:rgba(178,106,0,.12);
+  --sh-tint-2:rgba(178,106,0,.20);
+  --brand-glow:rgba(178,106,0,.35);
+  --heart-line:#e0b6c1;
+  --danger:#d0556f;
+
+  /* footer */
+  --footer-bg:#2b1d18;
+  --footer-line:#46322b;
+  --footer-ink:#e9d8d0;
+  --footer-muted:#a58d84;
+
+  /* fixed meaning — never theme these */
+  --green:#22c55e;
+  --wa:#25d366;
+  --gold:#f5b301;
+}

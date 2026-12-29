@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الصفحة مش موجودة — Donatty Donuts</title>
+<style>
+  :root{--pink:#b26a00;--ink:#2b1a20;--muted:#8b7a74;--bg:#ffffff}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);
+       font:600 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px;text-align:center}
+  .card{max-width:420px}
+  h1{font-size:24px;margin:0 0 8px}
+  p{color:var(--muted);margin:0 0 22px;font-size:14.5px}
+  a.btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;
+        padding:13px 22px;border-radius:999px;margin:4px}
+  a.alt{background:#fff;color:var(--pink);border:1px solid #f3c7d3}
+  .dot{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--pink);
+       display:grid;place-items:center}
+
+/* card price: one clear step up so two round digits never read as zeros */
+.pcard .price{font-size:19px}
+.pcard .price .cur{font-size:12.5px}
+@media(max-width:720px){.pcard .price{font-size:18px}}
+</style>
+<style id="demo-hero">
+.hero{position:relative;margin:0 calc(50% - 50vw)!important;width:auto;border-radius:0!important;min-height:clamp(540px,88vh,820px);display:grid;align-items:center;background-image:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.46)),url(images/hero.jpg);background-size:cover;background-position:center}
+.hero-photo{display:none!important}
+.hero::before,.hero::after{display:none!important}
+.hero-in{display:block!important;width:100%;max-width:1120px;margin:0 auto;padding:104px 26px 72px!important}
+.hero-copy{max-width:900px;margin:0 auto;text-align:center;color:#fff}
+.hero-brand{font-weight:800;font-size:clamp(38px,6vw,78px);line-height:1.04;letter-spacing:-.02em;margin:0 0 16px;opacity:1;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero h1{font-size:clamp(17px,2vw,26px);line-height:1.4;font-weight:600;margin:0;color:#fff;opacity:.96;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.kicker,#heroSub,.hero-cta{display:none!important}
+.dots{display:none!important}
+html,body{overflow-x:hidden}
+.greet,.searchrow,.cats,.clockbar{display:none!important}
+.sect-head:has(+ .cats){display:none!important}
+#sample-chip{display:none!important}
+.top{position:absolute!important;top:0;left:0;right:0;background:transparent!important;border-bottom:0!important;box-shadow:none!important;backdrop-filter:none!important;z-index:90}
+.top .wrap{justify-content:space-between!important;height:auto!important;padding:14px 18px!important;align-items:flex-start!important}
+.top .brand{display:none!important}
+.top .wrap>a.iconbtn:first-child{display:none!important}
+.top .iconbtn{background:rgba(255,255,255,.94)!important;border:0!important;box-shadow:0 2px 12px rgba(0,0,0,.16)}
+main.wrap{padding-top:0!important}
+footer .demo-note{opacity:.75;font-size:12px;margin-top:10px}
+@media(max-width:640px){.hero{background-image:linear-gradient(180deg,rgba(0,0,0,.24),rgba(0,0,0,.5)),url(images/hero-900.jpg);min-height:clamp(480px,82vh,700px)}.hero-in{padding:88px 18px 56px!important}.hero-brand{font-size:clamp(32px,10vw,54px);margin-bottom:12px}.hero h1{font-size:16px}}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="dot"><svg width="30" height="30" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffffff"/><circle cx="20" cy="20" r="6" fill="#b26a00"/></svg></div>
+    <h1>الصفحة دي مش موجودة</h1>
+    <p>اللينك قديم أو اتكتب غلط. المنيو كلها مستنياك.</p>
+    <a class="btn" href="index.html">الرئيسية</a>
+    <a class="btn alt" href="menu.html">المنيو</a>
+  </div>
+
+<div id="sample-chip" style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;background:#111;color:#fff;font-weight:700;font-size:12px;padding:9px 16px;border-radius:999px;opacity:.92;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap;direction:rtl">نموذج تصميم · مش الموقع الرسمي</div>
+</body>
+</html>
