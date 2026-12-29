@@ -1,0 +1,52 @@
+/* ============================================================
+   Dough Darlings — single place for colour AND the section treatments
+   that depend on it. Change a token here and the banner, the
+   strips, the tiles, the shadows and the footer all re-tune
+   with it. Layout lives in style.css and does not move.
+   Palette: the mockup's own pink system.
+   ============================================================ */
+:root{
+  /* brand */
+  --pink:#111111;          /* primary action */
+  --pink-2:#2b2b2b;        /* lighter step, gradient end */
+  --pink-deep:#000000;     /* pressed / text on tint */
+  --pink-soft:#f1f1f1;     /* tint fill */
+  --pink-wash:#f7f7f7;     /* faintest wash */
+  --pink-line:#e6e6e6;     /* hairline on tint */
+
+  /* the hero banner is its own three-stop ramp, not a single colour */
+  --hero-a:#1a1a1a;
+  --hero-b:#333333;
+  --hero-c:#4d4d4d;
+
+  /* surfaces */
+  --bg:#ffffff;
+  --card:#fff;
+  --cream:#fdf1ec;
+  --top-a:#ffffff;
+  --ph-tint:#fbfbfb;
+
+  /* text */
+  --ink:#2e1f1a;
+  --ink-2:#5c4640;
+  --muted:#9c8a84;
+  --line:#f3e2dd;
+
+  /* tinted shadows — the pink system glows, it does not grey */
+  --sh-tint:rgba(60,60,60,.12);
+  --sh-tint-2:rgba(60,60,60,.20);
+  --brand-glow:rgba(17,17,17,.35);
+  --heart-line:#e0b6c1;
+  --danger:#d0556f;
+
+  /* footer */
+  --footer-bg:#2b1d18;
+  --footer-line:#46322b;
+  --footer-ink:#e9d8d0;
+  --footer-muted:#a58d84;
+
+  /* fixed meaning — never theme these */
+  --green:#22c55e;
+  --wa:#25d366;
+  --gold:#f5b301;
+}
