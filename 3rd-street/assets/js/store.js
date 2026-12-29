@@ -119,7 +119,7 @@ const GogoStore = (() => {
   }
 
   async function fresh() {
-    const res = await fetch('data/products.json?v=20261229g', { cache: 'no-cache' });
+    const res = await fetch('data/products.json?v=20261229z', { cache: 'no-cache' });
     const base = await res.json();
     const savedProducts = read(K.products, null);
     const savedSettings = read(K.settings, null);

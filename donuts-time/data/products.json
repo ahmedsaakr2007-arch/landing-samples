@@ -1,112 +1,151 @@
 {
- "settings": {
-  "whatsapp": "",
-  "phone": "",
-  "currency": "AED",
-  "deliveryFee": 7,
-  "freeDeliveryOver": 60,
-  "areas": [
-   "دبي"
+  "settings": {
+    "whatsapp": "",
+    "phone": "",
+    "currency": "AED",
+    "deliveryFee": 7,
+    "freeDeliveryOver": 60,
+    "areas": [
+      "دبي"
+    ],
+    "instagram": "donutstime.ae",
+    "hoursAlwaysOpen": true,
+    "hoursOpen": "00:00",
+    "hoursClose": "24:00",
+    "freeDeliveryEnabled": true,
+    "freeDeliveryLine": "توصيل مجاني فوق ٦٠ د.إ",
+    "instapayNumber": "",
+    "vodafoneNumber": "",
+    "areasEn": [
+      "Dubai"
+    ]
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "name": "Donuts",
+      "nameAr": "دونتس",
+      "photo_item": "dt-glazed"
+    },
+    {
+      "id": "boxes",
+      "name": "Boxes",
+      "nameAr": "بوكسات",
+      "photo_item": "dt-box"
+    },
+    {
+      "id": "drinks",
+      "name": "Coffee",
+      "nameAr": "قهوة",
+      "photo_item": "dt-coffee"
+    }
   ],
-  "instagram": "donutstime.ae",
-  "hoursAlwaysOpen": true,
-  "hoursOpen": "00:00",
-  "hoursClose": "24:00",
-  "freeDeliveryEnabled": true,
-  "freeDeliveryLine": "توصيل مجاني فوق ٦٠ د.إ",
-  "instapayNumber": "",
-  "vodafoneNumber": "",
-  "areasEn": [
-   "Dubai"
-  ]
- },
- "categories": [
-  {
-   "id": "standard",
-   "name": "Donuts",
-   "nameAr": "دونتس",
-   "photo_item": "dt-glazed"
-  },
-  {
-   "id": "boxes",
-   "name": "Boxes",
-   "nameAr": "بوكسات",
-   "photo_item": "dt-box"
-  },
-  {
-   "id": "drinks",
-   "name": "Coffee",
-   "nameAr": "قهوة",
-   "photo_item": "dt-coffee"
-  }
- ],
- "products": [
-  {
-   "id": "dt-glazed",
-   "name": "دونت كلاسيك",
-   "nameAr": "دونت كلاسيك",
-   "nameEn": "Classic glazed",
-   "category": "standard",
-   "price": 9,
-   "mini": 9,
-   "image": "images/products/menu/dt-glazed.png",
-   "tag": "best",
-   "desc": "دونت مجلّز بسيط وطازج.",
-   "available": true
-  },
-  {
-   "id": "dt-sprinkle",
-   "name": "دونت سبرينكل",
-   "nameAr": "دونت سبرينكل",
-   "nameEn": "Sprinkles",
-   "category": "standard",
-   "price": 11,
-   "mini": 11,
-   "image": "images/products/menu/dt-sprinkle.png",
-   "tag": "best",
-   "desc": "سبرينكل ملوّن على glaze فراولة.",
-   "available": true
-  },
-  {
-   "id": "dt-choco",
-   "name": "دونت شوكولاتة",
-   "nameAr": "دونت شوكولاتة",
-   "nameEn": "Chocolate",
-   "category": "standard",
-   "price": 12,
-   "mini": 12,
-   "image": "images/products/menu/dt-choco.png",
-   "tag": "",
-   "desc": "شوكولاتة على دونت طازج.",
-   "available": true
-  },
-  {
-   "id": "dt-box",
-   "name": "بوكس ١٢ حبة",
-   "nameAr": "بوكس ١٢ حبة",
-   "nameEn": "Box of 12",
-   "category": "boxes",
-   "price": 95,
-   "mini": 95,
-   "image": "images/products/menu/dt-box.png",
-   "tag": "best",
-   "desc": "اثنا عشر دونت، اختار النكهات.",
-   "available": true
-  },
-  {
-   "id": "dt-coffee",
-   "name": "قهوة مختصة",
-   "nameAr": "قهوة مختصة",
-   "nameEn": "Specialty coffee",
-   "category": "drinks",
-   "price": 18,
-   "mini": 18,
-   "image": "images/products/menu/dt-coffee.png",
-   "tag": "",
-   "desc": "إسبريسو وحليب مبخّر.",
-   "available": true
-  }
- ],
- "bundles": [],
- "banners": []
+  "products": [
+    {
+      "id": "ae-classic",
+      "name": "دونت كلاسيك",
+      "nameAr": "دونت كلاسيك",
+      "nameEn": "Classic glazed",
+      "category": "standard",
+      "price": 10,
+      "mini": 10,
+      "image": "images/products/menu/ae-classic.png",
+      "tag": "best",
+      "desc": "دونت مجلّز.",
+      "available": true
+    },
+    {
+      "id": "ae-sprinkle",
+      "name": "دونت سبرينكل",
+      "nameAr": "دونت سبرينكل",
+      "nameEn": "Rainbow sprinkles",
+      "category": "standard",
+      "price": 12,
+      "mini": 12,
+      "image": "images/products/menu/ae-sprinkle.png",
+      "tag": "best",
+      "desc": "سبرينكل ملوّن.",
+      "available": true
+    },
+    {
+      "id": "ae-choco",
+      "name": "دونت شوكولاتة",
+      "nameAr": "دونت شوكولاتة",
+      "nameEn": "Chocolate",
+      "category": "standard",
+      "price": 12,
+      "mini": 12,
+      "image": "images/products/menu/ae-choco.png",
+      "tag": "",
+      "desc": "شوكولاتة بلجيكي.",
+      "available": true
+    },
+    {
+      "id": "ae-pistachio",
+      "name": "دونت بستاشيو",
+      "nameAr": "دونت بستاشيو",
+      "nameEn": "Pistachio crumble",
+      "category": "standard",
+      "price": 14,
+      "mini": 14,
+      "image": "images/products/menu/ae-pistachio.png",
+      "tag": "best",
+      "desc": "بستاشيو مقرمش.",
+      "available": true
+    },
+    {
+      "id": "ae-biscoff",
+      "name": "دونت بيسكوف",
+      "nameAr": "دونت بيسكوف",
+      "nameEn": "Golden biscoff",
+      "category": "standard",
+      "price": 12.5,
+      "mini": 12.5,
+      "image": "images/products/menu/ae-biscoff.png",
+      "tag": "",
+      "desc": "صوص بيسكوف.",
+      "available": true
+    },
+    {
+      "id": "ae-box6",
+      "name": "بوكس ٦ حبات",
+      "nameAr": "بوكس ٦ حبات",
+      "nameEn": "Box of 6",
+      "category": "boxes",
+      "price": 59,
+      "mini": 59,
+      "image": "images/products/menu/ae-box6.png",
+      "tag": "",
+      "desc": "ست حبات من اختيارك.",
+      "available": true
+    },
+    {
+      "id": "ae-latte",
+      "name": "لاتيه",
+      "nameAr": "لاتيه",
+      "nameEn": "Latte",
+      "category": "drinks",
+      "price": 15,
+      "mini": 15,
+      "image": "images/products/menu/ae-latte.png",
+      "tag": "",
+      "desc": "إسبريسو مع حليب مبخّر.",
+      "available": true
+    },
+    {
+      "id": "ae-americano",
+      "name": "أمريكانو",
+      "nameAr": "أمريكانو",
+      "nameEn": "Americano",
+      "category": "drinks",
+      "price": 14,
+      "mini": 14,
+      "image": "images/products/menu/ae-americano.png",
+      "tag": "",
+      "desc": "قهوة سوداء.",
+      "available": true
+    }
+  ],
+  "bundles": [],
+  "banners": []
 }

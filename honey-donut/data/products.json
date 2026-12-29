@@ -1,114 +1,153 @@
 {
- "settings": {
-  "whatsapp": "201141799599",
-  "phone": "201141799599",
-  "currency": "EGP",
-  "deliveryFee": 15,
-  "freeDeliveryOver": 300,
-  "areas": [
-   "مدينة نصر",
-   "القاهرة"
+  "settings": {
+    "whatsapp": "201141799599",
+    "phone": "201141799599",
+    "currency": "EGP",
+    "deliveryFee": 15,
+    "freeDeliveryOver": 300,
+    "areas": [
+      "مدينة نصر",
+      "القاهرة"
+    ],
+    "instagram": "honeydonut",
+    "hoursAlwaysOpen": false,
+    "hoursOpen": "10:00",
+    "hoursClose": "23:00",
+    "freeDeliveryEnabled": true,
+    "freeDeliveryLine": "توصيل مجاني فوق ٣٠٠ ج.م",
+    "instapayNumber": "",
+    "vodafoneNumber": "",
+    "areasEn": [
+      "Nasr City",
+      "Cairo"
+    ]
+  },
+  "categories": [
+    {
+      "id": "standard",
+      "name": "Donuts",
+      "nameAr": "دونتس",
+      "photo_item": "honey-glazed"
+    },
+    {
+      "id": "boxes",
+      "name": "Boxes",
+      "nameAr": "بوكسات",
+      "photo_item": "honey-box"
+    },
+    {
+      "id": "drinks",
+      "name": "Coffee",
+      "nameAr": "قهوة",
+      "photo_item": "honey-coffee"
+    }
   ],
-  "instagram": "honeydonut",
-  "hoursAlwaysOpen": false,
-  "hoursOpen": "10:00",
-  "hoursClose": "23:00",
-  "freeDeliveryEnabled": true,
-  "freeDeliveryLine": "توصيل مجاني فوق ٣٠٠ ج.م",
-  "instapayNumber": "",
-  "vodafoneNumber": "",
-  "areasEn": [
-   "Nasr City",
-   "Cairo"
-  ]
- },
- "categories": [
-  {
-   "id": "standard",
-   "name": "Donuts",
-   "nameAr": "دونتس",
-   "photo_item": "honey-glazed"
-  },
-  {
-   "id": "boxes",
-   "name": "Boxes",
-   "nameAr": "بوكسات",
-   "photo_item": "honey-box"
-  },
-  {
-   "id": "drinks",
-   "name": "Coffee",
-   "nameAr": "قهوة",
-   "photo_item": "honey-coffee"
-  }
- ],
- "products": [
-  {
-   "id": "honey-glazed",
-   "name": "دونت عسل",
-   "nameAr": "دونت عسل",
-   "nameEn": "Honey glazed",
-   "category": "standard",
-   "price": 45,
-   "mini": 45,
-   "image": "images/products/menu/honey-glazed.png",
-   "tag": "best",
-   "desc": "دونت مجلّز بالعسل الطبيعي.",
-   "available": true
-  },
-  {
-   "id": "honey-choco",
-   "name": "دونت شوكولاتة",
-   "nameAr": "دونت شوكولاتة",
-   "nameEn": "Chocolate",
-   "category": "standard",
-   "price": 55,
-   "mini": 55,
-   "image": "images/products/menu/honey-choco.png",
-   "tag": "best",
-   "desc": "شوكولاتة داكنة على دونت طازج.",
-   "available": true
-  },
-  {
-   "id": "honey-sprinkle",
-   "name": "دونت سبرينكل",
-   "nameAr": "دونت سبرينكل",
-   "nameEn": "Sprinkles",
-   "category": "standard",
-   "price": 50,
-   "mini": 50,
-   "image": "images/products/menu/honey-sprinkle.png",
-   "tag": "",
-   "desc": "سبرينكل ملوّن على ت glaze شوكولاتة.",
-   "available": true
-  },
-  {
-   "id": "honey-box",
-   "name": "بوكس ٩ حبات",
-   "nameAr": "بوكس ٩ حبات",
-   "nameEn": "Box of 9",
-   "category": "boxes",
-   "price": 320,
-   "mini": 320,
-   "image": "images/products/menu/honey-box.png",
-   "tag": "best",
-   "desc": "تسع حبات ميني، اختار النكهات.",
-   "available": true
-  },
-  {
-   "id": "honey-coffee",
-   "name": "قهوة",
-   "nameAr": "قهوة",
-   "nameEn": "Coffee",
-   "category": "drinks",
-   "price": 60,
-   "mini": 60,
-   "image": "images/products/menu/honey-coffee.png",
-   "tag": "",
-   "desc": "إسبريسو وحليب مبخّر.",
-   "available": true
-  }
- ],
- "bundles": [],
- "banners": []
+  "products": [
+    {
+      "id": "eg-ring-choco",
+      "name": "رينج شوكولاتة",
+      "nameAr": "رينج شوكولاتة",
+      "nameEn": "Chocolate ring",
+      "category": "standard",
+      "price": 40,
+      "mini": 40,
+      "image": "images/products/menu/eg-ring-choco.png",
+      "tag": "best",
+      "desc": "رينج مغطى شوكولاتة.",
+      "available": true
+    },
+    {
+      "id": "eg-ring-sugar",
+      "name": "رينج سكر",
+      "nameAr": "رينج سكر",
+      "nameEn": "Sugar ring",
+      "category": "standard",
+      "price": 40,
+      "mini": 40,
+      "image": "images/products/menu/eg-ring-sugar.png",
+      "tag": "",
+      "desc": "حلقة دونت بالسكر.",
+      "available": true
+    },
+    {
+      "id": "eg-cinnamon",
+      "name": "سينمون رول",
+      "nameAr": "سينمون رول",
+      "nameEn": "Cinnamon roll",
+      "category": "standard",
+      "price": 45,
+      "mini": 45,
+      "image": "images/products/menu/eg-cinnamon.png",
+      "tag": "best",
+      "desc": "قرفة وسكر.",
+      "available": true
+    },
+    {
+      "id": "eg-lotus",
+      "name": "محشي لوتس",
+      "nameAr": "محشي لوتس",
+      "nameEn": "Lotus filled",
+      "category": "standard",
+      "price": 45,
+      "mini": 45,
+      "image": "images/products/menu/eg-lotus.png",
+      "tag": "",
+      "desc": "محشي لوتس.",
+      "available": true
+    },
+    {
+      "id": "eg-box6",
+      "name": "بوكس ٦ حبات",
+      "nameAr": "بوكس ٦ حبات",
+      "nameEn": "Box of 6",
+      "category": "boxes",
+      "price": 248,
+      "mini": 248,
+      "image": "images/products/menu/eg-box6.png",
+      "tag": "best",
+      "desc": "ست حبات من اختيارك.",
+      "available": true
+    },
+    {
+      "id": "eg-box12",
+      "name": "بوكس ١٢ حبة",
+      "nameAr": "بوكس ١٢ حبة",
+      "nameEn": "Box of 12",
+      "category": "boxes",
+      "price": 446,
+      "mini": 446,
+      "image": "images/products/menu/eg-box12.png",
+      "tag": "",
+      "desc": "اثنا عشر حبة من اختيارك.",
+      "available": true
+    },
+    {
+      "id": "eg-spanish-latte",
+      "name": "سبانيش لاتيه",
+      "nameAr": "سبانيش لاتيه",
+      "nameEn": "Spanish latte",
+      "category": "drinks",
+      "price": 121,
+      "mini": 121,
+      "image": "images/products/menu/eg-spanish-latte.png",
+      "tag": "",
+      "desc": "إسبريسو وحليب مكثف.",
+      "available": true
+    },
+    {
+      "id": "eg-latte",
+      "name": "لاتيه",
+      "nameAr": "لاتيه",
+      "nameEn": "Latte",
+      "category": "drinks",
+      "price": 110,
+      "mini": 110,
+      "image": "images/products/menu/eg-latte.png",
+      "tag": "",
+      "desc": "إسبريسو مع حليب مبخّر.",
+      "available": true
+    }
+  ],
+  "bundles": [],
+  "banners": []
 }
