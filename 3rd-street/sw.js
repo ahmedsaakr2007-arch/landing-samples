@@ -1,7 +1,7 @@
 /* 3RD Street service worker: the shell and the pictures are cached on the device,
    so the second page a visitor opens comes out of the cache instead of the network.
    Bump VERSION in the same commit as any change to the files below. */
-const VERSION = '3rdstreet-v5-monochrome';
+const VERSION = '3rdstreet-v6-monochrome';
 const SHELL = [
   './index.html',
   './menu.html',

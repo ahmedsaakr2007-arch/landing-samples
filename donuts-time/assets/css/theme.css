@@ -11,7 +11,7 @@
   --pink-2:#2aa3b3;        /* lighter step, gradient end */
   --pink-deep:#085a66;     /* pressed / text on tint */
   --pink-soft:#e2f6f8;     /* tint fill */
-  --pink-wash:#f4fbfc;     /* faintest wash */
+  --pink-wash:#ffffff;     /* faintest wash */
   --pink-line:#c8ecf0;     /* hairline on tint */
 
   /* the hero banner is its own three-stop ramp, not a single colour */
@@ -22,9 +22,9 @@
   /* surfaces */
   --bg:#ffffff;
   --card:#fff;
-  --cream:#fdf1ec;
+  --cream:#ffffff;
   --top-a:#ffffff;
-  --ph-tint:#f8fdfe;
+  --ph-tint:#ffffff;
 
   /* text */
   --ink:#2e1f1a;
