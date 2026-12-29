@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="image" href="images/hero.png" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero.jpg" type="image/jpeg" fetchpriority="high">
 <style>
 /* ============================================================
    Donuts Time — single place for colour AND the section treatments
@@ -700,8 +700,9 @@ html.no-motion .hero{--drift:0px!important}
 <script src="assets/js/boot.js?v=20261229z2" defer></script>
 
 <style id="demo-hero">
-.hero{position:relative;margin:0 calc(50% - 50vw)!important;width:auto;border-radius:0!important;min-height:clamp(430px,64vh,660px);display:grid;align-items:center;background-image:linear-gradient(180deg,rgba(0,0,0,.40),rgba(0,0,0,.58)),url(images/hero.png);background-size:cover;background-position:center}
+.hero{position:relative;margin:0 calc(50% - 50vw)!important;width:auto;border-radius:0!important;min-height:clamp(430px,64vh,660px);display:grid;align-items:center;background-image:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.42)),url(images/hero.jpg);background-size:cover;background-position:center}
 .hero-photo{display:none!important}
+.hero::before,.hero::after{display:none!important}
 .hero-in{display:block!important;width:100%;max-width:1120px;margin:0 auto;padding:60px 26px!important}
 .hero-copy{max-width:740px;margin:0 auto;text-align:center;color:#fff}
 .hero-brand{font-weight:800;font-size:clamp(15px,1.6vw,19px);letter-spacing:.01em;margin-bottom:12px;opacity:.95}
@@ -715,7 +716,7 @@ html,body{overflow-x:hidden}
 .sect-head:has(+ .cats){display:none!important}
 #sample-chip{display:none!important}
 footer .demo-note{opacity:.75;font-size:12px;margin-top:10px}
-@media(max-width:640px){.hero-in{padding:42px 18px!important}}
+@media(max-width:640px){.hero-in{padding:42px 18px!important}.hero{background-image:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.42)),url(images/hero-900.jpg)}}
 </style>
 </head>
 <body>
@@ -953,7 +954,7 @@ footer .demo-note{opacity:.75;font-size:12px;margin-top:10px}
     const next = dx < 0 ? (si + 1) % slides.length : (si - 1 + slides.length) % slides.length;
     byHand(next);
   }, { passive: true });
-  const icons = {"standard": "images/products/menu/dt-glazed.png", "boxes": "images/products/menu/dt-box.png", "drinks": "images/products/menu/dt-coffee.png", "all": "images/products/menu/dt-glazed.png"};
+  const icons = {"standard": "images/products/menu/dt-glazed-600.webp", "boxes": "images/products/menu/dt-box-600.webp", "drinks": "images/products/menu/dt-coffee-600.webp", "all": "images/products/menu/dt-glazed-600.webp"};
   const cats = [{ id: 'all', name: 'الكل' }].concat(cat.categories);
   const catsEl = document.getElementById('cats');
   const inline = document.getElementById('catInline');

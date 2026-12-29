@@ -49,7 +49,7 @@
       "category": "standard",
       "price": 10,
       "mini": 10,
-      "image": "images/products/menu/ae-classic.png",
+      "image": "images/products/menu/ae-classic-600.webp",
       "tag": "best",
       "desc": "دونت مجلّز.",
       "available": true
@@ -62,7 +62,7 @@
       "category": "standard",
       "price": 12,
       "mini": 12,
-      "image": "images/products/menu/ae-sprinkle.png",
+      "image": "images/products/menu/ae-sprinkle-600.webp",
       "tag": "best",
       "desc": "سبرينكل ملوّن.",
       "available": true
@@ -75,7 +75,7 @@
       "category": "standard",
       "price": 12,
       "mini": 12,
-      "image": "images/products/menu/ae-choco.png",
+      "image": "images/products/menu/ae-choco-600.webp",
       "tag": "",
       "desc": "شوكولاتة بلجيكي.",
       "available": true
@@ -88,7 +88,7 @@
       "category": "standard",
       "price": 14,
       "mini": 14,
-      "image": "images/products/menu/ae-pistachio.png",
+      "image": "images/products/menu/ae-pistachio-600.webp",
       "tag": "best",
       "desc": "بستاشيو مقرمش.",
       "available": true
@@ -101,7 +101,7 @@
       "category": "standard",
       "price": 12.5,
       "mini": 12.5,
-      "image": "images/products/menu/ae-biscoff.png",
+      "image": "images/products/menu/ae-biscoff-600.webp",
       "tag": "",
       "desc": "صوص بيسكوف.",
       "available": true
@@ -114,7 +114,7 @@
       "category": "boxes",
       "price": 59,
       "mini": 59,
-      "image": "images/products/menu/ae-box6.png",
+      "image": "images/products/menu/ae-box6-600.webp",
       "tag": "",
       "desc": "ست حبات من اختيارك.",
       "available": true
@@ -127,7 +127,7 @@
       "category": "drinks",
       "price": 15,
       "mini": 15,
-      "image": "images/products/menu/ae-latte.png",
+      "image": "images/products/menu/ae-latte-600.webp",
       "tag": "",
       "desc": "إسبريسو مع حليب مبخّر.",
       "available": true
@@ -140,7 +140,7 @@
       "category": "drinks",
       "price": 14,
       "mini": 14,
-      "image": "images/products/menu/ae-americano.png",
+      "image": "images/products/menu/ae-americano-600.webp",
       "tag": "",
       "desc": "قهوة سوداء.",
       "available": true

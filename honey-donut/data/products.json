@@ -51,7 +51,7 @@
       "category": "standard",
       "price": 40,
       "mini": 40,
-      "image": "images/products/menu/eg-ring-choco.png",
+      "image": "images/products/menu/eg-ring-choco-600.webp",
       "tag": "best",
       "desc": "رينج مغطى شوكولاتة.",
       "available": true
@@ -64,7 +64,7 @@
       "category": "standard",
       "price": 40,
       "mini": 40,
-      "image": "images/products/menu/eg-ring-sugar.png",
+      "image": "images/products/menu/eg-ring-sugar-600.webp",
       "tag": "",
       "desc": "حلقة دونت بالسكر.",
       "available": true
@@ -77,7 +77,7 @@
       "category": "standard",
       "price": 45,
       "mini": 45,
-      "image": "images/products/menu/eg-cinnamon.png",
+      "image": "images/products/menu/eg-cinnamon-600.webp",
       "tag": "best",
       "desc": "قرفة وسكر.",
       "available": true
@@ -90,7 +90,7 @@
       "category": "standard",
       "price": 45,
       "mini": 45,
-      "image": "images/products/menu/eg-lotus.png",
+      "image": "images/products/menu/eg-lotus-600.webp",
       "tag": "",
       "desc": "محشي لوتس.",
       "available": true
@@ -103,7 +103,7 @@
       "category": "boxes",
       "price": 248,
       "mini": 248,
-      "image": "images/products/menu/eg-box6.png",
+      "image": "images/products/menu/eg-box6-600.webp",
       "tag": "best",
       "desc": "ست حبات من اختيارك.",
       "available": true
@@ -116,7 +116,7 @@
       "category": "boxes",
       "price": 446,
       "mini": 446,
-      "image": "images/products/menu/eg-box12.png",
+      "image": "images/products/menu/eg-box12-600.webp",
       "tag": "",
       "desc": "اثنا عشر حبة من اختيارك.",
       "available": true
@@ -129,7 +129,7 @@
       "category": "drinks",
       "price": 121,
       "mini": 121,
-      "image": "images/products/menu/eg-spanish-latte.png",
+      "image": "images/products/menu/eg-spanish-latte-600.webp",
       "tag": "",
       "desc": "إسبريسو وحليب مكثف.",
       "available": true
@@ -142,7 +142,7 @@
       "category": "drinks",
       "price": 110,
       "mini": 110,
-      "image": "images/products/menu/eg-latte.png",
+      "image": "images/products/menu/eg-latte-600.webp",
       "tag": "",
       "desc": "إسبريسو مع حليب مبخّر.",
       "available": true

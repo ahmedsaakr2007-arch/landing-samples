@@ -50,7 +50,7 @@
       "category": "boxes",
       "price": 4.5,
       "mini": 4.5,
-      "image": "images/products/menu/om-half-glazed.png",
+      "image": "images/products/menu/om-half-glazed-600.webp",
       "tag": "best",
       "desc": "ست حبات أوريجنال جليزد.",
       "available": true
@@ -63,7 +63,7 @@
       "category": "boxes",
       "price": 5.5,
       "mini": 5.5,
-      "image": "images/products/menu/om-half-assorted.png",
+      "image": "images/products/menu/om-half-assorted-600.webp",
       "tag": "best",
       "desc": "ست حبات مشكلة من اختيارك.",
       "available": true
@@ -76,7 +76,7 @@
       "category": "boxes",
       "price": 6.5,
       "mini": 6.5,
-      "image": "images/products/menu/om-best-box.png",
+      "image": "images/products/menu/om-best-box-600.webp",
       "tag": "",
       "desc": "بستاشيو ونوتيلا وكيندر وأوريو.",
       "available": true
@@ -89,7 +89,7 @@
       "category": "boxes",
       "price": 6.5,
       "mini": 6.5,
-      "image": "images/products/menu/om-kids-box.png",
+      "image": "images/products/menu/om-kids-box-600.webp",
       "tag": "",
       "desc": "دونت بشكل شخصيات للأطفال.",
       "available": true
@@ -102,7 +102,7 @@
       "category": "drinks",
       "price": 2.0,
       "mini": 2.0,
-      "image": "images/products/menu/om-latte.png",
+      "image": "images/products/menu/om-latte-600.webp",
       "tag": "",
       "desc": "إسبريسو مع حليب مبخّر.",
       "available": true
@@ -115,7 +115,7 @@
       "category": "drinks",
       "price": 1.9,
       "mini": 1.9,
-      "image": "images/products/menu/om-flat-white.png",
+      "image": "images/products/menu/om-flat-white-600.webp",
       "tag": "",
       "desc": "إسبريسو مع حليب مبخّر.",
       "available": true
@@ -128,7 +128,7 @@
       "category": "drinks",
       "price": 2.4,
       "mini": 2.4,
-      "image": "images/products/menu/om-iced-latte.png",
+      "image": "images/products/menu/om-iced-latte-600.webp",
       "tag": "",
       "desc": "إسبريسو مثلج مع حليب وثلج.",
       "available": true
@@ -141,7 +141,7 @@
       "category": "drinks",
       "price": 1.7,
       "mini": 1.7,
-      "image": "images/products/menu/om-americano.png",
+      "image": "images/products/menu/om-americano-600.webp",
       "tag": "",
       "desc": "قهوة سوداء.",
       "available": true
