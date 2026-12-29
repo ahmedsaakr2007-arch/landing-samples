@@ -1,1 +1,338 @@
-placeholder
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harlow &amp; Fern — Garden design and maintenance</title>
+<meta name="description" content="Harlow &amp; Fern design, build and look after small gardens. A design sample, not a real business.">
+<style>
+  :root{
+    --ink:#12251d;
+    --ink-soft:#3d5348;
+    --cream:#f8f5ee;
+    --paper:#fffdf8;
+    --line:#dfe4d9;
+    --accent:#b9552a;
+    --accent-dark:#96431f;
+    --leaf:#1f5c42;
+    --leaf-soft:#e7efe6;
+    --radius:14px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .sample-bar{
+    background:var(--ink);color:#e9efe6;font-size:13px;
+    text-align:center;padding:9px 16px;letter-spacing:.01em;
+  }
+  .sample-bar strong{color:#fff;font-weight:600}
+
+  header.site{position:sticky;top:0;z-index:20;background:rgba(248,245,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:74px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:21px;text-decoration:none;letter-spacing:.01em}
+  .brand svg{width:26px;height:26px;flex:none}
+  .nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px}
+  .nav ul a{text-decoration:none;color:var(--ink-soft)}
+  .nav ul a:hover{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;justify-content:center;
+    background:var(--accent);color:#fff;text-decoration:none;border:0;
+    padding:14px 22px;border-radius:999px;font-size:15px;font-weight:600;
+    cursor:pointer;transition:background .18s ease, transform .18s ease;
+  }
+  .btn:hover{background:var(--accent-dark)}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1f5c42;outline-offset:2px}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid #c9d1c4}
+  .btn.ghost:hover{background:#fff}
+
+  /* hero */
+  .hero{padding:66px 0 0}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);font-weight:600}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--leaf)}
+  .hero h1{font-size:clamp(40px,5.4vw,64px);line-height:1.03;margin:20px 0 18px}
+  .hero .lede{font-size:18px;color:var(--ink-soft);max-width:30em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .hero-note{margin-top:18px;font-size:14px;color:#6b7d72}
+  .hero-art{
+    background:var(--leaf-soft);
+    border-radius:26px;
+    padding:26px;
+    aspect-ratio:1/.92;
+    display:grid;place-items:center;
+    border:1px solid #d6e2d3;
+  }
+  .hero-art svg{width:100%;height:auto;display:block}
+
+  /* services */
+  section{padding:88px 0}
+  .sec-head{max-width:34em}
+  .sec-head h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+  .sec-head p{color:var(--ink-soft);font-size:17px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .card .icon{width:44px;height:44px;border-radius:12px;background:var(--leaf-soft);display:grid;place-items:center;margin-bottom:18px}
+  .card h3{font-size:21px;margin-bottom:8px}
+  .card p{color:var(--ink-soft);font-size:15.5px}
+  .card .meta{margin-top:16px;font-size:14px;color:var(--leaf);font-weight:600}
+
+  /* about */
+  .about{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .about h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:16px}
+  .about p{color:var(--ink-soft);font-size:16.5px}
+  .about p + p{margin-top:14px}
+  .facts{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+  .facts li{border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline}
+  .facts b{font-family:Georgia,serif;font-size:18px;font-weight:400}
+  .facts span{color:var(--ink-soft);font-size:15px}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px;counter-reset:step}
+  .step{position:relative;padding-top:26px;border-top:2px solid var(--leaf)}
+  .step::before{counter-increment:step;content:"0" counter(step);font-family:Georgia,serif;font-size:15px;color:var(--leaf);position:absolute;top:-2px;left:0;background:var(--cream);padding-right:10px;transform:translateY(-52%)}
+  .step h3{font-size:19px;margin:8px 0 8px}
+  .step p{color:var(--ink-soft);font-size:15.5px}
+
+  /* contact */
+  .contact{background:var(--ink);color:#eef2ea;padding:92px 0}
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+  .contact h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:14px;color:#fff}
+  .contact p.lede{color:#c3cec4;font-size:17px;max-width:26em}
+  .contact-details{margin-top:34px;display:grid;gap:14px;font-size:16px;color:#dbe4d9}
+  .contact-details a{text-decoration:none;border-bottom:1px solid #4d6355}
+  .contact-details .label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8fa495;margin-bottom:2px}
+  form{background:#fff;color:var(--ink);border-radius:18px;padding:30px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+  .field input,.field textarea{
+    width:100%;padding:13px 14px;border:1px solid #d7dcd2;border-radius:10px;
+    font:inherit;color:var(--ink);background:#fcfbf7;
+  }
+  .field textarea{min-height:120px;resize:vertical}
+  .field .hint{font-size:12.5px;color:#7d8a80;margin-top:6px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .btn{width:100%;margin-top:6px}
+  .form-note{font-size:12.5px;color:#7d8a80;margin-top:12px;text-align:center}
+  .form-status{margin-top:14px;font-size:14px;color:var(--leaf);font-weight:600;display:none}
+  .form-status.show{display:block}
+
+  footer.site{padding:34px 0;font-size:13.5px;color:#6b7d72;background:var(--cream)}
+  footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .hero-grid,.about-grid,.contact .wrap{grid-template-columns:1fr;gap:36px}
+    .cards,.steps{grid-template-columns:1fr}
+    .hero{padding-top:44px}
+    .nav ul{display:none}
+    section{padding:64px 0}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 20px}
+    .form-row{grid-template-columns:1fr}
+    .hero-actions .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="sample-bar"><strong>Design sample</strong> — Harlow &amp; Fern is an invented business. The enquiry form does not send anywhere.</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Harlow and Fern, home">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21V9" stroke="#1f5c42" stroke-width="1.6" stroke-linecap="round"/><path d="M12 9c0-3.3 2.4-6 5.4-6 .3 3.4-2.2 6-5.4 6Z" fill="#1f5c42"/><path d="M12 13c0-2.9-2.1-5.2-4.8-5.2-.2 3 2 5.2 4.8 5.2Z" fill="#b9552a"/></svg>
+      Harlow &amp; Fern
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#contact">Send an enquiry</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Garden design &amp; upkeep</p>
+        <h1>Gardens that look after themselves.</h1>
+        <p class="lede">We design small gardens, plant them properly, and keep them looking settled all year. One team for the plan, the planting and the visits afterwards.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Send an enquiry</a>
+          <a class="btn ghost" href="#services">See our services</a>
+        </div>
+        <p class="hero-note">Typical reply within one working day. No obligation to book a visit.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 380" role="presentation">
+          <rect x="18" y="18" width="364" height="344" rx="18" fill="#f3f7f0"/>
+          <path d="M40 300h320" stroke="#c8d8c4" stroke-width="2" stroke-linecap="round"/>
+          <path d="M40 300c40-6 80-30 110-70 22-30 40-64 58-96" stroke="#9dbba0" stroke-width="2" fill="none"/>
+          <g fill="#1f5c42">
+            <ellipse cx="150" cy="228" rx="34" ry="15" transform="rotate(-24 150 228)"/>
+            <ellipse cx="196" cy="160" rx="30" ry="13" transform="rotate(-40 196 160)"/>
+            <ellipse cx="238" cy="112" rx="26" ry="11" transform="rotate(-52 238 112)"/>
+          </g>
+          <g fill="#b9552a">
+            <circle cx="120" cy="262" r="12"/>
+            <circle cx="176" cy="196" r="10"/>
+            <circle cx="222" cy="140" r="9"/>
+          </g>
+          <path d="M262 300v-72" stroke="#1f5c42" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M262 228c-26 0-44-16-46-40 24-2 44 14 46 40Z" fill="#1f5c42"/>
+          <path d="M262 252c26 0 44-16 46-40-24-2-44 14-46 40Z" fill="#2e7a58"/>
+          <path d="M300 300v-46" stroke="#1f5c42" stroke-width="2" stroke-linecap="round"/>
+          <path d="M300 254c-16 0-27-10-28-25 15-1 27 9 28 25Z" fill="#2e7a58"/>
+          <circle cx="86" cy="300" r="0" fill="none"/>
+          <path d="M60 300c0-14 12-24 26-24s26 10 26 24" fill="#d8e6d4"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Three things, done properly</h2>
+        <p>Most gardens need a plan, a planting day and someone to come back. You can take one of these on its own, or all three together.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 20V8l8-4 8 4v12" stroke="#1f5c42" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="#1f5c42" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Garden design</h3>
+          <p>A measured plan for the space you have: layout, planting and materials, drawn up before anyone lifts a spade.</p>
+          <p class="meta">From a single visit and a written plan</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21c0-6 0-9 0-13" stroke="#1f5c42" stroke-width="1.7" stroke-linecap="round"/><path d="M12 8c0-3 2.2-5 5-5 .3 3-2 5-5 5Z" fill="#1f5c42"/><path d="M12 12c0-2.6-1.9-4.6-4.3-4.6-.2 2.7 1.8 4.6 4.3 4.6Z" fill="#b9552a"/></svg></div>
+          <h3>Planting</h3>
+          <p>Borders, beds and pots planted for your light and soil, with plants chosen to fill out rather than thin away.</p>
+          <p class="meta">Plants sourced and set out on the day</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 15c2-4 5-6 7-6s5 2 7 6" stroke="#1f5c42" stroke-width="1.7" stroke-linecap="round"/><path d="M5 15h14" stroke="#b9552a" stroke-width="1.7" stroke-linecap="round"/><path d="M12 9V4" stroke="#1f5c42" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <h3>Regular upkeep</h3>
+          <p>Cutting, weeding, feeding and the small repairs, on a monthly or seasonal visit you can plan around.</p>
+          <p class="meta">Monthly visits, no long contract</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>A small team, not a call centre</h2>
+        <p>Harlow &amp; Fern is two people and a van. The person who draws your plan is the person who plants it, and the person who comes back to keep it tidy.</p>
+        <p>We work on gardens that can be kept up by hand: town gardens, courtyards, small front gardens and the strip behind a shop. If a job needs machinery or a crew of ten, we will say so and point you at someone who does it well.</p>
+      </div>
+      <ul class="facts">
+        <li><b>One point of contact</b><span>You deal with the same person from the first visit to the last cut of the year.</span></li>
+        <li><b>Written plans</b><span>You get the layout and the plant list in writing, so nothing is decided at the last minute.</span></li>
+        <li><b>No long contracts</b><span>Upkeep runs month to month. Stop when you want, for whatever reason.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How it works</h2>
+        <p>Three steps, and you know the price before the second one starts.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>We visit</h3>
+          <p>Half an hour in the garden, photos and measurements, and an honest read on what the space can take.</p>
+        </div>
+        <div class="step">
+          <h3>We put it in writing</h3>
+          <p>A plan, a plant list and a fixed price for the work, sent to you to read before anything is ordered.</p>
+        </div>
+        <div class="step">
+          <h3>We plant and come back</h3>
+          <p>The work happens on agreed days, and upkeep starts when you want it to, not before.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div>
+        <h2>Tell us about the garden</h2>
+        <p class="lede">Send a few lines about the space and what you want from it. A photo helps, but it is not essential.</p>
+        <div class="contact-details">
+          <div><span class="label">Phone</span><a href="tel:+441170000000">0117 000 0000</a></div>
+          <div><span class="label">Email</span><a href="mailto:hello@harlowandfern.example">hello@harlowandfern.example</a></div>
+          <div><span class="label">Area</span>Bristol and within 20 miles</div>
+        </div>
+      </div>
+      <form id="enquiry" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Fielding">
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="07700 000000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@example.com">
+        </div>
+        <div class="field">
+          <label for="message">What do you need?</label>
+          <textarea id="message" name="message" placeholder="A small back garden, roughly 6 by 8 metres, with a lawn that has seen better days."></textarea>
+          <p class="hint">Size, what is there now, and what you would like instead.</p>
+        </div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="form-note">This is a design sample. Nothing is sent and no details are stored.</p>
+        <p class="form-status" id="status" role="status">Thanks — this is a sample form, so nothing was sent.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Harlow &amp; Fern, a design sample built as a one-page business website.</span>
+    <span>Invented business. Placeholder phone, email and area.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var form = document.getElementById('enquiry');
+    var status = document.getElementById('status');
+    if (!form) return;
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      status.classList.add('show');
+      status.textContent = 'Thanks — this is a sample form, so nothing was sent.';
+      form.querySelector('button[type="submit"]').textContent = 'Enquiry not sent (sample)';
+    });
+  })();
+</script>
+</body>
+</html>
