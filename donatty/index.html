@@ -722,6 +722,15 @@ main.wrap{padding-top:0!important}
 footer .demo-note{opacity:.75;font-size:12px;margin-top:10px}
 @media(max-width:640px){.hero{background-image:linear-gradient(180deg,rgba(0,0,0,.24),rgba(0,0,0,.5)),url(images/heroA-900.jpg);min-height:clamp(480px,82vh,700px)}.hero-in{padding:88px 18px 56px!important}.hero-brand{font-size:clamp(32px,10vw,54px);margin-bottom:12px}.hero h1{font-size:16px}}
 </style>
+
+<style id="best-chips-css">
+.bestchips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.bestchips::-webkit-scrollbar{display:none}
+.bestchips button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:800;padding:9px 16px;border-radius:999px;cursor:pointer}
+.bestchips button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.pcard .best-badge{position:absolute;top:8px;inset-inline-start:8px;z-index:3;background:var(--pink);color:#fff;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.pcard{position:relative}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -776,6 +785,7 @@ footer .demo-note{opacity:.75;font-size:12px;margin-top:10px}
 
   <section id="bestSection">
   <div class="sect-head"><h2>الأكثر مبيعًا</h2><a href="menu.html">عرض الكل ‹</a></div>
+  <div class="bestchips" id="bestChips"></div>
   <div class="grid" id="bestGrid"></div>
   </section>
 
@@ -804,7 +814,7 @@ footer .demo-note{opacity:.75;font-size:12px;margin-top:10px}
 <script src="assets/js/i18n.js?v=20261229dona"></script>
 <script>
 (async function () {
-  const cat = await GogoStore.load();
+  const cat = await GogoStore.load(); window.CURSYM=(cat.settings&&cat.settings.symbol)||"ر.ع";
   try {
     const nAvail = (cat.products || []).filter(function (x) { return x.available !== false; }).length;
     const sub = document.getElementById('heroSub');
@@ -1001,5 +1011,31 @@ footer .demo-note{opacity:.75;font-size:12px;margin-top:10px}
 </script>
 
 <div id="sample-chip" style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:9999;background:#111;color:#fff;font-weight:700;font-size:12px;padding:9px 16px;border-radius:999px;opacity:.92;box-shadow:0 10px 24px rgba(0,0,0,.25);white-space:nowrap;direction:rtl">نموذج تصميم · مش الموقع الرسمي</div>
+<script>window.__PROD_CAT__={"donatty-1": "standard", "donatty-2": "standard", "donatty-3": "standard", "donatty-4": "standard", "donatty-5": "boxes", "donatty-6": "boxes", "donatty-7": "drinks", "donatty-8": "drinks"};window.__BEST_CHIPS__=[{"id": "all", "name": "الكل"}, {"id": "standard", "name": "دونتس"}];</script>
+
+<script id="best-chips-js">
+(function(){
+  var grid=document.getElementById('bestGrid'), chips=document.getElementById('bestChips');
+  if(!grid||!chips) return;
+  var state='all';
+  var chipsData=window.__BEST_CHIPS__||[];
+  chips.innerHTML=chipsData.map(function(c){return '<button type="button" data-bc="'+c.id+'"'+(c.id==='all'?' class="on"':'')+'>'+c.name+'</button>';}).join('');
+  function apply(){
+    Array.prototype.forEach.call(grid.children,function(c){
+      if(!c.querySelector('.best-badge')){var s=document.createElement('span');s.className='best-badge';s.textContent='الأكثر مبيعًا';c.appendChild(s);}
+      var k=(window.__PROD_CAT__||{})[c.getAttribute('data-id')]||'';
+      c.style.display=(state==='all'||k===state)?'':'none';
+    });
+  }
+  chips.addEventListener('click',function(e){
+    var b=e.target.closest('[data-bc]'); if(!b) return;
+    Array.prototype.forEach.call(chips.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
+    state=b.getAttribute('data-bc'); apply();
+  });
+  apply();
+  new MutationObserver(apply).observe(grid,{childList:true});
+})();
+</script>
+
 </body>
 </html>

@@ -772,7 +772,7 @@ footer .demo-note{opacity:.75;font-size:12px;margin-top:10px}
 (async function () {
   GogoUI.header(); GogoUI.chrome('menu');
   const id = new URLSearchParams(location.search).get('id');
-  const cat = await GogoStore.load();
+  const cat = await GogoStore.load(); window.CURSYM=(cat.settings&&cat.settings.symbol)||"ر.ع";
   const p = cat.products.find(function (x) { return x.id === id; });
   const L = function () { return ((typeof GogoI18N !== "undefined" ? GogoI18N : null) && GogoI18N.lang()) || 'ar'; };
   if (!p) { document.getElementById('pname').textContent = L() === 'en' ? 'Product not found' : 'المنتج مش موجود'; return; }

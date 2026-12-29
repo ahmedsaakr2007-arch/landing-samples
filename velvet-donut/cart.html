@@ -792,7 +792,7 @@ footer .demo-note{opacity:.75;font-size:12px;margin-top:10px}
 <script src="assets/js/i18n.js?v=20261229velv"></script>
 <script>
 (async function () {
-  const cat = await GogoStore.load();
+  const cat = await GogoStore.load(); window.CURSYM=(cat.settings&&cat.settings.symbol)||"ر.ع";
   GogoUI.header(); GogoUI.chrome('cart');
   const saved = GogoStore.getCustomer();
   if (saved) {
