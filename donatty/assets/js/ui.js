@@ -92,7 +92,7 @@ const GogoUI = (() => {
     box.innerHTML = '<button class="qv-close" aria-label="close">×</button>' +
       '<div class="qv-img"><img src="' + p.image + '" alt="' + p.name + '"></div>' +
       '<h3>' + p.name + '</h3>' +
-      '<div class="qv-price" data-ascii>' + p.price + ' <span class="cur">' + CURSYM() + '</span></div>' +
+      '<div class="qv-price" data-ascii>' + p.price + ' <span class="cur">' + curSym() + '</span></div>' +
       '<div class="qv-desc">' + ((typeof GogoI18N !== 'undefined' && GogoI18N.lang() === 'en' ? (p.descEn || p.desc) : p.desc) || '') + '</div>' +
       '<div class="qv-row"><button class="addbtn" data-qv-add="' + p.id + '">' + addLabel + '</button></div>' +
       '<a class="qv-link" href="product.html?id=' + p.id + '">' + fullLabel + ' →</a>';
@@ -141,9 +141,11 @@ const GogoUI = (() => {
       '</picture>';
   }
 
+  function curSym(){return (window.CURSYM||"ر.ع");}
+
   function card(p, eager) {
     const fav = (window.GogoFav && GogoFav.has(p.id)) ? ' on' : '';
-    const old = p.oldPrice ? '<span class="old">' + p.oldPrice + ' ' + CURSYM() + '</span>' : '';
+    const old = p.oldPrice ? '<span class="old">' + p.oldPrice + ' ' + curSym() + '</span>' : '';
     const rating = p.rating ? '<div class="rating"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5 4.7 1.3 6.8L12 17.8 5.9 20.6 7.2 13.8 2.2 9.1l6.9-.8z"/></svg><span>' + p.rating + '</span>' + (p.reviews ? '<i>(' + p.reviews + ')</i>' : '') + '</div>' : '';
     return '<article class="pcard" id="' + p.id + '" data-id="' + p.id + '">' +
       '<div class="phead"><div class="nm">' + p.name + '</div></div>' +
@@ -155,7 +157,7 @@ const GogoUI = (() => {
       '<div class="body">' +
         rating +
         '<div class="foot">' +
-          '<div class="price" data-ascii>' + old + '<span data-price>' + p.price + '</span><span class="cur">\u2009' + CURSYM() + '</span></div>' +
+          '<div class="price" data-ascii>' + old + '<span data-price>' + p.price + '</span><span class="cur">\u2009' + curSym() + '</span></div>' +
           '<button class="plus" data-add="' + p.id + '" aria-label="أضف للسلة"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>' +
         '</div>' +
       '</div></article>';

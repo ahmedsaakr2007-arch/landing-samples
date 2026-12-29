@@ -141,6 +141,8 @@ const GogoUI = (() => {
       '</picture>';
   }
 
+  function curSym(){return (window.CURSYM||"ر.ع");}
+
   function card(p, eager) {
     const fav = (window.GogoFav && GogoFav.has(p.id)) ? ' on' : '';
     const old = p.oldPrice ? '<span class="old">' + p.oldPrice + ' د.إ</span>' : '';
