@@ -1,0 +1,151 @@
+{
+ "settings": {
+  "whatsapp": "",
+  "phone": "",
+  "currency": "BHD",
+  "deliveryFee": 0,
+  "freeDeliveryOver": 0,
+  "areas": [
+   "البحرين"
+  ],
+  "instagram": "foodandbeyond.bh",
+  "hoursAlwaysOpen": false,
+  "hoursOpen": "09:00",
+  "hoursClose": "23:00",
+  "freeDeliveryEnabled": false,
+  "freeDeliveryLine": "",
+  "instapayNumber": "",
+  "vodafoneNumber": "",
+  "areasEn": [
+   "Bahrain"
+  ]
+ },
+ "categories": [
+  {
+   "id": "standard",
+   "name": "Donuts",
+   "nameAr": "دونتس",
+   "photo_item": "fb-1"
+  },
+  {
+   "id": "boxes",
+   "name": "Boxes",
+   "nameAr": "بوكسات",
+   "photo_item": "fb-5"
+  },
+  {
+   "id": "desserts",
+   "name": "Desserts",
+   "nameAr": "حلويات",
+   "photo_item": "fb-7"
+  }
+ ],
+ "products": [
+  {
+   "id": "fb-1",
+   "name": "دونت سادة",
+   "nameAr": "دونت سادة",
+   "nameEn": "Plain glazed",
+   "category": "standard",
+   "price": 0.5,
+   "mini": 0.5,
+   "image": "images/products/menu/fb-1-600.webp",
+   "tag": "best",
+   "desc": "",
+   "available": true
+  },
+  {
+   "id": "fb-2",
+   "name": "دونت شوكولاتة",
+   "nameAr": "دونت شوكولاتة",
+   "nameEn": "Chocolate",
+   "category": "standard",
+   "price": 0.6,
+   "mini": 0.6,
+   "image": "images/products/menu/fb-2-600.webp",
+   "tag": "",
+   "desc": "",
+   "available": true
+  },
+  {
+   "id": "fb-3",
+   "name": "دونت سبرينكلز",
+   "nameAr": "دونت سبرينكلز",
+   "nameEn": "Sprinkles",
+   "category": "standard",
+   "price": 0.65,
+   "mini": 0.65,
+   "image": "images/products/menu/fb-3-600.webp",
+   "tag": "",
+   "desc": "",
+   "available": true
+  },
+  {
+   "id": "fb-4",
+   "name": "دونت كراميل",
+   "nameAr": "دونت كراميل",
+   "nameEn": "Caramel",
+   "category": "standard",
+   "price": 0.7,
+   "mini": 0.7,
+   "image": "images/products/menu/fb-4-600.webp",
+   "tag": "",
+   "desc": "",
+   "available": true
+  },
+  {
+   "id": "fb-5",
+   "name": "بوكس ميني ٨",
+   "nameAr": "بوكس ميني ٨",
+   "nameEn": "Box of 8 mini",
+   "category": "boxes",
+   "price": 2.5,
+   "mini": 2.5,
+   "image": "images/products/menu/fb-5-600.webp",
+   "tag": "",
+   "desc": "",
+   "available": true
+  },
+  {
+   "id": "fb-6",
+   "name": "بوكس ١٢",
+   "nameAr": "بوكس ١٢",
+   "nameEn": "Box of 12",
+   "category": "boxes",
+   "price": 3.6,
+   "mini": 3.6,
+   "image": "images/products/menu/fb-6-600.webp",
+   "tag": "",
+   "desc": "",
+   "available": true
+  },
+  {
+   "id": "fb-7",
+   "name": "تشيز كيك",
+   "nameAr": "تشيز كيك",
+   "nameEn": "Cheesecake",
+   "category": "desserts",
+   "price": 1.5,
+   "mini": 1.5,
+   "image": "images/products/menu/fb-7-600.webp",
+   "tag": "",
+   "desc": "",
+   "available": true
+  },
+  {
+   "id": "fb-8",
+   "name": "كيك شوكولاتة",
+   "nameAr": "كيك شوكولاتة",
+   "nameEn": "Chocolate cake",
+   "category": "desserts",
+   "price": 1.4,
+   "mini": 1.4,
+   "image": "images/products/menu/fb-8-600.webp",
+   "tag": "",
+   "desc": "",
+   "available": true
+  }
+ ],
+ "bundles": [],
+ "banners": []
+}

@@ -1,0 +1,10 @@
+# serve the .html paths directly so every link in the site resolves on the host
+# without a redirect (GitHub Pages serves the same files the same way)
+/index.html     /            200
+/menu.html      /menu        200
+/product.html   /product     200
+/cart.html      /cart        200
+/order.html     /order       200
+/account.html   /account     200
+/favourites.html /favourites 200
+/404.html       /404         200

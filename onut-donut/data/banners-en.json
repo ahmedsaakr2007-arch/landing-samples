@@ -1,0 +1,26 @@
+{
+  "b-hero": {
+    "kicker": "LIFE IS SHORT · EAT DONUTS FIRST",
+    "title": "Life is short… eat the donut first",
+    "sub": "Every donut is made in our kitchen the same day, 30 varieties, delivered to your door.",
+    "cta": "Order now"
+  },
+  "b-box12": {
+    "kicker": "THIS WEEK",
+    "title": "Share box 16",
+    "sub": "Pick your varieties and save — free delivery over 700 BHD.",
+    "cta": "See the boxes"
+  },
+  "b-straw": {
+    "kicker": "BEST SELLER",
+    "title": "Strawberry Ball",
+    "sub": "Fresh strawberry and cream on a soft donut.",
+    "cta": "Order it"
+  },
+  "b-deliver": {
+    "kicker": "DELIVERY",
+    "title": "We deliver to your door",
+    "sub": "We deliver to your door — open 24 hours, Zahraa El Maadi and Maadi.",
+    "cta": "Learn more"
+  }
+}
