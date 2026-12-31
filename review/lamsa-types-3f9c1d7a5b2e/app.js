@@ -173,6 +173,7 @@ async function renderProduct(slug) {
       <h1>${esc(p.name)}</h1>
       <div class="pdp-type">${esc(p.type || '')}</div>
       <div class="price"><strong id="pdp-price">${money(first ? first.price_cents : 0)}</strong>${first && first.compare_at_cents ? `<span class="was">${num(first.compare_at_cents)}</span>` : ''}</div>
+      <p class="note price-note">سعر مثال داخل نموذج تصميم، مش سعر بيع.</p>
       ${shades.length ? `<div><div class="note">الدرجة: <span id="shade-label">${esc(first && first.kind === 'shade' ? first.label_ar : '')}</span></div>
         <div class="shade-strip" role="group" aria-label="الدرجات">${shades.map(v => `<button class="shade" data-variant="${v.id}" aria-pressed="${v.id === selected}" style="background:${esc(v.swatch_hex || '#eee')}" title="${esc(v.label_ar)}" aria-label="${esc(v.label_ar)}" ${v.stock === 0 ? 'data-out="1"' : ''}></button>`).join('')}</div></div>` : ''}
       ${sizes.length ? `<div><div class="note">الحجم:</div><div class="size-pick">${sizes.map(v => `<button data-variant="${v.id}" aria-pressed="${v.id === selected}">${esc(v.label_ar)}</button>`).join('')}</div></div>` : ''}
@@ -250,7 +251,7 @@ async function renderBag() {
       <h2>ملخص الطلب</h2>
       <div class="row"><span>المجموع الفرعي</span><span>${money(priced.subtotal_cents)}</span></div>      
       <div class="row total"><span>الإجمالي</span><span>${money(priced.total_cents)}</span></div>      <a class="btn btn-accent" style="width:100%;margin-top:12px" href="#/checkout">إتمام الطلب</a>
-      <p class="note" style="margin-top:10px">الأسعار تُحسب عند الدفع.</p>
+      <p class="note" style="margin-top:10px">الأسعار دي أمثلة داخل نموذج تصميم، وتُحسب عند الدفع من غير أي خصم حقيقي.</p>
     </aside>
   </div>`;
 
